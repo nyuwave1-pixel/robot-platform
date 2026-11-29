@@ -215,11 +215,13 @@ export const GUIDES: Guide[] = [
       // Search research 2026-11-19: "how often should you use a sheet mask", "reuse sheet mask", "sheet mask before makeup".
       { q: "Can I reuse a sheet mask?", a: "No. A sheet mask is made for one use. The UNI&CORE mask comes as 5 individually sealed sheets, so open a fresh one each time." },
       { q: "Can I use a sheet mask before makeup?", a: "Yes. Leave it on for 10–20 minutes, pat in the remaining essence and let it absorb before makeup. It leaves skin smooth and comfortable, a good base before a night out." },
+      // Search research 2026-11-29: "TENCEL sheet mask vs cotton sheet mask".
+      { q: "What is a TENCEL sheet mask?", a: "TENCEL™ is a brand of lyocell, a fiber made from wood pulp, used for soft sheet masks that sit close to the skin. The UNI&CORE Vita C Super Brightening Mask uses a 100% TENCEL™ high-adherence sheet: its front keeps the essence from evaporating, while the back pushes it toward the skin so the mask follows every contour." },
       { q: "Where can I buy the UNI&CORE vitamin C sheet mask?", a: "On Amazon.com through the official UNI&CORE listing. Use the Shop on Amazon button in this guide." },
     ],
     products: ["mask"],
     published: "2026-11-05",
-    updated: "2026-11-25",
+    updated: "2026-11-29",
   },
   {
     slug: "how-to-use-vitamin-c-serum",
