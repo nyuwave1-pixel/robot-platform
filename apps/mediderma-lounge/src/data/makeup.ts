@@ -34,6 +34,12 @@ export const DESIGNED_FACE: Record<string, FaceAnchor> = {
   guest_lavender: { headY: 1.3, blush: [0.035, 0.07, 0.1], shadow: [0.033, 0.11, 0.105], lip: [0.045, 0.105], size: 1, turn: 0.45 },
   guest_coral: { headY: 1.312, blush: [0.055, 0.08, 0.13], shadow: [0.038, 0.12, 0.14], lip: [0.035, 0.13], size: 1, turn: 0.45 },
   guest_gentle: { headY: 1.439, blush: [0.048, 0.08, 0.09], shadow: [0.036, 0.15, 0.1], lip: [0.06, 0.1], size: 1, turn: 0.45 },
+  // 11-29 손님 5명: headY = 빌드 기준 측정값 − 0.012(기존 모델과 같은 보정). 얼굴 앞 위치는 같은 체형의 기존 값 (패치는 실행 중 피부 표면에 맞춰 붙는다)
+  guest_resort: { headY: 1.426, blush: [0.048, 0.08, 0.09], shadow: [0.036, 0.15, 0.1], lip: [0.06, 0.1], size: 1, turn: 0.45 },
+  guest_street: { headY: 1.488, blush: [0.048, 0.08, 0.09], shadow: [0.036, 0.15, 0.1], lip: [0.06, 0.1], size: 1, turn: 0.45 },
+  guest_office: { headY: 1.315, blush: [0.032, 0.06, 0.1], shadow: [0.038, 0.098, 0.097], lip: [0.05, 0.101], size: 1, turn: 0.45 },
+  guest_casual: { headY: 1.3, blush: [0.032, 0.06, 0.1], shadow: [0.038, 0.098, 0.097], lip: [0.05, 0.101], size: 1, turn: 0.45 },
+  guest_elder: { headY: 1.367, blush: [0.048, 0.08, 0.09], shadow: [0.036, 0.15, 0.1], lip: [0.06, 0.1], size: 1, turn: 0.45 },
 };
 /** 실사 기본 모델의 머리 뼈 높이 */
 export const REAL_HEAD_Y = 1.52;

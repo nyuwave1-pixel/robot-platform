@@ -95,15 +95,6 @@ def build(name):
     feet = [w for w in ws if w.z < min(x.z for x in ws) + 0.12]
     root.location.x -= sum(w.x for w in feet) / len(feet)
     root.location.y -= sum(w.y for w in feet) / len(feet)
-    # 얼굴 기준값 (src/data/makeup.ts DESIGNED_FACE 용): 머리 뼈 높이 · 얼굴이 머리 뼈보다 앞으로 나온 거리(코끝)
-    bpy.context.view_layer.update()
-    hb = next((b for b in arm.pose.bones if b.name.lower() == "head"), None)
-    if hb:
-        hp = arm.matrix_world @ hb.head
-        ws2 = [o.matrix_world @ v.co for o in meshes for v in o.data.vertices]
-        near = [w for w in ws2 if abs(w.z - hp.z) < 0.12 and abs(w.x - hp.x) < 0.05]
-        fwd = max(-(w.y - hp.y) for w in near) if near else 0  # Blender 정면 = -Y
-        print(f"FACE {name}: headY={hp.z:.3f} noseForward={fwd:.3f}")
     # 텍스처 1024 로
     for img in bpy.data.images:
         if img.size[0] > 1024:

@@ -21,10 +21,10 @@ export const ATTEND_REWARDS: AttendReward[] = [
 export const COORD_SLOTS = 3;
 export const COORD_KEYS: Slot[] = ["hair", "outfit", "accessory", "earring", "necklace", "bag", "shoes", "makeup", "nail", "base", "shadow", "lip"];
 export interface Coord { items: Partial<Record<Slot, string | null>>; t: number }
-export const DESIGNED_BODIES = ["signature", "guest_mint", "guest_lavender", "guest_coral", "guest_gentle"] as const;
+export const DESIGNED_BODIES = ["signature", "guest_mint", "guest_lavender", "guest_coral", "guest_gentle", "guest_resort", "guest_street", "guest_office", "guest_casual", "guest_elder"] as const;
 export type DesignedBody = (typeof DESIGNED_BODIES)[number];
 /** 손님·광장 NPC 로 쓰는 디자인 캐릭터 */
-export const GUEST_BODIES: DesignedBody[] = ["guest_mint", "guest_lavender", "guest_coral", "guest_gentle"];
+export const GUEST_BODIES: DesignedBody[] = ["guest_mint", "guest_lavender", "guest_coral", "guest_gentle", "guest_resort", "guest_street", "guest_office", "guest_casual", "guest_elder"];
 
 export interface Look {
   skin: string; hairColor: string; eyeColor: string; lipColor: string;
