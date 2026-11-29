@@ -92,7 +92,7 @@ export function Create() {
   const t = useT();
   // 비트파크에 로그인해 있으면 포털 표시 이름을 처음 이름으로 (바꿀 수 있다)
   const [name, setName] = useState(() => usePlatformStatus.getState().name);
-  const [look, setLook] = useState<Look>(DEFAULT_LOOK);
+  const [look, setLook] = useState<Look>({ ...DEFAULT_LOOK, body: "signature" }); // 메인 캐릭터(시그니처)로 시작, 언제든 바꿀 수 있다
   const patch = (p: Partial<Look>) => setLook((l) => ({ ...l, ...p }));
   const start = () => {
     useGame.getState().startNew(name, look);
