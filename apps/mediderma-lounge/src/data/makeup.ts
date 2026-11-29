@@ -29,7 +29,7 @@ export const FACE_PATCH = {
 /** headY: 모델 공간의 머리 뼈 높이 (실사 기본 여성 1.52) — 얼굴 확대 카메라 높이에 쓴다 */
 export interface FaceAnchor { headY: number; blush: [number, number, number]; shadow: [number, number, number]; lip: [number, number]; size: number; turn: number }
 export const DESIGNED_FACE: Record<string, FaceAnchor> = {
-  signature: { headY: 1.331, blush: [0.032, 0.06, 0.1], shadow: [0.038, 0.098, 0.097], lip: [0.05, 0.101], size: 1, turn: 0.45 },
+  signature: { headY: 1.327, blush: [0.032, 0.06, 0.1], shadow: [0.038, 0.098, 0.097], lip: [0.05, 0.101], size: 1, turn: 0.45 },
   guest_mint: { headY: 1.326, blush: [0.05, 0.075, 0.135], shadow: [0.04, 0.12, 0.15], lip: [0.0, 0.14], size: 1, turn: 0.45 },
   guest_lavender: { headY: 1.3, blush: [0.035, 0.07, 0.1], shadow: [0.033, 0.11, 0.105], lip: [0.045, 0.105], size: 1, turn: 0.45 },
   guest_coral: { headY: 1.312, blush: [0.055, 0.08, 0.13], shadow: [0.038, 0.12, 0.14], lip: [0.035, 0.13], size: 1, turn: 0.45 },
