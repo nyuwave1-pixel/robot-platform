@@ -13,7 +13,7 @@
 | 4 | 혜택 표시: 지갑(`portal.wallet()`), 보유 아이템 적용, 포털 밖에서는 "BIT PARK에서 구매 가능" 안내만 (가짜 구매 버튼 금지) | 게임 |
 | 5 | 포털 등록: `shop_items` 행(kind `game_item`, `game` = slug, `price_currency` PP), 검증기 등록 | BIT PARK 세션 |
 
-`tools/game-lab/new-game.mjs` 로 만든 게임은 1·4의 연결부(`portal.js`)를 처음부터 갖는다.
+`tools/game-lab/new-game.mjs` 로 만든 게임은 1·4의 연결부(`portal.js`)와 공용 상점 화면(`shop.js`: `createShop({ portal, slug, catalog, onChange })`)을 처음부터 갖는다.
 
 ## 2. 유료 아이템 규칙 (공정성)
 
@@ -48,6 +48,7 @@ RP → PP 전환은 BIT PARK `import_rp` 가 이미 지원한다(AIROBOT_LINK_PR
 |---|---|---|---|
 | HEARTHVALE | ✅ | ✅ (metric = 점수, 높을수록 좋음) | 벚꽃 테마 300 · 고양이 200 · 자유 모드 500 — 게임 안 상점 완성, 포털 쪽 대기 |
 | ROGUE LEGENDS | ✅ | ✅ (BIT PARK 등록됨) | 수호자 스킨 '서리 갑주' 300 · 비전술사 스킨 '공허' 300 · 황금 카드 테두리 250 — 게임 안 상점 완성, 포털 쪽 대기 |
-| BEAT LAB · TURBO LAP | ✅ | ✅ (등록됨) | 연결부만 |
-| SURVIVAL WORLD | RP만 (검증 없음) | — | 연결부만 |
+| BEAT LAB | ✅ | ✅ (등록됨) | 네온 노트 200 · 황금 판정선 150 — [P] 상점, 포털 쪽 대기 |
+| TURBO LAP | ✅ | ✅ (등록됨) | 크롬 도색 200 · 불꽃 부스트 150 — [P] 상점(출발 전·결승 후), 포털 쪽 대기 |
+| SURVIVAL WORLD | RP만 (검증 없음) | — | 푸른 모닥불 150 — 첫 화면 상점, 포털 쪽 대기 |
 | SPECIAL SOLDIER | ✅ (RP `game_result`) | — | 꾸미기 4 · 캠페인 잠금 해제 3 · 소모품 2 — 게임 안 상점 완성(웹판), 포털 등록·`useGameItem` 대기 (`bitpark/SHOP_CONTRACT.md`) |

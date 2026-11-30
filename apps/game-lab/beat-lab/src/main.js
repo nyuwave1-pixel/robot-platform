@@ -8,6 +8,7 @@ import { createPortal } from './portal.js';
 import { createShop } from './shop.js';
 const portal = createPortal('beat-lab'); portal.ready();
 // PP shop (cosmetics only, never in the proof): [P] on the start / result screen
+const COLORS = ['#5ad1ff', '#ffd35a', '#ffd35a', '#5ad1ff'];   // the shop may swap these (neon notes)
 const SKIN = { base: ['#5ad1ff', '#ffd35a', '#ffd35a', '#5ad1ff'], neon: ['#ff5ad1', '#b58cff', '#b58cff', '#ff5ad1'] };
 let flare = false;
 const shop = createShop({ portal, slug: 'beat-lab', catalog: [
@@ -17,7 +18,6 @@ const shop = createShop({ portal, slug: 'beat-lab', catalog: [
 const LEVEL_IDS = ['EASY', 'NORMAL', 'HARD'];   // BIT PARK level n = LEVEL_IDS[n - 1] (src/levels.js)
 
 const KEYS = ['KeyD', 'KeyF', 'KeyJ', 'KeyK'], LABELS = ['D', 'F', 'J', 'K'];
-const COLORS = ['#5ad1ff', '#ffd35a', '#ffd35a', '#5ad1ff'];   // the shop may swap these (neon notes)
 const SCROLL = 520;   // pixels per second
 const canvas = document.getElementById('game'), ctx = canvas.getContext('2d'), hud = document.getElementById('hud');
 let actx = null, start = 0, chart = null, session = null, seed = 0, events = [], pressed = new Array(LANES).fill(0);
