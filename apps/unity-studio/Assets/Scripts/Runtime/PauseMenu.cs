@@ -26,7 +26,7 @@ namespace SpecialSoldier
         string _diffAtStart;
 
         void Awake() { Instance = this; _diffAtStart = GameDirector.CurrentDifficulty.Id; }
-        void OnDestroy() { if (Instance == this) { Instance = null; Time.timeScale = 1f; AudioListener.pause = false; } }
+        void OnDestroy() { if (PortalShop.Exists) PortalShop.I.Changed -= RefreshShop; if (Instance == this) { Instance = null; Time.timeScale = 1f; AudioListener.pause = false; } }
 
         void OnEnable()
         {
@@ -81,13 +81,70 @@ namespace SpecialSoldier
             var missions = new VisualElement(); missions.AddToClassList("pause-buttons"); card.Add(missions);
             for (int i = 0; i < Campaign.All.Length; i++)
             {
-                var m = Campaign.All[i]; string scene = SceneRouter.SceneFor(m.Id); var best = ProgressStore.Current.Best(i);
-                bool open = ProgressStore.Current.Unlocked(i) && Application.CanStreamedLevelBeLoaded(scene);
-                var b = new Button(() => { Time.timeScale = 1f; UnityEngine.SceneManagement.SceneManager.LoadScene(scene); })
-                    { text = $"{m.Code.Replace("MISSION ", "M")} {m.Name}" + (best != null ? $"  [{best.Grade}]" : open ? "" : "  — LOCKED") };
-                b.AddToClassList("pause-choice"); b.SetEnabled(open); missions.Add(b);
+                var m = Campaign.All[i]; string scene = SceneRouter.SceneFor(m.Id);
+                var b = new Button(() => { Time.timeScale = 1f; UnityEngine.SceneManagement.SceneManager.LoadScene(scene); });
+                b.AddToClassList("pause-choice"); missions.Add(b); _missionButtons.Add((b, i, scene));
             }
+            // PP SHOP (Runtime/PortalShop): the portal sells and charges; this lists, asks and applies
+            Text(card, "PP SHOP — BIT PARK POINTS", "pause-head");
+            _shopNote = Text(card, "", "pause-note");
+            _shopRow = new VisualElement(); _shopRow.AddToClassList("pause-buttons"); card.Add(_shopRow);
+            PortalShop.I.Changed += RefreshShop;
             Text(card, "WASD move · Shift sprint · C crouch · Space jump · LMB fire · RMB aim · R reload · V mode · 1–3 weapon · G grenade · E interact · K weather · N night vision · T thermal · L light · H med kit · B drone · X/F select/use", "pause-keys");
+        }
+
+        readonly System.Collections.Generic.List<(Button b, int i, string scene)> _missionButtons = new System.Collections.Generic.List<(Button, int, string)>();
+        Label _shopNote; VisualElement _shopRow; string _shopMsg; bool _supplyUsed;
+
+        /// <summary>Mission buttons: earned by progress or the MISSION SELECT unlock (Core.Shop.MissionOpen).</summary>
+        void RefreshMissions()
+        {
+            foreach (var (b, i, scene) in _missionButtons)
+            {
+                var m = Campaign.All[i]; var best = ProgressStore.Current.Best(i);
+                bool open = Shop.MissionOpen(i, ProgressStore.Current.Progress, PortalShop.I.Fx) && Application.CanStreamedLevelBeLoaded(scene);
+                b.text = $"{m.Code.Replace("MISSION ", "M")} {m.Name}" + (best != null ? $"  [{best.Grade}]" : open ? "" : "  — LOCKED");
+                b.SetEnabled(open);
+            }
+        }
+
+        void RefreshShop()
+        {
+            if (_shopRow == null) return;
+            var shop = PortalShop.I; _shopRow.Clear();
+            bool canBuy = PortalShop.Embedded && shop.Live;
+            _shopNote.text = !PortalShop.Embedded ? "Open SPECIAL SOLDIER on BIT PARK and sign in to buy items with PP. Items bought there apply here too."
+                : (shop.WalletPP.HasValue ? $"WALLET {shop.WalletPP} PP" : "WALLET —") + (shop.Status != null ? "   ·   " + shop.Status : "") + (_shopMsg != null ? "   ·   " + _shopMsg : "");
+            foreach (var it in Shop.Items)
+            {
+                int n = shop.Own.Count(it.Id); bool owned = shop.Own.Has(it.Id);
+                string state = it.Kind == ShopKind.Consumable ? $"{n} LEFT · {it.Price} PP" : owned ? "OWNED" : $"{it.Price} PP";
+                var id = it.Id;
+                var b = new Button(() => shop.Buy(id, msg => { _shopMsg = msg; RefreshShop(); })) { text = $"{it.Name}  [{state}]", tooltip = it.About };
+                b.AddToClassList("pause-choice"); b.SetEnabled(canBuy && (it.Kind == ShopKind.Consumable || !owned)); _shopRow.Add(b);
+            }
+            // supply drop: once per mission, while playing
+            var dir = GameDirector.Instance; int supply = shop.Own.Count(Shop.Supply);
+            if (supply > 0 && dir && dir.State == GameDirector.Outcome.Playing && !_supplyUsed)
+            {
+                var use = new Button(UseSupply) { text = $"USE SUPPLY DROP NOW  (+{Shop.SupplyMedkits} MED KITS, +{Shop.SupplyGrenades} GRENADES · {supply} LEFT)" };
+                use.AddToClassList("pause-primary"); _shopRow.Add(use);
+            }
+            RefreshMissions();
+        }
+
+        void UseSupply()
+        {
+            var dir = GameDirector.Instance; if (!dir || _supplyUsed) return;
+            _supplyUsed = true;
+            PortalShop.I.Use(Shop.Supply, $"supply:{(dir.Mission != null ? dir.Mission.Code : "slice")}:{System.DateTime.UtcNow.Ticks}", (ok, why) =>
+            {
+                if (!ok) { _supplyUsed = false; _shopMsg = why; RefreshShop(); return; }
+                var p = dir.player;
+                var gear = p ? p.GetComponentInChildren<GearController>() : null; if (gear) gear.AddMedkits(Shop.SupplyMedkits);
+                var nades = p ? p.GetComponentInChildren<GrenadeThrower>() : null; if (nades) nades.grenades += Shop.SupplyGrenades;
+                _shopMsg = $"SUPPLY DROP: +{Shop.SupplyMedkits} MED KITS · +{Shop.SupplyGrenades} GRENADES"; RefreshShop();
+            });
         }
 
         static Label Text(VisualElement parent, string text, string cls) { var l = new Label(text); l.AddToClassList(cls); parent.Add(l); return l; }
@@ -159,6 +216,7 @@ namespace SpecialSoldier
             _diffNote.text = s.DifficultyId != _diffAtStart ? $"{Difficulty.FromId(s.DifficultyId).Label} applies when you restart the mission" : $"Playing on {GameDirector.CurrentDifficulty.Label}";
             var m = GameDirector.Instance ? GameDirector.Instance.Mission : null;
             _mission.text = m != null ? $"{m.Code} · {m.Name} · {HudMath.Clock(m.Stats.Time)}" : "";
+            RefreshShop();
         }
     }
 }

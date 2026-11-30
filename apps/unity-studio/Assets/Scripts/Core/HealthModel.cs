@@ -35,5 +35,12 @@ namespace SpecialSoldier.Core
         }
 
         public void Heal(float amount) { if (Alive && amount > 0) Health = Math.Min(MaxHealth, Health + amount); }
+
+        /// <summary>PP SHOP field revive: a dead body gets up with <paramref name="health"/> (no effect while alive).</summary>
+        public bool Revive(float health)
+        {
+            if (Alive || health <= 0) return false;
+            Health = Math.Min(MaxHealth, health); return true;
+        }
     }
 }

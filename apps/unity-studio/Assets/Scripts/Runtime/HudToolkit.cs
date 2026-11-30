@@ -197,6 +197,15 @@ namespace SpecialSoldier
             }
         }
 
+        /// <summary>KIA: the PP SHOP field revive key, while the player has one (or why it did not work).</summary>
+        string ReviveHint()
+        {
+            if (!_dir || _dir.State != GameDirector.Outcome.Lost) return "";
+            if (!string.IsNullOrEmpty(_dir.ReviveNote)) return "   ·   " + _dir.ReviveNote;
+            int n = PortalShop.I.Own.Count(Shop.Revive);
+            return n > 0 ? $"   ·   V — FIELD REVIVE ({n} LEFT)" : "";
+        }
+
         void PositionCompassLabels()
         {
             float w = _compass.resolvedStyle.width;
@@ -276,7 +285,7 @@ namespace SpecialSoldier
                     _resLine2.text = $"SCORE {st.Score:0}   PORTAL +{st.PortalRp} RP" + (won && _dir.FirstClear ? "   FIRST CLEAR" : "");
                     string next = won ? _dir.NextScene : null;
                     _resHint.text = next != null ? $"N — NEXT MISSION ({Campaign.All[_dir.CampaignIndex + 1].Name})   ·   R — replay"
-                        : won && _dir.LastMission ? "CAMPAIGN COMPLETE — OPERATION ISLAND INVASION   ·   R — replay" : "press R to restart";
+                        : won && _dir.LastMission ? "CAMPAIGN COMPLETE — OPERATION ISLAND INVASION   ·   R — replay" : "press R to restart" + ReviveHint();
                 }
                 else { _resGrade.text = ""; _resLine1.text = $"{_dir.Kills} kills in {HudMath.Clock(_dir.ElapsedTime)}"; _resLine2.text = ""; }
             }

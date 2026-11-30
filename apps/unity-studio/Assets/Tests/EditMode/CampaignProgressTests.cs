@@ -59,7 +59,10 @@ namespace SpecialSoldier.Core.Tests
             if (main == null || menu == null) Assert.Ignore("web game source not found");
             StringAssert.Contains("s.progress = Math.max(s.progress, i + 1); const old = s.best[i]; if (!old || 'CBAS'.indexOf(grade) >= 'CBAS'.indexOf(old.grade))", main);
             StringAssert.Contains("first = s.progress <= i", main);
-            StringAssert.Contains("const locked = i > p", menu);
+            // the lock goes through the PP SHOP rule now (config/shop.js missionOpen: i <= progress, or MISSION SELECT) — Core.Shop.MissionOpen
+            StringAssert.Contains("const locked = !missionOpen(i, p, G.shop.fx)", menu);
+            var shop = Find("src", "config", "shop.js");
+            if (shop != null) StringAssert.Contains("export const missionOpen = (i, progress, fx) => i <= progress || !!(fx && fx.allMissions);", shop);
         }
     }
 }

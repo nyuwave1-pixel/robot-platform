@@ -48,7 +48,10 @@ namespace SpecialSoldier
         void OnDestroy() { if (Instance == this) Instance = null; }
 
         bool All => !GameDirector.Instance || GameDirector.Instance.missionMode != GameDirector.MissionMode.Campaign;
-        public bool Has(string id) => Gear.Has(id, ProgressStore.Current.Progress, All);
+        public bool Has(string id) => Gear.Has(id, ProgressStore.Current.Progress, All) || ((id == "drone" || id == "thermal") && PortalShop.I.Fx.EarlyGear);   // PP SHOP EARLY GEAR
+
+        /// <summary>PP SHOP supply drop: +2 med kits (grenades go to the GrenadeThrower).</summary>
+        public void AddMedkits(int n) { if (n > 0) Medkits += n; }
         static GameDirector Dir => GameDirector.Instance;
 
         void Say(string line) { if (Dir) Dir.Radio(line); }
