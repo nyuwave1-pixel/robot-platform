@@ -12,7 +12,7 @@ import { rawHeight } from '../world/terrain.js';
 import COLLIDERS from './colliders.json';
 const AUTH_OPTS = { ground: rawHeight, strict: true, boxes: COLLIDERS.boxes }; // host checks impact points + terrain line of sight like the server
 import { SupabaseTransport, WsTransport, SUPABASE_MAX_PLAYERS } from './transport.js';
-import { makeSoldier, poseSoldier } from '../game/models.js';
+import { makeSoldier, poseSoldier, HOT } from '../game/models.js';
 import { WEAPONS } from '../config/weapons.js';
 import { earnedLoadout } from '../game/missions.js';
 import { damp } from '../core/util.js';
@@ -154,9 +154,10 @@ export class MP {
     if (s.sh && this.active) for (const sh of s.sh) { const w = WEAPONS[s.w] || WEAPONS.m4; _o.set(sh[0], sh[1], sh[2]); _d.set(sh[3], sh[4], sh[5]).normalize(); G.fx.fire(_o, _d, w, 'remote'); G.audio.play('shot:' + w.cls, { x: sh[0], y: sh[1], z: sh[2] }); }
   }
   updateRemotes(dt) {
-    const t = nowS();
+    const t = nowS(), hot = this.active && G.gear && G.gear.vision === 2; // thermal imager lights up other players like campaign enemies
     for (const r of this.remotes.values()) {
       if (!r.model) continue; r.model.visible = this.active;
+      if (r.hot !== hot) { r.hot = hot; const ms = r.model.userData.parts && r.model.userData.parts.meshes; if (ms) for (const m of ms) { if (!m.userData.mat) m.userData.mat = m.material; m.material = hot && r.alive ? HOT : m.userData.mat; } }
       const delay = Math.max(0.1, r.interval * 1.5), rt = t - delay, b = r.buf;
       if (b.length) {
         let a = b[0], c = b[b.length - 1];
@@ -190,9 +191,9 @@ export class MP {
   /** Our grenade left the hand: register it with the Authority and show it to everyone (visual only for them). */
   onNade(o, v) {
     const id = 'n' + Math.random().toString(36).slice(2, 8), m = { k: 'nade', id, p: [r2(o.x), r2(o.y), r2(o.z)], v: [r2(v.x), r2(v.y), r2(v.z)] };
-    if (this.auth) this.auth.nade(this.id, id, m.p); if (this.transport) this.transport.send(m); return id;
+    this.lastNadeT = performance.now(); if (this.auth) this.auth.nade(this.id, id, m.p); if (this.transport) this.transport.send(m); return id;
   }
-  claimBoom(id, p) { this.toHost({ k: 'boom', id, p: [r2(p.x), r2(p.y), r2(p.z)] }); }
+  claimBoom(id, p) { this.lastBoom = [r2(p.x), r2(p.y), r2(p.z)]; this.lastBoomMs = Math.round(performance.now() - (this.lastNadeT || 0)); this.toHost({ k: 'boom', id, p: this.lastBoom }); }
   onShot(o, d) { if (this.shots.length < 4) this.shots.push([r2(o.x), r2(o.y), r2(o.z), r3(d.x), r3(d.y), r3(d.z)]); }
 
   // ---------- local player ----------

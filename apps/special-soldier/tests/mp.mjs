@@ -69,7 +69,8 @@ const side = await A.evaluate(() => { const c = SS.world.colliders.find((c) => c
 if (side) {
   await B.evaluate((s) => SS.player.place(s.x, s.z, Math.PI), side); await sleep(1800);
   const hpB = await B.evaluate(() => SS.player.health);
-  await A.evaluate(() => { const r = [...SS.mp.remotes.values()][0], P = SS.player, E = P.eye; SS.mp.toHost({ k: 'hit', t: r.id, d: 40, z: 'torso', sp: [P.pos.x, P.pos.y, P.pos.z], o: [E.x, E.y, E.z], h: [r.pos.x, r.pos.y + 1.2, r.pos.z] }); });
+  const bPos = await B.evaluate(() => SS.player.pos.toArray()); // B's own reported spot, so only the wall can reject the claim
+  await A.evaluate((bp) => { const r = [...SS.mp.remotes.values()][0], P = SS.player, E = P.eye; SS.mp.toHost({ k: 'hit', t: r.id, d: 40, z: 'torso', sp: [P.pos.x, P.pos.y, P.pos.z], o: [E.x, E.y, E.z], h: [bp[0], bp[1] + 1.2, bp[2]] }); }, bPos);
   await sleep(1500);
   const why = await A.evaluate(() => SS.mp.lastReject);
   check('hit through the real base wall is rejected (reason: wall)', (await B.evaluate(() => SS.player.health)) === hpB && why === 'wall', `wall ${JSON.stringify(side.box)}, reason ${why}, B health ${hpB} → ${await B.evaluate(() => SS.player.health)}`);
@@ -80,10 +81,16 @@ await A.evaluate(([x, z]) => SS.player.place(x, z, 0), a0); await B.evaluate(([x
 const hpB0 = await B.evaluate(() => SS.player.health), deaths0 = await B.evaluate(() => SS.mission.stats.deaths);
 await A.evaluate(() => { const r = [...SS.mp.remotes.values()][0], P = SS.player; const dx = r.pos.x - P.eye.x, dz = r.pos.z - P.eye.z; P.yaw = Math.atan2(-dx, -dz); P.pitch = -0.28; SS.skipRender = true; SS.tick(1 / 60); SS.weapons.throwGrenade(); });
 let sawNade = false;
-for (let i = 0; i < 40; i++) { await A.evaluate(() => { for (let k = 0; k < 6; k++) SS.tick(1 / 60); }); if (!sawNade) sawNade = await B.evaluate(() => SS.fx.nades.some((n) => n.owner === 'remote')); await sleep(50); }
+// advance A in big steps until its grenade has gone off (keeps the real time under the Authority's 6 s fuse window on a slow test machine)
+for (let i = 0; i < 30; i++) { const left = await A.evaluate(() => { for (let k = 0; k < 15; k++) SS.tick(1 / 60); return SS.fx.nades.length; }); if (!sawNade) sawNade = await B.evaluate(() => SS.fx.nades.some((n) => n.owner === 'remote')); if (!left && sawNade) break; }
 await sleep(800);
 const hpB1 = await B.evaluate(() => SS.player.health), deaths1 = await B.evaluate(() => SS.mission.stats.deaths);
-check('grenade: B sees it in flight, the blast hurts or kills B', sawNade && (hpB1 < hpB0 || deaths1 > deaths0), `seen ${sawNade}, B health ${hpB0} → ${hpB1}, deaths ${deaths0} → ${deaths1}, A grenades left ${await A.evaluate(() => SS.weapons.grenades)}`);
+check('grenade: B sees it in flight, the blast hurts or kills B', sawNade && (hpB1 < hpB0 || deaths1 > deaths0), `seen ${sawNade}, B health ${hpB0} → ${hpB1}, deaths ${deaths0} → ${deaths1}, A grenades left ${await A.evaluate(() => SS.weapons.grenades)}, A last reject ${await A.evaluate(() => SS.mp.lastReject)}, boom at ${JSON.stringify(await A.evaluate(() => SS.mp.lastBoom))} after ${await A.evaluate(() => SS.mp.lastBoomMs)} ms, B at ${JSON.stringify(await B.evaluate(() => SS.player.pos.toArray().map((v) => +v.toFixed(1))))}`);
+// gear: thermal lights up the other player, the recon drone stays grounded in multiplayer
+await A.waitForFunction(() => { const r = [...SS.mp.remotes.values()][0]; return r && r.alive; }, null, { timeout: 9000 }).catch(() => {}); // the grenade may have killed B: wait for the respawn
+const gearRes = await A.evaluate(() => { SS.gear.setVision(2); SS.tick(1 / 60); const r = [...SS.mp.remotes.values()][0]; const ms = r.model.userData.parts.meshes || []; const hot = ms.length > 0 && ms.every((m) => m.material === SS.dev.HOT || m.material.color && m.material.color.r > 4);
+  SS.gear.toggleDrone(); const drone = SS.gear.droneActive; SS.gear.setVision(2); SS.tick(1 / 60); return { meshes: ms.length, hot, drone }; });
+check('thermal shows the other player hot, drone blocked', gearRes.meshes > 0 && gearRes.hot && !gearRes.drone, JSON.stringify(gearRes));
 const net = await Promise.all([A, B].map((p) => p.evaluate(() => ({ sent: SS.mp.stats.sent, recv: SS.mp.stats.recv, hz: SS.mp.transport.sendHz }))));
 console.log('net:', JSON.stringify(net));
 // host / leader leaves: on Supabase the other browser becomes the host and keeps the score

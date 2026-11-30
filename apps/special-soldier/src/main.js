@@ -157,5 +157,5 @@ function tick(dt) {
   if (!G.skipRender) { G.stats = { calls: G.renderer.info.render.calls, tris: G.renderer.info.render.triangles }; G.renderer.info.reset(); G.post.render(dt); } G.input.endFrame();
 }
 G.tick = tick; G.POI = POI; G.THREE = THREE; G.assets = ASSETS;
-window.SS = G; G.dev = { makeSoldier, poseSoldier, buildGun }; // test / tooling hooks
+window.SS = G; G.dev = { makeSoldier, poseSoldier, buildGun, HOT }; // test / tooling hooks
 boot().catch((e) => { console.error(e); $('loadText').textContent = 'BOOT FAILED: ' + e.message; });

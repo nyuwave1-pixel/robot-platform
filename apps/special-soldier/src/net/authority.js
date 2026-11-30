@@ -22,7 +22,9 @@ const MAX_HIT = 300, MAX_DPS = 1600, MAX_SHOOTER_DRIFT = 9, MAX_RANGE = 950;
 // HIST_S seconds (that window is the lag compensation), and the line eye → impact must not pass under the terrain.
 // Grenades: the thrower's client simulates the throw and reports where it went off; the Authority checks the report
 // (known throw, fuse time, distance from the throw point) and deals the blast damage itself.
-export const NADES_PER_LIFE = 2, NADE_R = 7.5, NADE_DMG = 170, NADE_MAX_S = 6, NADE_MAX_DIST = 55;
+// NADE_MAX_S is real time: the 2.8 s fuse runs on game time, which slows down below 20 fps (frame time is capped at 50 ms),
+// so a legitimate grenade on a slow PC can take 2–4× longer in real time.
+export const NADES_PER_LIFE = 2, NADE_R = 7.5, NADE_DMG = 170, NADE_MAX_S = 12, NADE_MAX_DIST = 55;
 export const HIST_S = 0.6, BODY_R = 1.2, BODY_LO = -0.4, BODY_HI = 2.2, EYE_DRIFT = 3.5;
 
 // ---- static boxes: uniform grid (16 m cells) + segment / box slab test; boxes shrunk 0.15 m so grazing edges pass ----

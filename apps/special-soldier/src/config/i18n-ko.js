@@ -186,6 +186,7 @@ export const KO = {
   'THERMAL IMAGER [T]': '열화상 장비 [T]',
   'HOLD FIRE': '사격 대기', 'ENGAGING': '교전 중', 'READY': '준비', 'DOWN': '쓰러짐', 'DETECTED': '발각', 'OPEN WATER': '먼바다',
   'STAND': '서기', 'CROUCH': '웅크림', 'PRONE': '엎드림', 'SLIDE': '슬라이딩', '🔒 LOCKED': '🔒 잠김',
+  'RECON DRONE — NOT IN MULTIPLAYER': '정찰 드론 — 멀티플레이에서는 사용 불가',
   'MULTIPLAYER': '멀티플레이', 'CALLSIGN ': '호출부호', 'MODE': '모드', '1v1 DUEL': '1대1 결투', 'TEAM DEATHMATCH': '팀 데스매치', 'TEAM DEATHMATCH · UP TO 15V15': '팀 데스매치 · 최대 15대15',
   'CREATE ROOM': '방 만들기', 'JOIN': '참가', 'ROOM CODE': '방 코드', 'DEDICATED SERVER': '전용 서버', 'INVITE': '초대', 'COPY': '복사', 'START MATCH': '경기 시작', 'LEAVE ROOM': '방 나가기',
   'SWITCH HERE': '이 팀으로', 'empty': '비어 있음', 'Waiting for the host to start…': '호스트가 시작하기를 기다리는 중…', 'BACK TO LOBBY': '로비로', 'DRAW': '무승부', 'PLAYER': '플레이어',

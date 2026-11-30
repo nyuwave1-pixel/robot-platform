@@ -19,6 +19,7 @@ export class Gear {
   reset() { this.vision = 0; this.light = false; this.spot.intensity = 0; if (this.droneActive) this.toggleDrone(); this.battery = 1; G.enemies.setThermal(false); }
   setVision(v) { this.vision = this.vision === v ? 0 : v; G.enemies.setThermal(this.vision === 2); G.audio.play('nvg'); }
   toggleDrone() {
+    if (!this.droneActive && G.mp && G.mp.active) { G.hud.toast('RECON DRONE — NOT IN MULTIPLAYER', true); return; } // free-flying would scout the other team
     if (!this.droneActive) { if (this.battery < 0.15 || G.player.pos.y < -30) { G.hud.toast(G.player.pos.y < -30 ? 'NO DRONE SIGNAL UNDERGROUND' : 'DRONE BATTERY LOW', true); return; } this.droneActive = true; this.dronePos.copy(G.player.eye).y += 2; this.dyaw = G.player.yaw; this.dpitch = -0.3; G.audio.play('beep', null, { f: 1400 }); }
     else { this.droneActive = false; G.audio.loop('drone', 0); G.player.updateCamera(0); }
   }
