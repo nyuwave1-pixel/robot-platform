@@ -76,13 +76,20 @@ namespace SpecialSoldier.PlayModeTests
             for (int i = 0; i < 600 && G.Wolves.Count == 0; i++) SurvivalRules.Step(G, 0.25);
             Assume.That(G.Wolves.Count, Is.GreaterThan(0), "no wolf spawned (random)");
             var w = G.Wolves[0];
-            Vector3 start = SurvivalTerrain.ToWorld(d.seed, w.X, w.Z);
-            for (int i = 0; i < 90 && G.Wolves.Contains(w); i++) { SurvivalRules.Step(G, 0.03); yield return null; }   // it runs at the player
-            Assume.That(G.Wolves.Contains(w), "the wolf left the game");
+            // it runs at the player; compare with where it went in the LAST 10 frames (a chase curves — PC 2026-11-30: start→end
+            // displacement gave −0.34 on a run where the wolf had swung round, 0.78 on another)
+            // the rules advance by the frame's own dt, as SurvivalDirector does — the view turns at 10·dt per frame, so a fixed rule step
+            // per frame outruns it when batch frames are tiny (PC 2026-11-30: −0.23 with a straight run)
+            var trail = new System.Collections.Generic.List<(float t, Vector3 p)>(); float clock = 0f;
+            while (clock < 2.5f && G.Wolves.Contains(w)) { float dt = Mathf.Clamp(Time.deltaTime, 0.001f, 0.1f); SurvivalRules.Step(G, dt); clock += dt; yield return null; trail.Add((clock, SurvivalTerrain.ToWorld(d.seed, w.X, w.Z))); }
+            Assume.That(G.Wolves.Contains(w) && trail.Count > 20 && clock > 1f, "the wolf left the game");
             var go = GameObject.Find("wolf" + w.Id);
             Assert.IsNotNull(go, "wolf view");
-            Vector3 moved = go.transform.position - start; moved.y = 0;
-            Assume.That(moved.magnitude, Is.GreaterThan(0.5f), "the wolf did not move");
+            Vector3 At(float t) { foreach (var e in trail) if (e.t >= t) return e.p; return trail[trail.Count - 1].p; }
+            Vector3 moved = trail[trail.Count - 1].p - At(clock - 0.3f); moved.y = 0;
+            Vector3 before = At(clock - 0.3f) - At(clock - 0.6f); before.y = 0;
+            Assume.That(moved.magnitude, Is.GreaterThan(0.3f), "the wolf is not running");
+            Assume.That(Vector3.Dot(moved.normalized, before.normalized), Is.GreaterThan(0.8f), "the wolf is turning hard (facing lags by design)");
             Transform head = null, tail = null;
             foreach (var t in go.GetComponentsInChildren<Transform>(true)) { if (t.name == "head") head = t; if (t.name == "tail") tail = t; }
             Assert.IsTrue(head && tail, "Blender wolf has head / tail pivots");

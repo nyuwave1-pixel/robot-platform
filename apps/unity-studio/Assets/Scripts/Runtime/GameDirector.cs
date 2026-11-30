@@ -166,6 +166,7 @@ namespace SpecialSoldier
             var kb = Keyboard.current;
             if (kb == null) return;
             if (State != Outcome.Playing && kb.rKey.wasPressedThisFrame) SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            if (State == Outcome.Lost && kb.vKey.wasPressedThisFrame && CanRevive) RequestRevive();   // PP SHOP field revive
             if (State == Outcome.Won && kb.nKey.wasPressedThisFrame && NextScene != null) SceneManager.LoadScene(NextScene);   // campaign: on to the next mission
             if (kb.escapeKey.wasPressedThisFrame && !PauseMenu.Instance) { Cursor.lockState = CursorLockMode.None; Cursor.visible = true; }   // the pause menu owns Esc when present
             var mouse = Mouse.current;
@@ -343,6 +344,32 @@ namespace SpecialSoldier
             Mission.Tick(0f, this);          // the last kill can finish the objective in the same frame
         }
         readonly HashSet<EnemyAgent> _counted = new HashSet<EnemyAgent>();
+
+        // ---- PP SHOP field revive (Core.Shop, Runtime/PortalShop): spent on the BIT PARK server first, then you get up where you fell ----
+        bool _reviving;
+        public string ReviveNote { get; private set; }
+        public bool CanRevive => State == Outcome.Lost && player && PortalShop.I.Own.Count(Shop.Revive) > 0 && !_reviving;
+
+        public void RequestRevive()
+        {
+            if (!CanRevive) return;
+            _reviving = true; ReviveNote = "FIELD REVIVE…";
+            PortalShop.I.Use(Shop.Revive, $"revive:{(Mission != null ? Mission.Code : "slice")}:{System.DateTime.UtcNow.Ticks}", (ok, why) =>
+            {
+                _reviving = false;
+                if (ok) Revive(); else ReviveNote = why;
+            });
+        }
+
+        /// <summary>Back on your feet with Shop.ReviveHealth where you fell; the mission (clock, stats, deaths) carries on.</summary>
+        public void Revive()
+        {
+            var hp = player ? player.GetComponent<Damageable>() : null;
+            if (State != Outcome.Lost || !hp || !hp.Model.Revive(Shop.ReviveHealth)) return;
+            State = Outcome.Playing; ReviveNote = null;
+            if (!BriefingScreen.IsOpen) { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }
+            Radio("FIELD REVIVE — back in the fight.");
+        }
 
         void End(Outcome o)
         {

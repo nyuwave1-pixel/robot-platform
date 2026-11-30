@@ -39,4 +39,4 @@ PORTAL_ECONOMY 의 `getGameItems`·`buyGameItem` 에 더해:
 - `src/ui/shop.js` — PP SHOP 화면(지갑, 종류별 목록, 구매는 포털 확인 창), 보유 목록 캐시(꾸미기·잠금 해제만; 소모품 개수는 항상 서버 값).
 - 적용: 미션 카드 잠금(`missionOpen`), 무기고, 장비(`Gear.has`, 멀티플레이 제외), 무기 색(`applyCamo`), K.I.A. 화면 부활 버튼, 브리핑 보급 상자 선택.
 - 테스트 `tests/shop.test.mjs`(7개): id 규칙·game.json 일치·모르는 id 무시·랭크전 효과 없음·위장 선택·미션 열림·SDK 메시지 형식.
-- Unity 판: 같은 카탈로그를 C# 로 옮기고 WebGL jslib 로 같은 SDK 메시지를 보냄(다음 작업).
+- Unity 판(완료 11-30): `Core/Shop.cs`·`Runtime/PortalShop.cs`·jslib `SS_PortalCall` — 같은 slug `special-soldier`·같은 호출. 일시정지 메뉴 PP SHOP 칸, 결과 화면 V 부활, 미션 선택·조기 장비 적용.

@@ -12,5 +12,30 @@ mergeInto(LibraryManager.library, {
   // against trusted hosts in Core/EditionLinks before it gets here).
   SS_Navigate: function (urlPtr) {
     try { window.location.assign(UTF8ToString(urlPtr)); } catch (e) { /* blocked: ignore */ }
+  },
+  // PP SHOP (Runtime/PortalShop.cs, docs/game-dev/PORTAL_ECONOMY.md): 1 when a portal page embeds this build.
+  SS_IsEmbedded: function () {
+    try { return window.parent !== window ? 1 : 0; } catch (e) { return 1; }
+  },
+  // One BIT PARK SDK call: { source:'bitpark-game', slug, sdk, call, id, args } → the portal answers
+  // { source:'bitpark-portal', id, ok, result | error }; the answer goes back to C# as JSON
+  // { "req": n, "ok": bool, "result": ..., "error": "..." } via SendMessage(<object>, 'OnPortalReply').
+  SS_PortalCall: function (slugPtr, callPtr, argsPtr, req, objPtr, timeoutMs) {
+    var slug = UTF8ToString(slugPtr), call = UTF8ToString(callPtr), args = {}, obj = UTF8ToString(objPtr);
+    try { args = JSON.parse(UTF8ToString(argsPtr) || '{}'); } catch (e) { args = {}; }
+    var send = function (msg) {
+      try { (typeof SendMessage === 'function' ? SendMessage : Module.SendMessage)(obj, 'OnPortalReply', JSON.stringify(msg)); } catch (e) { /* object gone */ }
+    };
+    if (window.parent === window) { send({ req: req, ok: false, error: 'standalone' }); return; }
+    var id = slug + '-u' + req, done = false;
+    var onMsg = function (e) {
+      var m = e.data; if (!m || m.source !== 'bitpark-portal' || m.id !== id) return;
+      done = true; window.removeEventListener('message', onMsg);
+      send({ req: req, ok: !!m.ok, result: m.ok ? m.result : null, error: m.ok ? null : (m.error || 'portal_error') });
+    };
+    window.addEventListener('message', onMsg);
+    setTimeout(function () { if (done) return; window.removeEventListener('message', onMsg); send({ req: req, ok: false, error: 'portal_timeout' }); }, timeoutMs);
+    try { window.parent.postMessage({ source: 'bitpark-game', slug: slug, sdk: '1.0.0', call: call, id: id, args: args }, '*'); }
+    catch (e) { done = true; window.removeEventListener('message', onMsg); send({ req: req, ok: false, error: 'portal_gone' }); }
   }
 });

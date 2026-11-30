@@ -522,3 +522,18 @@ Unity CLI(`unity`)는 아직 이 PC에 없음(설치 스크립트를 사용자�
   한글 글꼴(예: Noto Sans KR, OFL) 하위 집합을 무료 에셋 절차로 넣거나 HUD 를 영어로. 허브 결정.
 - 사람 확인 남음: 마우스 시점 방향, 밤 조명·모닥불 빛, 벽 회전(R) — 포인터 잠금이 필요.
 - 허브 0dea61c(Noto Sans KR 하위 집합 85 kB) 후 씬·WebGL 재빌드(18.5 MB): **한글 HUD 정상 표시**(체력·배고픔·1일째·조작 안내·소지품), 콘솔 오류 0 — `screenshots/unity-webgl-korean-hud.jpg`.
+
+## 2026-11-30 — Unity 판 PP 상점(웹판과 같은 아이템 9종) — PC
+
+- `Core/Shop.cs`(카탈로그·포털 답 읽기·효과·미션 열림, 엔진 없음) + `Runtime/PortalShop.cs`(SDK 호출·보유 캐시) + `Plugins/WebGL/PortalBridge.jslib`
+  `SS_PortalCall`(웹판과 같은 `{ source:'bitpark-game', slug:'special-soldier', call, id, args }` → 답을 `SendMessage(..., 'OnPortalReply')`).
+  구매는 웹판과 공유(slug `special-soldier`).
+- 적용: 일시정지 메뉴 PP SHOP 칸(지갑·구매·보급 상자 즉시 사용), 미션 잠금 `Shop.MissionOpen`, `GearController.Has`(조기 장비), 사망 결과 화면 `V — FIELD REVIVE`
+  (서버 `useGameItem` 승인 뒤 `HealthModel.Revive(60)`). 위장 무늬·콜사인·무기고는 Unity 판에 보여 줄 무기 모델·콜사인이 없어 클래식 판 전용으로 표시.
+- 테스트: EditMode 351/351(새 `ShopCatalogTests` 4 — web `game.json` 과 id·가격·종류 일치, 모르는 id 무시, 랭크 효과 없음, Revive),
+  `CampaignProgressTests` 는 웹판 미션 잠금이 `missionOpen` 으로 바뀐 것에 맞춤. PlayMode 새 `ShopPlayTests`(가짜 포털: 조기 장비 → M01 열상,
+  서버 거절이면 부활 없음·승인이면 체력 60 으로 일어남, 남은 수 0). 전체 PlayMode 39/42 + 아래 수정 후 Survival 2/2(2회).
+- `SurvivalPlayTests` 늑대 방향 테스트 수정: 규칙을 프레임마다 고정 0.03 s 로 돌려 배치 모드의 짧은 프레임에서 회전(10·dt)이 못 따라감
+  (−0.34/−0.23) → 게임처럼 프레임 dt 로 돌리고 최근 0.3 s 이동과 비교 → head·move 1.00(2회 연속).
+- 브라우저(가짜 포털 페이지에 WebGL 23.0 MB): getGameItems·getWallet 호출, M01 HUD 에 열상 장비 표시, 일시정지 PP SHOP 칸 표시,
+  MISSION SELECT 구매 1000 → 500 PP·M02–M05 즉시 열림(`screenshots/unity-pp-shop-pause.jpg`).
