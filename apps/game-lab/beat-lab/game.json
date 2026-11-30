@@ -40,5 +40,23 @@
       "levels": "src/levels.js",
       "status": "verify-ready (not registered)"
     }
-  }
+  },
+  "items": [
+    {
+      "id": "beat-lab-notes-neon",
+      "name": "네온 노트",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 200,
+      "effect": "cosmetic"
+    },
+    {
+      "id": "beat-lab-line-flare",
+      "name": "황금 판정선",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 150,
+      "effect": "cosmetic"
+    }
+  ]
 }

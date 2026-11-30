@@ -5,11 +5,19 @@
 import { makeChart, Session, LANES, LEVELS, SmoothClock } from './logic.js';
 import { encodeEvents } from './verify.js';
 import { createPortal } from './portal.js';
+import { createShop } from './shop.js';
 const portal = createPortal('beat-lab'); portal.ready();
+// PP shop (cosmetics only, never in the proof): [P] on the start / result screen
+const SKIN = { base: ['#5ad1ff', '#ffd35a', '#ffd35a', '#5ad1ff'], neon: ['#ff5ad1', '#b58cff', '#b58cff', '#ff5ad1'] };
+let flare = false;
+const shop = createShop({ portal, slug: 'beat-lab', catalog: [
+  { id: 'beat-lab-notes-neon', name: '네온 노트', about: '노트가 분홍·보라 네온 색으로 바뀝니다.', price: 200 },
+  { id: 'beat-lab-line-flare', name: '황금 판정선', about: '판정선이 금빛으로 빛나고 누를 때 더 밝게 번집니다.', price: 150 },
+], onChange: (owned) => { COLORS.splice(0, 4, ...(owned.has('beat-lab-notes-neon') ? SKIN.neon : SKIN.base)); flare = owned.has('beat-lab-line-flare'); } });
 const LEVEL_IDS = ['EASY', 'NORMAL', 'HARD'];   // BIT PARK level n = LEVEL_IDS[n - 1] (src/levels.js)
 
 const KEYS = ['KeyD', 'KeyF', 'KeyJ', 'KeyK'], LABELS = ['D', 'F', 'J', 'K'];
-const COLORS = ['#5ad1ff', '#ffd35a', '#ffd35a', '#5ad1ff'];
+const COLORS = ['#5ad1ff', '#ffd35a', '#ffd35a', '#5ad1ff'];   // the shop may swap these (neon notes)
 const SCROLL = 520;   // pixels per second
 const canvas = document.getElementById('game'), ctx = canvas.getContext('2d'), hud = document.getElementById('hud');
 let actx = null, start = 0, chart = null, session = null, seed = 0, events = [], pressed = new Array(LANES).fill(0);
@@ -53,7 +61,8 @@ function begin() {
 }
 
 addEventListener('keydown', (e) => {
-  if (e.repeat) return;
+  if (e.repeat || shop.isOpen) return;
+  if (e.code === 'KeyP' && (!session || session.done)) { shop.open(); return; }
   const pick = { Digit1: 'EASY', Digit2: 'NORMAL', Digit3: 'HARD' }[e.code];
   if (pick && (!session || session.done)) { level = pick; store.set('beat-lab.level', level); return; }
   if (e.code === 'Minus' || e.code === 'Equal') { offset += e.code === 'Minus' ? -0.005 : 0.005; store.set('beat-lab.offset', offset); return; }
@@ -70,7 +79,7 @@ addEventListener('keyup', (e) => {
 });
 /** The song clock in whole ms (the replay proof stores exactly these, so verify.js judges the same times). */
 function songMs() { const ms = Math.round((now() - offset) * 1000); return ms >= 0 ? Math.max(ms, events.length ? events.at(-1).ms : 0) : null; }
-addEventListener('pointerdown', () => { if (!session || session.done) begin(); });
+addEventListener('pointerdown', () => { if (!shop.isOpen && (!session || session.done)) begin(); });
 
 function draw() {
   requestAnimationFrame(draw);
@@ -81,10 +90,10 @@ function draw() {
   for (let l = 0; l < LANES; l++) {
     ctx.fillStyle = l % 2 ? '#121a22' : '#0f161d'; ctx.fillRect(x0 + l * laneW, 0, laneW, H);
     const glow = Math.max(0, 1 - (t - pressed[l]) * 6);
-    ctx.fillStyle = `rgba(255,255,255,${0.08 + glow * 0.25})`; ctx.fillRect(x0 + l * laneW + 4, hitY - 10, laneW - 8, 20);
+    ctx.fillStyle = flare ? `rgba(255,211,90,${0.22 + glow * 0.55})` : `rgba(255,255,255,${0.08 + glow * 0.25})`; ctx.fillRect(x0 + l * laneW + 4, hitY - 10, laneW - 8, 20);
     ctx.fillStyle = '#8fa3b5'; ctx.font = '600 16px system-ui'; ctx.textAlign = 'center'; ctx.fillText(LABELS[l], x0 + l * laneW + laneW / 2, hitY + 50);
   }
-  if (!session) { ctx.fillStyle = '#e8ecef'; ctx.font = '600 22px system-ui'; ctx.textAlign = 'center'; ctx.fillText('PRESS ANY KEY / CLICK TO START', W / 2, H / 2); ctx.font = '500 16px system-ui'; ctx.fillText(levelLine(), W / 2, H / 2 + 34); hud.textContent = 'BEAT LAB'; return; }
+  if (!session) { ctx.fillStyle = '#e8ecef'; ctx.font = '600 22px system-ui'; ctx.textAlign = 'center'; ctx.fillText('PRESS ANY KEY / CLICK TO START', W / 2, H / 2); ctx.font = '500 16px system-ui'; ctx.fillText(levelLine(), W / 2, H / 2 + 34); ctx.fillStyle = '#8fa3b5'; ctx.fillText('[P] PP 상점', W / 2, H / 2 + 62); hud.textContent = 'BEAT LAB'; return; }
   session.update(now() - offset);   // judge on the real audio clock; draw on the smooth one
   for (const n of session.notes) {
     const head = hitY - (n.t - (t - offset)) * SCROLL, x = x0 + n.lane * laneW;
