@@ -6,17 +6,24 @@ import { createRace, raceTick, finishOrder, gradeFor, driftTier, maskOf, TICK, C
 import { LEVELS } from './levels.js';
 import { encodeInputs } from './verify.js';
 import { createPortal } from './portal.js';
+import { createShop } from './shop.js';
 
 const SCALE = 3.2;   // pixels per metre
 const COLORS = ['#ffd35a', '#ff5a5a', '#5ad1ff', '#7dff9a'];
 const canvas = document.getElementById('game'), ctx = canvas.getContext('2d'), hud = document.getElementById('hud');
 const keys = new Set(), portal = createPortal('turbo-lap');
+// PP shop (cosmetics only, never in the input proof): [P] during the countdown or after the flag
+let paint = null, flameTrail = false;
+const shop = createShop({ portal, slug: 'turbo-lap', catalog: [
+  { id: 'turbo-lap-paint-chrome', name: '크롬 도색', about: '내 차가 은빛 크롬과 검은 줄무늬로 바뀝니다.', price: 200 },
+  { id: 'turbo-lap-trail-flame', name: '불꽃 부스트', about: '내 차의 부스트가 붉은 불꽃 꼬리로 나옵니다.', price: 150 },
+], onChange: (owned) => { paint = owned.has('turbo-lap-paint-chrome') ? '#dfe6ee' : null; flameTrail = owned.has('turbo-lap-trail-flame'); } });
 const store = { get: (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
 let race, masks, skids, acc, result;
 
 function resize() { canvas.width = innerWidth * devicePixelRatio; canvas.height = innerHeight * devicePixelRatio; ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); }
 addEventListener('resize', resize); resize();
-addEventListener('keydown', (e) => { keys.add(e.code); if (e.code === 'KeyR') reset(); if (e.code === 'Space') e.preventDefault(); });
+addEventListener('keydown', (e) => { if (shop.isOpen) return; if (e.code === 'KeyP' && race && (result || race.tick < COUNTDOWN_TICKS)) { keys.clear(); shop.open(); return; } keys.add(e.code); if (e.code === 'KeyR') reset(); if (e.code === 'Space') e.preventDefault(); });
 addEventListener('keyup', (e) => keys.delete(e.code));
 addEventListener('blur', () => keys.clear());
 
@@ -77,15 +84,15 @@ function draw() {
     ctx.save(); ctx.translate(c.x, c.y);
     if (c.drifting && driftTier(c.driftT)) { ctx.globalAlpha = 0.25; ctx.fillStyle = driftTier(c.driftT) === 2 ? '#5ad1ff' : '#ffb347'; ctx.beginPath(); ctx.arc(0, 0, 3.4, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; }
     ctx.rotate(c.heading);
-    if (c.boostT > 0) { ctx.fillStyle = c.boostV > 10 ? '#5ad1ff' : '#ffb347'; ctx.fillRect(-3.6 - Math.random(), -0.5, 1.4, 1); }
-    ctx.fillStyle = COLORS[i]; ctx.fillRect(-2.2, -1.1, 4.4, 2.2); ctx.fillStyle = '#111'; ctx.fillRect(0.6, -0.9, 1.1, 1.8);
+    if (c.boostT > 0) { const mine = c === player && flameTrail; ctx.fillStyle = mine ? (Math.random() < 0.5 ? '#ff3a1a' : '#ffb21a') : c.boostV > 10 ? '#5ad1ff' : '#ffb347'; ctx.fillRect(-3.6 - Math.random() * (mine ? 2.4 : 1), mine ? -0.8 : -0.5, mine ? 2.2 : 1.4, mine ? 1.6 : 1); }
+    ctx.fillStyle = c === player && paint ? paint : COLORS[i]; ctx.fillRect(-2.2, -1.1, 4.4, 2.2); if (c === player && paint) { ctx.fillStyle = '#1a1d22'; ctx.fillRect(-2.2, -0.25, 4.4, 0.5); } ctx.fillStyle = '#111'; ctx.fillRect(0.6, -0.9, 1.1, 1.8);
     ctx.restore();
   });
   ctx.restore();
   const order = finishOrder(race), pos = order.indexOf(player) + 1, fmt = (t) => (t == null ? '—' : `${Math.floor(t / 60)}:${(t % 60).toFixed(2).padStart(5, '0')}`);
   const count = race.tick < COUNTDOWN_TICKS ? Math.ceil((COUNTDOWN_TICKS - race.tick) * TICK) : 0, best = Number(store.get('turbo-lap.best', 0)) || null;
   hud.textContent = `TURBO LAP\nLAP ${Math.min(race.laps, player.lap + 1)}/${race.laps}   POS ${pos}/${cars.length}   ${Math.round(Math.abs(player.speed) * 3.6)} km/h\n` +
-    `TIME ${fmt(race.time)}   LAP BEST ${fmt(player.bestLap)}   RECORD ${fmt(best)}\n${player.boostT > 0 ? 'BOOST!' : player.drifting ? 'DRIFT ' + '▮'.repeat(driftTier(player.driftT) + 1) : '[SPACE] drift → boost'}\n` +
+    `TIME ${fmt(race.time)}   LAP BEST ${fmt(player.bestLap)}   RECORD ${fmt(best)}\n${player.boostT > 0 ? 'BOOST!' : player.drifting ? 'DRIFT ' + '▮'.repeat(driftTier(player.driftT) + 1) : '[SPACE] drift → boost'}${race.tick < COUNTDOWN_TICKS || result ? '   [P] PP 상점' : ''}\n` +
     (count ? `\n${count}` : result ? `\nFINISHED — P${result.pos} · GRADE ${result.grade} · ${fmt(result.time)}${result.newBest ? ' · NEW RECORD!' : ''}${portal.embedded && result.rp ? ` · +${result.rp} RP` : ''}   [R] race again` : '') +
     `\n\n${order.map((c, i) => `${i + 1}. ${c.name}`).join('\n')}`;
 }

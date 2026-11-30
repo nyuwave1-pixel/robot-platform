@@ -5,11 +5,18 @@ import * as THREE from 'three';
 import { newGame, step, heightAt, biomeAt, gather, craft, eat, drink, canDrink, place, canPlace, attack, nearestNode, movePlayer, isNight, dayPhase, nearFire,
   save, load, ITEMS, RECIPES, NODE, WORLD, DAY, REACH, snap } from './logic.js';
 import { createPortal } from './portal.js';
+import { createShop } from './shop.js';
 
 const $ = (s) => document.querySelector(s);
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private */ } } };
 const SAVE = 'survival-world.save';
 const portal = createPortal('survival-world'); portal.ready();
+// PP shop (cosmetic only; warmth and wolves follow the rules, not the colour)
+let azure = false;
+const shop = createShop({ portal, slug: 'survival-world', catalog: [
+  { id: 'survival-world-fire-azure', name: '푸른 모닥불', about: '모닥불 불꽃과 빛이 푸른색으로 바뀝니다 (온기·늑대 규칙은 그대로).', price: 150 },
+], onChange: (owned) => { azure = owned.has('survival-world-fire-azure'); try { for (const m of fireMeshes.values()) tintFire(m); } catch { /* first call runs before the scene exists */ } } });
+function tintFire(m) { m.userData.flame.material.color.set(azure ? 0x5ac8ff : 0xffa040); m.userData.light.color.set(azure ? 0x6ab8ff : 0xff9a40); }
 
 // ------------------------------------------------------------ renderer, sky, light
 const canvas = $('#view'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -68,7 +75,7 @@ function syncStructures() {
     if (s.kind === 'campfire') {
       m = new THREE.Group(); const stones = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.15, 5, 10).rotateX(Math.PI / 2), new THREE.MeshLambertMaterial({ color: 0x77736c }));
       const flame = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.9, 7).translate(0, 0.45, 0), new THREE.MeshBasicMaterial({ color: 0xffa040 }));
-      const light = new THREE.PointLight(0xff9a40, 18, 14, 1.6); light.position.y = 1; m.add(stones, flame, light); m.userData.flame = flame;
+      const light = new THREE.PointLight(0xff9a40, 18, 14, 1.6); light.position.y = 1; m.add(stones, flame, light); m.userData.flame = flame; m.userData.light = light; tintFire(m);
     } else m = new THREE.Mesh(new THREE.BoxGeometry(2, 2.2, 0.3).translate(0, 1.1, 0), new THREE.MeshLambertMaterial({ color: 0x8a6440 }));
     m.position.set(s.x, y, s.z); m.rotation.y = s.rot || 0; scene.add(m); map.set(key, m);
   }
@@ -165,8 +172,9 @@ function title() {
   ended = false; const saved = store.get(SAVE);
   const p = panel(`<h1>SURVIVAL WORLD</h1><p>기술 프로토타입 · 시드로 만들어지는 섬에서 살아남으세요. 나무·돌·열매를 모아 도구와 모닥불을 만들고, 밤에는 불 곁에서 늑대를 피하세요.</p>
     <p class="keys">클릭 둘러보기 · WASD 이동 · Shift 달리기 · E 채집 · 클릭 공격/채집 · F 물 마시기(물가) · Q 먹기 · C 제작 · B 짓기(R 회전)</p>
-    <div class="row"><button class="btn primary" data-new>새 섬</button>${saved ? '<button class="btn" data-resume>이어 하기</button>' : ''}<input id="seed" placeholder="섬 시드 (숫자)" inputmode="numeric" /></div>`);
+    <div class="row"><button class="btn primary" data-new>새 섬</button>${saved ? '<button class="btn" data-resume>이어 하기</button>' : ''}<button class="btn" data-shop>PP 상점</button><input id="seed" placeholder="섬 시드 (숫자)" inputmode="numeric" /></div>`);
   p.querySelector('[data-new]').onclick = () => { const v = +$('#seed').value; start(newGame(Number.isFinite(v) && v > 0 ? v >>> 0 : (Date.now() % 1e9) >>> 0)); };
+  p.querySelector('[data-shop]').onclick = () => shop.open();
   const r = p.querySelector('[data-resume]'); if (r) r.onclick = () => { try { start(load(saved)); } catch { toast('저장을 읽지 못했습니다'); start(newGame(1)); } };
 }
 function start(g) {

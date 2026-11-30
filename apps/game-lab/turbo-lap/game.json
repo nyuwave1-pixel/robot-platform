@@ -45,5 +45,23 @@
       "levels": "src/levels.js",
       "status": "verify-ready (not registered)"
     }
-  }
+  },
+  "items": [
+    {
+      "id": "turbo-lap-paint-chrome",
+      "name": "크롬 도색",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 200,
+      "effect": "cosmetic"
+    },
+    {
+      "id": "turbo-lap-trail-flame",
+      "name": "불꽃 부스트",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 150,
+      "effect": "cosmetic"
+    }
+  ]
 }

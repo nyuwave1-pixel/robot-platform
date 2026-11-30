@@ -35,5 +35,15 @@
       "levels": "src/levels.js",
       "status": "not registered (real-time 3D — no replay verifier yet)"
     }
-  }
+  },
+  "items": [
+    {
+      "id": "survival-world-fire-azure",
+      "name": "푸른 모닥불",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 150,
+      "effect": "cosmetic"
+    }
+  ]
 }
