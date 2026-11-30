@@ -661,11 +661,13 @@ export const GUIDES: Guide[] = [
       { q: "Is a higher percentage of vitamin C always better?", a: "No. A strength your skin tolerates and that you use consistently matters more. Choose a product that states its percentage so you know what you are using." },
       { q: "How can I tell if a vitamin C serum is stable?", a: "Look for how the brand protects the vitamin C, such as a stabilized formula, and for packaging that limits air and light, like a pump bottle. Store it in a cool, dry place and use it within the period on the package." },
       { q: "Should I patch test a vitamin C serum?", a: "Yes, especially if your skin is sensitive. Apply a small amount to one area for a few days before using it on your whole face, and stop if irritation occurs." },
+      // Search research 2026-11-30: "vitamin C serum turned yellow orange is it still good".
+      { q: "Is a yellow vitamin C serum bad?", a: "Not always. Some formulas are yellow from their ingredients: the UNI&CORE ampoule is naturally yellow from turmeric root extract and beta-carotene. What to watch for is a change over time, such as a serum that darkens to orange or brown or smells off, which usually means the vitamin C has oxidized. Keep it closed, cool and out of direct light." },
       { q: "Where can I buy the UNI&CORE vitamin C serum?", a: "On Amazon.com through the official UNI&CORE listing. Use the Shop on Amazon button in this guide." },
     ],
     products: ["ampoule"],
     published: "2026-11-23",
-    updated: "2026-11-23",
+    updated: "2026-11-30",
   },
 ];
 
