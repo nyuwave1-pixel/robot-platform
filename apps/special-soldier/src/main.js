@@ -50,7 +50,7 @@ async function boot() {
   await step(14, 'BLENDER ASSETS'); await loadAssets();
   await step(20, 'TERRAIN — 1.2 KM ISLAND HEIGHTFIELD'); initMaterials(); G.world = new World();
   await step(40, 'SKY · OCEAN · WEATHER'); G.sky = new Sky(); G.post = new Post(); G.fx = new FX();
-  await step(55, 'ZONES 01–05 — STRUCTURES & VEGETATION'); buildIsland();
+  await step(55, 'ZONES 01–05 — STRUCTURES & VEGETATION'); buildIsland(); G.world.staticCount = G.world.colliders.length;
   await step(75, 'OPERATORS · WEAPONS · AI'); G.player = new Player(); G.weapons = new Weapons(); G.enemies = new Enemies(); G.squad = new Squad(); G.gear = new Gear(); G.mission = new MissionSys(); G.cine = new Cine();
   await step(90, 'INTERFACE'); G.hud = new Hud(); G.hud.buildMap(); G.menu = new Menu(); G.mp = new MP(); initShop(); G.weapons.equip(G.save.loadout); G.weapons.root.visible = false;
   G.tune = new TunePanel(); initLanguage(); G.applyLanguage = applyLanguage;

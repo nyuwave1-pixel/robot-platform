@@ -385,8 +385,9 @@ export async function colliders({ page }) {
       if (sx * sy * sz < 0.5) continue; // props too small to hide behind
       out.push([r(c.min.x), r(c.min.y), r(c.min.z), r(c.max.x), r(c.max.y), r(c.max.z)]);
     }
-    return { kinds, boxes: out, total: SS.world.colliders.length };
+    const props = []; for (let i = 0; i < SS.world.staticCount; i++) { const c = SS.world.colliders[i]; if (c.hp0 === undefined) continue; const r = (v) => Math.round(v * 10) / 10; props.push([i, r((c.min.x + c.max.x) / 2), r((c.min.y + c.max.y) / 2), r((c.min.z + c.max.z) / 2), c.explosive || 0]); }
+    return { kinds, boxes: out, props, total: SS.world.colliders.length };
   });
-  console.log('total', data.total, 'kept', data.boxes.length, JSON.stringify(data.kinds));
-  writeFileSync(new URL('../src/net/colliders.json', import.meta.url), JSON.stringify({ _note: 'Static world colliders for multiplayer line-of-sight checks. Regenerate after changing the island buildings: node tests/shots.mjs colliders', boxes: data.boxes }));
+  console.log('total', data.total, 'kept', data.boxes.length, 'props', data.props.length, 'explosive', data.props.filter((p) => p[4]).length, JSON.stringify(data.kinds));
+  writeFileSync(new URL('../src/net/colliders.json', import.meta.url), JSON.stringify({ _note: 'Static world colliders for multiplayer line-of-sight checks, and the destructible props [collider index, x, y, z, explosive radius] the Authority syncs. Regenerate after changing the island buildings: node tests/shots.mjs colliders', boxes: data.boxes, props: data.props }));
 }

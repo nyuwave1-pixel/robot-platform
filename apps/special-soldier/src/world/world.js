@@ -90,7 +90,7 @@ export class World {
   }
   // ---- collision ----------------------------------------------------------
   addCollider(c) {
-    c.alive = true; c._q = 0; this.colliders.push(c);
+    c.alive = true; c._q = 0; c.idx = this.colliders.length; if (c.hp !== undefined) c.hp0 = c.hp; this.colliders.push(c); // idx: same on every client for colliders built by buildIsland (multiplayer prop sync)
     for (let gx = Math.floor(c.min.x / GC); gx <= Math.floor(c.max.x / GC); gx++) for (let gz = Math.floor(c.min.z / GC); gz <= Math.floor(c.max.z / GC); gz++) {
       const k = gx * 4096 + gz; let a = this.grid.get(k); if (!a) this.grid.set(k, (a = [])); a.push(c);
     }
@@ -198,10 +198,13 @@ export class World {
     for (const [mat, geos] of by) { const mesh = new THREE.Mesh(mergeGeometries(geos), mat); mesh.castShadow = !mat.transparent; mesh.receiveShadow = true; this.group.add(mesh); geos.forEach((g) => g.dispose()); }
     this.staticCount = this.statics.length; this.statics.length = 0;
   }
+  /** Multiplayer match start: every destructible from the island build is whole again. */
+  restoreProps() { for (let i = 0; i < this.staticCount; i++) { const c = this.colliders[i]; if (c.hp0 === undefined) continue; c.hp = c.hp0; c.alive = true; if (c.mesh) c.mesh.visible = true; } }
   damageCollider(c, dmg, point) {
     if (!c || !c.alive || c.hp === undefined) return false;
     c.hp -= dmg; if (c.hp > 0) return false;
     c.alive = false; if (c.mesh) c.mesh.visible = false;
+    if (G.mp && G.mp.active && G.mp.onProp && c.idx < this.staticCount) G.mp.onProp(c.idx); // multiplayer: everyone breaks the same prop; the Authority deals any blast
     const cx = (c.min.x + c.max.x) / 2, cy = (c.min.y + c.max.y) / 2, cz = (c.min.z + c.max.z) / 2;
     if (c.kind === 'glass') { G.fx.debris(cx, cy, cz, 14, 0xbfe8f0, 3, c.max.x - c.min.x, c.max.y - c.min.y, c.max.z - c.min.z); G.audio.play('glass', { x: cx, y: cy, z: cz }); }
     else if (c.explosive) G.fx.explode(cx, cy, cz, c.explosive, 'player');
