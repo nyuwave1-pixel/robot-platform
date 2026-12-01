@@ -537,11 +537,13 @@ export const GUIDES: Guide[] = [
       { q: "What are signs of a damaged skin barrier?", a: "Tightness, dry or flaky patches, redness and stinging from products that used to feel fine are common signs. If they persist, see a dermatologist." },
       { q: "Should I stop exfoliating if my skin barrier feels damaged?", a: "Pause strong exfoliants and actives, keep to a gentle cleanser, moisturizer and sunscreen, and reintroduce products one at a time once skin feels comfortable." },
       { q: "What kind of cleanser is best for the skin barrier?", a: "A mild cleanser that leaves skin comfortable rather than tight. A mildly acidic formula, close to the skin's own pH, is a good sign." },
+      // Search research 2026-12-01: "winter skincare routine dry skin".
+      { q: "How should I change my routine for winter?", a: "Keep it simple and adjust rather than replace. Use a mild cleanser, switch to a richer moisturizer if skin feels tight, and add hydration in light layers. The UNI&CORE serum mist can be used morning, evening or throughout the day whenever skin feels dry, including over makeup. Keep using sunscreen in the morning." },
       { q: "Where can I buy UNI&CORE products?", a: "The enzyme powder wash is on Amazon.com and the serum mist is on TikTok Shop. Use the shop buttons in this guide." },
     ],
     products: ["wash", "mist"],
     published: "2026-11-16",
-    updated: "2026-11-16",
+    updated: "2026-12-01",
   },
   {
     slug: "glass-skin-routine",
