@@ -122,12 +122,14 @@ export const GUIDES: Guide[] = [
       { q: "Can I double cleanse with an enzyme powder cleanser?", a: "Yes. Use an oil or balm cleanser first to remove makeup and sunscreen, then the enzyme powder as the second, water-based cleanse. On makeup-free mornings the powder cleanser alone is enough." },
       // Search research 2026-11-24: "enzyme powder cleanser how often to use".
       { q: "Should I use an enzyme powder cleanser in the morning or at night?", a: "Either works. A gentle, low-pH wash made for daily use can be your morning or evening cleanse. At night, use it after an oil cleanser if you wear makeup or sunscreen; in the morning, follow with your serum and finish with sunscreen." },
+      // Search research 2026-12-02: "enzyme cleanser for dry skin in winter".
+      { q: "Can I use an enzyme powder cleanser on dry skin in winter?", a: "Yes, if the formula is gentle. The UNI&CORE Vita C Enzyme Powder Wash lists dry skin on the box and is mildly acidic (pH 5–5.5). Rinse with lukewarm water, not hot, and moisturize right after. If skin feels tight after washing, use it less often." },
       { q: "Is an enzyme powder cleanser good for oily skin?", a: "It can be a gentle daily option. The UNI&CORE Vita C Enzyme Powder Wash lists oily, normal, combination and dry skin on the box, and its lipase enzyme helps break down excess sebum. It is a cleanser, not an acne product; for persistent breakouts, see a dermatologist." },
       { q: "Where can I buy the UNI&CORE enzyme powder wash?", a: "On Amazon.com through the official UNI&CORE listing. Use the Shop on Amazon button in this guide." },
     ],
     products: ["wash"],
     published: "2026-11-05",
-    updated: "2026-11-24",
+    updated: "2026-12-02",
   },
   {
     slug: "vitamin-c-and-glutathione",
