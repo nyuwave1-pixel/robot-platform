@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-01",
-  "products": 57,
-  "product_images": 220,
+  "date": "2026-12-02",
+  "products": 46,
+  "product_images": 164,
   "keywords": 255,
   "seo_pages": 23,
   "open_seo_issues": 0,
@@ -79,11 +79,11 @@
       "error": "",
       "result": {
         "categories": 9,
-        "products_found": 57,
-        "synced": 57,
-        "created": 53,
+        "products_found": 46,
+        "synced": 46,
+        "created": 42,
         "updated": 4,
-        "new_images": 220
+        "new_images": 164
       }
     },
     "connections": {
