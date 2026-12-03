@@ -673,6 +673,73 @@ export const GUIDES: Guide[] = [
     published: "2026-11-23",
     updated: "2026-11-30",
   },
+  {
+    // Search research 2026-12-03: "Korean winter skincare routine steps dry dull skin". New guide, week of 11/30.
+    slug: "korean-winter-skincare-routine",
+    title: "Korean Winter Skincare Routine: 5 Steps | UNI&CORE USA",
+    description:
+      "A simple Korean winter skincare routine for dry, dull-looking skin: a gentle cleanse, a vitamin C ampoule, a weekly sheet mask, a mist and moisturizer.",
+    h1: "Korean Winter Skincare Routine: 5 Steps for Dry, Dull-Looking Skin",
+    intro:
+      "Cold air outside and heated air inside both pull moisture from skin, so winter often brings tightness and a dull look. A Korean winter routine does not mean more products. It means a gentler cleanse, hydration in light layers and a richer finish. Here is a five-step routine.",
+    keywords: ["korean winter skincare routine", "winter skincare routine for dry skin", "dull skin in winter", "winter k-beauty routine", "how to change skincare for winter"],
+    sections: [
+      {
+        heading: "Why skin looks dull and dry in winter",
+        paragraphs: [
+          "Low humidity and indoor heating dry out the outer layer of skin. Dry skin reflects less light, so it can look dull even when nothing else has changed. The fix is mostly about keeping moisture in and avoiding anything that strips it out.",
+        ],
+      },
+      {
+        heading: "Step 1: Cleanse gently",
+        product: "wash",
+        paragraphs: [
+          "Harsh cleansers make winter dryness worse. Choose one that leaves skin comfortable, and rinse with lukewarm water rather than hot.",
+          "The UNI&CORE Vita C Enzyme Powder Wash is mildly acidic (pH 5–5.5) and lists dry skin on the box. Its papain, bromelain and lipase enzymes clear away the dead skin that adds to a dull look. If skin feels tight afterward, use it less often.",
+        ],
+      },
+      {
+        heading: "Step 2: Add a vitamin C ampoule",
+        product: "ampoule",
+        paragraphs: [
+          "Vitamin C is a favorite for a brighter-looking complexion, which helps when winter skin looks flat. Apply it on clean skin before heavier layers.",
+          "The UNI&CORE Vita C 13.5 ampoule combines 13.5% pure vitamin C with glutathione and camu camu, plus hyaluronic acid and panthenol in the formula. Apply 2 pumps after cleansing, avoiding the eye area. If your skin is sensitive, start with a toner first for two weeks, as the brand recommends.",
+        ],
+      },
+      {
+        heading: "Step 3: Mask once or twice a week",
+        product: "mask",
+        paragraphs: [
+          "A sheet mask gives dry skin a concentrated dose of essence in one sitting, which makes it an easy weekly step through the colder months.",
+          "The UNI&CORE Vita C Super Brightening Mask holds 2% pure vitamin C on a 100% TENCEL™ sheet. Leave it on for 10–20 minutes, then pat the remaining essence in. There is no need to rinse.",
+        ],
+      },
+      {
+        heading: "Step 4: Mist when skin feels dry",
+        product: "mist",
+        paragraphs: [
+          "Heated rooms dry skin out through the day. A fine mist adds hydration after cleansing, before the rest of your skincare, over makeup or midday.",
+          "The UNI&CORE Hydrating Skin Barrier Serum Mist pairs copper tripeptide-1 with CICA in nano liposomes in an ultra-fine spray. It is sold on TikTok Shop.",
+        ],
+      },
+      {
+        heading: "Step 5: Finish with a richer moisturizer, and sunscreen in the morning",
+        paragraphs: [
+          "Seal the layers in with a moisturizer that feels richer than the one you use in summer. In the morning, finish with a broad-spectrum sunscreen: winter sun still reaches skin, especially near snow.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Should I change my skincare routine in winter?", a: "Adjust it rather than replace it. Keep the products that work, switch to a gentler cleanse and a richer moisturizer, and add hydration in light layers." },
+      { q: "Can I use vitamin C in winter?", a: "Yes. Vitamin C fits a winter routine on clean skin before moisturizer. Use it in the morning with sunscreen, and patch test if your skin is feeling sensitive." },
+      { q: "Should I exfoliate dry skin in winter?", a: "Gently and less often. A mild enzyme cleanser is enough for most people; pause stronger exfoliants if skin feels tight, flaky or stings." },
+      { q: "How often should I use a sheet mask in winter?", a: "Once or twice a week works well for most people, or whenever skin feels dry. Follow the product directions and leave the UNI&CORE mask on for 10–20 minutes." },
+      { q: "Where can I buy UNI&CORE winter skincare?", a: "The enzyme powder wash, vitamin C ampoule and sheet mask are on Amazon.com, and the serum mist is on TikTok Shop. Use the shop buttons in this guide." },
+    ],
+    products: ["wash", "ampoule", "mask", "mist"],
+    published: "2026-12-03",
+    updated: "2026-12-03",
+  },
 ];
 
 export const ROUTINE_GUIDE = {
