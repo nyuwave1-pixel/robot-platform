@@ -40,19 +40,19 @@
   .lead { top: 366px; font-size: 19px; line-height: 1.6; color: var(--mute); letter-spacing: -.01em; }
   .lead b { color: var(--ivory); font-weight: 600; }
 
-  .giant { left: 0; right: 0; top: 380px; text-align: center; font: 600 400px/1 "Cormorant", serif; letter-spacing: -.01em; color: rgba(233,207,152,.07); -webkit-text-stroke: 1.6px rgba(240,212,160,.8); text-shadow: 0 0 40px rgba(233,196,128,.25); }
+  .giant { left: 0; right: 0; top: 418px; text-align: center; font: 600 270px/1 "Cormorant", serif; letter-spacing: -.01em; filter: drop-shadow(0 10px 18px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(233,196,128,.28)); }
   .giant span { display: inline-block; }
-  .giant .plus { font-size: 240px; margin: 0 6px; vertical-align: 40px; }
-  .glow { left: 50%; top: 790px; width: 820px; height: 560px; margin: -280px 0 0 -410px; border-radius: 50%; background: radial-gradient(closest-side, rgba(240,205,140,.42), rgba(233,196,128,.10) 55%, rgba(233,196,128,0)); mix-blend-mode: screen; }
-  .ring { left: 50%; top: 790px; border-radius: 50%; }
+  .giant .plus { font-size: 170px; margin: 0 4px; vertical-align: 26px; }
+  .glow { left: 50%; top: 830px; width: 820px; height: 560px; margin: -280px 0 0 -410px; border-radius: 50%; background: radial-gradient(closest-side, rgba(240,205,140,.42), rgba(233,196,128,.10) 55%, rgba(233,196,128,0)); mix-blend-mode: screen; }
+  .ring { left: 50%; top: 830px; border-radius: 50%; }
   .ring.r1 { width: 600px; height: 600px; margin: -300px 0 0 -300px; border: 1px dashed rgba(214,178,118,.22); }
   .ring.r2 { width: 520px; height: 520px; margin: -260px 0 0 -260px; border: 1px solid rgba(214,178,118,.32); }
   .ring.r2::after { content: ""; position: absolute; left: 50%; top: -4px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #fff1cf; box-shadow: 0 0 12px 3px rgba(240,205,140,.8); }
-  .jar { left: 50%; top: 592px; width: 450px; margin-left: -225px; filter: drop-shadow(0 30px 30px rgba(0,0,0,.6)); }
+  .jar { left: 50%; top: 640px; width: 400px; margin-left: -200px; filter: drop-shadow(0 30px 30px rgba(0,0,0,.6)); }
   .jar img { width: 100%; display: block; }
   .shadow { left: 50%; top: 1000px; width: 470px; height: 44px; margin-left: -235px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.8), rgba(0,0,0,0)); }
 
-  .seal { left: 690px; top: 520px; width: 172px; height: 172px; }
+  .seal { left: 718px; top: 668px; width: 172px; height: 172px; }
   .seal .disc { position: absolute; inset: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #e86577 0%, #b2243b 30%, #7a0f22 66%, #3e0511 100%); box-shadow: 0 16px 34px rgba(0,0,0,.6), inset 0 0 0 2px rgba(240,212,160,.85), inset 0 0 0 7px rgba(62,5,17,.6), inset 0 0 0 8px rgba(240,212,160,.35), inset 0 -10px 18px rgba(30,0,5,.45); }
   .seal .txt { position: absolute; inset: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--gold-hi); }
   .seal .pct { font: 600 60px/0.9 "Cormorant", serif; letter-spacing: -.02em; }
@@ -146,12 +146,12 @@
   <div class="abs center-x lead" id="lead">한 해를 마무리하는 가장 빛나는 선물, 1ST 버스데이 크림. 4개 구매 시 2개를 더 드립니다.<br>총 6개 <b>1,100,000원</b>, 정가 대비 <b>26% 할인</b> 혜택을 <b>12월 31일(목)</b>까지 만나 보세요.</div>
 
   <!-- hero -->
-  <div class="abs giant" id="giant"><span id="g4">4</span><span class="plus" id="gp">+</span><span id="g2">2</span></div>
-  <div class="abs glow" id="glow"></div>
+    <div class="abs glow" id="glow"></div>
   <div class="abs ring r1" id="r1"></div>
   <div class="abs ring r2" id="r2"></div>
   <div class="abs shadow" id="shadow"></div>
   <div class="abs jar" id="jar"><img src="../assets/jar.webp" alt="1ST BIRTHDAY CREAM"></div>
+  <div class="abs giant" id="giant"><span class="gold-text" id="g4">4</span><span class="plus gold-text" id="gp">+</span><span class="gold-text" id="g2">2</span></div>
   <div class="abs seal" id="seal">
     <svg viewBox="0 0 172 172"><defs><path id="cp" d="M86,86 m-77,0 a77,77 0 1,1 154,0 a77,77 0 1,1 -154,0"/></defs>
       <g id="sealRing"><text><textPath href="#cp">MERRY CHRISTMAS · 4+2 HOLIDAY GIFT · MERRY CHRISTMAS · 4+2 HOLIDAY GIFT ·</textPath></text></g></svg>
@@ -222,7 +222,7 @@
   const el = (id) => document.getElementById(id);
   const dust = particles(el("dust"), 50, D, 11, { min: 1.2, max: 3.2 });
   const snow = X.snow(el("snow"), 150, D, 23, { min: 1.6, max: 5.2 });
-  const orns = X.ornaments(el("orns"), [[92, 440, 150, 70, "gold", 1.9], [176, 440, 64, 40, "red", 2.1], [44, 440, 250, 30, "green", 2.3], [906, 440, 270, 64, "red", 2.0], [842, 440, 40, 34, "gold", 2.25]], D);
+  const orns = X.ornaments(el("orns"), [[92, 440, 150, 70, "gold", 1.9], [176, 440, 64, 40, "red", 2.1], [44, 440, 250, 30, "green", 2.3], [906, 440, 120, 60, "red", 2.0], [842, 440, 40, 34, "gold", 2.25]], D);
   const gl = X.glints(el("glints"), [[250, 470, 44, 0.1], [770, 455, 36, 0.4], [300, 900, 30, 0.65], [720, 980, 34, 0.25], [500, 560, 28, 0.85], [130, 1140, 24, 0.55]], D);
   const fl = X.flakes(el("flakes"), [[90, 160, 44, .35], [910, 230, 36, .35], [70, 860, 40, .3], [935, 880, 46, .3]], D);
   const minis = $$(".eq .mini");
@@ -244,7 +244,8 @@
     reveal(el("lead"), t, 1.5, 0.8, { y: 14, blur: 6 });
     // hero
     reveal(el("g4"), t, 1.0, 1.2, { x: -80, blur: 18, e: "expo" }); reveal(el("gp"), t, 1.25, 1.0, { s: 0.3, r: -90, y: 0, blur: 10, e: "o5" }); reveal(el("g2"), t, 1.45, 1.2, { x: 80, blur: 18, e: "expo" });
-    el("giant").style.opacity = 0.9 + 0.1 * Math.sin((t / D) * Math.PI * 4);
+    const gsh = t > 3.0 && t < 4.2 ? E.io(seg(t, 3.0, 1.2)) : t > 6.9 && t < 8.1 ? E.io(seg(t, 6.9, 1.2)) : null;
+    ["g4", "gp", "g2"].forEach((id) => (el(id).style.backgroundPosition = `${gsh == null ? 100 : 100 - gsh * 100}% 0`));
     reveal(el("glow"), t, 1.4, 1.6, { s: 0.6, y: 0, blur: 0 }); el("glow").style.opacity = E.o3(seg(t, 1.4, 1.6)) * (0.85 + 0.15 * Math.sin((t / D) * Math.PI * 6));
     reveal(el("r1"), t, 1.9, 1.4, { s: 0.7, y: 0, blur: 0 }); el("r1").style.transform += ` rotate(${(t / D) * 120}deg)`;
     reveal(el("r2"), t, 2.0, 1.4, { s: 0.8, y: 0, blur: 0 }); el("r2").style.transform += ` rotate(${(t / D) * 360}deg)`;
