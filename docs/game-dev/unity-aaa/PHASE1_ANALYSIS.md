@@ -118,7 +118,9 @@ WebGL 포털 연동: `Assets/Plugins/WebGL/PortalBridge.jslib` + `Runtime/Portal
 
 | Phase 11 멀티(클라이언트 모델) | `Core/Net/`: MiniJson(JS 와 같은 숫자 출력)·NetModes(모드표 거울)·NetMessages(보낼 메시지)·NetEvents(받는 이벤트, 모르는 종류는 무시)·MatchState(mp.js onEvent 와 같은 순서로 상태 적용)·SnapshotBuffer(보간·25 % 외삽). 실제 Authority 로 만든 이벤트 기록 `Tests/EditMode/NetFixture.g.cs` (`node "apps/unity-studio/Tools~/gen-net-fixture.mjs"` 로 다시 생성, 실서버에 메시지를 보내 확인) | `dotnet test` 395/395. **Unity 컴파일·WebSocket 연결(Runtime)·PlayMode 미확인** — 전송 계층·좌표 변환(ToWorld)·원격 병사 그리기는 다음 단계 |
 
-CoreTests~ 전체: 395/395 (dotnet, 2026-12-04). 성능·프레임 수치는 측정 전.
+| Phase 11 멀티(연결 Core) | `Core/Net/`: INetTransport(메인 스레드에서 꺼내 읽는 방식)·WsTransport(ClientWebSocket, WebGL 제외)·NetCoords(섬↔Unity 위치, 방향 −yaw, 피치 부호)·NetSession(수신→상태, `st` 20 Hz 송신, 공격 주장 보내기) | dotnet 401/401 + **실서버 접속 테스트 통과**(`SS_LIVE_SERVER=ws://localhost:PORT`, `--filter Category=Live`: Unity 클라이언트 2개가 듀얼 참가→시작→스폰→서로 위치·방향 확인→명중 주장 수락, 체력 70). Runtime(화면·원격 병사·WebGL 소켓)은 아직 없음 |
+
+CoreTests~ 전체: 401/401 + Live 1 (dotnet, 2026-12-04). 성능·프레임 수치는 측정 전.
 
 ### 멀티 모드 프로토콜 (Unity 클라이언트가 따를 것)
 
