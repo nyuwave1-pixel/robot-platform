@@ -34,3 +34,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .recipe small { color: var(--ink2); }
 .keys { font-size: 12px; color: var(--ink2); line-height: 1.8; }
 input { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: #101810; color: var(--ink); width: 140px; }
+
+/* touch controls (phones/tablets, or ?touch=1) */
+#tpad { position: fixed; inset: 0; pointer-events: none; z-index: 4; }
+#tpad .knob { position: fixed; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 50%; border: 2px solid #ffffff55; background: #0006; }
+#tpad .knob i { position: absolute; left: 36px; top: 36px; width: 40px; height: 40px; border-radius: 50%; background: #ffffffaa; }
+#tpad .btns { position: fixed; right: 10px; bottom: 86px; display: grid; grid-template-columns: repeat(3, min(64px, 15vw)); gap: 8px; pointer-events: auto; }
+#tpad button { height: min(64px, 15vw); border-radius: 14px; border: 1px solid #ffffff44; background: #0b0f0caa; color: #eef3ea; font-size: 22px; line-height: 1; touch-action: none; user-select: none; -webkit-user-select: none; }
+#tpad button small { display: block; font-size: 10px; margin-top: 3px; opacity: .8; }
+body.touch canvas { touch-action: none; }
+body.touch .cross { font-size: 26px; }
+/* phones: bars move to the top-left, items to the top, so the stick and buttons own the bottom */
+body.touch .bars { top: 58px; bottom: auto; left: 10px; width: min(150px, 38vw); gap: 4px; }
+body.touch .hotbar { top: 58px; bottom: auto; left: auto; right: 10px; transform: none; flex-wrap: wrap; justify-content: flex-end; max-width: 55vw; }
+body.touch .log { top: auto; bottom: 240px; right: 10px; }

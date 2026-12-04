@@ -17,6 +17,8 @@ const { tr, getLang, setLang } = createLang('survival-world', {
   ' · 모닥불 옆': ' · at a campfire', ' · 공격 {n}': ' · attack {n}', '만들기': 'Craft', '닫기 (C)': 'Close (C)', '{i} 제작': 'Crafted {i}', '재료가 부족하다': 'Not enough materials',
   '기술 프로토타입 · 시드로 만들어지는 섬에서 살아남으세요. 나무·돌·열매를 모아 도구와 모닥불을 만들고, 밤에는 불 곁에서 늑대를 피하세요.': 'Technical prototype · survive on an island grown from a seed. Gather wood, stone and berries, make tools and a campfire, and stay by the fire when wolves come at night.',
   '클릭 둘러보기 · WASD 이동 · Shift 달리기 · E 채집 · 클릭 공격/채집 · F 물 마시기(물가) · Q 먹기 · C 제작 · B 짓기(R 회전)': 'Click to look · WASD move · Shift sprint · E gather · click attack/gather · F drink (at water) · Q eat · C craft · B build (R rotate) · L 한국어',
+  '왼쪽 손가락 이동(끝까지 밀면 달리기) · 오른쪽 끌어서 둘러보기 · 오른쪽 짧게 탭 채집/공격/설치 · 아래 버튼 물·먹기·제작·짓기': 'Left thumb moves (push to the edge to sprint) · drag on the right to look · quick tap on the right to gather/attack/place · buttons for drink, eat, craft, build',
+  '채집·공격': 'Act', '물': 'Drink', '먹기': 'Eat', '회전': 'Rotate', '짓기': 'Build',
   '새 섬': 'New island', '이어 하기': 'Continue', 'PP 상점': 'PP shop', '섬 시드 (숫자)': 'Island seed (number)', '저장을 읽지 못했습니다': 'Could not read the save',
   '{d}일째 — 섬 #{s}': 'Day {d} — island #{s}', '쓰러졌다': 'You fell', '{d}일째 · 생존 {n}일 · 늑대 {k}마리 · 등급 {g}': 'Day {d} · survived {n} days · {k} wolves · grade {g}',
   '굶주림': 'hunger', '목마름': 'thirst', '추위': 'cold', '늑대': 'wolves', '{c}에 쓰러졌습니다.': 'Taken by {c}.', '처음으로': 'Back to title',
@@ -126,10 +128,13 @@ function lightFor(dt) {
 }
 
 // ------------------------------------------------------------ input
-canvas.addEventListener('click', () => { if (!G || ended || !$('#panel').hidden) return; if (document.pointerLockElement !== canvas) canvas.requestPointerLock(); else primary(); });
+const TOUCH = matchMedia('(pointer: coarse)').matches || !!new URLSearchParams(location.search).get('touch');   // phones/tablets: on-screen stick + buttons instead of pointer lock
+canvas.addEventListener('click', () => { if (TOUCH || !G || ended || !$('#panel').hidden) return; if (document.pointerLockElement !== canvas) canvas.requestPointerLock(); else primary(); });
 addEventListener('mousemove', (e) => { if (document.pointerLockElement !== canvas) return; yaw -= e.movementX * 0.0025; pitch = Math.max(-1.4, Math.min(1.4, pitch - e.movementY * 0.0025)); });
-addEventListener('keydown', (e) => {
-  keys.add(e.code); if (!G || ended) return;
+addEventListener('keydown', (e) => { keys.add(e.code); action(e.code); });
+function action(code) {
+  if (!G || ended) return;
+  const e = { code };
   if (e.code === 'KeyE') gatherNearest();
   if (e.code === 'KeyF') toast(tr(drink(G).ok ? '물을 마셨다 (+25)' : '물가에서만 마실 수 있다'));
   if (e.code === 'KeyQ') { const f = ['cooked', 'berry', 'meat'].find((k) => G.inv[k] > 0); toast(f && eat(G, f).ok ? tr('{i} 먹음', { i: iname(f) }) : tr('먹을 것이 없다')); }
@@ -137,9 +142,41 @@ addEventListener('keydown', (e) => {
   if (e.code === 'KeyB') { const opts = ['campfire', 'wall'].filter((k) => G.inv[k] > 0); buildKind = opts.length ? opts[(opts.indexOf(buildKind) + 1) % (opts.length + 1)] || null : null; if (!opts.length) toast(tr('지을 것이 없다 — C 로 만들기')); }
   if (e.code === 'KeyR') buildRot = buildRot ? 0 : Math.PI / 2;
   if (e.code === 'Escape') buildKind = null;
-});
+}
 addEventListener('keyup', (e) => keys.delete(e.code));
 addEventListener('blur', () => keys.clear());
+
+// ------------------------------------------------------------ touch (phones): left half = move stick, right half = drag to look, tap = act
+const stick = { f: 0, r: 0 };
+if (TOUCH) {
+  document.body.classList.add('touch');
+  const pad = document.createElement('div'); pad.id = 'tpad';
+  pad.innerHTML = `<div class="knob" hidden><i></i></div><div class="btns">
+    ${[['KeyE', '✋', '채집·공격'], ['KeyF', '💧', '물'], ['KeyQ', '🍖', '먹기'], ['KeyC', '🛠️', '제작'], ['KeyB', '🧱', '짓기'], ['KeyR', '↻', '회전']].map(([k, ic, t]) => `<button data-k="${k}" aria-label="${tr(t)}">${ic}<small>${tr(t)}</small></button>`).join('')}</div>`;
+  document.body.appendChild(pad);
+  const knob = pad.querySelector('.knob'), dot = knob.querySelector('i');
+  let moveId = null, lookId = null, ox = 0, oy = 0, lx = 0, ly = 0, t0 = 0, travel = 0;
+  canvas.addEventListener('pointerdown', (e) => {
+    if (!G || ended || !$('#panel').hidden) return;
+    if (e.clientX < innerWidth / 2 && moveId == null) { moveId = e.pointerId; ox = e.clientX; oy = e.clientY; knob.hidden = false; knob.style.left = ox + 'px'; knob.style.top = oy + 'px'; dot.style.transform = ''; }
+    else if (lookId == null) { lookId = e.pointerId; lx = e.clientX; ly = e.clientY; t0 = performance.now(); travel = 0; }
+  });
+  addEventListener('pointermove', (e) => {
+    if (e.pointerId === moveId) {
+      const dx = e.clientX - ox, dy = e.clientY - oy, R = 56, L = Math.min(R, Math.hypot(dx, dy)), a = Math.atan2(dy, dx);
+      stick.r = (Math.cos(a) * L) / R; stick.f = -(Math.sin(a) * L) / R; dot.style.transform = `translate(${Math.cos(a) * L}px, ${Math.sin(a) * L}px)`;
+    } else if (e.pointerId === lookId) {
+      const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY; travel += Math.abs(dx) + Math.abs(dy);
+      yaw -= dx * 0.006; pitch = Math.max(-1.4, Math.min(1.4, pitch - dy * 0.006));
+    }
+  });
+  const up = (e) => {
+    if (e.pointerId === moveId) { moveId = null; stick.f = stick.r = 0; knob.hidden = true; }
+    if (e.pointerId === lookId) { lookId = null; if (performance.now() - t0 < 250 && travel < 12 && G && !ended && $('#panel').hidden) primary(); }   // a quick tap acts (gather / attack / place)
+  };
+  addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  for (const b of pad.querySelectorAll('[data-k]')) b.addEventListener('pointerdown', (e) => { e.stopPropagation(); if (b.dataset.k === 'KeyE') { if (G && !ended && $('#panel').hidden) primary(); } else action(b.dataset.k); });
+}
 
 function primary() {
   if (buildKind) { const t = aimPoint(); if (t && place(G, buildKind, t.x, t.z, buildRot).ok) { toast(tr('{i} 설치', { i: iname(buildKind) })); syncStructures(); if (!(G.inv[buildKind] > 0)) buildKind = null; } else toast(tr('여기에는 놓을 수 없다')); return; }
@@ -165,7 +202,7 @@ function hud() {
   const k = dayPhase(G), hh = Math.floor((k * 24 + 0) % 24), mm = Math.floor(((k * 24) % 1) * 60);
   $('#clock').textContent = `${tr('{d}일째', { d: G.day })} · ${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')} ${isNight(G) ? tr('🌙 밤 — 늑대 주의') : '☀️'}${nearFire(G) ? tr(' · 🔥 따뜻함') : ''}`;
   const n = nearestNode(G), wolfNear = G.wolves.some((w) => Math.hypot(w.x - P.x, w.z - P.z) < 2.4);
-  $('#hint').textContent = buildKind ? tr('{i} 짓기 — 클릭 설치 · R 회전 · B 바꾸기 · Esc 그만', { i: iname(buildKind) }) : wolfNear ? tr('클릭: 공격') : n ? `E: ${tr({ tree: '나무 베기', rock: '돌 캐기', bush: '열매 따기' }[n.kind])} (${NODE[n.kind].hp - n.hp + 1}/${NODE[n.kind].hp})` : canDrink(G) ? tr('F: 물 마시기') : document.pointerLockElement !== canvas ? tr('화면을 클릭하면 둘러볼 수 있습니다') : '';
+  $('#hint').textContent = buildKind ? tr('{i} 짓기 — 클릭 설치 · R 회전 · B 바꾸기 · Esc 그만', { i: iname(buildKind) }) : wolfNear ? tr('클릭: 공격') : n ? `E: ${tr({ tree: '나무 베기', rock: '돌 캐기', bush: '열매 따기' }[n.kind])} (${NODE[n.kind].hp - n.hp + 1}/${NODE[n.kind].hp})` : canDrink(G) ? tr('F: 물 마시기') : TOUCH ? '' : document.pointerLockElement !== canvas ? tr('화면을 클릭하면 둘러볼 수 있습니다') : '';
   const shown = Object.entries(G.inv).filter(([, v]) => v > 0);
   $('#hotbar').innerHTML = shown.map(([k, v]) => `<div class="slot ${buildKind === k ? 'sel' : ''}"><b>${v}</b>${iname(k)}</div>`).join('') || `<div class="slot">${tr('빈손')}</div>`;
   const now = performance.now(); msgs = msgs.filter((m) => now - m.at < 3500);
@@ -187,7 +224,7 @@ function openCraft() {
 function title() {
   ended = false; const saved = store.get(SAVE);
   const p = panel(`<h1>SURVIVAL WORLD</h1><p>${tr('기술 프로토타입 · 시드로 만들어지는 섬에서 살아남으세요. 나무·돌·열매를 모아 도구와 모닥불을 만들고, 밤에는 불 곁에서 늑대를 피하세요.')}</p>
-    <p class="keys">${tr('클릭 둘러보기 · WASD 이동 · Shift 달리기 · E 채집 · 클릭 공격/채집 · F 물 마시기(물가) · Q 먹기 · C 제작 · B 짓기(R 회전)')}</p>
+    <p class="keys">${TOUCH ? tr('왼쪽 손가락 이동(끝까지 밀면 달리기) · 오른쪽 끌어서 둘러보기 · 오른쪽 짧게 탭 채집/공격/설치 · 아래 버튼 물·먹기·제작·짓기') : tr('클릭 둘러보기 · WASD 이동 · Shift 달리기 · E 채집 · 클릭 공격/채집 · F 물 마시기(물가) · Q 먹기 · C 제작 · B 짓기(R 회전)')}</p>
     <div class="row"><button class="btn primary" data-new>${tr('새 섬')}</button>${saved ? `<button class="btn" data-resume>${tr('이어 하기')}</button>` : ''}<button class="btn" data-shop>${tr('PP 상점')}</button><button class="btn" data-lang>${getLang() === 'en' ? '한국어' : 'English'}</button><input id="seed" placeholder="${tr('섬 시드 (숫자)')}" inputmode="numeric" /></div>`);
   p.querySelector('[data-new]').onclick = () => { const v = +$('#seed').value; start(newGame(Number.isFinite(v) && v > 0 ? v >>> 0 : (Date.now() % 1e9) >>> 0)); };
   p.querySelector('[data-shop]').onclick = () => shop.open();
@@ -215,9 +252,10 @@ function frame(now) {
 if (q.get('debug')) window.__sw = { G: () => G, primary, gatherNearest, openCraft, setBuild: (k) => { buildKind = k; }, aim: (p) => { pitch = p; }, turn: (y) => { yaw = y; } };
   const dt = Math.min(0.1, (now - prev) / 1000); prev = now;
   if (G && !ended && $('#panel').hidden) {
-    const P = G.player, sprint = (keys.has('ShiftLeft') || keys.has('ShiftRight')) && P.stamina > 5;
-    const f = (keys.has('KeyW') ? 1 : 0) - (keys.has('KeyS') ? 1 : 0), r = (keys.has('KeyD') ? 1 : 0) - (keys.has('KeyA') ? 1 : 0);
-    if (f || r) { const sp = (sprint ? 7 : 4.2) * dt, L = Math.hypot(f, r); movePlayer(G, ((-Math.sin(yaw) * f + Math.cos(yaw) * r) / L) * sp, ((-Math.cos(yaw) * f - Math.sin(yaw) * r) / L) * sp); }
+    const P = G.player, sprint = (keys.has('ShiftLeft') || keys.has('ShiftRight') || Math.hypot(stick.f, stick.r) > 0.95) && P.stamina > 5;
+    let f = (keys.has('KeyW') ? 1 : 0) - (keys.has('KeyS') ? 1 : 0), r = (keys.has('KeyD') ? 1 : 0) - (keys.has('KeyA') ? 1 : 0), gain = 1;
+    if (!f && !r && Math.hypot(stick.f, stick.r) > 0.15) { f = stick.f; r = stick.r; gain = Math.min(1, Math.hypot(f, r)); }   // touch stick: analog
+    if (f || r) { const sp = (sprint ? 7 : 4.2) * dt * gain, L = Math.hypot(f, r); movePlayer(G, ((-Math.sin(yaw) * f + Math.cos(yaw) * r) / L) * sp, ((-Math.cos(yaw) * f - Math.sin(yaw) * r) / L) * sp); }
     step(G, dt, { sprinting: sprint && (f || r) });
     syncWolves();
     if (!G.player.alive) died();
