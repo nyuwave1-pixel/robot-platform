@@ -1,0 +1,47 @@
+{
+  "id": "riftward",
+  "name": "RIFTWARD",
+  "genre": "tower-defense",
+  "status": "playable",
+  "engine": "web (ES modules, Canvas 2D, DOM side panel, Web Audio)",
+  "created": "2026-12-04",
+  "summary": "오리지널 타워 디펜스 — 화살·서리·대포 탑(3단계 강화)으로 균열의 괴물 5종(보스 포함)을 막는 4개 맵 웨이브 방어. 결정적 시뮬레이션, 행동 기록 리플레이 검증, 마우스·터치, 한국어/영어.",
+  "learnedFrom": [],
+  "portal": {
+    "airobotphysical": {
+      "message": "game_result",
+      "rpByGrade": {
+        "S": 30,
+        "A": 22,
+        "B": 15,
+        "C": 8
+      },
+      "rpReward": 30
+    },
+    "bitpark": {
+      "sdk": "1.0.0",
+      "verify": "src/verify.js",
+      "levels": "src/levels.js",
+      "status": "verify-ready (not registered)",
+      "metric": "score (higher is better)"
+    }
+  },
+  "items": [
+    {
+      "id": "riftward-towers-gilded",
+      "name": "황금 탑",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 200,
+      "effect": "cosmetic"
+    },
+    {
+      "id": "riftward-board-starlit",
+      "name": "별빛 전장",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 150,
+      "effect": "cosmetic"
+    }
+  ]
+}

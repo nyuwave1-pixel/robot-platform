@@ -1,0 +1,83 @@
+// HOLDOUT — single-player wave survival on the airfield landing zone.
+// Waves of BLACK COBRA come in from the runway, the hangars and the port road; each fifth wave changes the rules
+// (armour column, sniper overwatch, elite strike). Between waves a supply break: free ammo at the crate, a med kit
+// or a mortar strike bought with the score you earned. One life: the run ends when you fall; the best wave is kept.
+// The wave plan and prices live in src/config/holdout.js (pure data, tested in node).
+import * as THREE from 'three';
+import { G } from '../core/ctx.js';
+import { fmtTime } from '../core/util.js';
+import { POI } from '../world/build.js';
+
+import { HOLD_SOURCES, HOLD_SNIPERS, HOLD_BREAK_S, HOLD_FIRST_S, HOLD_STALL_S, HOLD_SHOP, MORTAR, HOLD_MODS, holdoutWave, supplyLeft } from '../config/holdout.js';
+export * from '../config/holdout.js';
+
+const crateMat = new THREE.MeshStandardMaterial({ color: 0x4a5a34, roughness: 0.8 }), stripeMat = new THREE.MeshStandardMaterial({ color: 0xe8d060, emissive: 0x6a5a10, emissiveIntensity: 0.6 });
+function supplyCrate() {
+  const g = new THREE.Group(), box = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.8, 0.9), crateMat); box.position.y = 0.4; box.castShadow = true; g.add(box);
+  const s = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.12, 0.92), stripeMat); s.position.y = 0.55; g.add(s);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(1.5, 1.7, 32), new THREE.MeshBasicMaterial({ color: 0xe8d060, transparent: true, opacity: 0.5, depthWrite: false })); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.03; g.add(ring); g.userData.ring = ring;
+  return g;
+}
+
+const PAD = () => POI.helipad, top = (x, z) => G.world.groundAt(x, z, 999);
+const E = () => G.enemies;
+
+export const HOLDOUT = {
+  code: 'HOLDOUT', name: 'LANDING ZONE', zone: 'SURVIVAL · AIRFIELD HELIPAD', sky: 'dusk', holdout: true, unlocks: [],
+  spawn: () => ({ x: PAD().x - 4, z: PAD().z + 2, yaw: Math.PI / 2 }),
+  brief: ['Hold the airfield helipad against endless BLACK COBRA waves. One life — the run ends when you fall.', 'Every fifth wave changes the rules: armour, sniper overwatch, an elite strike from two sides.', 'Between waves: free ammo at the supply crate; spend your score on a med kit or a mortar strike on the next entry.'],
+  setup(M) {
+    const p = PAD(); M.hold = { wave: 0, cleared: 0, phase: 'break', t: HOLD_FIRST_S, spent: 0, mortar: false, strike: null, waveT: 0, plan: null, stallT: 0 };
+    if (M.holdCrate) G.scene.remove(M.holdCrate); const c = (M.holdCrate = supplyCrate()), cx = p.x - 7, cz = p.z + 6; c.position.set(cx, top(cx, cz), cz); G.scene.add(c);
+    const y = top(cx, cz) + 0.8, at = { x: cx, y, z: cz }, open = () => M.hold.phase === 'break';
+    M.holdItems = [
+      { ...at, r: 2.4, label: 'RESUPPLY AMMO — FREE', hold: 0.6, repeat: 1.2, enabled: () => open() && !M.hold.ammo, act: () => { M.hold.ammo = true; G.weapons.resupply(); } },
+      { x: cx + 1.3, y, z: cz, r: 2.4, label: `BUY MED KIT — ${HOLD_SHOP.medkit} PTS`, hold: 0.6, repeat: 1.2, enabled: () => open() && supplyLeft(M.stats.score, M.hold.spent) >= HOLD_SHOP.medkit, act: () => { M.hold.spent += HOLD_SHOP.medkit; G.player.medkits++; G.hud.toast(`MED KIT +1 · ${G.player.medkits} CARRIED`); G.audio.play('heal'); } },
+      { x: cx - 1.3, y, z: cz, r: 2.4, label: `CALL MORTAR ON NEXT ENTRY — ${HOLD_SHOP.mortar} PTS`, hold: 0.9, repeat: 1.2, enabled: () => open() && !M.hold.mortar && supplyLeft(M.stats.score, M.hold.spent) >= HOLD_SHOP.mortar, act: () => { M.hold.spent += HOLD_SHOP.mortar; M.hold.mortar = true; G.hud.radio('FIRE BASE: Copy, mortar laid on the next entry. Shells out when they show.'); G.audio.play('radio'); } },
+    ];
+  },
+  objectives: [{ type: 'custom', text: 'Hold the landing zone', marker: () => { const h = G.mission.hold; return h && h.phase === 'break' ? { x: G.mission.holdCrate.position.x, z: G.mission.holdCrate.position.z } : null; }, check: () => false,
+    textFn: (M) => { const h = M.hold; if (!h) return ''; const pts = supplyLeft(M.stats.score, h.spent); if (h.phase === 'break') return `${h.wave ? 'WAVE ' + h.wave + ' CLEARED — ' : ''}SUPPLY BREAK ${fmtTime(Math.max(0, h.t))} · ${pts} PTS · crate: ammo / med kit / mortar`; return `WAVE ${h.wave} · ${HOLD_MODS[h.plan.mod].name} — ${E().count('hold')} hostiles · ${pts} PTS`; } }],
+  tick(M, dt) {
+    const h = M.hold; if (!h) return;
+    M.interactables.length = 0; if (h.phase === 'break') M.interactables.push(...M.holdItems);
+    if (M.holdCrate) M.holdCrate.userData.ring.material.opacity = h.phase === 'break' ? 0.35 + 0.25 * Math.sin(G.time * 4) : 0.08;
+    if (h.strike) tickMortar(h, dt);
+    if (h.phase === 'break') { h.t -= dt; if (h.t <= 0) startWave(M); return; }
+    h.waveT += dt; const left = E().count('hold');
+    if (left === 0) return endWave(M);
+    if (h.waveT > HOLD_STALL_S && (h.stallT -= dt) <= 0) { h.stallT = 5; for (const e of E().list) if (e.alive && e.group === 'hold' && !e.type.vehicle && !e.hold) { e.lk.copy(G.player.pos); e.goal = e.lk.clone(); e.atGoal = false; } } // stragglers come to you
+  },
+  alarm() {},
+};
+
+function startWave(M) {
+  const h = M.hold; h.wave++; h.phase = 'wave'; h.waveT = 0; h.stallT = 0; h.ammo = false; const plan = (h.plan = holdoutWave(h.wave)), p = PAD(), md = HOLD_MODS[plan.mod];
+  if (plan.mod === 'armor') { const L = E().list; for (let i = L.length - 1; i >= 0; i--) if (!L[i].alive && L[i].type.vehicle) { G.scene.remove(L[i].model); L.splice(i, 1); } } /* the last column's wreck makes room */
+  plan.list.forEach(([k, s], i) => {
+    let x, z, o = { group: 'hold', squad: 'hold', alert: true };
+    if (s === -1) { x = 166; z = -297; o = { group: 'hold', squad: 'hold', yaw: -1.57 }; }
+    else if (s <= -2) { [x, z] = HOLD_SNIPERS[-2 - s]; o = { group: 'hold', squad: 'hold', yaw: Math.atan2(p.x - x, p.z - z), y: top(x, z) }; }
+    else { const S = HOLD_SOURCES[s], a = i * 2.39; x = S.x + Math.cos(a) * (1.5 + (i % 3)); z = S.z + Math.sin(a) * (1.5 + (i % 3)); }
+    const e = G.enemies.spawn(k, x, z, o); if (o.alert) { e.lk.set(p.x, e.pos.y, p.z); e.goal = e.lk.clone(); e.atGoal = false; }
+  });
+  G.hud.banner('WAVE ' + h.wave, `${md.name} — ${plan.src.map((s) => HOLD_SOURCES[s].id).join(' + ')}`); G.audio.play('alarm', { x: p.x, y: top(p.x, p.z), z: p.z });
+  G.hud.radio(`REAPER: ${md.line}`);
+  if (h.mortar) { h.mortar = false; const S = HOLD_SOURCES[plan.src[0]]; h.strike = { x: S.x, z: S.z, t: -MORTAR.delay, n: 0 }; G.fx.smokes.push({ x: S.x, y: top(S.x, S.z), z: S.z, life: 12, color: 0xd03020 }); }
+  G.hud.objective(M.objText(), true);
+}
+function endWave(M) {
+  const h = M.hold; h.cleared = h.wave; h.phase = 'break'; h.t = HOLD_BREAK_S; const bonus = 100 * h.wave; M.stats.score += bonus;
+  G.hud.banner(`WAVE ${h.wave} CLEARED`, `+${bonus} PTS · SUPPLY BREAK ${HOLD_BREAK_S}s`); G.audio.play('ui:ok');
+  if (G.player.health < 100) G.player.health = Math.min(100, G.player.health + 25); // a breather heals a little; med kits do the rest
+  G.hud.objective(M.objText(), true);
+}
+function tickMortar(h, dt) {
+  const s = h.strike; s.t += dt; if (s.t < 0) return;
+  while (s.n < MORTAR.shells && s.t >= s.n * MORTAR.gap) {
+    let cx = s.x, cz = s.z, k = 0; for (const e of E().list) if (e.alive && e.group === 'hold' && !e.type.vehicle && Math.hypot(e.home.x - s.x, e.home.z - s.z) < 12) { cx = (cx * k + e.pos.x) / (k + 1); cz = (cz * k + e.pos.z) / (k + 1); k++; } /* walks with the group that came in from the marked entry */
+    const a = s.n * 2.1, r = s.n ? 2 + (s.n % 3) * 1.5 : 0, x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r;
+    G.fx.explode(x, top(x, z), z, MORTAR.radius, 'support', MORTAR.dmg); s.n++;
+  }
+  if (s.n >= MORTAR.shells) h.strike = null;
+}

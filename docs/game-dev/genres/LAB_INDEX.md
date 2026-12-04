@@ -1,0 +1,15 @@
+# 장르 게임 랩 — 하부 섹션 목록
+
+이 파일은 `node tools/game-lab/new-game.mjs` 가 `apps/game-lab/*/game.json` 에서 만듭니다. 손으로 고치지 말고 각 게임의 `game.json` 을 고친 뒤 `--index` 로 다시 만드세요.
+오픈소스 조사·라이선스 판정: [OPEN_SOURCE_CATALOG.md](OPEN_SOURCE_CATALOG.md) · 새 하부 섹션 만드는 법: [README.md](README.md)
+
+| 게임 | 장르 | 상태 | 위치 | 한 줄 | 참고한 오픈소스 |
+|---|---|---|---|---|---|
+| BEAT LAB | rhythm | playable | `apps/game-lab/beat-lab` | 4레인 리듬 게임 — Web Audio 시계 동기화, EASY·NORMAL·HARD 판정 폭, 롱노트, 콤보·정확도·랭크, 리플레이 검증. | [object Object], [object Object], [object Object] |
+| TURBO LAP | racing | playable | `apps/game-lab/turbo-lap` | 탑다운 아케이드 레이싱 — 스플라인 서킷, 카트 물리, 드리프트 미니 터보, AI 3대와 3랩, 고정 스텝 리플레이 검증. | [object Object], [object Object], [object Object], [object Object] |
+| HEARTHVALE | life-sim | playable | `apps/game-lab/hearthvale` | 오리지널 생활 시뮬레이션 — 28일 한 계절 동안 24칸 밭(작물 4종)을 가꾸고 마을 사람 3명과 친해지는 하루 계획 게임. 날씨·시세는 시드로 고정, 행동 기록 리플레이 검증, PP 아이템(꾸미기·자유 모드). | — |
+| ROGUE LEGENDS | deckbuilder | playable | `apps/game-lab/rogue-legends` | 오리지널 덱빌딩 로그라이크 — 2막(각 13층)·영웅 2종·카드 44장·유물 10종·적 14종(보스 2), 한국어/English, 게임패드, 행동 기록 저장·리플레이 검증. | — |
+| SURVIVAL WORLD | survival | prototype | `apps/game-lab/survival-world` | 오픈월드 생존·제작 기술 프로토타입 — 시드로 만드는 섬, 채집·제작·건축, 배고픔·갈증·체온, 낮밤, 밤의 늑대, 자동 저장. | [object Object], [object Object] |
+| ARENA TACTICS | tactics | playable | `apps/game-lab/arena-tactics` | 오리지널 턴제 분대 전술(PvE) — 8×8 격자에서 3인 분대로 AI 적과 싸우는 10개 임무(새 적 수리병 포함), 엄폐·고지, 확률 없는 결정적 전투, 행동 기록 리플레이 검증. | — |
+| RIFTWARD | tower-defense | playable | `apps/game-lab/riftward` | 오리지널 타워 디펜스 — 화살·서리·대포 탑(3단계 강화)으로 균열의 괴물 5종(보스 포함)을 막는 4개 맵 웨이브 방어. 결정적 시뮬레이션, 행동 기록 리플레이 검증, 마우스·터치, 한국어/영어. | — |
+| STARFALL | shmup | playable | `apps/game-lab/starfall` | 오리지널 세로 슈팅 — 3개 스테이지·보스 3종(다단 페이즈), 그레이즈·폭탄·파워업, 아이템 회수선. 결정적 시뮬레이션(자체 sin/cos), 틱 입력 기록 리플레이 검증, 키보드·터치(끌어서 이동), 한국어/영어. | — |
