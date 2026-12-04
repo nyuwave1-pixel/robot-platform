@@ -80,6 +80,10 @@ export const stTip = (k) => ((lang === 'en' ? ST : ST_KO)[k] || [k, ''])[1];
 
 // interface lines: Korean original → English
 const UI = {
+  '부활의 깃털': 'Phoenix feather', '원정에서 쓰러졌을 때 체력 절반으로 다시 일어섭니다. 쓴 원정은 순위·포인트에서 빠집니다 (연습용).': 'Stand up again at half health after a defeat. The run then leaves rankings and points (practice).',
+  '깃털을 쓰지 못했습니다': 'Could not use a feather', '다시 일어섰다! 이 원정은 연습 기록이 됩니다': 'Back on your feet! This run is now practice',
+  '부활의 깃털을 쓴 연습 원정이라 순위·포인트에 들어가지 않습니다.': 'A feather was used, so this practice run does not count for rankings or points.',
+  '부활의 깃털 쓰기 ({n}개) — 이 원정은 연습이 됩니다': 'Use a phoenix feather ({n}) — this run becomes practice', '부활의 깃털 (상점)': 'Phoenix feather (shop)',
   '오늘의 도전': 'Daily challenge', '최고': 'best', '오늘 최고': 'today\'s best', ' · 갱신!': ' · new best!', '오늘은 모두가 같은 지도·같은 카드로 겨룹니다 (난이도 0, 기본 규칙)': 'Today everyone plays the same map and cards (difficulty 0, classic rules)',
   'PP 상점': 'PP shop', '구매': 'Buy', '보유': 'Owned', '닫기': 'Close', '구매 완료!': 'Purchased!', '포털 확인 창을 기다리는 중…': 'Waiting for the portal to confirm…',
   '보유 PP {pp} · 결제는 BIT PARK 포털이 확인 창을 띄운 뒤 서버에서 처리합니다.': 'You have {pp} PP · BIT PARK asks you to confirm, then its server takes payment.',

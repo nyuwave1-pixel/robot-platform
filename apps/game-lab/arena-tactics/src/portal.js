@@ -7,6 +7,7 @@
 //  - BIT PARK SDK calls { source: 'bitpark-game', slug, call, id, args } → { source: 'bitpark-portal', id, ok, result | error }:
 //    getPlayer, getWallet, and the game shop (docs/game-dev/PORTAL_ECONOMY.md): getGameItems → [{ id, name, price, currency, owned }],
 //    buyGameItem({ id }) — the PORTAL asks the player to confirm and pays with shop_buy on the server; the game only learns the result.
+//    Also: getCurrency (display name/unit), load/save (cloud slot), useGameItem (consumables, unranked only), 'error' events.
 // Outside a portal (no parent window) every call is a no-op and the shop says where items can be bought.
 export const RP_BY_GRADE = { S: 30, A: 22, B: 15, C: 8 };
 
@@ -40,6 +41,17 @@ export function createPortal(slug) {
       if (clear) bp('levelClear', { level, stars, seconds, moves: 0, proof });
       return rp;
     },
+    /** Forward a script error to the portal's error log (BIT PARK SDK 1.5 'error' event). */
+    reportError(err, version = '') { const e = err instanceof Error ? err : new Error(String(err)); bp('error', { message: String(e.message).slice(0, 300), stack: String(e.stack || '').slice(0, 1500), version }); },
+    /** Opt-in: report uncaught errors and unhandled rejections (embedded only — standalone games stay quiet). */
+    captureErrors(version = '') { if (!embedded) return; addEventListener('error', (e) => { if (e.message) this.reportError(e.error || e.message, version); }); addEventListener('unhandledrejection', (e) => this.reportError(e.reason, version)); },
+    /** The portal's display name and unit for its points — never hard-code "PP"/"P" (BIT PARK GAME_SDK_GUIDE §2-0). */
+    currency: () => call('getCurrency').then((c) => c?.PP || { unit: 'P', name: 'PP' }).catch(() => ({ unit: 'P', name: 'PP' })),
+    /** Cloud save slot (signed-in players on the portal): { exists, data, version } or null. */
+    load: (slot = 1) => call('load', { slot }).catch(() => null),
+    save: (data, version = null, slot = 1) => call('save', { slot, data, version }).catch(() => null),
+    /** Spend one consumable the player owns; the same ref spends only once. Resolves { ok, left } or rejects (none_left…). */
+    use: (id, ref) => call('useGameItem', { id, ref }),
     player: () => call('getPlayer').catch(() => ({ signedIn: false })),
     wallet: () => call('getWallet').catch(() => null),
     /** The game's PP items with ownership, or null when the shop is unavailable (standalone, guest, old portal). */

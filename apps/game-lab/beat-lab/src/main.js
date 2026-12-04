@@ -6,10 +6,13 @@ import { makeChart, Session, LANES, LEVELS, SmoothClock } from './logic.js';
 import { encodeEvents } from './verify.js';
 import { createPortal } from './portal.js';
 import { createShop } from './shop.js';
+import { createCloud } from './cloud.js';
 import { createLang } from './lang.js';
 const { tr, getLang } = createLang('beat-lab', { '네온 노트': 'Neon notes', '노트가 분홍·보라 네온 색으로 바뀝니다.': 'Notes glow in pink and violet neon.',
   '황금 판정선': 'Golden judge line', '판정선이 금빛으로 빛나고 누를 때 더 밝게 번집니다.': 'The judge line shines gold and flares brighter when you hit.', '[P] PP 상점': '[P] PP shop' });
-const portal = createPortal('beat-lab'); portal.ready();
+const portal = createPortal('beat-lab'); portal.ready(); portal.captureErrors('beat-lab');
+const cloud = createCloud(portal, 'beat-lab', ['beat-lab.best.EASY', 'beat-lab.best.NORMAL', 'beat-lab.best.HARD', 'beat-lab.offset', 'beat-lab.level']);
+cloud.pull();
 // PP shop (cosmetics only, never in the proof): [P] on the start / result screen
 const COLORS = ['#5ad1ff', '#ffd35a', '#ffd35a', '#5ad1ff'];   // the shop may swap these (neon notes)
 const SKIN = { base: ['#5ad1ff', '#ffd35a', '#ffd35a', '#5ad1ff'], neon: ['#ff5ad1', '#b58cff', '#b58cff', '#ff5ad1'] };
@@ -134,6 +137,7 @@ function draw() {
   if (session.done && !saved) {
     saved = true; const b = best(), r = { score: Math.round(session.score), acc: +session.accuracy.toFixed(1), rank: session.rank };
     if (!b || r.score > b.score) { store.set('beat-lab.best.' + level, JSON.stringify(r)); session.newBest = true; }
+    cloud.push();
     session.rp = portal.result({ level: LEVEL_IDS.indexOf(level) + 1, score: r.score, grade: r.rank, mode: level, seconds: chart.length,
       stars: { S: 3, A: 2, B: 1 }[r.rank] || 0, proof: { seed, events: encodeEvents(events) } });
   }

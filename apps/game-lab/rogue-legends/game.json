@@ -49,6 +49,16 @@
       "currency": "PP",
       "price": 250,
       "effect": "cosmetic"
+    },
+    {
+      "id": "rogue-legends-feather",
+      "name": "부활의 깃털",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 80,
+      "effect": "unranked-consumable",
+      "consumable": true,
+      "perUserLimit": 999
     }
   ]
 }

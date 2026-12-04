@@ -74,6 +74,7 @@ UE5 전용 항목(Lyra, GAS, Nanite, Lumen)은 `.uproject` 가 있는 프로젝�
 
 | 요청 세션 → 담당 세션 | 내용 | 상태 |
 |---|---|---|
+| 허브 → BIT PARK 포털 | **ROGUE LEGENDS 소모품 '부활의 깃털'** `rogue-legends-feather` 80 PP (game_item, data `{"effect":"unranked-consumable","consumable":true}`, per_user_limit 999 — SPECIAL SOLDIER 부활권과 같은 방식). 쓰면 그 원정은 연습(verify 가 `rv` 토큰 proof 를 거절) → vendor-verifiers 다시. 그리고 모든 랩 게임의 연동 v2(getCurrency·load/save·useGameItem·error 이벤트) 를 collect-lab 으로 반영 | 요청함 2026-12-04 |
 | 허브 → BIT PARK 포털 | **RIFTWARD 등록**(slug `riftward`, 타워 디펜스): 검증기 `src/verify.js`+`levels.js`(맵 4), proof `{ actions }`(시드·확률 없음), metric = 점수(**높을수록 좋음**), 테스트 6개. PP 아이템 `riftward-towers-gilded` 황금 탑 200 · `riftward-board-starlit` 별빛 전장 150 (game_item, 꾸미기). 카드·공유 페이지·키아트. 사용자 배포 승인 범위 | 요청함 2026-12-04 |
 | 허브 → BIT PARK 포털 | **ARENA TACTICS 임무 7–10 추가**(robot-platform 커밋 아래): `levels.js` 가 6 → 10 임무(뒤에만 추가, 기존 1–6 번호·proof 그대로), 새 적 `mender`(수리병). vendor-verifiers 다시 돌려 서버 검증기 갱신 + collect-lab. DB·아이템 변경 없음. 사용자 배포 승인 범위 | 요청함 2026-12-04 |
 | 허브 → BIT PARK 포털 | **ARENA TACTICS 등록**(slug `arena-tactics`, 커밋 2f19203): 검증기 `src/verify.js`+`levels.js`(6 임무), proof `{ actions }`(시드·확률 없음), metric = 승리 턴(**낮을수록 좋음**), 테스트 7개. PP 아이템 `arena-tactics-banner-crimson` 진홍 분대 깃발 200 · `arena-tactics-board-night` 야간 전장 150 (game_item, 꾸미기). 카드·공유 페이지·키아트·사이트맵. 사용자가 배포 승인(12-03 "만든 게임 반영해서 배포"). airobotphysical.com 에는 12-04 배포됨 | 요청함 2026-12-04 (BIT PARK 세션 꺼져 있어 메시지 전달 실패) |

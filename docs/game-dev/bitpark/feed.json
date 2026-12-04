@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T07:29:11.782Z",
+  "generatedAt": "2026-12-04T07:29:20.532Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/relaxed-ramanujan-83okpi",
-    "commit": "4ddd54b"
+    "commit": "e927c6e"
   },
   "section": {
     "id": "game-dev-lab",
@@ -575,7 +575,7 @@
             "status": "verify-ready (not registered)"
           }
         },
-        "tests": 17,
+        "tests": 18,
         "path": "apps/game-lab/rogue-legends",
         "screenshot": "docs/game-dev/screenshots/game-lab-rogue-legends.png"
       },
@@ -688,6 +688,12 @@
     ]
   },
   "devlog": [
+    {
+      "hash": "e927c6e",
+      "date": "2026-12-04",
+      "area": "special-soldier",
+      "subject": "feat(special-soldier): multiplayer destructible prop sync"
+    },
     {
       "hash": "4ddd54b",
       "date": "2026-12-04",
@@ -921,12 +927,6 @@
       "date": "2026-11-27",
       "area": "portal",
       "subject": "docs(portal): regenerate BIT PARK feed"
-    },
-    {
-      "hash": "59385f9",
-      "date": "2026-11-27",
-      "area": "general",
-      "subject": "ROGUE LEGENDS: Echo and Tide rule-twist variants for A/B playtests"
     }
   ]
 }

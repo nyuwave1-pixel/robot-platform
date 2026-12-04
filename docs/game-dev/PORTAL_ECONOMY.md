@@ -47,10 +47,22 @@ RP → PP 전환은 BIT PARK `import_rp` 가 이미 지원한다(AIROBOT_LINK_PR
 | 게임 | PP/RP 적립 | 검증 | PP 아이템 |
 |---|---|---|---|
 | HEARTHVALE | ✅ | ✅ (metric = 점수, 높을수록 좋음) | 벚꽃 테마 300 · 고양이 200 · 자유 모드 500 — 게임 안 상점 완성, 포털 쪽 대기 |
-| ROGUE LEGENDS | ✅ | ✅ (BIT PARK 등록됨) | 수호자 스킨 '서리 갑주' 300 · 비전술사 스킨 '공허' 300 · 황금 카드 테두리 250 — 게임 안 상점 완성, 포털 쪽 대기 |
+| ROGUE LEGENDS | ✅ | ✅ (BIT PARK 등록됨) | 수호자 스킨 '서리 갑주' 300 · 비전술사 스킨 '공허' 300 · 황금 카드 테두리 250 · **소모품 '부활의 깃털' 80**(쓰러지면 체력 절반으로 다시 — 그 원정은 연습, verify 가 `rv` 를 거절) |
 | RIFTWARD | ✅ | ✅ (metric = 점수, 높을수록 좋음) | 황금 탑 200 · 별빛 전장 150 — 첫 화면 상점, 포털 등록 대기 |
 | ARENA TACTICS | ✅ | ✅ (metric = 승리 턴, 낮을수록 좋음) | 진홍 분대 깃발 200 · 야간 전장 150 — 첫 화면 상점, 포털 등록 대기 |
 | BEAT LAB | ✅ | ✅ (등록됨) | 네온 노트 200 · 황금 판정선 150 — [P] 상점, 포털 쪽 대기 |
 | TURBO LAP | ✅ | ✅ (등록됨) | 크롬 도색 200 · 불꽃 부스트 150 — [P] 상점(출발 전·결승 후), 포털 쪽 대기 |
 | SURVIVAL WORLD | RP만 (검증 없음) | — | 푸른 모닥불 150 — 첫 화면 상점, 포털 쪽 대기 |
 | SPECIAL SOLDIER | ✅ (RP `game_result`) | — | 꾸미기 4 · 캠페인 잠금 해제 3 · 소모품 2 — 게임 안 상점 완성(웹판), 포털 등록·`useGameItem` 대기 (`bitpark/SHOP_CONTRACT.md`) |
+
+## 6. 포털 연동 v2 (2026-12-04, 모든 랩 게임)
+
+| 기능 | 게임 쪽 | 포털 호출 |
+|---|---|---|
+| 포인트 이름·단위 | 상점이 포털이 정한 이름·단위로 표시 ("PP"/"P" 하드코딩 금지) | `getCurrency` |
+| 클라우드 저장 | 최고 기록·오늘의 도전·진행 중인 판(HEARTHVALE 시즌, SURVIVAL WORLD 섬)이 계정을 따라감 — `src/cloud.js`, 새 기록이 이김, 로컬 키는 지우지 않음 | `load` / `save` (버전 충돌 시 한 번 재시도) |
+| 소모품 | 순위 밖에서만: ROGUE LEGENDS '부활의 깃털'(`useGameItem`, 같은 ref 는 한 번만 차감). 상점에 보유 개수 | `getGameItems.count/consumable`, `useGameItem` |
+| 오류 보고 | 포털 안에서만 잡히지 않은 오류·Promise 거절을 포털 오류 로그로 | SDK 1.5 `error` 이벤트 |
+| 퀘스트·이벤트·시즌 패스 | 게임 쪽 작업 없음 — 검증 클리어(`clear`, `games`)와 플레이로 얻은 PP(시즌 XP)로 자동 집계 | — |
+
+공용 파일: `tools/game-lab/templates/common/src/{portal,shop,cloud}.js` (새 게임은 생성기로 처음부터 가짐).

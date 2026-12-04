@@ -6,6 +6,7 @@ import { newGame, step, heightAt, biomeAt, gather, craft, eat, drink, canDrink, 
   save, load, ITEMS, RECIPES, NODE, WORLD, DAY, REACH, snap } from './logic.js';
 import { createPortal } from './portal.js';
 import { createShop } from './shop.js';
+import { createCloud } from './cloud.js';
 import { createLang } from './lang.js';
 const { tr, getLang, setLang } = createLang('survival-world', {
   '푸른 모닥불': 'Azure campfire', '모닥불 불꽃과 빛이 푸른색으로 바뀝니다 (온기·늑대 규칙은 그대로).': 'Campfire flames and light turn blue (warmth and wolf rules stay the same).',
@@ -28,7 +29,9 @@ const iname = (k) => (getLang() === 'en' ? ITEMS[k].en : ITEMS[k].name);
 const $ = (s) => document.querySelector(s);
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private */ } } };
 const SAVE = 'survival-world.save';
-const portal = createPortal('survival-world'); portal.ready();
+const portal = createPortal('survival-world'); portal.ready(); portal.captureErrors('survival-world');
+const cloud = createCloud(portal, 'survival-world', ['survival-world.save']);   // the island in progress follows the account
+let lastCloud = 0;
 // PP shop (cosmetic only; warmth and wolves follow the rules, not the colour)
 let azure = false;
 const shop = createShop({ portal, slug: 'survival-world', lang: () => getLang(), catalog: [
@@ -236,7 +239,7 @@ function start(g) {
   yaw = 0; pitch = -0.05; toast(tr('{d}일째 — 섬 #{s}', { d: G.day, s: G.seed }));
 }
 function died() {
-  ended = true; store.set(SAVE, ''); const P = G.player, days = G.day - 1 + dayPhase(G);
+  ended = true; store.set(SAVE, ''); cloud.push(); const P = G.player, days = G.day - 1 + dayPhase(G);
   const grade = days >= 5 ? 'S' : days >= 3 ? 'A' : days >= 2 ? 'B' : days >= 1 ? 'C' : 'D';
   const rp = portal.result({ level: 1, score: Math.round(days * 100 + G.kills * 20), grade, mode: `seed ${G.seed}`, seconds: Math.round(G.time - DAY * 0.25), clear: false });
   const p = panel(`<h2>${tr('쓰러졌다')}</h2><p>${tr('{d}일째 · 생존 {n}일 · 늑대 {k}마리 · 등급 {g}', { d: G.day, n: days.toFixed(1), k: G.kills, g: grade })}${portal.embedded && rp ? ` · +${rp} RP` : ''}</p>
@@ -259,7 +262,7 @@ if (q.get('debug')) window.__sw = { G: () => G, primary, gatherNearest, openCraf
     step(G, dt, { sprinting: sprint && (f || r) });
     syncWolves();
     if (!G.player.alive) died();
-    if (now - lastSave > 10000) { store.set(SAVE, save(G)); lastSave = now; }
+    if (now - lastSave > 10000) { store.set(SAVE, save(G)); lastSave = now; if (now - lastCloud > 60000) { lastCloud = now; cloud.push(); } }
   }
   if (G) {
     const P = G.player, y = Math.max(0.3, heightAt(G.seed, P.x, P.z)) + 1.7;
@@ -276,7 +279,7 @@ setInterval(() => { if (!G) return; let changed = false; for (const n of G.world
 // a world to look at behind the title, then the title
 const q = new URLSearchParams(location.search);
 G = newGame(+q.get('seed') || 2026); buildWorld(); yaw = Math.PI * 0.8; pitch = -0.12;
-if (q.get('seed')) start(newGame(+q.get('seed') >>> 0)); else title();
+if (q.get('seed')) start(newGame(+q.get('seed') >>> 0)); else { title(); cloud.pull().then((changed) => { if (changed && document.querySelector('#panel:not([hidden]) [data-new]')) title(); }); }   // still on the title: show 이어 하기
 requestAnimationFrame(frame);
 // ?debug=1: hooks for automated browser tests (teleport, time) — not used by the game itself
 if (q.get('debug')) window.__sw = { G: () => G, primary, gatherNearest, openCraft, setBuild: (k) => { buildKind = k; }, aim: (p) => { pitch = p; }, turn: (y) => { yaw = y; } };

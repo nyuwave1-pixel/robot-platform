@@ -42,3 +42,16 @@ test('variant runs replay through verify under their own level; classic levels k
   }
   assert.deepEqual(VARIANTS, ['classic', 'echo', 'tide']);
 });
+
+test('a feather revive stands the hero up once, and verify never counts a revived run', async () => {
+  const { newRun, apply, canRevive, encode } = await import('../src/logic.js');
+  const { playRun } = await import('../tools/sim.mjs');
+  const { verify } = await import('../src/verify.js');
+  let lost = null; for (let s = 1; s < 80 && !lost; s++) { const r = playRun(s, 'warden', 0); if (!r.S.result.won && r.S.result.depth > 0) lost = { s, r }; }
+  const S = lost.r.S; assert.equal(S.phase, 'defeat');
+  if (canRevive(S)) {
+    apply(S, { a: 'revive' }); assert.ok(S.phase === 'map' || S.phase === 'combat'); assert.ok(S.hp > 0); assert.equal(S.result, null); assert.equal(canRevive(S), false);
+    const proof = { seed: lost.s, actions: [...lost.r.acts.map(encode), 'rv'].join(',') };
+    assert.equal(verify(0, proof).ok, false);
+  }
+});

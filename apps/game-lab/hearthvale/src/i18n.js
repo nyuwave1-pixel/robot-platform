@@ -7,6 +7,7 @@ let lang = (() => { const q = new URLSearchParams(globalThis.location?.search ||
 export const getLang = () => lang;
 export function setLang(l) { lang = l; try { localStorage.setItem(KEY, l); } catch { /* private */ } document.documentElement.lang = l; }
 const UI = {
+  '상점': 'shop', '보유 {pp} {u} · 결제는 BIT PARK 포털이 확인 창을 띄운 뒤 서버에서 처리합니다.': 'You have {pp} {u} · BIT PARK asks you to confirm, then its server takes payment.',
   '오늘의 도전': 'Daily challenge', '최고 {n}': 'best {n}', '오늘 최고 {n}': "today's best {n}", ' · 갱신!': ' · new best!', '오늘은 모두가 같은 날씨·시세의 초원 마을에서 겨룹니다': 'Today everyone farms Meadow Village with the same weather and prices',
   // levels, villagers
   '초원 마을': 'Meadow Village', '골짜기': 'The Valley', '가뭄 여름': 'Drought Summer', '빈손 출발': 'Empty Pockets',
