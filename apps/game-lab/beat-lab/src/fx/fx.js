@@ -133,13 +133,13 @@ export function createFx(o = {}) {
   }
 
   function frame(now) {
-    raf = 0;
-    if (paused || destroyed) return;
+    raf = -1;   // "inside a frame": effects started from this frame (e.g. fx.after callbacks) must not wake a second loop
+    if (paused || destroyed) { raf = 0; return; }
     const ms = now - last; last = now;
     autoQuality(Math.min(ms, 100));
     step(ms); draw();
     if (busy() || drewLast) raf = requestAnimationFrame(frame);
-    else ctx.clearRect(0, 0, w, h);
+    else { raf = 0; ctx.clearRect(0, 0, w, h); }
   }
 
   // ------------------------------------------------------------------ positions
@@ -250,7 +250,7 @@ export function createFx(o = {}) {
       particles.clear(); screenFx.clear(); clock.reset(); marks.clear();
       tasks.clear((t) => taskPool.release(t));
       for (const a of anims) { try { a.cancel(); } catch { /* gone */ } } anims.clear();
-      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      if (raf > 0) cancelAnimationFrame(raf); raf = 0;
       if (ctx) ctx.clearRect(0, 0, w, h); drewLast = false;
     },
     destroy() {
