@@ -64,7 +64,7 @@ WebGL 포털 연동: `Assets/Plugins/WebGL/PortalBridge.jslib` + `Runtime/Portal
 | 7 총구·탄도 | 점광원 + 트레이서 | 부분 — 탄피·연기·표면별 데칼 없음 |
 | 8 폭발·환경 | 폭발 소리·연기 기둥·페이드 | 부분 |
 | 9 캐릭터·피격 | 적 Hit/HitHead/Death | 부분 — 방향별 반응·포복·슬라이드·볼트 없음 |
-| 10 게임 모드 | 캠페인·서바이벌 | 없음(경쟁 모드는 웹 Authority 에만 듀얼/TDM) |
+| 10 게임 모드 | 캠페인·서바이벌 | 웹 Authority 에 8개 경쟁 모드 규칙 완료(아래 진행 현황), Unity 쪽 없음 |
 | 11 멀티·서버 권한 | Unity 없음 | 없음 — 아래 7절 결정 필요 |
 | 12 오디오 | 풀 + 합성 | 부분 |
 | 13 UI/UX | HUD·일시정지·설정·상점 | 부분 — 로비·매치메이킹·커스터마이즈 없음 |
@@ -114,5 +114,26 @@ WebGL 포털 연동: `Assets/Plugins/WebGL/PortalBridge.jslib` + `Runtime/Portal
 | Phase 3 데이터 무기 시스템 | `Core/Weapons/`(WeaponDefinitionData·WeaponDefinitions·RecoilModel·SpreadModel·WeaponHandling), `Runtime/Weapons/WeaponDefinition.cs`(ScriptableObject), `WeaponController`·`PlayerMotor`·`Hud*` 연결 | Core: `dotnet test` 통과. **Unity 컴파일·PlayMode 미확인**(PC 요청: STUDIO_HUB "요청") |
 | Phase 6–8 VFX 규칙(일부) | `Core/Vfx/VfxRules.cs`: 표면 정의, 효과 레지스트리, 품질 프리셋 예산, 거리 LOD·컬링, 풀, 폭발 타임라인, 총구 화염 가독성 규칙 | `dotnet test` 통과. 실제 이펙트 프리팹·VfxManager·VFX Graph 는 아직 없음 |
 
+| Phase 10 경쟁 모드(규칙) | `apps/special-soldier/src/net/modes.js` + `authority.js`: 8개 모드 — 듀얼·TDM·FFA·섬멸(라운드)·폭파(S&D: E 길게 눌러 설치 3초/해체 6초, 신관 40초)·점령(A/B/C)·깃발 뺏기·훈련, 커스텀 룸 규칙(범위 제한), 어시스트, 지붕 위에서는 목표 불인정 | node 단위 64/64, 웹 브라우저 2인(전용 서버) `tests/mp-modes.mjs` 13/13·`tests/mp.mjs` 19/19. **Unity 클라이언트는 아직 없음**(Phase 11) |
+
 CoreTests~ 전체: 374/374 (dotnet, 2026-12-04). 성능·프레임 수치는 측정 전.
+
+### 멀티 모드 프로토콜 (Unity 클라이언트가 따를 것)
+
+권한은 JS Authority 하나(호스트 브라우저 또는 `server/mp-server.mjs`). 클라이언트는 아래만 보냅니다.
+
+| 클라이언트 → 서버 | 뜻 |
+|---|---|
+| `{k:'use', on}` | 상호작용 키(E) 누름/뗌 — S&D 설치·해체 |
+| `{k:'rules', rules}` | 방장, 로비에서만: `scoreLimit, timeLimit, roundsToWin, roundTime, respawn, perTeam` (서버가 범위로 자름) |
+
+| 서버 → 클라이언트 | 내용 |
+|---|---|
+| `start` | `mode, endsAt, left(0=시계 없음), rules{kind, perTeam, scoreLimit, timeLimit, roundsToWin, roundTime, respawn, custom}` |
+| `round` | `t:'start'` → `n, endsAt, left, score` / `t:'end'` → `n, winner('blue'|'red'|'draw'), why(eliminated/wipe/time/defused/detonated), score` |
+| `obj` | `t:'use'|'cancel'|'plant'|'defuse'|'detonate'` (S&D), `t:'cap'|'dom'` (점령), `t:'flag'|'return'|'capture'` (깃발) |
+| `score` | `score{blue, red}` (점령 점수) |
+| `kill` | 기존 + `as:[어시스트 id]`, `respawn` 0 = 다음 라운드까지 대기 |
+| `end` | `winner` 는 팀(`blue`/`red`/`draw`) 또는 FFA 에서는 플레이어 id |
+| `roster` | 기존 + `rules, custom, round{n, over, left}, obj(스냅샷)`, 선수별 `a`(어시스트) |
 
