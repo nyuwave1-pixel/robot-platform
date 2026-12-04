@@ -71,6 +71,7 @@ UE5 전용 항목(Lyra, GAS, Nanite, Lumen)은 `.uproject` 가 있는 프로젝�
 
 | 요청 세션 → 담당 세션 | 내용 | 상태 |
 |---|---|---|
+| 허브 → BIT PARK 포털 | **ARENA TACTICS 등록**(slug `arena-tactics`, 커밋 2f19203): 검증기 `src/verify.js`+`levels.js`(6 임무), proof `{ actions }`(시드·확률 없음), metric = 승리 턴(**낮을수록 좋음**), 테스트 7개. PP 아이템 `arena-tactics-banner-crimson` 진홍 분대 깃발 200 · `arena-tactics-board-night` 야간 전장 150 (game_item, 꾸미기). 카드·공유 페이지·키아트·사이트맵. 사용자가 배포 승인(12-03 "만든 게임 반영해서 배포"). airobotphysical.com 에는 12-04 배포됨 | 요청함 2026-12-04 (BIT PARK 세션 꺼져 있어 메시지 전달 실패) |
 | 허브 → PC Blender | Windows Blender 5.3에서 `build.py -- --no-render` 실행 결과(성공/오류 로그) 기록 | **완료** 2026-11-19 — 종료 0, 120,132 tris·51 assets·GLB 7,168 kB(v0.12). 렌더·charsheet도 정상. 기록: `apps/special-soldier/docs/BLENDER.md` |
 | 허브 → Special Soldier | `docs/ASSET_LICENSES.md` 등 대장 4종 생성(기존 `CREDITS.txt` 이관), 1차 CC0 에셋 10종 선정·적용 | **1차 완료** 2026-11-19 (v0.14) — 대장 4종 생성, Freesound CC0 9개 출처 → 효과음·발소리·음악 3곡 적용, E2E 62/63(실패 1건은 favicon 404 → 수정 후 콘솔 오류 0). Kenney·OGA는 자동 다운로드 불가로 보류 |
 | 허브 → PC Blender (Unity) | 설치된 Unity 6000.6.9f1 확인, 라이선스 확인·로그인 안내, 공식 Claude Code 플러그인 연동, `apps/unity-studio` 테스트 씬·Windows 빌드 1회 | **라이선스에서 멈춤** 2026-11-19 — 에디터·Windows/WebGL 모듈 확인, Hub 미설치, batchmode 결과 `No valid Unity Editor license`(종료 198). 플러그인 스킬은 이미 로드됨. 사용자가 Hub 설치·로그인·Personal 라이선스 활성화 후 `apps/unity-studio/run-batch.ps1` 실행 예정. 기록: `docs/game-dev/UNITY_SETUP.md` |
