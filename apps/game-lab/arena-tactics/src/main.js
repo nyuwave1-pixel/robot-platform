@@ -5,6 +5,8 @@ import { newGame, apply, canDo, decode, reach, canHit, damage, rangeOf, def, MIS
 import { LEVELS } from './levels.js';
 import { createPortal } from './portal.js';
 import { createShop } from './shop.js';
+import { createSfx } from './sfx.js';
+const sfx = createSfx('arena-tactics');   // M: mute
 
 const SLUG = 'arena-tactics', BEST = 'arena-tactics.best';
 const portal = createPortal(SLUG); portal.ready();
@@ -28,9 +30,10 @@ function title() {
 function start(i) { mi = i; S = newGame(MISSIONS[i].id); sel = null; started = Date.now(); portal.levelStart(i + 1); render(); }
 
 function command(c) {
-  const why = canDo(S, c); if (why) return flash({ far: '거기까지 갈 수 없습니다', range: '사거리 밖이거나 벽에 가립니다', moved: '이미 움직였습니다', acted: '이미 행동했습니다', heal: '치료할 수 없습니다' }[why] || why);
+  const why = canDo(S, c); if (why) return flash({ far: '거기까지 갈 수 없습니다', range: '사거리 밖이거나 벽에 가립니다', moved: '이미 움직였습니다', acted: '이미 행동했습니다', heal: '치료할 수 없습니다' }[why] || why, sfx.play('deny'));
   const before = c.a === 'end' ? structuredClone(S.units) : null;
   apply(S, c);
+  sfx.play({ move: 'move', attack: 'hit', heal: 'heal', wait: 'click', end: 'click' }[c.a]);
   if (c.a !== 'move') sel = null;
   if (before && S.events?.length) return playEnemyTurn(before);
   if (S.result) return finish();
@@ -44,7 +47,7 @@ async function playEnemyTurn(before) {
   for (const ev of S.events) {
     const u = S.units[ev.u]; u.x = ev.to[0]; u.y = ev.to[1]; marks = { [`${ev.to[0]},${ev.to[1]}`]: 'act' };
     if (ev.t != null) { const t = S.units[ev.t]; t.hp = Math.max(0, t.hp - ev.dmg); marks[`${t.x},${t.y}`] = 'hurt'; marks.pop = { at: `${t.x},${t.y}`, n: ev.dmg }; }
-    render(); await wait(ev.t != null ? 520 : 300);
+    sfx.play(ev.t != null ? 'hurt' : 'move'); render(); await wait(ev.t != null ? 520 : 300);
   }
   S.units = final; marks = {}; playing = false;
   if (S.result) return finish();
@@ -88,6 +91,7 @@ function render() {
 
 function finish() {
   const r = S.result, g = grade(S), M = MISSIONS[mi], seconds = Math.round((Date.now() - started) / 1000);
+  sfx.play(r.won ? 'win' : 'lose');
   const rp = portal.result({ level: mi + 1, score: r.score, grade: g, mode: M.id, seconds, stars: { S: 3, A: 2, B: 1 }[g] || 0, proof: { actions: S.actions.join(',') }, clear: r.won });
   const best = store.get(BEST) || {}; if (r.won && (!best[M.id] || r.turns < best[M.id].turns)) { best[M.id] = { turns: r.turns, grade: g }; store.set(BEST, best); }
   app.innerHTML = `<section class="title"><h1>${r.won ? '임무 완료' : '임무 실패'}</h1><p class="big">${g} <span class="dim">${r.score}점</span></p>
@@ -110,6 +114,7 @@ document.addEventListener('click', (e) => {
   if ('end' in d) { sel = null; return command({ a: 'end' }); }
 });
 addEventListener('keydown', (e) => {
+  if (e.code === 'KeyM' && !shop.isOpen) { flash(sfx.toggle() ? '소리 끔 (M)' : '소리 켬 (M)'); return; }
   if (!S || S.result || shop.isOpen || playing) return;
   if (e.code === 'KeyE') { sel = null; command({ a: 'end' }); }
   if (e.code === 'KeyZ') undo();

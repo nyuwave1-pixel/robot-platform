@@ -5,6 +5,8 @@ import { newGame, apply, canDo, CROPS, CROP_IDS, VILLAGERS, VILLAGER_IDS, LEVEL_
   maxEnergy, tillCost, seedPrice, waterCost, weatherToday, townOpen, ripe, score, grade, RULES_VERSION } from './logic.js';
 import { LEVELS } from './levels.js';
 import { createPortal } from './portal.js';
+import { createSfx } from './sfx.js';
+const sfx = createSfx('hearthvale');   // M: mute
 
 const SLUG = 'hearthvale', SAVE = 'hearthvale.season', OWNED = 'hearthvale.owned';
 const portal = createPortal(SLUG);
@@ -81,8 +83,10 @@ function persist() { if (S && !S.result) store.set(SAVE, { rules: RULES_VERSION,
 
 // ------------------------------------------------------------ game screen
 function act(a) {
-  const why = canDo(S, a); if (why) { flash(WHY[why] || why); return; }
+  const why = canDo(S, a); if (why) { flash(WHY[why] || why); sfx.play('deny'); return; }
+  const hearts = S.hearts[a.v];
   apply(S, a); persist();
+  sfx.play(a.v && S.hearts[a.v] > hearts ? 'heart' : { till: 'plant', plant: 'plant', water: 'water', harvest: 'harvest', sell: 'coin', sleep: 'sleep' }[a.a] || 'click');
   if (S.result) return finish();
   render();
 }
@@ -142,7 +146,7 @@ function villagerView(v) {
 }
 
 function finish() {
-  store.set(SAVE, null);
+  store.set(SAVE, null); sfx.play(S.result.won ? 'win' : 'lose');
   const r = S.result, seconds = (Date.now() - started) / 1000, proof = { seed: S.seed, actions: S.actions.join(',') };
   let rp = 0;
   if (ranked) rp = portal.result({ level: S.levelIndex + 1, score: r.score, grade: r.grade, mode: S.level, seconds, stars: r.grade === 'S' ? 3 : r.grade === 'A' ? 2 : 1, proof, clear: r.won });
@@ -184,6 +188,7 @@ document.addEventListener('click', (e) => {
   if ('menu' in d) { persist(); return title(); }
 });
 addEventListener('keydown', (e) => {
+  if (e.code === 'KeyM' && !e.target.closest('input,select')) { flash(sfx.toggle() ? '소리 끔 (M)' : '소리 켬 (M)'); return; }
   if (!S || S.result || e.target.closest('input,select')) return;
   if (e.code === 'KeyZ') act({ a: 'sleep' });
   const n = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'].indexOf(e.code); if (n >= 0) { tool = ['water', ...CROP_IDS][n]; render(); }
