@@ -232,7 +232,7 @@ export class Authority {
   }
   kill(s, v, zone) {
     const c = this.cfg, now = this.now(), respawn = this.rounds ? 0 : c.respawn || RESPAWN_S;
-    v.alive = false; v.deaths++; v.use = null; v.respawnAt = respawn ? now + respawn : 0;
+    v.alive = false; v.deaths++; if (v.use) { v.use = null; this.emit({ k: 'obj', t: 'cancel', i: v.id }); } /* a dead player's plant / defuse stops */ v.respawnAt = respawn ? now + respawn : 0;
     const as = []; if (v.dmgBy) { for (const [id, e] of v.dmgBy) { const a = this.players.get(id); if (a && id !== s.id && id !== v.id && this.foes(a, v) && e.d >= ASSIST_MIN && now - e.t <= ASSIST_WINDOW_S) { a.assists = (a.assists || 0) + 1; as.push(id); } } v.dmgBy = null; }
     if (s !== v) { s.kills++; if (c.kind === 'dm') this.score[s.team]++; } // own grenade: a death, no score
     if (this.obj && this.obj.drop) this.obj.drop(v);
@@ -247,7 +247,7 @@ export class Authority {
     this.emit({ k: 'end', winner, score: { ...this.score }, board: this.board() }); this.emitRoster();
   }
   /** Back to the lobby after the result screen. */
-  reset() { this.phase = 'lobby'; this.score = { blue: 0, red: 0 }; this.obj = null; this.round = null; for (const p of this.players.values()) { p.alive = false; p.hp = MAX_HP; p.use = null; } this.emitRoster(); }
+  reset() { this.phase = 'lobby'; this.endsAt = 0; this.score = { blue: 0, red: 0 }; this.obj = null; this.round = null; for (const p of this.players.values()) { p.alive = false; p.hp = MAX_HP; p.use = null; } this.emitRoster(); }
   tick() {
     if (this.phase !== 'live') return; const now = this.now(), dt = Math.max(0, Math.min(0.5, now - (this.lastTick || now))); this.lastTick = now;
     if (!this.rounds) for (const p of this.players.values()) if (!p.alive && p.respawnAt && now >= p.respawnAt) this.spawn(p);
@@ -272,7 +272,7 @@ export class Authority {
     const r = this.round, now = this.now();
     return { mode: this.mode, phase: this.phase, endsAt: this.endsAt, left: this.phase === 'live' && this.endsAt ? Math.max(0, Math.round(this.endsAt - now)) : 0, score: { ...this.score }, rules: this.rulesView(), custom: { ...this.rules },
       round: r ? { n: r.n, over: r.over, left: Math.max(0, Math.round(r.endsAt - now)) } : null, obj: this.obj ? this.obj.snapshot() : null,
-      broken: [...this.broken], players: [...this.players.values()].map((p) => ({ i: p.id, n: p.name, tm: p.team, hp: Math.round(p.hp), al: p.alive, k: p.kills, d: p.deaths, a: p.assists || 0 })) };
+      broken: [...this.broken], players: [...this.players.values()].map((p) => ({ i: p.id, n: p.name, tm: p.team, hp: p.alive && p.hp > 0 ? Math.max(1, Math.round(p.hp)) : 0, al: p.alive, k: p.kills, d: p.deaths, a: p.assists || 0 })) };
   }
   emitRoster() { this.emit({ k: 'roster', ...this.roster() }); }
   /** Host migration: a new host rebuilds the authority from the last roster it saw. */

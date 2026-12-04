@@ -65,7 +65,7 @@ WebGL 포털 연동: `Assets/Plugins/WebGL/PortalBridge.jslib` + `Runtime/Portal
 | 8 폭발·환경 | 폭발 소리·연기 기둥·페이드 | 부분 |
 | 9 캐릭터·피격 | 적 Hit/HitHead/Death | 부분 — 방향별 반응·포복·슬라이드·볼트 없음 |
 | 10 게임 모드 | 캠페인·서바이벌 | 웹 Authority 에 8개 경쟁 모드 규칙 완료(아래 진행 현황), Unity 쪽 없음 |
-| 11 멀티·서버 권한 | Unity 없음 | 없음 — 아래 7절 결정 필요 |
+| 11 멀티·서버 권한 | Unity 없음 | 클라이언트 데이터 모델 완료(웹 프로토콜 그대로), Runtime 전송·화면 없음 |
 | 12 오디오 | 풀 + 합성 | 부분 |
 | 13 UI/UX | HUD·일시정지·설정·상점 | 부분 — 로비·매치메이킹·커스터마이즈 없음 |
 | 14 성능 | 식생 GPU 인스턴싱(`InstancedVegetation.cs`) | 부분 — 프리셋·Addressables·측정 기록 없음 |
@@ -116,7 +116,11 @@ WebGL 포털 연동: `Assets/Plugins/WebGL/PortalBridge.jslib` + `Runtime/Portal
 
 | Phase 10 경쟁 모드(규칙) | `apps/special-soldier/src/net/modes.js` + `authority.js`: 8개 모드 — 듀얼·TDM·FFA·섬멸(라운드)·폭파(S&D: E 길게 눌러 설치 3초/해체 6초, 신관 40초)·점령(A/B/C)·깃발 뺏기·훈련, 커스텀 룸 규칙(범위 제한), 어시스트, 지붕 위에서는 목표 불인정 | node 단위 64/64, 웹 브라우저 2인(전용 서버) `tests/mp-modes.mjs` 13/13·`tests/mp.mjs` 19/19. **Unity 클라이언트는 아직 없음**(Phase 11) |
 
-CoreTests~ 전체: 374/374 (dotnet, 2026-12-04). 성능·프레임 수치는 측정 전.
+| Phase 11 멀티(클라이언트 모델) | `Core/Net/`: MiniJson(JS 와 같은 숫자 출력)·NetModes(모드표 거울)·NetMessages(보낼 메시지)·NetEvents(받는 이벤트, 모르는 종류는 무시)·MatchState(mp.js onEvent 와 같은 순서로 상태 적용)·SnapshotBuffer(보간·25 % 외삽). 실제 Authority 로 만든 이벤트 기록 `Tests/EditMode/NetFixture.g.cs` (`node "apps/unity-studio/Tools~/gen-net-fixture.mjs"` 로 다시 생성, 실서버에 메시지를 보내 확인) | `dotnet test` 395/395. **Unity 컴파일·WebSocket 연결(Runtime)·PlayMode 미확인** — 전송 계층·좌표 변환(ToWorld)·원격 병사 그리기는 다음 단계 |
+
+| Phase 11 멀티(연결 Core) | `Core/Net/`: INetTransport(메인 스레드에서 꺼내 읽는 방식)·WsTransport(ClientWebSocket, WebGL 제외)·NetCoords(섬↔Unity 위치, 방향 −yaw, 피치 부호)·NetSession(수신→상태, `st` 20 Hz 송신, 공격 주장 보내기) | dotnet 401/401 + **실서버 접속 테스트 통과**(`SS_LIVE_SERVER=ws://localhost:PORT`, `--filter Category=Live`: Unity 클라이언트 2개가 듀얼 참가→시작→스폰→서로 위치·방향 확인→명중 주장 수락, 체력 70). Runtime(화면·원격 병사·WebGL 소켓)은 아직 없음 |
+
+CoreTests~ 전체: 401/401 + Live 1 (dotnet, 2026-12-04). 성능·프레임 수치는 측정 전.
 
 ### 멀티 모드 프로토콜 (Unity 클라이언트가 따를 것)
 
