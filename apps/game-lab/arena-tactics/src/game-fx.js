@@ -2,9 +2,9 @@
 // draws hits, kills and heals on the DOM grid cells. It never writes to S — the proof, score and grade are untouched.
 // The enemy phase already shows its own damage pop (.dmg.pop) and hurt animation, so there it adds only particles.
 // Shared engine: ./fx/ (generated copy — edit tools/game-lab/templates/common/src/fx, run node tools/game-lab/sync-fx.mjs).
-import { createFx } from './fx/fx.js';
+import { createFx, safeFx } from './fx/fx.js';
 
-export function createGameFx() {
+function createGameFxRaw() {
   const fx = createFx({ game: 'arena-tactics' });
   let hp = null;
   const cellEl = (u) => document.querySelector(`.cell[data-x="${u.x}"][data-y="${u.y}"]`);
@@ -29,3 +29,6 @@ export function createGameFx() {
     clear() { fx.clear(); hp = null; },
   };
 }
+// Every effect method is wrapped: an error in an effect is logged and ignored, so the game's own code after it
+// (finishing a run, sending the proof, saving) always runs.
+export const createGameFx = (...a) => safeFx(createGameFxRaw(...a), 'arena-tactics');

@@ -2,10 +2,10 @@
 // and never writes to it — physics, inputs, the replay proof and the result are exactly as without it. No hit stop or
 // slow motion here (the race runs on fixed ticks and must stay real-time for the player).
 // Shared engine: ./fx/ (generated copy — edit tools/game-lab/templates/common/src/fx, run node tools/game-lab/sync-fx.mjs).
-import { createFx } from './fx/fx.js';
+import { createFx, safeFx } from './fx/fx.js';
 import { driftTier } from './logic.js';
 
-export function createGameFx({ canvas, scale }) {
+function createGameFxRaw({ canvas, scale }) {
   let race = null, cam = null;
   // world metres → viewport px, the same chase-camera transform draw() uses
   const toScreen = (p) => {
@@ -38,3 +38,6 @@ export function createGameFx({ canvas, scale }) {
     },
   };
 }
+// Every effect method is wrapped: an error in an effect is logged and ignored, so the game's own code after it
+// (finishing a run, sending the proof, saving) always runs.
+export const createGameFx = (...a) => safeFx(createGameFxRaw(...a), 'turbo-lap');

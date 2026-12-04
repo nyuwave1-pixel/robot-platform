@@ -1,10 +1,10 @@
 // RIFTWARD visual effects — reads the rules' state before and after each tick and draws what changed.
 // It never writes to the game state: rules, gold, score, grade and the BIT PARK proof are exactly as without it.
 // Shared engine: ./fx/ (generated copy — edit tools/game-lab/templates/common/src/fx, run node tools/game-lab/sync-fx.mjs).
-import { createFx } from './fx/fx.js';
+import { createFx, safeFx } from './fx/fx.js';
 import { FOES, posAt } from './logic.js';
 
-export function createGameFx() {
+function createGameFxRaw() {
   let board = null;
   const fx = createFx({
     game: 'riftward',
@@ -46,3 +46,6 @@ export function createGameFx() {
     result(won) { if (won) fx.victory(); else { fx.vignettePulse({ level: 0.8, duration: 900, color: '#600010' }); fx.shake({ intensity: 0.6, duration: 400 }); } },
   };
 }
+// Every effect method is wrapped: an error in an effect is logged and ignored, so the game's own code after it
+// (finishing a run, sending the proof, saving) always runs.
+export const createGameFx = (...a) => safeFx(createGameFxRaw(...a), 'riftward');

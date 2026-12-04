@@ -1,12 +1,12 @@
 // HEARTHVALE visual effects — a calm farm, so no shake, no hit stop: soft bursts on the plot you worked, coins when you
 // sell, hearts when a villager warms to you, and a fade between days. Reads S before/after each action; never writes it.
 // Shared engine: ./fx/ (generated copy — edit tools/game-lab/templates/common/src/fx, run node tools/game-lab/sync-fx.mjs).
-import { createFx } from './fx/fx.js';
+import { createFx, safeFx } from './fx/fx.js';
 
 const HEART = { count: 8, speed: [40, 110], life: [700, 1100], size: [4, 6], shape: 'glyph', glyph: '♥', colors: ['#ff7aa8', '#ffb3cb'], gravity: -60, drag: 1.2, dir: -Math.PI / 2, spread: 1.6, blend: 'normal' };
 const WATER = { count: 12, speed: [50, 140], life: [300, 600], size: [1.5, 3], shape: 'dot', colors: ['#8fd3ff', '#cdeeff'], gravity: 420, drag: 0.6, dir: -Math.PI / 2, spread: 1.8, blend: 'normal' };
 
-export function createGameFx() {
+function createGameFxRaw() {
   const fx = createFx({ game: 'hearthvale', timeFx: false });
   let pre = null;
   const el = (sel) => document.querySelector(sel);
@@ -29,3 +29,6 @@ export function createGameFx() {
     clear() { fx.clear(); pre = null; },
   };
 }
+// Every effect method is wrapped: an error in an effect is logged and ignored, so the game's own code after it
+// (finishing a run, sending the proof, saving) always runs.
+export const createGameFx = (...a) => safeFx(createGameFxRaw(...a), 'hearthvale');

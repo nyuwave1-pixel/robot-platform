@@ -157,3 +157,13 @@ test('long play: 10 minutes of mixed effects leaves nothing alive and the pool b
   assert.ok(s.pool.created <= QUALITY.high.maxParticles, `pool created ${s.pool.created}`);
   fx.destroy();
 });
+
+test('safeFx: an error inside an effect never reaches the game code after it', async () => {
+  const { safeFx } = await import('../templates/common/src/fx/fx.js');
+  let after = 0, n = 0;
+  const g = safeFx({ boom() { throw new Error('x'); }, ok(a) { return a + 1; }, get tier() { return 'high'; }, fx: { y: 1 } }, 'test');
+  const warn = console.warn; console.warn = () => { n++; };
+  try { g.boom(); after++; g.boom(); after++; } finally { console.warn = warn; }
+  assert.equal(after, 2); assert.equal(n, 1, 'warns once');
+  assert.equal(g.ok(1), 2); assert.equal(g.tier, 'high'); assert.equal(g.fx.y, 1);
+});

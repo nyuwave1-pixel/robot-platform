@@ -2,11 +2,11 @@
 // shakes the lanes. Effects read session.last / counts after the rules judged a press; they never touch the judgement,
 // the audio clock, score or the BIT PARK proof.
 // Shared engine: ./fx/ (generated copy — edit tools/game-lab/templates/common/src/fx, run node tools/game-lab/sync-fx.mjs).
-import { createFx } from './fx/fx.js';
+import { createFx, safeFx } from './fx/fx.js';
 
 const TINT = { PERFECT: '#7dff9a', GREAT: '#5ad1ff', GOOD: '#ffd35a', HOLD: '#c8a2ff' };
 
-export function createGameFx() {
+function createGameFxRaw() {
   const fx = createFx({ game: 'beat-lab', timeFx: false });
   let seen = null, session = null, combo = 0, ended = false;
   return {
@@ -31,3 +31,6 @@ export function createGameFx() {
     },
   };
 }
+// Every effect method is wrapped: an error in an effect is logged and ignored, so the game's own code after it
+// (finishing a run, sending the proof, saving) always runs.
+export const createGameFx = (...a) => safeFx(createGameFxRaw(...a), 'beat-lab');

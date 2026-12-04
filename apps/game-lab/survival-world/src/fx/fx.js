@@ -46,6 +46,23 @@ function loadSettings() {
  * @param {object} [o.settings]   override stored settings (tests, preview page)
  * @param {string} [o.game]       game id (for stats/debug only)
  */
+/**
+ * Wrap an object's methods so an error inside an effect is logged once and swallowed: effects must never stop the game's own
+ * code after them (result submission, saving). Getters and plain values are kept as they are.
+ *   export const createGameFx = (...a) => safeFx(createGameFxRaw(...a), 'my-game');
+ */
+export function safeFx(obj, label = 'fx') {
+  const out = {}; let warned = false;
+  for (const [k, d] of Object.entries(Object.getOwnPropertyDescriptors(obj))) {
+    if (typeof d.value === 'function') {
+      const fn = d.value;
+      d.value = function (...args) { try { return fn.apply(obj, args); } catch (e) { if (!warned) { warned = true; try { console.warn(`[${label}] effect error ignored:`, e); } catch { /* no console */ } } return undefined; } };
+    }
+    Object.defineProperty(out, k, d);
+  }
+  return out;
+}
+
 export function createFx(o = {}) {
   const headless = o.headless || !hasDom;
   const settings = o.settings ? normalizeSettings(o.settings) : loadSettings();

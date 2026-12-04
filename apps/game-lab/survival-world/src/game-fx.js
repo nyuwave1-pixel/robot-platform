@@ -3,11 +3,11 @@
 // it never writes to G, so survival rules, the score and the portal result are exactly as without it.
 // Shared engine: ./fx/ (generated copy — edit tools/game-lab/templates/common/src/fx, run node tools/game-lab/sync-fx.mjs).
 import * as THREE from 'three';
-import { createFx } from './fx/fx.js';
+import { createFx, safeFx } from './fx/fx.js';
 
 const CHIPS = { tree: ['#8a5a32', '#c49a6c'], rock: ['#bdb8ae', '#ffffff'], bush: ['#5fae4a', '#d84a6a'] };
 
-export function createGameFx({ camera, canvas }) {
+function createGameFxRaw({ camera, canvas }) {
   const v = new THREE.Vector3();
   const toScreen = (p) => {
     v.set(p.x, p.y ?? 0, p.z).project(camera);
@@ -40,3 +40,6 @@ export function createGameFx({ camera, canvas }) {
     clear() { fx.clear(); hp = null; },
   };
 }
+// Every effect method is wrapped: an error in an effect is logged and ignored, so the game's own code after it
+// (finishing a run, sending the proof, saving) always runs.
+export const createGameFx = (...a) => safeFx(createGameFxRaw(...a), 'survival-world');

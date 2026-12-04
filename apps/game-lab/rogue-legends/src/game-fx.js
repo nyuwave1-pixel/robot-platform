@@ -2,10 +2,10 @@
 // wobble, so this adds no numbers — only particles under them, kill bursts, a boss-defeat chain and a red edge when the
 // hero takes a big hit. It reads S.combat.fx after the rules resolved an action and never writes to S (proof untouched).
 // Shared engine: ./fx/ (generated copy — edit tools/game-lab/templates/common/src/fx, run node tools/game-lab/sync-fx.mjs).
-import { createFx } from './fx/fx.js';
+import { createFx, safeFx } from './fx/fx.js';
 import { ENEMIES } from './logic.js';
 
-export function createGameFx() {
+function createGameFxRaw() {
   const fx = createFx({ game: 'rogue-legends' });
   const spots = new Map(), alive = new Set();
   let combat = null, hp = 0;
@@ -42,3 +42,6 @@ export function createGameFx() {
     clear() { fx.clear(); combat = null; },
   };
 }
+// Every effect method is wrapped: an error in an effect is logged and ignored, so the game's own code after it
+// (finishing a run, sending the proof, saving) always runs.
+export const createGameFx = (...a) => safeFx(createGameFxRaw(...a), 'rogue-legends');
