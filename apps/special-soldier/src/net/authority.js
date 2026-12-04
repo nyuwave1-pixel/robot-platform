@@ -232,7 +232,7 @@ export class Authority {
   }
   kill(s, v, zone) {
     const c = this.cfg, now = this.now(), respawn = this.rounds ? 0 : c.respawn || RESPAWN_S;
-    v.alive = false; v.deaths++; v.use = null; v.respawnAt = respawn ? now + respawn : 0;
+    v.alive = false; v.deaths++; if (v.use) { v.use = null; this.emit({ k: 'obj', t: 'cancel', i: v.id }); } /* a dead player's plant / defuse stops */ v.respawnAt = respawn ? now + respawn : 0;
     const as = []; if (v.dmgBy) { for (const [id, e] of v.dmgBy) { const a = this.players.get(id); if (a && id !== s.id && id !== v.id && this.foes(a, v) && e.d >= ASSIST_MIN && now - e.t <= ASSIST_WINDOW_S) { a.assists = (a.assists || 0) + 1; as.push(id); } } v.dmgBy = null; }
     if (s !== v) { s.kills++; if (c.kind === 'dm') this.score[s.team]++; } // own grenade: a death, no score
     if (this.obj && this.obj.drop) this.obj.drop(v);

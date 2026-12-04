@@ -169,3 +169,10 @@ test('objectives count only on the ground: a player on a roof over a site cannot
   a.use('R', false); at('R', s.x, s.z); a.use('R', true); run(3.25);
   assert.equal(of('obj').filter((e) => e.t === 'plant').length, 1, 'on the ground under it');
 });
+
+test('a player killed while planting: the plant stops and clients are told (obj cancel)', () => {
+  const { a, of, run, at, adv, kill } = setup('snd');
+  a.join('R', 'att', SND.attack); a.join('B', 'def', SND.defend); a.start(); adv(3);
+  const s = SND.sites[0]; at('R', s.x, s.z); a.use('R', true); run(1); kill('B', 'R');
+  assert.ok(of('obj').some((e) => e.t === 'cancel' && e.i === 'R')); run(3); assert.equal(of('obj').filter((e) => e.t === 'plant').length, 0);
+});

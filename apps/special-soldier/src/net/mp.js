@@ -189,7 +189,8 @@ export class MP {
   hitTest(o, d, max) {
     let best = null, bt = max;
     for (const r of this.remotes.values()) {
-      if (!r.alive || (this.myTeam !== 'ffa' && r.team === this.myTeam)) continue; // free for all: everyone else is a target const dx = r.pos.x - o.x, dz = r.pos.z - o.z; if (dx * dx + dz * dz > (max + 4) * (max + 4)) continue;
+      if (!r.alive || (this.myTeam !== 'ffa' && r.team === this.myTeam)) continue; // free for all: everyone else is a target
+      const dx = r.pos.x - o.x, dz = r.pos.z - o.z; if (dx * dx + dz * dz > (max + 4) * (max + 4)) continue;
       const cr = 1 - r.crouch * 0.3;
       for (const [zy, rad, zone] of ZONES) { const t = raySphere(o, d, r.pos.x, r.pos.y + zy * (zy > 0.6 ? cr : 1), r.pos.z, rad, bt); if (t >= 0 && t < bt) { bt = t; best = { remote: r, zone, t }; } }
     }
