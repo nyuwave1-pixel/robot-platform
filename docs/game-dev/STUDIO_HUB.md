@@ -33,6 +33,7 @@ UE5 전용 항목(Lyra, GAS, Nanite, Lumen)은 `.uproject` 가 있는 프로젝�
 
 | 세션 | 대상 파일/폴더 | 시작일 |
 |---|---|---|
+| 허브(클라우드) | **메인 메뉴 EXIT 버튼이 하단 `.status` 줄에 가려짐(e2e 설정 후 멈춤)**: `apps/special-soldier/src/ui/style.css`(메인 메뉴 nav·status 배치) | 2026-12-04 |
 | PC Unity 세션 | **탈것 방향 180° 수정(VehicleFacingTests 결과)**: `apps/unity-studio/Assets/Scripts/Runtime/{GameDirector,DoorGunner,IntroDirector}.cs`(헬기·보트 회전 줄만), `Editor/Slice/SliceBuilder.cs`(BuildProps 회전 한 줄), `Tests/PlayMode/{VehicleFacingTests,SoldierAnimTests}.cs` | 2026-11-27 (푸시 완료) |
 | PC Unity 세션 | **분대 이름표·M03 폭풍 그림자 확인 + 지형 파일 손상 수정**: `.gitattributes`, `apps/unity-studio/Assets/Tests/PlayMode/HudSquadTagStormTests.cs`(새 파일), 다시 만든 `Assets/Scenes/*.unity`·`Assets/Settings/IslandTerrain.asset` | 2026-11-27 (푸시 완료) |
 | PC Unity 세션 | **포털 포인트(PP) 상점·아이템(사용자 요청 11-27)**: 새 `apps/special-soldier/src/config/shop.js`·`src/net/portal.js`·`tests/shop.test.mjs`·`docs/game-dev/bitpark/SHOP_CONTRACT.md`, 수정 `src/ui/menu.js`(SHOP 화면·사망 부활)·`main.js`(미션 시작 소모품)·`src/game/{gear,player,weapons}.js`(효과 줄)·`src/game/missions.js`(unlockedWeapons)·`src/ui/hud.js`(처치 알림 콜사인 색)·`src/net/mp.js`(멀티는 캠페인으로 얻은 무기만)·`src/config/i18n-ko.js`(상점 한국어)·`game.json`(새, items)·`package.json`(test) | 2026-11-27 (푸시 완료 4da8989) |
