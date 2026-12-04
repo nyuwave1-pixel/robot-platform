@@ -6,6 +6,7 @@ import { newGame, apply, canDo, CROPS, CROP_IDS, VILLAGERS, VILLAGER_IDS, LEVEL_
 import { LEVELS } from './levels.js';
 import { createPortal } from './portal.js';
 import { createSfx } from './sfx.js';
+import { daily } from './daily.js';
 import { tr, getLang, setLang, crop, villager, logLine } from './i18n.js';
 const sfx = createSfx('hearthvale');   // M: mute
 
@@ -16,7 +17,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const WEATHER = { sun: ['☀️', '맑음'], rain: ['🌧️', '비 — 심은 밭이 저절로 젖음'], storm: ['⛈️', '폭풍 — 마을이 문을 닫음'] };
 const store = { get: (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } } };
 
-let shopMsg = '', S = null, tool = 'water', ranked = true, started = 0, items = null, wallet = null;
+let shopMsg = '', S = null, tool = 'water', ranked = true, started = 0, items = null, wallet = null, dailyKey = null;
 let owned = new Set(store.get(OWNED) || []);   // what the portal last said we own (cosmetics keep working offline)
 
 // ------------------------------------------------------------ portal shop
@@ -61,12 +62,12 @@ function title() {
     <div class="levels">${LEVELS.map((L, i) => { const R = LEVEL_RULES[L.level]; return `<button data-level="${i}"><b>${tr(R.name)}</b>
       <span>${tr('목표 {t}점 · 기력 {e} · 시작 {c}G', { t: R.target, e: R.energy, c: R.coins })}${R.water > 1 ? tr(' · 물 주기 기력 2') : ''}</span></button>`; }).join('')}</div>
     ${saved && saved.rules === RULES_VERSION ? `<button class="wide" data-resume>${tr('이어 하기 — {l} {d}일째', { l: esc(tr(LEVEL_RULES[saved.level].name)), d: saved.day })}${saved.ranked ? '' : tr(' (자유 모드)')}</button>` : ''}
-    <div class="row"><button data-shop>${tr('🛒 PP 상점')}</button>${owned.has('hearthvale-freeplay') ? `<button data-free>${tr('자유 농장 모드')}</button>` : ''}<button data-lang>${getLang() === 'en' ? '한국어' : 'English'}</button></div>
+    <div class="row"><button data-daily title="${tr('오늘은 모두가 같은 날씨·시세의 초원 마을에서 겨룹니다')}">📅 ${tr('오늘의 도전')} ${daily('hearthvale').key.slice(5)}${daily('hearthvale').best() != null ? ` · ${tr('최고 {n}', { n: daily('hearthvale').best() })}` : ''}</button><button data-shop>${tr('🛒 PP 상점')}</button>${owned.has('hearthvale-freeplay') ? `<button data-free>${tr('자유 농장 모드')}</button>` : ''}<button data-lang>${getLang() === 'en' ? '한국어' : 'English'}</button></div>
     <p class="dim small">${tr('점수 = 골드 + 하트 × 40 · 목표를 넘기면 BIT PARK 검증 기록, 등급(S/A/B/C)에 따라 airobotphysical RP')} · M ♪ · L ${getLang() === 'en' ? 'KO' : 'EN'}</p></section>`;
 }
 
-function start(levelIndex, seed, isRanked = true) {
-  const L = LEVELS[levelIndex]; ranked = isRanked; tool = 'water';
+function start(levelIndex, seed, isRanked = true, day = null) {
+  const L = LEVELS[levelIndex]; ranked = isRanked; tool = 'water'; dailyKey = day;
   S = newGame({ seed, level: L.level }); S.levelIndex = levelIndex; started = Date.now();
   if (ranked) portal.levelStart(levelIndex + 1);
   render();
@@ -74,13 +75,13 @@ function start(levelIndex, seed, isRanked = true) {
 function resume() {
   const v = store.get(SAVE); if (!v) return title();
   const L = LEVELS.findIndex((x) => x.level === v.level);
-  S = newGame({ seed: v.seed, level: v.level }); S.levelIndex = L; ranked = v.ranked; started = Date.now() - (v.seconds || 0) * 1000;
+  S = newGame({ seed: v.seed, level: v.level }); S.levelIndex = L; ranked = v.ranked; dailyKey = v.daily || null; started = Date.now() - (v.seconds || 0) * 1000;
   try { for (const t of v.actions) { const a = decodeTok(t); apply(S, a); } } catch { return title(); }
   if (ranked) portal.levelStart(L + 1);   // the server clock restarts; the proof is the whole season either way
   render();
 }
 import { decode as decodeTok } from './logic.js';
-function persist() { if (S && !S.result) store.set(SAVE, { rules: RULES_VERSION, seed: S.seed, level: S.level, day: S.day, ranked, actions: S.actions, seconds: (Date.now() - started) / 1000 }); }
+function persist() { if (S && !S.result) store.set(SAVE, { rules: RULES_VERSION, seed: S.seed, level: S.level, day: S.day, ranked, daily: dailyKey, actions: S.actions, seconds: (Date.now() - started) / 1000 }); }
 
 // ------------------------------------------------------------ game screen
 function act(a) {
@@ -149,12 +150,14 @@ function villagerView(v) {
 function finish() {
   store.set(SAVE, null); sfx.play(S.result.won ? 'win' : 'lose');
   const r = S.result, seconds = (Date.now() - started) / 1000, proof = { seed: S.seed, actions: S.actions.join(',') };
-  let rp = 0;
-  if (ranked) rp = portal.result({ level: S.levelIndex + 1, score: r.score, grade: r.grade, mode: S.level, seconds, stars: r.grade === 'S' ? 3 : r.grade === 'A' ? 2 : 1, proof, clear: r.won });
+  let rp = 0, dBest = false, dTop = null;
+  if (dailyKey) { const d = daily('hearthvale'); if (d.key === dailyKey) { dBest = d.record(r.score); dTop = d.best(); } }
+  if (ranked) rp = portal.result({ level: S.levelIndex + 1, score: r.score, grade: r.grade, mode: dailyKey ? `${S.level} daily ${dailyKey}` : S.level, seconds, stars: r.grade === 'S' ? 3 : r.grade === 'A' ? 2 : 1, proof, clear: r.won });
   app.innerHTML = `<section class="title"><h1>${tr(r.won ? '풍성한 계절!' : '계절이 끝났습니다')}</h1>
     <p class="big">${tr('{n}점', { n: r.score })} <span class="grade g${r.grade}">${r.grade}</span></p>
     <p>${tr('골드 {c}G · 하트 {h}개 · 목표 {t}점 · 판매 {s}G', { c: r.coins, h: r.hearts, t: LEVEL_RULES[S.level].target, s: S.sold })}</p>
     <p class="dim">${!ranked ? tr('자유 모드 — 기록·포인트 없음') : portal.embedded ? `${r.won ? tr('BIT PARK에 검증 기록을 보냈습니다. ') : ''}${tr('등급 RP {rp}', { rp })}` : tr('포털에서 플레이하면 기록과 포인트가 쌓입니다')}</p>
+    ${dailyKey ? `<p>📅 ${tr('오늘의 도전')} ${dailyKey.slice(5)} · ${tr('오늘 최고 {n}', { n: dTop ?? r.score })}${dBest ? tr(' · 갱신!') : ''}</p>` : ''}
     <button data-title>${tr('처음으로')}</button></section>`;
   refreshShop();
 }
@@ -172,6 +175,7 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset;
   if (d.level) return start(+d.level, (Math.random() * 2 ** 32) >>> 0);
+  if ('daily' in d) { const t = daily('hearthvale'); return start(0, t.seed, true, t.key); }
   if ('resume' in d) return resume();
   if ('shop' in d) { shopMsg = ''; shopPanel(); return refreshShop().then(() => { if (!$('#shop').hidden) shopPanel(); }); }
   if ('free' in d) return freePanel();

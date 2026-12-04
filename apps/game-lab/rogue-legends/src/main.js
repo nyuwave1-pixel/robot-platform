@@ -6,6 +6,7 @@ import { newRun, apply, legal, choices, cardDef, HEROES, RELICS, EVENT_TEXT, ENE
 import { LEVELS } from './levels.js';
 import { ENEMY_ART, HERO_ART, CARD_ICON, cardIcon, RELIC_ICON, NODE_ICON } from './art.js';
 import { createPortal } from './portal.js';
+import { daily } from './daily.js';
 import { music, toggleMusic, musicOn } from './music.js';
 import { tr, getLang, setLang, cardName, cardText, enemyName, relicName, relicText, heroTitle, heroDesc, eventText, stLabel, stTip } from './i18n.js';
 
@@ -66,11 +67,11 @@ function sfx(kind) {
 }
 
 // ------------------------------------------------------------ run lifecycle
-function startRun(hero, levelIdx, fixedSeed = null, variant = 'classic') {
+function startRun(hero, levelIdx, fixedSeed = null, variant = 'classic', dailyKey = null) {
   if (variant !== 'classic') levelIdx = 0;   // the rule-twist variants exist at difficulty 0 only
   const L = LEVELS.find((l) => l.hero === hero && l.level === levelIdx && (l.variant || 'classic') === variant);
   const seed = fixedSeed != null ? fixedSeed >>> 0 : (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0;
-  run = { seed, hero, level: levelIdx, variant, li: LEVELS.indexOf(L), tokens: [] };
+  run = { seed, hero, level: levelIdx, variant, li: LEVELS.indexOf(L), tokens: [], daily: dailyKey };
   S = newRun({ seed, hero, level: levelIdx, variant }); started = Date.now(); reported = false; armed = -1; target = 0;
   store.set(SAVE, run); portal.levelStart(run.li + 1); render();
 }
@@ -99,7 +100,8 @@ function finishRun() {
   const g = grade(S), r = S.result;
   const best = store.get(BEST) || {}, key = `${run.hero}-${run.level}`;
   if (!best[key] || r.score > best[key].score) { best[key] = { score: r.score, won: r.won, grade: g }; store.set(BEST, best); r.newBest = true; }
-  r.rp = portal.result({ level: run.li + 1, score: r.score, grade: g, mode: `${run.hero.toUpperCase()} L${run.level}${run.variant && run.variant !== 'classic' ? ' ' + run.variant : ''}`, seconds: Math.round((Date.now() - started) / 1000),
+  if (run.daily) { const d = daily('rogue-legends'); if (d.key === run.daily) { r.dailyBest = d.record(r.score); r.dailyTop = d.best(); } }
+  r.rp = portal.result({ level: run.li + 1, score: r.score, grade: g, mode: `${run.hero.toUpperCase()} L${run.level}${run.variant && run.variant !== 'classic' ? ' ' + run.variant : ''}${run.daily ? ' daily ' + run.daily : ''}`, seconds: Math.round((Date.now() - started) / 1000),
     stars: { S: 3, A: 2, B: 1 }[g] || 0, proof: { seed: run.seed, actions: run.tokens.join(',') }, clear: r.won });
   // play history for playtests: the run itself (seed + actions) — tools/playtest-report.mjs replays it for every statistic
   const hist = store.get(HISTORY) || [];
@@ -139,7 +141,7 @@ function titleHtml() {
     <div class="heroes">${hero('warden')}${hero('arcanist')}</div>
     <div class="levels">${VARIANTS.map((v) => `<button class="btn ${pickVariant === v ? 'sel' : ''}" data-variant="${v}" data-tip="${esc(tr(VARIANT_TIP[v]))}">${tr(VARIANT_NAME[v])}</button>`).join('')}</div>
     <div class="levels">${[0, 1, 2].map((l) => `<button class="btn ${pickLevel === l ? 'sel' : ''}" data-level="${l}" ${pickVariant !== 'classic' && l ? 'disabled' : ''}>${tr('난이도 {l}', { l })}${l ? tr(' (+{p}% 체력·+{l} 피해)', { p: l * 8, l }) : tr(' (기본)')}</button>`).join('')}</div>
-    <div class="row"><button class="btn primary" data-start>${tr('원정 시작')}</button>${saved && !saved.done ? `<button class="btn" data-resume>${tr('이어 하기')}</button>` : ''}<button class="btn" data-lang>${getLang() === 'en' ? '한국어' : 'English'}</button><button class="btn" data-shop>🛒 ${tr('PP 상점')}</button></div>
+    <div class="row"><button class="btn primary" data-start>${tr('원정 시작')}</button><button class="btn" data-daily title="${esc(tr('오늘은 모두가 같은 지도·같은 카드로 겨룹니다 (난이도 0, 기본 규칙)'))}">📅 ${tr('오늘의 도전')} ${daily('rogue-legends').key.slice(5)}${daily('rogue-legends').best() != null ? ` · ${tr('최고')} ${daily('rogue-legends').best()}` : ''}</button>${saved && !saved.done ? `<button class="btn" data-resume>${tr('이어 하기')}</button>` : ''}<button class="btn" data-lang>${getLang() === 'en' ? '한국어' : 'English'}</button><button class="btn" data-shop>🛒 ${tr('PP 상점')}</button></div>
     ${hist.length ? `<p class="note">${tr('플레이 기록 {n}판 · 승리 {w}', { n: hist.length, w: hist.filter((h) => h.won).length })} · <button class="btn" data-export>${tr('기록 내보내기 (JSON)')}</button></p>` : ''}
     <p class="note">${tr('두 개의 탑(각 13층)을 올라 잿불 거상과 심연의 조수룡을 쓰러뜨리세요 · 카드 숫자키 1–9 · Tab 대상 · E 턴 종료 · D 덱 보기 · M 음악')}<br/>${tr('모든 원정은 행동 기록으로 저장되고, 같은 기록으로 결과를 다시 계산해 확인할 수 있습니다.')}</p>
   </div></div>${shopOpen ? shopHtml() : ''}`;
@@ -152,6 +154,7 @@ function bindTitle() {
   document.querySelectorAll('[data-level]').forEach((b) => (b.onclick = () => { pickLevel = +b.dataset.level; render(); }));
   document.querySelectorAll('[data-variant]').forEach((b) => (b.onclick = () => { pickVariant = b.dataset.variant; if (pickVariant !== 'classic') pickLevel = 0; render(); }));
   $('[data-start]').onclick = () => startRun(pickHero, pickLevel, null, pickVariant);
+  $('[data-daily]').onclick = () => { const d = daily('rogue-legends'); startRun(pickHero, 0, d.seed, 'classic', d.key); };
   const r = $('[data-resume]'); if (r) r.onclick = () => { if (resume()) render(); };
   $('[data-lang]').onclick = () => { setLang(getLang() === 'en' ? 'ko' : 'en'); render(); };
   const ex = $('[data-export]');
@@ -304,7 +307,7 @@ function openPanel() {
     const r = S.result, g = grade(S);
     const o = panel(`<div class="end"><h2>${r.won ? tr('두 탑을 모두 정복했다!') : tr('원정 실패')}</h2><div class="big" style="color:${r.won ? 'var(--gold)' : 'var(--blood)'}">${g}</div>
       <table><tr><td>${tr('도달한 층')}</td><td>${tr('{a}막 {f}층 (전체 {d} / {n})', { a: r.act, f: r.floor + 1, d: r.depth + 1, n: FLOORS * ACTS })}</td></tr><tr><td>${tr('처치')}</td><td>${tr('{k} (정예 {e})', { k: r.kills, e: r.elites })}</td></tr>
-      <tr><td>${tr('턴')}</td><td>${r.turns}</td></tr><tr><td>${tr('남은 체력')}</td><td>${r.hp} / ${r.maxHp}</td></tr><tr><td>${tr('점수')}</td><td>${r.score}${r.newBest ? tr(' · 최고 기록!') : ''}</td></tr>
+      <tr><td>${tr('턴')}</td><td>${r.turns}</td></tr><tr><td>${tr('남은 체력')}</td><td>${r.hp} / ${r.maxHp}</td></tr><tr><td>${tr('점수')}</td><td>${r.score}${r.newBest ? tr(' · 최고 기록!') : ''}</td></tr>${run.daily ? `<tr><td>${tr('오늘의 도전')} ${run.daily.slice(5)}</td><td>${tr('오늘 최고')} ${r.dailyTop ?? r.score}${r.dailyBest ? tr(' · 갱신!') : ''}</td></tr>` : ''}
       ${portal.embedded && r.rp ? `<tr><td>${tr('포털 보상')}</td><td>+${r.rp} RP</td></tr>` : ''}</table>
       <p class="lead">${tr('이 원정의 행동 {n}개가 저장되었고, 같은 기록으로 결과를 다시 계산해 확인할 수 있습니다.', { n: run.tokens.length })}</p>
       <div class="actions" style="justify-content:center"><button class="btn primary" data-again>${tr('새 원정')}</button></div></div>`);
@@ -336,7 +339,7 @@ let gpOn = false, gpIndex = 0, gpPrev = [], gpRepeat = 0;
 function focusables() {
   const sel = overlay
     ? '#overlay [data-take], #overlay [data-o], #overlay [data-buy]:not([disabled]):not(.off), #overlay [data-remove]:not([disabled]), #overlay [data-opt]:not([disabled]), #overlay [data-pick], #overlay [data-skip], #overlay [data-leave], #overlay [data-cancel], #overlay [data-again], #overlay [data-close]'
-    : !S ? '[data-hero], [data-level], [data-start], [data-resume], [data-lang]'
+    : !S ? '[data-hero], [data-level], [data-start], [data-daily], [data-resume], [data-lang]'
     : S.phase === 'map' ? '.mnode.can' : S.phase === 'combat' ? '[data-card], [data-end]' : '';
   return sel ? [...document.querySelectorAll(sel)] : [];
 }

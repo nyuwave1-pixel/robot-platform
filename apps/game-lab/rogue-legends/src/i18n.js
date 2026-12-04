@@ -79,6 +79,7 @@ export const stTip = (k) => ((lang === 'en' ? ST : ST_KO)[k] || [k, ''])[1];
 
 // interface lines: Korean original → English
 const UI = {
+  '오늘의 도전': 'Daily challenge', '최고': 'best', '오늘 최고': 'today\'s best', ' · 갱신!': ' · new best!', '오늘은 모두가 같은 지도·같은 카드로 겨룹니다 (난이도 0, 기본 규칙)': 'Today everyone plays the same map and cards (difficulty 0, classic rules)',
   'PP 상점': 'PP shop', '구매': 'Buy', '보유': 'Owned', '닫기': 'Close', '구매 완료!': 'Purchased!', '포털 확인 창을 기다리는 중…': 'Waiting for the portal to confirm…',
   '보유 PP {pp} · 결제는 BIT PARK 포털이 확인 창을 띄운 뒤 서버에서 처리합니다.': 'You have {pp} PP · BIT PARK asks you to confirm, then its server takes payment.',
   '이 포털에서는 아직 게임 상점을 쓸 수 없습니다.': 'This portal does not offer the game shop yet.', 'BIT PARK에서 이 게임을 열면 PP(포털 포인트)로 살 수 있습니다.': 'Open this game on BIT PARK to buy with PP (portal points).',
