@@ -45,7 +45,7 @@ input[data-cs]{font:inherit;font-size:22px;background:#0006;border:1px solid var
 @media(max-width:800px){.armory{grid-template-columns:1fr}.dps{grid-template-columns:1fr 1fr}}
 .set{display:grid;grid-template-columns:260px 280px 1fr;gap:9px 16px;align-items:center;font-size:13px;text-transform:none}.set h3{grid-column:1/-1}.set select,.set input[type=range]{width:100%;font:inherit;background:#111;color:#fff;border:1px solid var(--gr);padding:3px}.set input[type=checkbox]{width:18px;height:18px;justify-self:start}.set b{font-weight:500;color:var(--amber);font-size:12px}
 .keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;font-size:12px;text-transform:none}kbd{display:inline-block;min-width:92px;margin-right:8px;padding:2px 6px;background:#fff1;border:1px solid var(--gr);font:inherit;font-size:11px;text-align:center}
-.result{display:grid;grid-template-columns:200px 1fr;gap:26px;align-items:center}.grade{font-size:130px;line-height:1;text-align:center;color:#fff;border:2px solid var(--sil);padding:10px}.grade.gS{color:var(--amber);border-color:var(--amber)}.grade.gC{color:var(--gr)}
+.result{display:grid;grid-template-columns:200px 1fr;gap:26px;align-items:center}.grade{font-size:130px;line-height:1;text-align:center;color:#fff;border:2px solid var(--sil);padding:10px}.grade.gS{color:var(--amber);border-color:var(--amber)}.grade.gC{color:var(--gr)}.grade.gW{color:var(--amber);border-color:var(--amber);font-size:96px}.grade small{display:block;font-size:14px;letter-spacing:4px;margin-top:6px}.tbl b.new{color:#101010;background:var(--amber);padding:1px 6px;margin-left:8px;font-size:11px;letter-spacing:1px;animation:newPop .5s ease-out}@keyframes newPop{0%{transform:scale(1.6);opacity:0}100%{transform:scale(1);opacity:1}}
 .unl{display:flex;gap:8px;flex-wrap:wrap}.unl span{border:1px solid var(--amber);color:var(--amber);padding:5px 12px;font-size:13px}
 code{background:#fff1;padding:1px 5px}
 /* cinematic */
@@ -101,3 +101,7 @@ code{background:#fff1;padding:1px 5px}
 /* HUD visibility settings (src/ui/hudprefs.js) */
 #mini,#miniInfo,#objPanel,#wp,#ammo,#slots,#gearRow,#vitals,#aware,#squad{transition:opacity .35s}.hudOff{opacity:0!important}
 .opmap{display:block;width:100%;max-width:640px;aspect-ratio:64/30;margin:6px 0 12px;border:1px solid rgba(207,214,212,.2);background:#0b0d0c}ol.objs{list-style:none;padding-left:0}ol.objs em{display:inline-block;min-width:44px;color:var(--amber);font-style:normal;font-weight:700}ol.objs b{color:#ff9a3a}
+
+/* v0.24: ten main-menu entries — compact on short screens (laptops at 768 px, phones in landscape) */
+@media (max-height:860px){nav{gap:2px}nav button{padding:.22em .9em}nav button small{font-size:10px}}
+@media (max-height:560px){.title{top:4vh}.title h1{font-size:34px;margin:6px 0 2px}.title .kicker,.title .sub{font-size:10px;letter-spacing:.3em}nav{top:calc(4vh + 104px);display:grid;grid-template-columns:1fr 1fr;width:min(820px,92vw);gap:3px 10px}nav button small{display:none}nav button b{font-size:15px}.status{display:none}}

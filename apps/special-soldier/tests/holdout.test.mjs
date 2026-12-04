@@ -1,0 +1,41 @@
+// HOLDOUT wave plan and prices (src/config/holdout.js): node --test, no browser.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { holdoutWave, supplyLeft, HOLD_SOURCES, HOLD_SNIPERS, HOLD_MAX_ALIVE, HOLD_SHOP, HOLD_MODS, MORTAR } from '../src/config/holdout.js';
+import { readFileSync } from 'node:fs';
+// enemies.js imports three.js, so read its ENEMY_TYPES keys from the source text
+const src = readFileSync(new URL('../src/game/enemies.js', import.meta.url), 'utf8'), body = src.slice(src.indexOf('export const ENEMY_TYPES'), src.indexOf('};', src.indexOf('export const ENEMY_TYPES')));
+const ENEMY_KINDS = [...body.matchAll(/^\s+(\w+):\s+\{ name/gm)].map((m) => m[1]);
+
+test('every fifth wave changes the rules: 3 sniper overwatch, 4 elite strike, 5 armour column', () => {
+  for (let n = 1; n <= 40; n++) {
+    const m = holdoutWave(n).mod, k = n % 5;
+    assert.equal(m, k === 0 ? 'armor' : k === 3 ? 'sniper' : k === 4 ? 'elite' : 'standard', 'wave ' + n);
+    assert.ok(HOLD_MODS[m], m);
+  }
+});
+test('the plan is deterministic and only uses real enemy kinds and real entries', () => {
+  for (let n = 1; n <= 40; n++) {
+    assert.deepEqual(holdoutWave(n), holdoutWave(n));
+    for (const [k, s] of holdoutWave(n).list) {
+      assert.ok(ENEMY_KINDS.includes(k), k);
+      if (k === 'apc') assert.equal(s, -1); else if (k === 'sniper') assert.ok(-2 - s >= 0 && -2 - s < HOLD_SNIPERS.length); else assert.ok(s >= 0 && s < HOLD_SOURCES.length, `wave ${n} source ${s}`);
+    }
+  }
+});
+test('waves grow but never pass the alive cap; no boss ever spawns', () => {
+  let prev = 0;
+  for (let n = 1; n <= 60; n++) { const w = holdoutWave(n), size = w.list.length; assert.ok(size <= HOLD_MAX_ALIVE, `wave ${n}: ${size}`); assert.ok(size >= 3); assert.ok(!w.list.some(([k]) => k === 'boss'));
+    if (w.mod === 'standard') { assert.ok(size >= prev, `standard waves never shrink (wave ${n})`); prev = size; } }
+});
+test('pacing: waves 1–2 are infantry only; heavies from wave 5; the armour column brings exactly one APC', () => {
+  for (const n of [1, 2]) assert.ok(holdoutWave(n).list.every(([k]) => k === 'guard' || k === 'assault'), 'wave ' + n);
+  for (let n = 1; n < 5; n++) assert.ok(!holdoutWave(n).list.some(([k]) => k === 'heavy' || k === 'apc'), 'wave ' + n);
+  for (const n of [5, 10, 15, 20]) assert.equal(holdoutWave(n).list.filter(([k]) => k === 'apc').length, 1);
+  for (const n of [4, 9, 14]) assert.equal(new Set(holdoutWave(n).src).size, 2, 'elite strike uses two entries');
+});
+test('supply points: earned score minus spending, never negative; the mortar costs more than a med kit', () => {
+  assert.equal(supplyLeft(1999.6, 500), 1499); assert.equal(supplyLeft(300, 500), 0);
+  assert.ok(HOLD_SHOP.mortar > HOLD_SHOP.medkit && HOLD_SHOP.medkit > 0);
+  assert.ok(MORTAR.shells * MORTAR.gap < MORTAR.delay + 3, 'the strike finishes within seconds of the wave arriving');
+});
