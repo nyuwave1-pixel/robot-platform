@@ -40,7 +40,7 @@ test('every preset and hit type emits without error', () => {
 });
 
 test('particle cap per tier holds under stress (many simultaneous kills)', () => {
-  for (const q of ['low', 'medium', 'high']) {
+  for (const q of ['minimal', 'low', 'medium', 'high']) {
     const fx = mk(q);
     for (let i = 0; i < 200; i++) fx.death({ x: i * 4, y: 300 }, { type: 'enemy' });
     assert.ok(fx.stats().particles <= QUALITY[q].maxParticles, q);
@@ -114,10 +114,23 @@ test('settings: normalize, query override, reduced motion', () => {
   assert.equal(settingsFromQuery('?fx=low', normalizeSettings(null)).quality, 'low');
 });
 
-test('cycleQuality walks auto→high→medium→low→off→auto', () => {
+test('cycleQuality walks auto→high→medium→low→minimal→off→auto', () => {
   const fx = createFx({ headless: true, settings: { quality: 'auto' } });
-  const seq = []; for (let i = 0; i < 5; i++) seq.push(fx.cycleQuality());
-  assert.deepEqual(seq, ['high', 'medium', 'low', 'off', 'auto']); fx.destroy();
+  const seq = []; for (let i = 0; i < 6; i++) seq.push(fx.cycleQuality());
+  assert.deepEqual(seq, ['high', 'medium', 'low', 'minimal', 'off', 'auto']); fx.destroy();
+});
+
+test('minimal tier: no shake, no full-screen flash, no shockwave, text still shows', () => {
+  const fx = createFx({ headless: true, settings: { quality: 'minimal' } });
+  assert.equal(fx.tier, 'minimal');
+  assert.equal(fx.shockwave({ x: 10, y: 10 }), 0);
+  fx.flash({ alpha: 0.5 }); fx.shake({ intensity: 1, duration: 300 });
+  fx.step(16); const s = fx.stats();
+  assert.ok(s.particles <= QUALITY.minimal.maxParticles);
+  assert.equal(QUALITY.minimal.shake, 0); assert.equal(QUALITY.minimal.flash, false);
+  assert.ok(fx.text(10, 10, 'OK') > 0, 'text still shows on minimal');
+  assert.equal(settingsFromQuery('?fx=minimal', {}).quality, 'minimal');
+  fx.destroy();
 });
 
 test('auto-degrade steps down on sustained slow frames and back up when fast', () => {
@@ -126,7 +139,8 @@ test('auto-degrade steps down on sustained slow frames and back up when fast', (
   for (let i = 0; i < 120; i++) { fx.burst('smoke', { x: 100, y: 100 }); fx.step(40); }
   assert.notEqual(fx.tier, 'high'); const low = fx.tier;
   for (let i = 0; i < 800; i++) { fx.burst('spark', { x: 100, y: 100 }); fx.step(10); }
-  assert.ok(['medium', 'high'].includes(fx.tier) && fx.tier !== low || fx.tier === 'high'); fx.destroy();
+  const O = ['off', 'minimal', 'low', 'medium', 'high'];
+  assert.ok(O.indexOf(fx.tier) > O.indexOf(low), `recovers above ${low} (now ${fx.tier})`); fx.destroy();
 });
 
 test('long play: 10 minutes of mixed effects leaves nothing alive and the pool bounded', () => {

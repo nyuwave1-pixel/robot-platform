@@ -3,12 +3,14 @@
 // Single source: tools/game-lab/templates/common/src/fx/  (copied into each game by tools/game-lab/sync-fx.mjs — edit here, not in a game).
 
 export const FX_VERSION = '1.0.0';
-export const QUALITY_ORDER = ['off', 'low', 'medium', 'high'];
+export const QUALITY_ORDER = ['off', 'minimal', 'low', 'medium', 'high'];
 
 // Budgets per tier. maxParticles is a hard cap (emits beyond it are dropped, counted in stats.dropped).
 // scale multiplies particle counts of every preset; dpr caps the overlay canvas pixel ratio (fill-rate is the main mobile cost).
 export const QUALITY = {
   off:    { maxParticles: 0,   scale: 0,    dpr: 1,   shake: 0,    flash: false, vignette: false, shockwave: false, glow: false, text: true },
+  // minimal: for very weak devices - a few particles and text only, no shake, no full-screen flash, no overlays
+  minimal: { maxParticles: 40, scale: 0.2,  dpr: 1,   shake: 0,    flash: false, vignette: false, shockwave: false, glow: false, text: true },
   low:    { maxParticles: 140, scale: 0.4,  dpr: 1,   shake: 0.6,  flash: true,  vignette: false, shockwave: false, glow: false, text: true },
   medium: { maxParticles: 380, scale: 0.7,  dpr: 1.5, shake: 0.85, flash: true,  vignette: true,  shockwave: true,  glow: true,  text: true },
   high:   { maxParticles: 800, scale: 1,    dpr: 2,   shake: 1,    flash: true,  vignette: true,  shockwave: true,  glow: true,  text: true },
@@ -20,7 +22,7 @@ export const AUTO = { slowMs: 1000 / 42, slowFor: 1500, fastMs: 1000 / 56, fastF
 
 export const STORAGE_KEY = 'bitpark.fx';
 
-/** Settings shared by every game on the same origin: { enabled, quality: 'auto'|'low'|'medium'|'high', shake: 0..1, flash: bool }. */
+/** Settings shared by every game on the same origin: { enabled, quality: 'auto'|'minimal'|'low'|'medium'|'high', shake: 0..1, flash: bool }. */
 export function defaultSettings(env = {}) {
   const reduced = !!env.reducedMotion;
   const mobile = !!env.mobile;
@@ -30,7 +32,7 @@ export function defaultSettings(env = {}) {
 export function normalizeSettings(s, env = {}) {
   const d = defaultSettings(env), o = { ...d, ...(s && typeof s === 'object' ? s : {}) };
   o.enabled = o.enabled !== false;
-  if (!['auto', 'low', 'medium', 'high', 'off'].includes(o.quality)) o.quality = d.quality;
+  if (!['auto', 'minimal', 'low', 'medium', 'high', 'off'].includes(o.quality)) o.quality = d.quality;
   if (o.quality === 'off') { o.quality = d.quality; o.enabled = false; }
   o.shake = Math.max(0, Math.min(1, Number(o.shake)));
   if (!Number.isFinite(o.shake)) o.shake = d.shake;
@@ -39,9 +41,9 @@ export function normalizeSettings(s, env = {}) {
   return o;
 }
 
-/** ?fx=off|low|medium|high|auto in the page URL overrides the stored setting (handy for testing a tier on a phone). */
+/** ?fx=off|minimal|low|medium|high|auto in the page URL overrides the stored setting (handy for testing a tier on a phone). */
 export function settingsFromQuery(search, base) {
-  const m = /[?&]fx=(off|low|medium|high|auto)\b/.exec(search || '');
+  const m = /[?&]fx=(off|minimal|low|medium|high|auto)\b/.exec(search || '');
   if (!m) return base;
   return m[1] === 'off' ? { ...base, enabled: false } : { ...base, enabled: true, quality: m[1] };
 }

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T09:21:22.716Z",
+  "generatedAt": "2026-12-04T09:24:56.815Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/sharp-heisenberg-bd7pxt",
-    "commit": "9619663"
+    "commit": "905b88f"
   },
   "section": {
     "id": "game-dev-lab",
@@ -689,6 +689,12 @@
   },
   "devlog": [
     {
+      "hash": "905b88f",
+      "date": "2026-12-04",
+      "area": "general",
+      "subject": "VFX: measured results (7 games x 6 modes, stress, 120 s memory) in VFX_SYSTEM.md; install create-game-vfx, web-game-capture, web-game-qa skills (MIT, with provenance); regenerate feed"
+    },
+    {
       "hash": "9619663",
       "date": "2026-12-04",
       "area": "general",
@@ -921,12 +927,6 @@
       "date": "2026-11-27",
       "area": "economy",
       "subject": "docs(economy): consumables only after BIT PARK's server-side useGameItem, never in ranked; SPECIAL SOLDIER shop row; feed"
-    },
-    {
-      "hash": "4da8989",
-      "date": "2026-11-27",
-      "area": "special-soldier",
-      "subject": "feat(special-soldier): BIT PARK PP shop — cosmetics, campaign unlocks and server-spent consumables"
     }
   ]
 }

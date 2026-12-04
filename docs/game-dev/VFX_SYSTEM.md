@@ -58,7 +58,7 @@ fx.death(target, { type: 'enemy' });             // type: 'boss' → 보스 격�
 | 화면 | `shake({intensity,duration})` · `flash({color,alpha,duration})` · `slowmo({scale,duration})` · `vignette({level})` · `vignettePulse({level,duration,color})` · `shockwave(p,{radius})` · `transition({type:'fade'|'wipe'|'iris',onMid})` |
 | 파티클 | `fire` `ice` `smoke` `spark` `explosion(p,{type})` `energy` `healing` `poison` `lightning(p,{to})` `dust` + `burst(이름 또는 프리셋 객체, p)` |
 | 처치·보상 | `death(t,{type})` · `bossDefeat(p)` · `victory({text})` · `levelUp(p)` · `itemDrop(p,{rarity})` · `reward('+50 PP',{pos})` |
-| 제어 | `setEnabled` `setQuality('auto'|'high'|'medium'|'low'|'off')` `setShake(0~1)` `setFlash` `setAutoDegrade` `cycleQuality()` `pause` `resume` `clear` `destroy` `stats()` |
+| 제어 | `setEnabled` `setQuality('auto'|'high'|'medium'|'low'|'minimal'|'off')` `setShake(0~1)` `setFlash` `setAutoDegrade` `cycleQuality()` `pause` `resume` `clear` `destroy` `stats()` |
 | Canvas 게임 스프라이트 | `hit(pos,{key:'enemy-3'})` 후 그릴 때 `fx.mark('enemy-3')` → `{flash, ox, oy}` 를 읽어 직접 밝게·밀려 보이게 그림 |
 
 `reward()` 의 숫자는 장식입니다. 금액은 반드시 게임·서버가 정한 값을 넘겨야 하고, FX 가 계산하거나 지급하지 않습니다.
@@ -68,16 +68,17 @@ fx.death(target, { type: 'enemy' });             // type: 'boss' → 보스 격�
 | 단계 | 파티클 상한 | 개수 배율 | 해상도(DPR) | 흔들림 | 번쩍임 | 비네트·충격파·광채 |
 |---|---|---|---|---|---|---|
 | off | 0 | — | — | 끔 | 끔 | 끔 |
+| minimal | 40 | 0.2 | 1 | 끔 | 끔 | 끔 |
 | low | 140 | 0.4 | 1 | 0.6 | 켬 | 끔 |
 | medium | 380 | 0.7 | 1.5 | 0.85 | 켬 | 켬 |
 | high | 800 | 1 | 2 | 1 | 켬 | 켬 |
 
 - 기본값 `auto`: 데스크톱은 high, 휴대폰(굵은 포인터·작은 화면)은 medium 에서 시작. 프레임이 1.5초 넘게 약 42fps 아래면 한 단계 내리고,
-  6초 넘게 56fps 이상이면 상한까지 다시 올립니다(파티클이 20개 이상일 때만 판단).
-- 설정은 같은 사이트의 모든 게임이 공유합니다(`localStorage['bitpark.fx']`). 주소에 `?fx=off|low|medium|high|auto` 로 덮어쓸 수 있습니다.
+  6초 넘게 56fps 이상이면 상한까지 다시 올립니다(자동으로 minimal 까지 내려갈 수 있음)(파티클이 20개 이상일 때만 판단).
+- 설정은 같은 사이트의 모든 게임이 공유합니다(`localStorage['bitpark.fx']`). 주소에 `?fx=off|minimal|low|medium|high|auto` 로 덮어쓸 수 있습니다.
 - 시스템의 "동작 줄이기"(prefers-reduced-motion)면 흔들림 0, 화면 번쩍임 끔이 기본입니다.
 - **번쩍임 제한:** 1초 안에 전체 화면 번쩍임은 3번까지, 그 뒤는 밝기 32% 로 낮춥니다(광과민 보호).
-- 각 게임에서 **V 키**로 품질을 돌려 볼 수 있습니다(auto → high → medium → low → off). 게임 진행 중에는 BEAT LAB·TURBO LAP 처럼 키를 쓰는
+- 각 게임에서 **V 키**로 품질을 돌려 볼 수 있습니다(auto → high → medium → low → minimal → off). 게임 진행 중에는 BEAT LAB·TURBO LAP 처럼 키를 쓰는
   게임은 시작 화면/결과 화면에서만 받습니다.
 - 메모리: 파티클은 풀에서 재사용(상한 2000개), 효과가 없으면 rAF 루프가 멈추고 캔버스를 비웁니다. 탭이 가려지면 전부 정리,
   `destroy()` 는 캔버스·이벤트를 지우고 흔든 요소의 transform 을 원래대로 돌려 놓습니다.
@@ -127,7 +128,7 @@ fx.death(target, { type: 'enemy' });             // type: 'boss' → 보스 격�
 
 ### 6.1 단위 테스트
 
-`node --test tools/game-lab/fx-tests/*.test.mjs` → **17/17 통과**. 7개 게임 규칙 테스트(`apps/game-lab/*/tests`)도 FX 연결 후 전부 통과.
+`node --test tools/game-lab/fx-tests/*.test.mjs` → **18/18 통과**(MINIMAL 단계 추가 후). 7개 게임 규칙 테스트(`apps/game-lab/*/tests`)도 FX 연결 후 전부 통과.
 `node tools/game-lab/sync-fx.mjs --check` → 7개 게임 사본이 템플릿과 같음. CI(`.github/workflows/game-lab.yml`)가 세 가지를 모두 돌립니다.
 
 ### 6.2 7개 게임 실제 플레이 측정 (`fxgames.cjs`, 게임마다 자동 입력으로 약 20초 플레이)

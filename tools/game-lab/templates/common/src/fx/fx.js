@@ -239,7 +239,7 @@ export function createFx(o = {}) {
     setAutoDegrade(v) { settings.autoDegrade = !!v; save(); },
     /** Cycle off → low → medium → high → auto (for a settings key/button). Returns the new label. */
     cycleQuality() {
-      const seq = ['auto', 'high', 'medium', 'low', 'off'];
+      const seq = ['auto', 'high', 'medium', 'low', 'minimal', 'off'];
       const cur = !settings.enabled ? 'off' : settings.quality, nx = seq[(seq.indexOf(cur) + 1) % seq.length];
       api.setQuality(nx); return nx;
     },
