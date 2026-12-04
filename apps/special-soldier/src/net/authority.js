@@ -25,6 +25,10 @@ const MAX_HIT = 300, MAX_DPS = 1600, MAX_SHOOTER_DRIFT = 9, MAX_RANGE = 950;
 // NADE_MAX_S is real time: the 2.8 s fuse runs on game time, which slows down below 20 fps (frame time is capped at 50 ms),
 // so a legitimate grenade on a slow PC can take 2–4× longer in real time.
 export const NADES_PER_LIFE = 2, NADE_R = 7.5, NADE_DMG = 170, NADE_MAX_S = 12, NADE_MAX_DIST = 55;
+// Destructible props (src/net/colliders.json "props": [collider index, x, y, z, explosive radius]): the first client to break one
+// claims it, the Authority records it once and tells everyone, and deals any barrel / vehicle blast itself (credited to the claimant).
+// Several clients may claim the same prop (chain explosions run on every client): repeats are ignored without a reject.
+export const PROP_DMG = 170, PROP_MAX_RATE = 12, PROP_MAX_DIST = 320;
 export const HIST_S = 0.6, BODY_R = 1.2, BODY_LO = -0.4, BODY_HI = 2.2, EYE_DRIFT = 3.5;
 
 // ---- static boxes: uniform grid (16 m cells) + segment / box slab test; boxes shrunk 0.15 m so grazing edges pass ----
@@ -44,8 +48,9 @@ export function segBox(a, b, x) {
 }
 
 export class Authority {
-  constructor({ mode = 'duel', now = () => Date.now() / 1000, emit = () => {}, rnd = Math.random, ground = null, strict = false, boxes = null } = {}) {
+  constructor({ mode = 'duel', now = () => Date.now() / 1000, emit = () => {}, rnd = Math.random, ground = null, strict = false, boxes = null, props = null } = {}) {
     this.mode = MODES[mode] ? mode : 'duel'; this.now = now; this.emit = emit; this.rnd = rnd; this.ground = ground; this.strict = strict; this.grid = boxes ? boxGrid(boxes) : null; // ground(x, z) → terrain height, or null to skip the line-of-sight check
+    this.props = new Map((props || []).map((r) => [r[0], { x: r[1], y: r[2], z: r[3], r: r[4] || 0 }])); this.broken = new Set();
     this.players = new Map(); this.score = { blue: 0, red: 0 }; this.phase = 'lobby'; this.endsAt = 0; this.winner = null; this.rejected = 0;
   }
   get cfg() { return MODES[this.mode]; }
@@ -87,7 +92,7 @@ export class Authority {
   }
   start() {
     if (this.phase === 'live') return false;
-    this.phase = 'live'; this.score = { blue: 0, red: 0 }; this.winner = null; this.endsAt = this.now() + this.cfg.timeLimit;
+    this.phase = 'live'; this.score = { blue: 0, red: 0 }; this.winner = null; this.broken.clear(); this.endsAt = this.now() + this.cfg.timeLimit;
     this.emit({ k: 'start', mode: this.mode, endsAt: this.endsAt, left: this.cfg.timeLimit }); // before the spawns: clients reset on 'start'
     for (const p of this.players.values()) { p.kills = p.deaths = 0; this.spawn(p); }
     this.emitRoster(); return true;
@@ -125,7 +130,8 @@ export class Authority {
   }
   applyDamage(s, v, dmg, z, from) {
     v.hp = Math.max(0, v.hp - dmg);
-    this.emit({ k: 'dmg', i: v.id, by: s.id, hp: Math.round(v.hp), z, d: Math.round(dmg), fx: from ? from[0] : 0, fz: from ? from[2] : 0 });
+    this.emit({ k: 'dmg', i: v.id, by: s.id, hp: v.hp > 0 ? Math.max(1, Math.round(v.hp)) : 0, // a living player never shows 0
+      z, d: Math.round(dmg), fx: from ? from[0] : 0, fz: from ? from[2] : 0 });
     if (v.hp <= 0) this.kill(s, v, z);
   }
   /** A player threw a grenade (id chosen by the client, position = the throw point). */
@@ -142,12 +148,28 @@ export class Authority {
     if (this.now() - n.t > NADE_MAX_S) return no('grenade too late');
     if (Math.hypot(p[0] - n.p[0], p[1] - n.p[1], p[2] - n.p[2]) > NADE_MAX_DIST) return no('grenade too far');
     this.emit({ k: 'boom', i, x: p[0], y: p[1], z: p[2] });
+    this.blast(s, p, NADE_R, NADE_DMG, 'nade'); return true;
+  }
+  /** Blast damage from s's explosion at p: falls off with distance, cover (terrain / walls) cuts it to a quarter, self ×0.6, no friendly fire. */
+  blast(s, p, R, DMG, zone) {
     for (const v of [...this.players.values()]) {
+      if (this.phase !== 'live') return; // the blast may have ended the match
       if (!v.alive || !v.pos || (v.team === s.team && v !== s) || this.now() < v.protectUntil) continue;
-      const c = [v.pos[0], v.pos[1] + 1, v.pos[2]], d = Math.hypot(c[0] - p[0], c[1] - p[1], c[2] - p[2]); if (d > NADE_R) continue;
-      let k = 1 - d / NADE_R; const e = [p[0], p[1] + 0.6, p[2]]; if (d > 1.5 && !(this.clearOfTerrain(e, c) && this.clearOfBoxes(e, c))) k *= 0.25;
-      const dmg = NADE_DMG * k * (v === s ? 0.6 : 1); if (dmg > 1) this.applyDamage(s, v, dmg, 'nade', p);
+      const c = [v.pos[0], v.pos[1] + 1, v.pos[2]], d = Math.hypot(c[0] - p[0], c[1] - p[1], c[2] - p[2]); if (d > R) continue;
+      let k = 1 - d / R; const e = [p[0], p[1] + 0.6, p[2]]; if (d > 1.5 && !(this.clearOfTerrain(e, c) && this.clearOfBoxes(e, c))) k *= 0.25;
+      const dmg = DMG * k * (v === s ? 0.6 : 1); if (dmg > 1) this.applyDamage(s, v, dmg, zone, p);
     }
+  }
+  /** Player i broke prop idx (bullets, a grenade, or a chain from another blast). */
+  prop(i, idx) {
+    const s = this.players.get(i), P = this.props.get(idx); if (this.phase !== 'live' || !s) return false;
+    const no = (why) => { this.rejected++; this.emit({ k: 'reject', i, why }); return false; };
+    if (!P) return no('unknown prop');
+    if (this.broken.has(idx)) return false; // someone else's claim got here first
+    const t = this.now(); s.propT = (s.propT || []).filter((x) => t - x < 1); if (s.propT.length >= PROP_MAX_RATE) return no('too many props'); s.propT.push(t);
+    if (this.strict && s.pos && Math.hypot(P.x - s.pos[0], P.z - s.pos[2]) > PROP_MAX_DIST) return no('prop too far');
+    this.broken.add(idx); this.emit({ k: 'prop', i, idx });
+    if (P.r > 0) this.blast(s, [P.x, P.y, P.z], P.r, PROP_DMG, 'boom');
     return true;
   }
   kill(s, v, zone) {
@@ -167,11 +189,11 @@ export class Authority {
     if (now >= this.endsAt) this.end(this.score.blue === this.score.red ? 'draw' : this.score.blue > this.score.red ? 'blue' : 'red');
   }
   board() { return [...this.players.values()].map((p) => ({ i: p.id, n: p.name, tm: p.team, k: p.kills, d: p.deaths })).sort((a, b) => b.k - a.k || a.d - b.d); }
-  roster() { return { mode: this.mode, phase: this.phase, endsAt: this.endsAt, left: this.phase === 'live' ? Math.max(0, Math.round(this.endsAt - this.now())) : 0, score: { ...this.score }, players: [...this.players.values()].map((p) => ({ i: p.id, n: p.name, tm: p.team, hp: Math.round(p.hp), al: p.alive, k: p.kills, d: p.deaths })) }; }
+  roster() { return { mode: this.mode, phase: this.phase, endsAt: this.endsAt, left: this.phase === 'live' ? Math.max(0, Math.round(this.endsAt - this.now())) : 0, score: { ...this.score }, broken: [...this.broken], players: [...this.players.values()].map((p) => ({ i: p.id, n: p.name, tm: p.team, hp: Math.round(p.hp), al: p.alive, k: p.kills, d: p.deaths })) }; }
   emitRoster() { this.emit({ k: 'roster', ...this.roster() }); }
   /** Host migration: a new host rebuilds the authority from the last roster it saw. */
   static fromRoster(r, opts) {
-    const a = new Authority({ ...opts, mode: r.mode }); a.phase = r.phase; a.endsAt = r.endsAt; a.score = { ...r.score };
+    const a = new Authority({ ...opts, mode: r.mode }); a.phase = r.phase; a.endsAt = r.endsAt; a.score = { ...r.score }; for (const b of r.broken || []) a.broken.add(b);
     for (const p of r.players) a.players.set(p.i, { id: p.i, name: p.n, team: p.tm, hp: p.hp, alive: p.al, kills: p.k, deaths: p.d, respawnAt: p.al ? 0 : a.now() + RESPAWN_S, protectUntil: 0, pos: null, posT: 0, dmgWindow: [] });
     return a;
   }

@@ -91,6 +91,24 @@ await A.waitForFunction(() => { const r = [...SS.mp.remotes.values()][0]; return
 const gearRes = await A.evaluate(() => { SS.gear.setVision(2); SS.tick(1 / 60); const r = [...SS.mp.remotes.values()][0]; const ms = r.model.userData.parts.meshes || []; const hot = ms.length > 0 && ms.every((m) => m.material === SS.dev.HOT || m.material.color && m.material.color.r > 4);
   SS.gear.toggleDrone(); const drone = SS.gear.droneActive; SS.gear.setVision(2); SS.tick(1 / 60); return { meshes: ms.length, hot, drone }; });
 check('thermal shows the other player hot, drone blocked', gearRes.meshes > 0 && gearRes.hot && !gearRes.drone, JSON.stringify(gearRes));
+// destructible props: A breaks a crate and a barrel; the Authority syncs both to B and deals the barrel blast to B
+await B.waitForFunction(() => SS.player.alive, null, { timeout: 9000 }).catch(() => {}); await sleep(2300); // respawn + spawn protection
+// alive only: the grenade above may have broken some
+const props = await A.evaluate(() => SS.world.colliders.filter((c) => c.hp0 !== undefined && c.alive && c.idx < SS.world.staticCount).map((c) => ({ idx: c.idx, x: (c.min.x + c.max.x) / 2, y: c.min.y, z: (c.min.z + c.max.z) / 2, ex: c.explosive || 0 })));
+const a1 = await A.evaluate(() => [SS.player.pos.x, SS.player.pos.z]), near = (p) => Math.hypot(p.x - a1[0], p.z - a1[1]);
+const crate = props.filter((p) => !p.ex).sort((p, q) => near(p) - near(q))[0], barrel = props.filter((p) => p.ex).sort((p, q) => near(p) - near(q))[0];
+if (crate && barrel) {
+  await A.evaluate((i) => SS.world.damageCollider(SS.world.colliders[i], 9999), crate.idx); await sleep(900);
+  const cB = await B.evaluate((i) => ({ alive: SS.world.colliders[i].alive, broken: (SS.mp.roster.broken || []).includes(i) }), crate.idx);
+  check('prop: crate A broke is broken on B too (and in the roster for late joiners)', !cB.alive && cB.broken, `idx ${crate.idx} ${JSON.stringify(cB)}`);
+  await B.evaluate((b) => SS.player.place(b.x + 2.5, b.z, 0), barrel); await sleep(1800); // stand next to the barrel (outside the barrel box)
+  const hp0 = await B.evaluate(() => SS.player.health), d0 = await B.evaluate(() => SS.mission.stats.deaths);
+  await A.evaluate((i) => SS.world.damageCollider(SS.world.colliders[i], 9999), barrel.idx); await sleep(1000);
+  const bB = await B.evaluate((i) => ({ alive: SS.world.colliders[i].alive, hp: SS.player.health, deaths: SS.mission.stats.deaths }), barrel.idx);
+  check('prop: barrel A shot explodes on B and the Authority blast hurts B', !bB.alive && (bB.hp < hp0 || bB.deaths > d0), `idx ${barrel.idx} r ${barrel.ex}, B health ${hp0} → ${bB.hp}, deaths ${d0} → ${bB.deaths}, A reject ${await A.evaluate(() => SS.mp.lastReject)}`);
+  const restored = await A.evaluate(([c, b]) => { SS.world.restoreProps(); return SS.world.colliders[c].alive && SS.world.colliders[b].alive; }, [crate.idx, barrel.idx]);
+  check('prop: restoreProps makes them whole again', restored);
+} else check('found a crate and a barrel for the prop test', false, `${props.length} props`);
 const net = await Promise.all([A, B].map((p) => p.evaluate(() => ({ sent: SS.mp.stats.sent, recv: SS.mp.stats.recv, hz: SS.mp.transport.sendHz }))));
 console.log('net:', JSON.stringify(net));
 // host / leader leaves: on Supabase the other browser becomes the host and keeps the score

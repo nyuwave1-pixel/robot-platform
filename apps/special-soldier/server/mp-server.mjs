@@ -9,7 +9,7 @@ import { WebSocketServer } from 'ws';
 import { Authority, MODES } from '../src/net/authority.js';
 import { rawHeight } from '../src/world/terrain.js';
 import { readFileSync } from 'node:fs';
-const BOXES = JSON.parse(readFileSync(new URL('../src/net/colliders.json', import.meta.url), 'utf8')).boxes; // walls / buildings for line of sight
+const COLLIDERS = JSON.parse(readFileSync(new URL('../src/net/colliders.json', import.meta.url), 'utf8')), BOXES = COLLIDERS.boxes; // walls / buildings for line of sight; props: destructibles
 
 const PORT = +(process.env.PORT || 8787), TICK_MS = 50;
 const rooms = new Map();
@@ -20,7 +20,7 @@ let bytesOut = 0, msgsIn = 0, tickMsMax = 0;
 function room(code) {
   let r = rooms.get(code); if (r) return r;
   r = { code, clients: new Map(), states: new Map(), dirty: false, leader: null };
-  r.auth = new Authority({ mode: 'tdm', emit: (ev) => broadcast(r, ev), ground: rawHeight, strict: true, boxes: BOXES }); // impact point + terrain line of sight required
+  r.auth = new Authority({ mode: 'tdm', emit: (ev) => broadcast(r, ev), ground: rawHeight, strict: true, boxes: BOXES, props: COLLIDERS.props }); // impact point + terrain line of sight required
   rooms.set(code, r); return r;
 }
 function sendRaw(ws, s) { if (ws.readyState === 1) { ws.send(s); bytesOut += s.length; } }
@@ -52,6 +52,7 @@ wss.on('connection', (ws, req) => {
       case 'hit': r.auth.hit({ ...m, i: id }); break;
       case 'nade': if (r.auth.nade(id, m.id, m.p)) { const s = JSON.stringify({ k: 'nade', f: id, id: m.id, p: m.p, v: m.v }); for (const [cid, ws2] of r.clients) if (cid !== id) sendRaw(ws2, s); } break;
       case 'boom': r.auth.boom(id, m.id, m.p); break;
+      case 'prop': r.auth.prop(id, m.idx); break;
       case 'team': r.auth.setTeam(id, m.team); break;
       case 'mode': if (id === r.leader) r.auth.setMode(m.mode); break;
       case 'start': if (id === r.leader) r.auth.start(); break;

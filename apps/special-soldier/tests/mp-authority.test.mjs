@@ -128,3 +128,50 @@ test('grenades: known throw only, two per life, blast falls off with distance, c
   const A = a.players.get('A'); A.nadesLeft = 1; A.hp = 10; const score = { ...a.score }; a.nade('A', 'n6', [0, 1.6, 0]); a.state('A', [0, 0, 0]); a.boom('A', 'n6', [0, 0, 0.5]);
   assert.equal(A.alive, false); assert.deepEqual(a.score, score); assert.equal(A.kills, of('kill').filter((e) => e.by === 'A' && e.i !== 'A').length);
 });
+
+// ---- destructible props (colliders.json "props": [idx, x, y, z, explosive radius]) ----
+const PROPS = [[5, 0, 1, -40, 0], [6, 0, 1, -60, 6], [7, 300, 1, -60, 0]];
+function propSetup() {
+  let t = 1000; const ev = [];
+  const a = new Authority({ mode: 'tdm', now: () => t, emit: (e) => ev.push(e), rnd: () => 0.5, props: PROPS });
+  a.join('A'); a.join('B'); a.start(); t += 3; // A blue, B red; past spawn protection
+  return { a, ev, of: (k) => ev.filter((e) => e.k === k), adv: (s) => { t += s; } };
+}
+
+test('props: first claim breaks it for everyone, repeats are ignored, unknown props refused', () => {
+  const { a, of } = propSetup();
+  assert.equal(a.prop('A', 5), true); assert.deepEqual(of('prop').map((e) => e.idx), [5]);
+  assert.equal(a.prop('B', 5), false); assert.equal(of('reject').length, 0, 'a second claim of the same prop is not a cheat');
+  assert.equal(a.prop('A', 99), false); assert.equal(of('reject').at(-1).why, 'unknown prop');
+  assert.deepEqual(a.roster().broken, [5]);
+});
+
+test('props: only while live; a new match makes them whole again', () => {
+  const { a, of } = propSetup();
+  a.prop('A', 5); a.end('blue'); assert.equal(a.prop('A', 7), false);
+  a.reset(); a.start(); assert.deepEqual(a.roster().broken, []);
+  assert.equal(a.prop('A', 5), true); assert.equal(of('prop').length, 2);
+});
+
+test('props: explosive barrel blast hurts the other team (credited to the claimant), not teammates', () => {
+  const { a, of } = propSetup();
+  const blue = [...a.players.values()].find((p) => p.team === 'blue'), red = [...a.players.values()].find((p) => p.team === 'red');
+  a.join('C'); const mate = a.players.get('C'); assert.equal(mate.team, 'blue'); a.spawn(mate); mate.protectUntil = 0;
+  red.pos = [1, 0, -60]; mate.pos = [0, 0, -61]; blue.pos = [0, 0, -20];
+  a.prop(blue.id, 6);
+  const hits = of('dmg'); assert.equal(hits.length, 1); assert.equal(hits[0].i, red.id); assert.equal(hits[0].by, blue.id); assert.equal(hits[0].z, 'boom');
+  assert.ok(red.hp < MAX_HP && mate.hp === MAX_HP);
+});
+
+test('props: claim rate is limited', () => {
+  let t = 1000; const many = Array.from({ length: 30 }, (_, i) => [100 + i, 0, 1, -40, 0]);
+  const a = new Authority({ mode: 'tdm', now: () => t, emit: () => {}, props: many }); a.join('A'); a.start();
+  let ok = 0; for (const r of many) if (a.prop('A', r[0])) ok++;
+  assert.ok(ok <= 12, `accepted ${ok} props in one second`); t += 1.1; assert.equal(a.prop('A', 129), true);
+});
+
+test('props: host migration keeps the broken list', () => {
+  const { a } = propSetup(); a.prop('A', 5);
+  const b = Authority.fromRoster(a.roster(), { props: PROPS });
+  assert.equal(b.prop('A', 5), false); assert.deepEqual(b.roster().broken, [5]);
+});

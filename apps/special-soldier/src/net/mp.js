@@ -10,7 +10,7 @@ import { G } from '../core/ctx.js';
 import { Authority, MODES, TEAMS, TEAM_NAME, MAX_HP } from './authority.js';
 import { rawHeight } from '../world/terrain.js';
 import COLLIDERS from './colliders.json';
-const AUTH_OPTS = { ground: rawHeight, strict: true, boxes: COLLIDERS.boxes }; // host checks impact points + terrain line of sight like the server
+const AUTH_OPTS = { ground: rawHeight, strict: true, boxes: COLLIDERS.boxes, props: COLLIDERS.props }; // host checks impact points + terrain line of sight like the server
 import { SupabaseTransport, WsTransport, SUPABASE_MAX_PLAYERS } from './transport.js';
 import { makeSoldier, poseSoldier, HOT } from '../game/models.js';
 import { WEAPONS } from '../config/weapons.js';
@@ -95,6 +95,7 @@ export class MP {
       case 'join': A.join(m.f, m.n, m.tm); break;
       case 'hit': A.hit({ ...m, i: m.f }); break;
       case 'boom': A.boom(m.f, m.id, m.p); break;
+      case 'prop': A.prop(m.f, m.idx); break;
       case 'team': A.setTeam(m.f, m.team); break;
       case 'st': A.state(m.f, m.p); break;
     }
@@ -110,7 +111,8 @@ export class MP {
     if (m.k === 'rejoin') { this.toHost({ k: 'join', n: this.name, tm: this.myTeam }); return; }
     if (m.k === 'disconnected') { this.ui.status('Disconnected from the server.'); this.leave(true); return; }
     if (m.to === 'host' && this.auth) { this.hostHandle(m); return; }
-    if (['roster', 'start', 'spawn', 'dmg', 'kill', 'end', 'left', 'full', 'reject', 'chat'].includes(m.k)) this.onEvent(m);
+    if (m.to === 'host') return; // a claim for the host (Supabase broadcasts reach every peer), not an event
+    if (['roster', 'start', 'spawn', 'dmg', 'kill', 'end', 'left', 'full', 'reject', 'chat', 'prop'].includes(m.k)) this.onEvent(m);
   }
   onEvent(e) {
     switch (e.k) {
@@ -119,6 +121,7 @@ export class MP {
         if (e.left) this.endLocal = nowS() + e.left;
         for (const p of e.players) { const r = this.remotes.get(p.i); if (r) { r.name = p.n; if (r.team !== p.tm) this.setRemoteTeam(r, p.tm); } }
         if (e.phase === 'live' && !this.active) this.beginMatch();
+        if (this.active && e.broken) for (const idx of e.broken) this.breakProp(idx); // joined mid-match: catch up on what is already broken
         if (e.phase === 'lobby' && this.active) this.endMatch(null);
         this.ui.refresh(); break;
       }
@@ -126,6 +129,7 @@ export class MP {
       case 'spawn': if (e.i === this.id) this.spawnMe(e); else { const r = this.remotes.get(e.i); if (r) { r.alive = true; r.deadT = 0; r.buf.length = 0; r.pos.set(e.x, G.world.groundAt(e.x, e.z, 999), e.z); } } break;
       case 'dmg': if (e.i === this.id) this.hurtMe(e); else if (e.by === this.id) G.hud.hitMarker(e.z === 'head', e.hp <= 0); break;
       case 'kill': this.onKill(e); break;
+      case 'prop': if (this.roster && !(this.roster.broken = this.roster.broken || []).includes(e.idx)) this.roster.broken.push(e.idx); this.breakProp(e.idx); break;
       case 'end': this.endMatch(e); break;
       case 'full': if (e.i === this.id) { this.ui.status('Room is full (both teams at capacity).'); this.leave(true); } break;
       case 'reject': if (e.i === this.id) { this.lastReject = e.why; if (G.test) console.warn('[mp] hit rejected:', e.why); } break;
@@ -194,12 +198,19 @@ export class MP {
     this.lastNadeT = performance.now(); if (this.auth) this.auth.nade(this.id, id, m.p); if (this.transport) this.transport.send(m); return id;
   }
   claimBoom(id, p) { this.lastBoom = [r2(p.x), r2(p.y), r2(p.z)]; this.lastBoomMs = Math.round(performance.now() - (this.lastNadeT || 0)); this.toHost({ k: 'boom', id, p: this.lastBoom }); }
+  /** World hook (world.damageCollider): a prop broke here. Claim it unless the break came from the Authority's own event. */
+  onProp(idx) { if (!this.applyingProp) this.toHost({ k: 'prop', idx }); }
+  /** The Authority says prop idx is broken: break it here too (debris, and the blast visuals for barrels; health only changes by 'dmg'). */
+  breakProp(idx) {
+    const c = this.active && G.world.colliders[idx]; if (!c || !c.alive || c.hp === undefined) return;
+    this.applyingProp = true; try { c.hp = 0; G.world.damageCollider(c, 1); } finally { this.applyingProp = false; }
+  }
   onShot(o, d) { if (this.shots.length < 4) this.shots.push([r2(o.x), r2(o.y), r2(o.z), r3(d.x), r3(d.y), r3(d.z)]); }
 
   // ---------- local player ----------
   beginMatch() {
     if (this.active) return; this.active = true;
-    G.enemies.clear(); G.squad.clear(); G.fx.reset(); G.gear.reset();
+    G.enemies.clear(); G.squad.clear(); G.fx.reset(); G.gear.reset(); G.world.restoreProps(); // every client starts the match with the same intact props
     const M = G.mission; M.objs = []; M.oi = 0; M.def = null; M.completeT = -1; M.interactables.length = 0; M.intelItems = []; M.boss = null; M.stats = M.newStats();
     G.audio.init(); G.audio.hush(); G.audio.stopLoops(); G.menu.hide(); this.ui.closeLobby(); G.hud.show(true); G.hud.objective(MODES[this.roster ? this.roster.mode : this.wantMode].name + ' — ' + this.room);
     G.weapons.equip(earnedLoadout(G.save.loadout, G.save.progress)); G.weapons.root.visible = true; G.player.reset(); G.player.alive = false; G.state = 'playing';
