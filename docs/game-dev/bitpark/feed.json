@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T01:45:23.556Z",
+  "generatedAt": "2026-12-04T06:19:47.620Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/relaxed-ramanujan-83okpi",
-    "commit": "b003fb3"
+    "commit": "b2d623d"
   },
   "section": {
     "id": "game-dev-lab",
@@ -55,7 +55,7 @@
       },
       "playable": {
         "windows": "apps/unity-studio/Builds/Slice/IslandSlice.exe (local build, not committed)",
-        "webgl": "apps/unity-studio/Builds/WebGL/index.html"
+        "webgl": null
       },
       "screenshots": [
         "docs/game-dev/screenshots/editions-play-mode.jpg",
@@ -626,7 +626,7 @@
         "genre": "tactics",
         "status": "playable",
         "engine": "web (ES modules, DOM/CSS UI, emoji art)",
-        "summary": "오리지널 턴제 분대 전술(PvE) — 8×8 격자에서 3인 분대로 AI 적과 싸우는 6개 임무, 엄폐·고지, 확률 없는 결정적 전투, 행동 기록 리플레이 검증.",
+        "summary": "오리지널 턴제 분대 전술(PvE) — 8×8 격자에서 3인 분대로 AI 적과 싸우는 10개 임무(새 적 수리병 포함), 엄폐·고지, 확률 없는 결정적 전투, 행동 기록 리플레이 검증.",
         "created": "2026-12-04",
         "learnedFrom": [],
         "portal": {
@@ -648,13 +648,55 @@
             "metric": "turns (lower is better)"
           }
         },
-        "tests": 7,
+        "tests": 8,
         "path": "apps/game-lab/arena-tactics",
         "screenshot": "docs/game-dev/screenshots/game-lab-arena-tactics.png"
       }
     ]
   },
   "devlog": [
+    {
+      "hash": "b2d623d",
+      "date": "2026-12-04",
+      "area": "general",
+      "subject": "Daily challenge for ROGUE LEGENDS and HEARTHVALE: one seed per day (Korea time) for every player"
+    },
+    {
+      "hash": "e6a0737",
+      "date": "2026-12-04",
+      "area": "general",
+      "subject": "English for SURVIVAL WORLD, BEAT LAB and TURBO LAP shops; shared lang.js in the template"
+    },
+    {
+      "hash": "797ac6e",
+      "date": "2026-12-04",
+      "area": "general",
+      "subject": "HEARTHVALE in English (L toggles, ?lang=, browser default)"
+    },
+    {
+      "hash": "a3de649",
+      "date": "2026-12-04",
+      "area": "general",
+      "subject": "ARENA TACTICS in English (L toggles, ?lang=, browser default); shared PP shop speaks English too"
+    },
+    {
+      "hash": "a46a6dc",
+      "date": "2026-12-04",
+      "area": "general",
+      "subject": "Sound for HEARTHVALE and ARENA TACTICS: shared synthesized SFX kit (sfx.js, no audio files), M mutes"
+    },
+    {
+      "hash": "f0a6c33",
+      "date": "2026-12-04",
+      "area": "general",
+      "subject": "ARENA TACTICS: replay the enemy phase on screen one enemy at a time (moves, hits, damage pop)"
+    },
+    {
+      "hash": "427271f",
+      "date": "2026-12-04",
+      "area": "portal",
+      "subject": "docs(portal): regenerate BIT PARK feed"
+    },
     {
       "hash": "b003fb3",
       "date": "2026-12-04",
@@ -852,48 +894,6 @@
       "date": "2026-11-27",
       "area": "portal",
       "subject": "docs(portal): regenerate BIT PARK feed"
-    },
-    {
-      "hash": "7b43208",
-      "date": "2026-11-27",
-      "area": "general",
-      "subject": "ROGUE LEGENDS: playtest readiness — play history + JSON export, replay-based report, generative music"
-    },
-    {
-      "hash": "f66ae40",
-      "date": "2026-11-27",
-      "area": "portal",
-      "subject": "docs(portal): regenerate BIT PARK feed (terrain fix, squad tag / storm checks)"
-    },
-    {
-      "hash": "ea4e007",
-      "date": "2026-11-27",
-      "area": "unity-studio",
-      "subject": "fix(unity-studio): IslandTerrain.asset was corrupted by git (binary file under *.asset text eol=lf); verify squad tags + M03 storm shadows"
-    },
-    {
-      "hash": "1f18e46",
-      "date": "2026-11-27",
-      "area": "portal",
-      "subject": "docs(portal): regenerate BIT PARK feed (ROGUE LEGENDS v2)"
-    },
-    {
-      "hash": "433d083",
-      "date": "2026-11-27",
-      "area": "general",
-      "subject": "ROGUE LEGENDS v2: Act 2, English, gamepad / Steam Deck controls"
-    },
-    {
-      "hash": "c2c89a9",
-      "date": "2026-11-27",
-      "area": "portal",
-      "subject": "docs(portal): regenerate BIT PARK feed after the vehicle facing fix"
-    },
-    {
-      "hash": "a911975",
-      "date": "2026-11-27",
-      "area": "unity-studio",
-      "subject": "fix(unity-studio): vehicles faced backward — island yaw is 180° − yaw for glTF +z models (VehicleFacingTests on PC)"
     }
   ]
 }

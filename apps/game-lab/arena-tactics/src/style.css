@@ -33,3 +33,5 @@ aside { width: 260px; } .roster { display: grid; gap: 6px; } .roster button { te
 .dmg.pop { font-size: 15px; top: -14px; animation: pop .5s; }
 @keyframes hurt { 30% { box-shadow: inset 0 0 0 999px rgba(255,90,90,.55); } }
 @keyframes pop { from { transform: translateY(6px); opacity: 0; } }
+.cell.mend { animation: mend .45s; } .dmg.plus { background: #2f9e5b; }
+@keyframes mend { 30% { box-shadow: inset 0 0 0 999px rgba(125,255,154,.45); } }

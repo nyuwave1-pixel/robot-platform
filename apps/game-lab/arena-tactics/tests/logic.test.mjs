@@ -33,6 +33,14 @@ test('enemy phase acts and the turn advances; turn limit ends a stalled fight', 
   assert.equal(S.result.won, false); assert.ok(S.turn > TURN_LIMIT || S.result.alive === 0); assert.equal(grade(S), 'D');
 });
 
+test('an enemy mender patches up a hurt ally instead of attacking', () => {
+  const S = newGame('m7'), n = S.units.find((u) => u.kind === 'mender'), b = S.units.find((u) => u.kind === 'brute');
+  b.hp = 10; apply(S, { a: 'end' });
+  assert.ok(b.hp > 10, 'brute healed');
+  const ev = S.events.find((e) => e.healed === b.id); assert.ok(ev, 'heal event');
+  assert.equal(ev.u, n.id); assert.ok(ev.n >= 1 && ev.n <= 3);   // mender acts first (lower id), so it healed the brute where it stood then
+});
+
 test('tokens round-trip', () => {
   for (const c of [{ a: 'move', u: 2, x: 7, y: 0 }, { a: 'attack', u: 0, t: 11 }, { a: 'heal', u: 2, t: 1 }, { a: 'wait', u: 1 }, { a: 'end' }]) assert.deepEqual(decode(encode(c)), c);
   assert.equal(decode('m1.89'), null);

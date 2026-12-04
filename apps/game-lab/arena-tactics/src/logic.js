@@ -15,8 +15,9 @@ export const UNITS = {
   archer: { name: '궁수',   en: 'Archer', hp: 7,  move: 2, range: 4, dmg: 3, side: 'e', icon: '🎯' },
   brute:  { name: '거한',   en: 'Brute',  hp: 16, move: 2, range: 1, dmg: 6, side: 'e', icon: '🪨' },
   warden: { name: '감시 기계', en: 'Sentinel', hp: 24, move: 2, range: 2, dmg: 5, side: 'e', icon: '🤖' },
+  mender: { name: '수리병', en: 'Mender', hp: 9, move: 3, range: 1, dmg: 2, heal: 3, side: 'e', icon: '🔧' },   // patches up a hurt ally instead of attacking
 };
-const LETTER = { V: 'vanguard', R: 'ranger', M: 'medic', g: 'grunt', a: 'archer', b: 'brute', W: 'warden' };
+const LETTER = { V: 'vanguard', R: 'ranger', M: 'medic', g: 'grunt', a: 'archer', b: 'brute', W: 'warden', n: 'mender' };
 
 // Missions: 8 rows of 8; unit letters stand on floor. par = turns for the S grade.
 export const MISSIONS = [
@@ -72,6 +73,43 @@ export const MISSIONS = [
     '..#..#..',
     '........',
     '.c.hh.c.',
+    '..V.R...',
+    '....M...'] },
+  // campaign 2 (appended: BIT PARK stores scores by mission index)
+  { id: 'm7', name: '수리 공방', en: 'Repair Shop', par: 6, map: [
+    '..n.....',
+    '.b...g..',
+    '..c..c..',
+    '...#....',
+    '........',
+    '.c....c.',
+    '..VRM...',
+    '........'] },
+  { id: 'm8', name: '좁은 협곡', en: 'Narrow Gorge', par: 7, map: [
+    '##.a..##',
+    '##....##',
+    '#..gn..#',
+    '#.#..#.#',
+    '#......#',
+    '#.c..c.#',
+    '#.VRM..#',
+    '##....##'] },
+  { id: 'm9', name: '두 갈래 공격', en: 'Pincer', par: 7, map: [
+    'g......g',
+    '.n....a.',
+    '..c..c..',
+    '...hh...',
+    '..#..#..',
+    '.c....c.',
+    '...VR...',
+    '....M...'] },
+  { id: 'm10', name: '감시 기계 II', en: 'Sentinel II', par: 9, map: [
+    '..aWn...',
+    '.c....c.',
+    '..g..g..',
+    '.##..##.',
+    '........',
+    '..c..c..',
     '..V.R...',
     '....M...'] },
 ];
@@ -191,10 +229,25 @@ export function plan(S, u) {
   for (const [x, y] of reach(S, u)) { const v = -far(x, y) + (tile(S, x, y) === 'c' ? 0.3 : 0) - (y * SIZE + x) * 0.0001; if (!m || v > m.v) m = { v, x, y }; }
   return [m.x, m.y, null];
 }
+/** Mender: the most hurt ally (by missing hp, then id) it can stand next to this turn → [x, y, ally], or null. */
+function mendPlan(S, u) {
+  const hurt = S.units.filter((t) => t.side === u.side && t.hp > 0 && t !== u && t.hp < def(t).hp).sort((a, b) => (def(b).hp - b.hp) - (def(a).hp - a.hp) || a.id - b.id);
+  for (const t of hurt) {
+    const spot = reach(S, u).filter(([x, y]) => Math.abs(x - t.x) + Math.abs(y - t.y) === 1).sort((p, q) => (Math.abs(p[0] - u.x) + Math.abs(p[1] - u.y)) - (Math.abs(q[0] - u.x) + Math.abs(q[1] - u.y)) || p[1] - q[1] || p[0] - q[0])[0];
+    if (spot) return [spot[0], spot[1], t];
+  }
+  return null;
+}
 function enemyPhase(S) {
   S.events = [];   // what each enemy did, for the screen to replay step by step (not part of the proof)
   for (const u of S.units) if (u.side === 'e' && u.hp > 0 && alive(S, 'p').length) {
-    const [x, y, t] = plan(S, u), from = [u.x, u.y];
+    const from = [u.x, u.y], fix = def(u).heal ? mendPlan(S, u) : null;
+    if (fix) {   // enemy mender: walk next to the most hurt ally and patch it up
+      const [x, y, t] = fix; u.x = x; u.y = y;
+      const n = Math.min(def(u).heal, def(t).hp - t.hp); t.hp += n; note(S, `${def(u).name} → ${def(t).name} +${n}`);
+      S.events.push({ u: u.id, from, to: [x, y], healed: t.id, n }); continue;
+    }
+    const [x, y, t] = plan(S, u);
     u.x = x; u.y = y;
     const ev = { u: u.id, from, to: [x, y] };
     if (t && canHit(S, u, t)) { ev.t = t.id; ev.dmg = damage(S, u, t); hit(S, u, t); }

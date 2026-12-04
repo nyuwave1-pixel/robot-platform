@@ -48,7 +48,8 @@ async function playEnemyTurn(before) {
   for (const ev of S.events) {
     const u = S.units[ev.u]; u.x = ev.to[0]; u.y = ev.to[1]; marks = { [`${ev.to[0]},${ev.to[1]}`]: 'act' };
     if (ev.t != null) { const t = S.units[ev.t]; t.hp = Math.max(0, t.hp - ev.dmg); marks[`${t.x},${t.y}`] = 'hurt'; marks.pop = { at: `${t.x},${t.y}`, n: ev.dmg }; }
-    sfx.play(ev.t != null ? 'hurt' : 'move'); render(); await wait(ev.t != null ? 520 : 300);
+    if (ev.healed != null) { const t = S.units[ev.healed]; t.hp += ev.n; marks[`${t.x},${t.y}`] = 'mend'; marks.pop = { at: `${t.x},${t.y}`, n: ev.n, heal: true }; }
+    sfx.play(ev.t != null ? 'hurt' : ev.healed != null ? 'heal' : 'move'); render(); await wait(ev.t != null || ev.healed != null ? 520 : 300);
   }
   S.units = final; marks = {}; playing = false;
   if (S.result) return finish();
@@ -78,7 +79,7 @@ function render() {
     const target = mine && u && u.side === 'e' && canHit(S, me, u), healable = mine && u && def(me).heal && !canDo(S, { a: 'heal', u: me.id, t: u.id });
     cells += `<button class="cell t${t === '#' ? 'w' : t} ${moves.has(k) && !u ? 'mv' : ''} ${foeReach.has(k) ? 'danger' : ''} ${target ? 'tg' : ''} ${healable ? 'hl' : ''} ${u && u.id === sel ? 'sel' : ''} ${marks[k] || ''}" data-x="${x}" data-y="${y}">
       ${t === 'c' ? '<i class="deco">▣</i>' : t === 'h' ? '<i class="deco">▲</i>' : ''}
-      ${u ? `<span class="unit ${u.side} ${u.side === 'p' && u.acted ? 'done' : ''}" title="${unitName(u.kind)} ${u.hp}/${def(u).hp}">${def(u).icon}<em style="width:${(100 * u.hp) / def(u).hp}%"></em>${target ? `<b class="dmg">−${damage(S, me, u)}</b>` : ''}${marks.pop && marks.pop.at === k ? `<b class="dmg pop">−${marks.pop.n}</b>` : ''}</span>` : ''}</button>`;
+      ${u ? `<span class="unit ${u.side} ${u.side === 'p' && u.acted ? 'done' : ''}" title="${unitName(u.kind)} ${u.hp}/${def(u).hp}">${def(u).icon}<em style="width:${(100 * u.hp) / def(u).hp}%"></em>${target ? `<b class="dmg">−${damage(S, me, u)}</b>` : ''}${marks.pop && marks.pop.at === k ? `<b class="dmg pop ${marks.pop.heal ? 'plus' : ''}">${marks.pop.heal ? '+' : '−'}${marks.pop.n}</b>` : ''}</span>` : ''}</button>`;
   }
   const M = MISSIONS[mi];
   app.innerHTML = `<header class="bar"><b>${mi + 1}. ${missionName(M)}</b><span>${tr('턴 {t}/{n} · 기준 {par}', { t: S.turn, n: TURN_LIMIT, par: M.par })}</span>
