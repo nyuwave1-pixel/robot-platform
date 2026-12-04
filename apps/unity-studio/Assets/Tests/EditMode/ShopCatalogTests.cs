@@ -10,7 +10,22 @@ namespace SpecialSoldier.Core.Tests
     /// src/config/shop.js) and reads the portal's answers with the same rules.</summary>
     public class ShopCatalogTests
     {
-        static string GameJson => Path.GetFullPath(Path.Combine(UnityEngine.Application.dataPath, "../../special-soldier/game.json"));
+        static string GameJson => Path.GetFullPath(Path.Combine(DataPath, "../../special-soldier/game.json"));
+
+        // Unity: the project's Assets folder. dotnet test (CoreTests~): walk up from the test binaries to apps/unity-studio/Assets.
+        static string DataPath
+        {
+            get
+            {
+#if UNITY_5_3_OR_NEWER
+                return UnityEngine.Application.dataPath;
+#else
+                for (var d = new DirectoryInfo(System.AppContext.BaseDirectory); d != null; d = d.Parent)
+                    if (Directory.Exists(Path.Combine(d.FullName, "Assets", "Scripts", "Core"))) return Path.Combine(d.FullName, "Assets");
+                return System.AppContext.BaseDirectory;
+#endif
+            }
+        }
 
         [Test]
         public void SameItemsAndPricesAsTheWebGame()
