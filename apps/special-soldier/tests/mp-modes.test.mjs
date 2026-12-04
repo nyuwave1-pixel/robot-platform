@@ -176,3 +176,10 @@ test('a player killed while planting: the plant stops and clients are told (obj 
   const s = SND.sites[0]; at('R', s.x, s.z); a.use('R', true); run(1); kill('B', 'R');
   assert.ok(of('obj').some((e) => e.t === 'cancel' && e.i === 'R')); run(3); assert.equal(of('obj').filter((e) => e.t === 'plant').length, 0);
 });
+
+test('roster: a living player never shows 0 hp; reset clears the clock', () => {
+  const { a, adv } = setup('tdm');
+  a.join('A', 'a'); a.join('B', 'b'); a.start(); adv(3); a.players.get('B').hp = 0.3;
+  assert.equal(a.roster().players.find((p) => p.i === 'B').hp, 1);
+  a.reset(); assert.equal(a.roster().endsAt, 0);
+});
