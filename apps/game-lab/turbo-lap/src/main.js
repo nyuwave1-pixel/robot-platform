@@ -9,6 +9,7 @@ import { createPortal } from './portal.js';
 import { createShop } from './shop.js';
 import { createCloud } from './cloud.js';
 import { createLang } from './lang.js';
+import { createGameFx } from './game-fx.js';
 const { tr, getLang } = createLang('turbo-lap', { '크롬 도색': 'Chrome paint', '내 차가 은빛 크롬과 검은 줄무늬로 바뀝니다.': 'Your car in silver chrome with a black stripe.',
   '불꽃 부스트': 'Flame boost', '내 차의 부스트가 붉은 불꽃 꼬리로 나옵니다.': 'Your boost comes out as a red flame trail.', '   [P] PP 상점': '   [P] PP shop' });
 
@@ -16,6 +17,7 @@ const SCALE = 3.2;   // pixels per metre
 const COLORS = ['#ffd35a', '#ff5a5a', '#5ad1ff', '#7dff9a'];
 const canvas = document.getElementById('game'), ctx = canvas.getContext('2d'), hud = document.getElementById('hud');
 const keys = new Set(), portal = createPortal('turbo-lap');
+const gfx = createGameFx({ canvas, scale: SCALE });   // visual effects only (reads the race, never writes it)
 // PP shop (cosmetics only, never in the input proof): [P] during the countdown or after the flag
 let paint = null, flameTrail = false;
 const shop = createShop({ portal, slug: 'turbo-lap', lang: getLang, catalog: [
@@ -27,7 +29,7 @@ let race, masks, skids, acc, result;
 
 function resize() { canvas.width = innerWidth * devicePixelRatio; canvas.height = innerHeight * devicePixelRatio; ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); }
 addEventListener('resize', resize); resize();
-addEventListener('keydown', (e) => { if (shop.isOpen) return; if (e.code === 'KeyP' && race && (result || race.tick < COUNTDOWN_TICKS)) { keys.clear(); shop.open(); return; } keys.add(e.code); if (e.code === 'KeyR') reset(); if (e.code === 'Space') e.preventDefault(); });
+addEventListener('keydown', (e) => { if (shop.isOpen) return; if (e.code === 'KeyP' && race && (result || race.tick < COUNTDOWN_TICKS)) { keys.clear(); shop.open(); return; } keys.add(e.code); if (e.code === 'KeyR') reset(); if (e.code === 'KeyV' && (result || race.tick < COUNTDOWN_TICKS)) gfx.fx.cycleQuality(); if (e.code === 'Space') e.preventDefault(); });
 addEventListener('keyup', (e) => keys.delete(e.code));
 addEventListener('blur', () => keys.clear());
 // Touch pad (index.html #pad): each button holds a key while pressed, so the race reads it exactly like the keyboard.
@@ -77,7 +79,9 @@ function frame(now) {
     if (p.finished) finish();
   }
   draw();
+  gfx.frame(race, result, Math.min(0.1, (now - prev2) / 1000), Math.max(0, COUNTDOWN_TICKS - race.tick)); prev2 = now;
 }
+let prev2 = performance.now();
 requestAnimationFrame(frame);
 
 function draw() {
@@ -109,3 +113,4 @@ function draw() {
     (count ? `\n${count}` : result ? `\nFINISHED — P${result.pos} · GRADE ${result.grade} · ${fmt(result.time)}${result.newBest ? ' · NEW RECORD!' : ''}${portal.embedded && result.rp ? ` · +${result.rp} RP` : ''}   [R] race again` : '') +
     `\n\n${order.map((c, i) => `${i + 1}. ${c.name}`).join('\n')}`;
 }
+if (new URLSearchParams(location.search).get('debug')) window.__tl = { fx: gfx.fx, race: () => race, keys };

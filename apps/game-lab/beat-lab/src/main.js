@@ -8,6 +8,8 @@ import { createPortal } from './portal.js';
 import { createShop } from './shop.js';
 import { createCloud } from './cloud.js';
 import { createLang } from './lang.js';
+import { createGameFx } from './game-fx.js';
+const gfx = createGameFx();   // visual effects only (no hit stop: timing is the gameplay)
 const { tr, getLang } = createLang('beat-lab', { '네온 노트': 'Neon notes', '노트가 분홍·보라 네온 색으로 바뀝니다.': 'Notes glow in pink and violet neon.',
   '황금 판정선': 'Golden judge line', '판정선이 금빛으로 빛나고 누를 때 더 밝게 번집니다.': 'The judge line shines gold and flares brighter when you hit.', '[P] PP 상점': '[P] PP shop' });
 const portal = createPortal('beat-lab'); portal.ready(); portal.captureErrors('beat-lab');
@@ -69,6 +71,7 @@ function begin() {
 addEventListener('keydown', (e) => {
   if (e.repeat || shop.isOpen) return;
   if (e.code === 'KeyP' && (!session || session.done)) { shop.open(); return; }
+  if (e.code === 'KeyV' && (!session || session.done)) { gfx.fx.cycleQuality(); return; }
   const pick = { Digit1: 'EASY', Digit2: 'NORMAL', Digit3: 'HARD' }[e.code];
   if (pick && (!session || session.done)) { level = pick; store.set('beat-lab.level', level); return; }
   if (e.code === 'Minus' || e.code === 'Equal') { offset += e.code === 'Minus' ? -0.005 : 0.005; store.set('beat-lab.offset', offset); return; }
@@ -121,6 +124,7 @@ function draw() {
   }
   if (!session) { ctx.fillStyle = '#e8ecef'; ctx.font = '600 22px system-ui'; ctx.textAlign = 'center'; ctx.fillText('PRESS ANY KEY / CLICK TO START', W / 2, H / 2); ctx.font = '500 16px system-ui'; ctx.fillText(levelLine(), W / 2, H / 2 + 34); drawChips(W, H); hud.textContent = 'BEAT LAB'; return; }
   session.update(now() - offset);   // judge on the real audio clock; draw on the smooth one
+  gfx.frame(session, x0, laneW, hitY);
   for (const n of session.notes) {
     const head = hitY - (n.t - (t - offset)) * SCROLL, x = x0 + n.lane * laneW;
     if (n.len && n.tail !== 'OK') {   // hold body: from the head (or the judge line while held) up to the tail
@@ -153,3 +157,4 @@ function drawChips(W, H) {
 }
 function levelLine() { const b = best(); return `[1] EASY  [2] NORMAL  [3] HARD  —  ${level}` + (b ? `   BEST ${b.score} (${b.rank}, ${b.acc}%)` : ''); }
 draw();
+if (new URLSearchParams(location.search).get('debug')) window.__bl = { fx: gfx.fx, session: () => session, t: () => now() - offset };

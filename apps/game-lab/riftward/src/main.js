@@ -7,6 +7,7 @@ import { createShop } from './shop.js';
 import { createCloud } from './cloud.js';
 import { createSfx } from './sfx.js';
 import { createLang } from './lang.js';
+import { createGameFx } from './game-fx.js';
 
 const { tr, getLang, setLang } = createLang('riftward', {
   '균열에서 나온 괴물이 길을 따라 옵니다. 웨이브 사이에 탑을 짓고 강화해서 막으세요. 확률 없음 — 같은 배치면 언제나 같은 결과.': 'Creatures from the rift walk the road. Build and upgrade towers between waves to stop them. No dice — the same build always plays out the same.',
@@ -24,6 +25,7 @@ const { tr, getLang, setLang } = createLang('riftward', {
 const tname = (k) => (getLang() === 'en' ? TOWERS[k].en : TOWERS[k].name);
 const lname = (L) => (getLang() === 'en' ? L.en : L.name);
 const sfx = createSfx('riftward');
+const gfx = createGameFx();   // visual effects only (never touches S)
 const SLUG = 'riftward', BEST = 'riftward.best';
 const portal = createPortal(SLUG); portal.ready(); portal.captureErrors('riftward');
 const cloud = createCloud(portal, SLUG, ['riftward.best']);
@@ -48,7 +50,7 @@ function title() {
 function start(i) {
   li = i; S = newGame(LEVELS[i].id); sel = null; speed = 1; shots = []; started = Date.now(); portal.levelStart(i + 1);
   app.innerHTML = `<header class="bar"></header><main class="field"><canvas id="board"></canvas><aside id="side"></aside></main><div id="flash"></div>`;
-  canvas = $('#board'); ctx = canvas.getContext('2d'); layout(); side(); last = performance.now(); requestAnimationFrame(loop);
+  canvas = $('#board'); ctx = canvas.getContext('2d'); layout(); gfx.attach(canvas); side(); last = performance.now(); requestAnimationFrame(loop);
 }
 function layout() { if (!canvas) return; const w = Math.min(innerWidth - 24, 760), cell = Math.floor(w / COLS); canvas.width = cell * COLS * devicePixelRatio; canvas.height = cell * ROWS * devicePixelRatio; canvas.style.width = `${cell * COLS}px`; canvas.style.height = `${cell * ROWS}px`; canvas.dataset.cell = cell; }
 addEventListener('resize', layout);
@@ -83,10 +85,10 @@ function loop(now) {
   if (S.phase === 'wave') {
     acc += dt * speed; let n = 0;
     while (acc >= TICK && S.phase === 'wave' && n++ < 20) {
-      acc -= TICK; const before = S.events.length; tick(S);
+      acc -= TICK; const before = S.events.length; gfx.before(S); tick(S); gfx.after(S, before);
       for (const e of S.events.slice(before)) { if (e.shot) { shots.push({ ...e, life: 0.18 }); if (Math.random() < 0.25) sfx.play(e.kind === 'cannon' ? 'hit' : 'click'); } if (e.leak) sfx.play('hurt'); }
     }
-    if (S.phase !== 'wave') { acc = 0; side(); if (S.result) return finish(); sfx.play('coin'); }
+    if (S.phase !== 'wave') { acc = 0; side(); if (S.result) return finish(); sfx.play('coin'); gfx.waveClear(tr('웨이브 {w}/{n}', { w: S.wave, n: LEVELS[li].waves.length }) + ' ✓'); }
     else if (n) side();
   }
   shots = shots.filter((s) => (s.life -= dt) > 0);
@@ -126,7 +128,7 @@ function finish() {
   sfx.play(r.won ? 'win' : 'lose');
   const rp = portal.result({ level: li + 1, score: r.score, grade: r.grade, mode: L.id, seconds: Math.round((Date.now() - started) / 1000), stars: { S: 3, A: 2, B: 1 }[r.grade] || 0, proof: { actions: S.actions.join(',') }, clear: r.won });
   const best = store.get(BEST) || {}; if (r.won && (!best[L.id] || r.score > best[L.id].score)) { best[L.id] = { score: r.score, grade: r.grade }; store.set(BEST, best); }
-  canvas = null; cloud.push();
+  canvas = null; cloud.push(); gfx.result(r.won);
   app.innerHTML = `<section class="title"><h1>${tr(r.won ? '방어 성공!' : '균열이 무너뜨렸습니다')}</h1><p class="big">${r.grade}</p>
     <p>${tr('{s}점 · 목숨 {l} · 처치 {k} · 놓침 {x}', { s: r.score, l: r.lives, k: r.kills, x: r.leaks })}</p>
     <p class="dim">${portal.embedded ? `${r.won ? tr('BIT PARK에 검증 기록을 보냈습니다. ') : ''}${tr('등급 RP {rp}', { rp })}` : tr('포털에서 플레이하면 기록과 포인트가 쌓입니다')}</p>
@@ -139,7 +141,7 @@ document.addEventListener('click', (e) => {
   if (d.l) return start(+d.l);
   if ('shop' in d) return shop.open();
   if ('lang' in d) { setLang(getLang() === 'en' ? 'ko' : 'en'); return title(); }
-  if ('title' in d) { canvas = null; return title(); }
+  if ('title' in d) { canvas = null; gfx.detach(); return title(); }
   if (!S || S.result) return;
   if (d.build) return cmd({ a: 'build', x: sel.x, y: sel.y, k: d.build });
   if ('up' in d) return cmd({ a: 'up', x: sel.x, y: sel.y });
@@ -155,9 +157,10 @@ document.addEventListener('pointerdown', (e) => {
 });
 addEventListener('keydown', (e) => {
   if (e.code === 'KeyM' && !shop.isOpen) flash(tr(sfx.toggle() ? '소리 끔 (M)' : '소리 켬 (M)'));
+  if (e.code === 'KeyV' && !shop.isOpen) flash(`FX: ${gfx.fx.cycleQuality()}`);
   if (!S || S.result || shop.isOpen) return;
   if (e.code === 'Space' && S.phase === 'build') { e.preventDefault(); sel = null; cmd({ a: 'wave' }); }
   const n = ['Digit1', 'Digit2', 'Digit3'].indexOf(e.code); if (n >= 0 && sel && S.phase === 'build') cmd({ a: 'build', x: sel.x, y: sel.y, k: TOWER_IDS[n] });
 });
-if (new URLSearchParams(location.search).get('debug')) window.__rw = { S: () => S, cmd, start };
+if (new URLSearchParams(location.search).get('debug')) window.__rw = { S: () => S, cmd, start, fx: gfx.fx };
 title();

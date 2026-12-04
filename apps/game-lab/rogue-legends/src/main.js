@@ -11,6 +11,8 @@ import { createShop } from './shop.js';
 import { createCloud } from './cloud.js';
 import { music, toggleMusic, musicOn } from './music.js';
 import { tr, getLang, setLang, cardName, cardText, enemyName, relicName, relicText, heroTitle, heroDesc, eventText, stLabel, stTip } from './i18n.js';
+import { createGameFx } from './game-fx.js';
+const gfx = createGameFx();   // visual effects only (reads S, never writes it; the game's own damage floats stay)
 
 const $ = (s) => document.querySelector(s);
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -54,7 +56,7 @@ function startRun(hero, levelIdx, fixedSeed = null, variant = 'classic', dailyKe
   const L = LEVELS.find((l) => l.hero === hero && l.level === levelIdx && (l.variant || 'classic') === variant);
   const seed = fixedSeed != null ? fixedSeed >>> 0 : (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0;
   run = { seed, hero, level: levelIdx, variant, li: LEVELS.indexOf(L), tokens: [], daily: dailyKey };
-  S = newRun({ seed, hero, level: levelIdx, variant }); started = Date.now(); reported = false; armed = -1; target = 0;
+  gfx.clear(); S = newRun({ seed, hero, level: levelIdx, variant }); started = Date.now(); reported = false; armed = -1; target = 0;
   store.set(SAVE, run); portal.levelStart(run.li + 1); render();
 }
 function resume() {
@@ -66,6 +68,7 @@ function resume() {
 function act(a) {
   if (!S || S.result) return;
   const beforeHp = S.combat ? S.combat.P.hp : S.hp;
+  gfx.before(S);
   try { apply(S, a); } catch (e) { toast(tr('할 수 없는 행동입니다')); console.warn(e.message); return; }
   run.tokens.push(encode(a)); store.set(SAVE, run);
   if (a.a === 'play') sfx('card');
@@ -74,7 +77,8 @@ function act(a) {
   if (S.combat && S.combat.enemies[target]?.hp <= 0) target = S.combat.enemies.findIndex((e) => e.hp > 0);
   render();
   if (S.combat) showFx(S.combat.fx, beforeHp);
-  if (S.result) finishRun();
+  gfx.after(S);
+  if (S.result) { finishRun(); gfx.result(S.result.won); }
 }
 
 /** Spend one feather through the portal, then stand up (rules: apply 'revive'); the run becomes practice from here on. */
@@ -319,6 +323,8 @@ function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = fals
 
 // ------------------------------------------------------------ keys
 addEventListener('keydown', (e) => { if ((e.key === 'm' || e.key === 'M') && S) { toggleMusic(); render(); } });
+addEventListener('keydown', (e) => { if ((e.key === 'v' || e.key === 'V') && !e.target.closest?.('input,select')) toast(`FX: ${gfx.fx.cycleQuality()}`); });
+if (new URLSearchParams(location.search).get('debug')) window.__rl = { S: () => S, act, fx: gfx.fx };
 addEventListener('keydown', (e) => {
   if (!S || S.phase !== 'combat' || overlay) { if (e.key === 'Escape' && overlay && S && S.phase === 'combat') render(); return; }
   const c = S.combat;

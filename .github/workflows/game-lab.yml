@@ -1,0 +1,25 @@
+name: game-lab
+on:
+  pull_request:
+    paths: ['apps/game-lab/**', 'tools/game-lab/**', '.github/workflows/game-lab.yml']
+  push:
+    branches: [main]
+    paths: ['apps/game-lab/**', 'tools/game-lab/**']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # every game's src/fx must be a byte-identical copy of tools/game-lab/templates/common/src/fx
+      - run: node tools/game-lab/sync-fx.mjs --check
+      - run: node --test tools/game-lab/fx-tests/*.test.mjs
+      - name: lab game rule tests
+        run: |
+          for g in apps/game-lab/*/; do
+            echo "::group::$g"; (cd "$g" && node --test tests/*.test.mjs) || exit 1; echo "::endgroup::"
+          done

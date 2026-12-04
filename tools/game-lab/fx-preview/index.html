@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FX Preview</title>
+<style>
+  :root { color-scheme: dark; --bg: #0d1117; --panel: #161b22; --line: #2b3440; --text: #e6edf3; --dim: #8b98a5; --acc: #ffd35a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding: 14px 16px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  header h1 { font-size: 16px; margin: 0 12px 0 0; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; padding: 16px; }
+  @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+  #stage { position: relative; height: 420px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+    background: radial-gradient(circle at 50% 40%, #1e2a36, #0b1016); }
+  .dummy { position: absolute; width: 56px; height: 56px; border-radius: 12px; display: grid; place-items: center; font-size: 30px; background: #22303c; border: 1px solid #34465a; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+  section h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); margin: 0 0 8px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  button, select { background: #21262d; color: var(--text); border: 1px solid #30363d; border-radius: 6px; padding: 6px 10px; font: inherit; cursor: pointer; }
+  button:hover { border-color: var(--acc); }
+  button.warn { border-color: #6e3b3b; }
+  pre { margin: 0; font: 12px/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; }
+  label { display: flex; gap: 6px; align-items: center; color: var(--dim); }
+  #log { max-height: 220px; overflow: auto; }
+</style>
+</head>
+<body>
+<header>
+  <h1>BIT PARK · FX Preview</h1>
+  <label>품질 <select id="q"><option>auto</option><option>high</option><option>medium</option><option>low</option><option>off</option></select></label>
+  <label>흔들림 <input id="shake" type="range" min="0" max="1" step="0.1" value="1" /></label>
+  <label><input id="flash" type="checkbox" checked /> 번쩍임</label>
+  <label><input id="auto" type="checkbox" checked /> 자동 품질 낮춤</label>
+  <button id="pause">일시정지</button>
+</header>
+<main>
+  <div>
+    <div id="stage"><div class="dummy" id="a" style="left:18%;top:40%">🗿</div><div class="dummy" id="b" style="left:46%;top:30%">👹</div><div class="dummy" id="c" style="left:72%;top:50%">🦎</div></div>
+    <section><h2>전투</h2><div class="btns" data-g="combat"></div></section>
+    <section><h2>화면</h2><div class="btns" data-g="screen"></div></section>
+    <section><h2>파티클</h2><div class="btns" data-g="particles"></div></section>
+    <section><h2>처치 · 보상</h2><div class="btns" data-g="reward"></div></section>
+    <section><h2>스트레스 테스트</h2><div class="btns" data-g="stress"></div></section>
+  </div>
+  <aside>
+    <section><h2>실시간 측정</h2><pre id="stats"></pre></section>
+    <section><h2>테스트 기록</h2><pre id="log"></pre></section>
+  </aside>
+</main>
+<script type="module">
+import { createFx } from '../templates/common/src/fx/fx.js';
+import { PRESETS, HITS } from '../templates/common/src/fx/fx-config.js';
+
+const stage = document.getElementById('stage'), $ = (s) => document.querySelector(s);
+const fx = createFx({ game: 'fx-preview', shake: stage });
+window.__fx = fx;
+const A = $('#a'), B = $('#b'), C = $('#c');
+const rnd = (() => { let s = 7; return () => ((s = (s * 1103515245 + 12345) >>> 0) / 4294967296); })();   // page-local, not FX's RNG
+const inStage = () => { const r = stage.getBoundingClientRect(); return { x: r.left + 40 + rnd() * (r.width - 80), y: r.top + 40 + rnd() * (r.height - 80), space: 'client' }; };
+const log = (t) => { const el = $('#log'); el.textContent = `${new Date().toLocaleTimeString()} ${t}\n` + el.textContent; };
+
+const G = {
+  combat: {
+    'Hit': () => fx.hit(A, { damage: 12 }),
+    'Critical': () => fx.hit(B, { type: 'critical', damage: 48 }),
+    'Heavy': () => fx.hit(A, { type: 'heavy', damage: 25, knockback: { dx: 14, dy: 0 } }),
+    ...Object.fromEntries(['block', 'fire', 'ice', 'poison', 'lightning'].map((k) => [`Hit · ${k}`, () => fx.hit(C, { type: k, damage: 7 })])),
+    'Hit Stop 80ms': () => fx.freeze({ duration: 80 }),
+    'Hit Flash': () => fx.hitFlash(B),
+    'Impact Burst': () => fx.impact(inStage(), { scale: 1.2 }),
+    'Damage Number': () => fx.damageNumber(C, 7),
+    'Knockback': () => fx.knockback(C, { dx: -18, dy: 0 }),
+  },
+  screen: {
+    'Shake .3': () => fx.shake({ intensity: 0.3, duration: 180 }),
+    'Shake .8': () => fx.shake({ intensity: 0.8, duration: 400 }),
+    'Flash': () => fx.flash({ color: '#ffffff', alpha: 0.4, duration: 180 }),
+    'Slow Motion': () => fx.slowmo({ scale: 0.3, duration: 900 }),
+    'Vignette pulse': () => fx.vignettePulse({ level: 0.7, duration: 600, color: '#7a0010' }),
+    'Vignette on/off': () => { const on = !G._v; G._v = on; fx.vignette({ level: on ? 0.6 : 0 }); },
+    'Shockwave': () => fx.shockwave(B, { radius: 180, color: '#9fe3ff' }),
+    'Transition fade': () => fx.transition({ type: 'fade', duration: 700, onMid: () => log('transition onMid') }).then(() => log('transition done')),
+    'Transition wipe': () => fx.transition({ type: 'wipe', duration: 700 }),
+    'Transition iris': () => fx.transition({ type: 'iris', duration: 800 }),
+  },
+  particles: Object.fromEntries(Object.keys(PRESETS).map((k) => [k, () => (k === 'lightning' ? fx.lightning(B, { to: C }) : fx.burst(k, inStage()))])),
+  reward: {
+    'Enemy death': () => fx.death(C, { type: 'enemy' }),
+    'Boss defeat': () => fx.death(B, { type: 'boss' }),
+    'Victory': () => fx.victory({ text: 'VICTORY' }),
+    'Level Up': () => fx.levelUp(A),
+    ...Object.fromEntries(['common', 'rare', 'epic', 'legendary'].map((r) => [`Item drop · ${r}`, () => fx.itemDrop(inStage(), { rarity: r })])),
+    'Reward popup': () => fx.reward('+50 PP', { pos: B }),
+  },
+  stress: {
+    '연타 30회': () => { for (let i = 0; i < 30; i++) fx.after(i * 50, () => fx.hit(i % 2 ? A : C, { damage: 3 + (i % 7) })); },
+    '동시 처치 60': () => { for (let i = 0; i < 60; i++) fx.death(inStage(), { type: 'enemy' }); },
+    '파티클 중첩': () => { for (const k of Object.keys(PRESETS)) for (let i = 0; i < 4; i++) fx.burst(k, $('#b')); },
+    '연쇄 폭발 12': () => { for (let i = 0; i < 12; i++) fx.after(i * 90, () => fx.explosion(inStage(), { type: i % 2 ? 'fire' : 'normal' })); },
+    '전환 중 효과': () => { fx.transition({ type: 'iris', duration: 900 }); for (let i = 0; i < 10; i++) fx.after(i * 80, () => fx.death(inStage())); },
+    '보스 3연속': () => { for (let i = 0; i < 3; i++) fx.after(i * 400, () => fx.bossDefeat(inStage())); },
+    '번쩍임 10연속 (제한 확인)': () => { for (let i = 0; i < 10; i++) fx.after(i * 60, () => fx.flash({ alpha: 0.5, duration: 80 })); },
+    '전부 정리 (clear)': () => { fx.clear(); log('clear → ' + JSON.stringify({ particles: fx.stats().particles, tasks: fx.stats().tasks })); },
+  },
+};
+for (const [g, items] of Object.entries(G)) {
+  const box = document.querySelector(`[data-g="${g}"]`); if (!box) continue;
+  for (const [name, fn] of Object.entries(items)) { const b = document.createElement('button'); b.textContent = name; b.onclick = () => { fn(); log(name); }; box.appendChild(b); }
+}
+
+// controls
+const s0 = fx.settings();
+$('#q').value = s0.enabled ? s0.quality : 'off'; $('#shake').value = s0.shake; $('#flash').checked = s0.flash; $('#auto').checked = s0.autoDegrade !== false;
+$('#q').onchange = (e) => fx.setQuality(e.target.value);
+$('#shake').oninput = (e) => fx.setShake(e.target.value);
+$('#flash').onchange = (e) => fx.setFlash(e.target.checked);
+$('#auto').onchange = (e) => fx.setAutoDegrade(e.target.checked);
+let paused = false; $('#pause').onclick = (e) => { paused = !paused; paused ? fx.pause() : fx.resume(); e.target.textContent = paused ? '계속' : '일시정지'; };
+
+// live numbers (own frame clock, independent of FX)
+let frames = 0, t0 = performance.now(), fps = 0;
+(function tick(now) { frames++; if (now - t0 >= 500) { fps = Math.round(frames * 1000 / (now - t0)); frames = 0; t0 = now; } requestAnimationFrame(tick); })(t0);
+setInterval(() => {
+  const s = fx.stats(), m = performance.memory;
+  $('#stats').textContent = [`page fps    ${fps}`, `fx fps      ${s.fps} (${s.frameMs} ms)`, `tier        ${s.tier}${s.settings.quality === 'auto' ? ' (auto)' : ''}  steps ${s.autoSteps}`,
+    `particles   ${s.particles} (drawn ${s.drawn}, culled ${s.culled})`, `dropped     ${s.dropped} (over cap)`, `pool        created ${s.pool.created} · in use ${s.pool.inUse} · free ${s.pool.free} · peak ${s.pool.peak}`,
+    `tasks       ${s.tasks}   marks ${s.marks}   anims ${s.anims}`, `timeScale   ${s.timeScale}`, `loop        ${s.running ? 'running' : 'idle'}`,
+    m ? `heap        ${(m.usedJSHeapSize / 1048576).toFixed(1)} MB` : ''].join('\n');
+}, 250);
+</script>
+</body>
+</html>

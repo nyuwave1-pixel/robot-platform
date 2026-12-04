@@ -70,7 +70,7 @@ function title() {
 }
 
 function start(levelIndex, seed, isRanked = true, day = null) {
-  const L = LEVELS[levelIndex]; ranked = isRanked; tool = 'water'; dailyKey = day;
+  gfx.clear(); const L = LEVELS[levelIndex]; ranked = isRanked; tool = 'water'; dailyKey = day;
   S = newGame({ seed, level: L.level }); S.levelIndex = levelIndex; started = Date.now();
   if (ranked) portal.levelStart(levelIndex + 1);
   render();
@@ -84,16 +84,18 @@ function resume() {
   render();
 }
 import { decode as decodeTok } from './logic.js';
+import { createGameFx } from './game-fx.js';
+const gfx = createGameFx();   // visual effects only (reads S, never writes it)
 function persist() { if (S && !S.result) store.set(SAVE, { rules: RULES_VERSION, seed: S.seed, level: S.level, day: S.day, ranked, daily: dailyKey, actions: S.actions, seconds: (Date.now() - started) / 1000 }); }
 
 // ------------------------------------------------------------ game screen
 function act(a) {
   const why = canDo(S, a); if (why) { flash(tr(WHY[why] || why)); sfx.play('deny'); return; }
   const hearts = S.hearts[a.v];
-  apply(S, a); persist();
+  gfx.before(S, a); apply(S, a); persist();
   sfx.play(a.v && S.hearts[a.v] > hearts ? 'heart' : { till: 'plant', plant: 'plant', water: 'water', harvest: 'harvest', sell: 'coin', sleep: 'sleep' }[a.a] || 'click');
   if (S.result) return finish();
-  render();
+  render(); gfx.after(S);
 }
 const WHY = { energy: '기력이 부족합니다 — 잠자리에 드세요', coins: '골드가 부족합니다', busy: '이미 무언가 자라고 있습니다', tilled: '이미 갈아 둔 밭입니다', unripe: '아직 다 자라지 않았습니다',
   nothing: '물을 줄 작물이 없습니다', storm: '폭풍이라 마을이 문을 닫았습니다', done: '오늘은 이미 했습니다', none: '가진 것이 없습니다' };
@@ -162,7 +164,7 @@ function finish() {
     <p class="dim">${!ranked ? tr('자유 모드 — 기록·포인트 없음') : portal.embedded ? `${r.won ? tr('BIT PARK에 검증 기록을 보냈습니다. ') : ''}${tr('등급 RP {rp}', { rp })}` : tr('포털에서 플레이하면 기록과 포인트가 쌓입니다')}</p>
     ${dailyKey ? `<p>📅 ${tr('오늘의 도전')} ${dailyKey.slice(5)} · ${tr('오늘 최고 {n}', { n: dTop ?? r.score })}${dBest ? tr(' · 갱신!') : ''}</p>` : ''}
     <button data-title>${tr('처음으로')}</button></section>`;
-  refreshShop();
+  gfx.result(r.won); refreshShop();
 }
 
 function freePanel() {
@@ -198,6 +200,7 @@ document.addEventListener('click', (e) => {
 });
 addEventListener('keydown', (e) => {
   if (e.code === 'KeyM' && !e.target.closest('input,select')) { flash(tr(sfx.toggle() ? '소리 끔 (M)' : '소리 켬 (M)')); return; }
+  if (e.code === 'KeyV' && !e.target.closest('input,select')) { flash(`FX: ${gfx.fx.cycleQuality()}`); return; }
   if (e.code === 'KeyL' && !e.target.closest('input,select')) { setLang(getLang() === 'en' ? 'ko' : 'en'); return S && !S.result ? render() : title(); }
   if (!S || S.result || e.target.closest('input,select')) return;
   if (e.code === 'KeyZ') act({ a: 'sleep' });
@@ -205,6 +208,6 @@ addEventListener('keydown', (e) => {
 });
 
 // ?debug=1: hooks for automated browser tests
-if (new URLSearchParams(location.search).get('debug')) window.__hv = { S: () => S, act, start, plotClick };
+if (new URLSearchParams(location.search).get('debug')) window.__hv = { S: () => S, act, start, plotClick, fx: gfx.fx };
 applyCosmetics(); title(); portal.ready(); refreshShop();
 cloud.pull().then((changed) => { if (changed && !S) title(); });
