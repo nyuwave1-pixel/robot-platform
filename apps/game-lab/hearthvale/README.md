@@ -7,5 +7,5 @@
 - 테스트: `node --test tests/*.test.mjs` (규칙·토큰·레벨 클리어 가능성·리플레이 검증)
 - 규칙 `src/logic.js` · 레벨 `src/levels.js` (초원 마을·골짜기·가뭄 여름·빈손 출발) · 검증 `src/verify.js` (metric = 점수, 높을수록 좋음) · 탐욕 봇 `src/bot.js` (테스트용)
 - 포털: `src/portal.js` — airobotphysical RP(등급), BIT PARK PP(검증 클리어) + **PP 상점**(벚꽃 테마·고양이·자유 모드, `game.json` `items`). 표준: `docs/game-dev/PORTAL_ECONOMY.md`
-- 조작: 밭 칸 클릭(갈기 → 심기 → 물 → 수확), 1–5 도구, Z 잠자기, M 소리 끄기
+- 조작: 밭 칸 클릭(갈기 → 심기 → 물 → 수확), 1–5 도구, Z 잠자기, M 소리 끄기, L 한국어/English
 - 소리: `src/sfx.js` (Web Audio 합성, 음원 파일 없음)
