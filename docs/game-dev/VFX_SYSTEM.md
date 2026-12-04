@@ -19,7 +19,7 @@ tools/game-lab/templates/common/src/fx/   ← 유일한 원본 (여기만 고칩
 apps/game-lab/<게임>/src/fx/              ← 생성된 복사본 (직접 고치지 않음, 파일 첫 줄에 GENERATED 표시)
 apps/game-lab/<게임>/src/game-fx.js       ← 게임별 연결 코드 (초기화·설정·이벤트 → 효과)
 tools/game-lab/sync-fx.mjs                ← 원본 → 각 게임 복사, --check 로 불일치 검사(CI)
-tools/game-lab/fx-tests/fx.test.mjs       ← 엔진 단위 테스트 17개
+tools/game-lab/fx-tests/fx.test.mjs       ← 엔진 단위 테스트 18개
 tools/game-lab/fx-preview/index.html      ← 효과 미리보기·스트레스 테스트 화면
 ```
 
