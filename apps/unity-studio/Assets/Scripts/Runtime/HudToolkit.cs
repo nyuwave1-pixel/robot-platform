@@ -137,7 +137,7 @@ namespace SpecialSoldier
         {
             float W = _root.resolvedStyle.width, H = _root.resolvedStyle.height;
             bool show = weapon && weapon.Current != null && !(weapon.Aiming && weapon.Current.Stats.AdsSpread < 0.5f);
-            float spread = weapon && weapon.Current != null ? (weapon.Aiming ? weapon.Current.Stats.AdsSpread : weapon.Current.Stats.Spread) + weapon.Bloom : 0f;
+            float spread = weapon && weapon.Current != null ? weapon.Cone : 0f;   // base + bloom + movement / air / stance
             float gap = HudMath.CrosshairGap(spread), len = 9f, th = 2f;
             var rects = new[] { new Rect(W / 2 - th / 2, H / 2 - gap - len, th, len), new Rect(W / 2 - th / 2, H / 2 + gap, th, len), new Rect(W / 2 - gap - len, H / 2 - th / 2, len, th), new Rect(W / 2 + gap, H / 2 - th / 2, len, th) };
             for (int i = 0; i < 4; i++)

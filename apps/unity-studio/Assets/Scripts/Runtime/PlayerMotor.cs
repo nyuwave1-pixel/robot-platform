@@ -14,6 +14,9 @@ namespace SpecialSoldier
         public bool IsSprinting { get; private set; }
         public bool IsCrouching { get; private set; }
         public float Pitch { get; private set; }
+        public bool Grounded { get; private set; } = true;
+        /// <summary>Horizontal speed / sprint speed, 0..1 (weapon spread reads it).</summary>
+        public float Speed01 { get; private set; }
         public Vector3 Eye => cameraPivot ? cameraPivot.position : transform.position + Vector3.up * 1.6f;
 
         CharacterController _cc;
@@ -23,11 +26,12 @@ namespace SpecialSoldier
 
         void Awake() { _cc = GetComponent<CharacterController>(); _health = GetComponent<Damageable>(); if (_health) _health.Hit += (dmg, from) => SliceFx.I.Hurt(); }
 
-        /// <summary>Weapon recoil: kicks the view up at once; 70% of the climb eases back down over the next frames.</summary>
-        public void AddRecoil(float upDegrees, float sideDegrees)
+        /// <summary>Weapon camera recoil: kicks the view up at once; <paramref name="recovery"/> of the climb (70% by default)
+        /// eases back down over the next frames.</summary>
+        public void AddRecoil(float upDegrees, float sideDegrees, float recovery = 0.7f)
         {
             Pitch = Mathf.Clamp(Pitch - upDegrees, -85f, 85f);
-            _recoilDebt += upDegrees * 0.7f;
+            _recoilDebt += upDegrees * Mathf.Clamp01(recovery);
             transform.Rotate(0f, sideDegrees, 0f);
         }
 
@@ -69,6 +73,7 @@ namespace SpecialSoldier
 
             Vector3 v = (transform.right * move.x + transform.forward * move.y) * speed + Vector3.up * _vy;
             _cc.Move(v * dt);
+            Grounded = _cc.isGrounded; Speed01 = Mathf.Clamp01(move.magnitude * speed / sprintSpeed);
 
             // footsteps are noise: sprinting is heard from 14 m, walking 6 m, crouching is silent
             if (_cc.isGrounded && move.sqrMagnitude > 0.01f && !IsCrouching && (_stepT -= dt) <= 0f)
