@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T10:09:17.945Z",
+  "generatedAt": "2026-12-04T12:02:47.315Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/sharp-heisenberg-bd7pxt",
-    "commit": "0d28c50"
+    "commit": "924adda"
   },
   "section": {
     "id": "game-dev-lab",
@@ -61,6 +61,7 @@
         "docs/game-dev/screenshots/editions-play-mode.jpg",
         "docs/game-dev/screenshots/game-lab-arena-tactics.png",
         "docs/game-dev/screenshots/game-lab-beat-lab.png",
+        "docs/game-dev/screenshots/game-lab-gearhop.png",
         "docs/game-dev/screenshots/game-lab-hearthvale.png",
         "docs/game-dev/screenshots/game-lab-riftward.png",
         "docs/game-dev/screenshots/game-lab-rogue-legends-en.png",
@@ -655,6 +656,40 @@
         "screenshot": "docs/game-dev/screenshots/game-lab-arena-tactics.png"
       },
       {
+        "slug": "gearhop",
+        "name": "GEARHOP",
+        "genre": "platformer",
+        "status": "playable",
+        "engine": "web (ES modules, Canvas 2D / Web Audio)",
+        "summary": "오리지널 2D 액션 플랫포머 — 태엽 로봇이 시계탑을 오릅니다. 8개 스테이지(톱니 3개·기준 시간), 정수 고정 스텝 물리(코요테 타임·점프 버퍼·가변 점프·벽 점프), 순찰 로봇 밟기·톱날·스프링·무너지는 블록·움직이는 대들보, 체크포인트, 고스트, 키보드·게임패드·터치, 입력 리플레이 검증.",
+        "created": "2026-12-04",
+        "learnedFrom": [],
+        "portal": {
+          "airobotphysical": {
+            "message": "game_result",
+            "rpByGrade": {
+              "S": 30,
+              "A": 22,
+              "B": 15,
+              "C": 8
+            },
+            "rpReward": 30
+          },
+          "bitpark": {
+            "sdk": "1.0.0",
+            "verify": "src/verify.js",
+            "levels": "src/levels.js",
+            "status": "verify-ready (not registered)",
+            "metric": "ticks at 60/s — lower is better",
+            "proof": "{ inputs: run-length per-tick input codes }",
+            "realtimeFps": 60
+          }
+        },
+        "tests": 15,
+        "path": "apps/game-lab/gearhop",
+        "screenshot": "docs/game-dev/screenshots/game-lab-gearhop.png"
+      },
+      {
         "slug": "riftward",
         "name": "RIFTWARD",
         "genre": "tower-defense",
@@ -722,6 +757,30 @@
     ]
   },
   "devlog": [
+    {
+      "hash": "924adda",
+      "date": "2026-12-04",
+      "area": "general",
+      "subject": "FX: safeFx wrapper — an error inside a game's effect code can no longer skip finishing the run, the proof or saving"
+    },
+    {
+      "hash": "7ee21d6",
+      "date": "2026-12-04",
+      "area": "general",
+      "subject": "Merge base (HOLDOUT) into VFX branch; feed regenerated"
+    },
+    {
+      "hash": "c27a5d7",
+      "date": "2026-12-04",
+      "area": "general",
+      "subject": "merge: remote branch (game-lab), feed.json regenerated"
+    },
+    {
+      "hash": "c475180",
+      "date": "2026-12-04",
+      "area": "special-soldier",
+      "subject": "feat(special-soldier): HOLDOUT wave survival mode on the airfield LZ"
+    },
     {
       "hash": "0d28c50",
       "date": "2026-12-04",
@@ -937,30 +996,6 @@
       "date": "2026-12-04",
       "area": "general",
       "subject": "English for SURVIVAL WORLD, BEAT LAB and TURBO LAP shops; shared lang.js in the template"
-    },
-    {
-      "hash": "797ac6e",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "HEARTHVALE in English (L toggles, ?lang=, browser default)"
-    },
-    {
-      "hash": "a3de649",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "ARENA TACTICS in English (L toggles, ?lang=, browser default); shared PP shop speaks English too"
-    },
-    {
-      "hash": "a46a6dc",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "Sound for HEARTHVALE and ARENA TACTICS: shared synthesized SFX kit (sfx.js, no audio files), M mutes"
-    },
-    {
-      "hash": "f0a6c33",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "ARENA TACTICS: replay the enemy phase on screen one enemy at a time (moves, hits, damage pop)"
     }
   ]
 }

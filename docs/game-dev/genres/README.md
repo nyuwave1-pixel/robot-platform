@@ -50,6 +50,7 @@ node tools/portal/export-bitpark-feed.mjs
 |---|---|---|---|
 | BEAT LAB (`apps/game-lab/beat-lab`) | 리듬 | 4레인(D F J K), Web Audio 시계로 음악·판정 동기화, **난이도 EASY·NORMAL·HARD**(판정 폭이 난이도에 따라 좁아짐 — osu! OD 개념을 보고 새로 작성), **롱노트(홀드)**, 오디오 시계 떨림을 없애는 **SmoothClock**(osu-framework 개념), 콤보·정확도·랭크, 오프셋 보정, 난이도별 최고 기록 | 테스트 10(리플레이 검증 3 포함), 브라우저 플레이 오류 0, 화면 `screenshots/game-lab-beat-lab.png` |
 | TURBO LAP (`apps/game-lab/turbo-lap`) | 레이싱 | 닫힌 스플라인 서킷(약 1.2 km), 아케이드 카트 물리, **드리프트 → 미니 터보 2단계**, 스키드 마크, 잔디 감속, 진행도 기반 랩(코스 자르기 무효), AI 3대, 3랩 레이스, **1/60 s 고정 스텝**(같은 입력 = 같은 레이스) | 테스트 8(AI 완주·드리프트·리플레이 검증 포함), 브라우저 플레이 오류 0, 화면 `screenshots/game-lab-turbo-lap.png` |
+| GEARHOP (`apps/game-lab/gearhop`) | 플랫포머 | 태엽 로봇의 시계탑 등반 **8개 스테이지**(스테이지마다 톱니 3개·기준 시간 → 별 3개), **정수 서브픽셀 물리**(1/60 s 고정 스텝 — 모든 JS 엔진에서 같은 결과), 코요테 타임·점프 버퍼·가변 점프·벽 미끄럼/벽 점프·발판 아래로, 순찰 로봇 밟기·톱날·스프링·무너지는 블록·움직이는 대들보·체크포인트, 최고 기록 고스트, 키보드·게임패드·터치 | 테스트 15(8개 스테이지 모두 봇이 찾은 실제 입력으로 검증 통과), 브라우저 8개 스테이지 완주 오류 0, 화면 `screenshots/game-lab-gearhop.png` |
 
 ## 포털 연동 (포인트)
 

@@ -11,5 +11,6 @@
 | ROGUE LEGENDS | deckbuilder | playable | `apps/game-lab/rogue-legends` | 오리지널 덱빌딩 로그라이크 — 2막(각 13층)·영웅 2종·카드 44장·유물 10종·적 14종(보스 2), 한국어/English, 게임패드, 행동 기록 저장·리플레이 검증. | — |
 | SURVIVAL WORLD | survival | prototype | `apps/game-lab/survival-world` | 오픈월드 생존·제작 기술 프로토타입 — 시드로 만드는 섬, 채집·제작·건축, 배고픔·갈증·체온, 낮밤, 밤의 늑대, 자동 저장. | [object Object], [object Object] |
 | ARENA TACTICS | tactics | playable | `apps/game-lab/arena-tactics` | 오리지널 턴제 분대 전술(PvE) — 8×8 격자에서 3인 분대로 AI 적과 싸우는 10개 임무(새 적 수리병 포함), 엄폐·고지, 확률 없는 결정적 전투, 행동 기록 리플레이 검증. | — |
+| GEARHOP | platformer | playable | `apps/game-lab/gearhop` | 오리지널 2D 액션 플랫포머 — 태엽 로봇이 시계탑을 오릅니다. 8개 스테이지(톱니 3개·기준 시간), 정수 고정 스텝 물리(코요테 타임·점프 버퍼·가변 점프·벽 점프), 순찰 로봇 밟기·톱날·스프링·무너지는 블록·움직이는 대들보, 체크포인트, 고스트, 키보드·게임패드·터치, 입력 리플레이 검증. | — |
 | RIFTWARD | tower-defense | playable | `apps/game-lab/riftward` | 오리지널 타워 디펜스 — 화살·서리·대포 탑(3단계 강화)으로 균열의 괴물 5종(보스 포함)을 막는 4개 맵 웨이브 방어. 결정적 시뮬레이션, 행동 기록 리플레이 검증, 마우스·터치, 한국어/영어. | — |
 | STARFALL | shmup | playable | `apps/game-lab/starfall` | 오리지널 세로 슈팅 — 3개 스테이지·보스 3종(다단 페이즈), 그레이즈·폭탄·파워업, 아이템 회수선. 결정적 시뮬레이션(자체 sin/cos), 틱 입력 기록 리플레이 검증, 키보드·터치(끌어서 이동), 한국어/영어. | — |
