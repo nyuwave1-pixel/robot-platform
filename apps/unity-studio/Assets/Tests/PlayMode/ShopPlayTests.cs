@@ -22,7 +22,7 @@ namespace SpecialSoldier.PlayModeTests
         [SetUp]
         public void Setup()
         {
-            SettingsStore.UseDefaultsForTests(); PortalShop.ResetForTests(); _calls.Clear(); _revives = 1; _refuse = false;
+            SettingsStore.UseDefaultsForTests(); PortalShop.ResetForTests(); PortalShop.SentEvents.Clear(); _calls.Clear(); _revives = 1; _refuse = false;
             PortalShop.FakePortal = (call, args) =>
             {
                 _calls.Add(call + " " + args);
@@ -50,6 +50,9 @@ namespace SpecialSoldier.PlayModeTests
         public IEnumerator EarlyGear_And_FieldRevive_SpentOnTheServerFirst()
         {
             yield return Load();
+            // BIT PARK SDK events (퍼즐 세션 점검 12-02: no 'ready' reached the portal player)
+            CollectionAssert.Contains(PortalShop.SentEvents, "ready");
+            CollectionAssert.Contains(PortalShop.SentEvents, "levelStart {\"level\":1}");
             var shop = PortalShop.I; shop.Refresh();
             Assert.AreEqual(500, shop.WalletPP); Assert.IsTrue(shop.Live);
             var g = GearController.Instance; Assert.NotNull(g);

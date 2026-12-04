@@ -68,7 +68,7 @@ async function boot() {
 addEventListener('pointerdown', () => { if (G.state === 'menu' && !G.test) { G.audio.init(); G.audio.music('menu'); } });
 G.toMenu = () => { G.state = 'menu'; G.hud.show(false); G.hud.cinematic(false); G.cine.active = false; G.enemies.clear(); G.squad.clear(); G.fx.reset(); G.gear.reset(); G.input.unlock(); G.audio.hush(); if (G.audio.enabled) { G.audio.stopLoops(); if (!G.test) G.audio.music('menu'); } G.weapons.root.visible = false; G.post.fadeTarget = 0; if (G.mission.heli) { G.scene.remove(G.mission.heli); G.mission.heli = null; } G.cine.menuScene(); G.menu.main(); $('lockHint').style.display = 'none'; };
 G.startMission = (i, skipIntro = false) => {
-  G.audio.init(); G.audio.hush(); G.audio.stopLoops(); G.menu.hide(); G.hud.show(true); G.mission.load(i); shopSupply(i); const d = i === 'training' ? TRAINING : MISSIONS[i]; G.player.frozen = false; if (d.training) skipIntro = true;
+  G.audio.init(); G.audio.hush(); G.audio.stopLoops(); G.menu.hide(); G.hud.show(true); G.mission.load(i); shopSupply(i); if (typeof i === 'number') G.portal.levelStart(i + 1); const d = i === 'training' ? TRAINING : MISSIONS[i]; G.player.frozen = false; if (d.training) skipIntro = true;
   const go = () => { G.state = 'playing'; G.mission.begin(); if (!G.test) G.input.lock(); if (i === 0) G.hud.radio('REAPER: Feet wet. Move up the beach — quiet.'); G.player.updateCamera(0); };
   if (skipIntro) return go();
   const realtime = () => { if (d.intro === 'boat') G.cine.playBoatIntro(go); else G.cine.play(d.intro, go, { showSquad: true }); };

@@ -537,3 +537,12 @@ Unity CLI(`unity`)는 아직 이 PC에 없음(설치 스크립트를 사용자�
   (−0.34/−0.23) → 게임처럼 프레임 dt 로 돌리고 최근 0.3 s 이동과 비교 → head·move 1.00(2회 연속).
 - 브라우저(가짜 포털 페이지에 WebGL 23.0 MB): getGameItems·getWallet 호출, M01 HUD 에 열상 장비 표시, 일시정지 PP SHOP 칸 표시,
   MISSION SELECT 구매 1000 → 500 PP·M02–M05 즉시 열림(`screenshots/unity-pp-shop-pause.jpg`).
+
+## 2026-12-04 — 포털 신호 ready·levelStart(퍼즐 세션 점검: 포털 플레이어에 신호가 안 옴) — PC
+
+- 원인: 운영 special-soldier.vercel.app 이 v0.20(포털 코드 없음) + 저장소 코드도 SDK 이벤트를 보내지 않았음(`ready()` 함수만 있고 호출 없음).
+- 수정: 웹판 `initShop` 에서 `ready`, 캠페인 미션 시작 때 `levelStart {level: i+1}`. Unity 판 jslib `SS_PortalEvent` + `PortalShop.Event` —
+  `GameDirector` 시작 때 `ready`·`levelStart`. `levelClear` 는 보내지 않음(포털은 검증기로 다시 재생한 클리어만 기록, FPS 검증기 없음).
+- 확인: 웹 npm test 44/44(이벤트 형식 테스트 추가), 프로덕션 빌드를 가짜 포털 페이지에 넣어 `EVENT ready` → getGameItems·getWallet 순서 확인.
+  Unity 전체 run-batch -WebGL: EditMode 351/351, PlayMode 40/42(2 건너뜀, 실패 0 — ShopPlayTests 가 ready·levelStart 1 확인), WebGL 23.0 MB.
+  inputsystem 1.20.1 → 1.20.2(packages 단계가 올림, 테스트 통과).

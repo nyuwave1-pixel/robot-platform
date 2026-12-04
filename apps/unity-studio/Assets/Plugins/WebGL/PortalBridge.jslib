@@ -13,6 +13,14 @@ mergeInto(LibraryManager.library, {
   SS_Navigate: function (urlPtr) {
     try { window.location.assign(UTF8ToString(urlPtr)); } catch (e) { /* blocked: ignore */ }
   },
+  // BIT PARK SDK event (fire and forget): { source:'bitpark-game', slug, sdk, event, data } — 'ready', 'levelStart' {level}.
+  SS_PortalEvent: function (slugPtr, eventPtr, dataPtr) {
+    try {
+      if (window.parent === window) return;
+      var data = {}; try { data = JSON.parse(UTF8ToString(dataPtr) || '{}'); } catch (e) { data = {}; }
+      window.parent.postMessage({ source: 'bitpark-game', slug: UTF8ToString(slugPtr), sdk: '1.0.0', event: UTF8ToString(eventPtr), data: data }, '*');
+    } catch (e) { /* not embedded or blocked: ignore */ }
+  },
   // PP SHOP (Runtime/PortalShop.cs, docs/game-dev/PORTAL_ECONOMY.md): 1 when a portal page embeds this build.
   SS_IsEmbedded: function () {
     try { return window.parent !== window ? 1 : 0; } catch (e) { return 1; }

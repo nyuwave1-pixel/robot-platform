@@ -36,6 +36,7 @@ namespace SpecialSoldier
 #if UNITY_WEBGL && !UNITY_EDITOR
         [DllImport("__Internal")] static extern int SS_IsEmbedded();
         [DllImport("__Internal")] static extern void SS_PortalCall(string slug, string call, string args, int req, string obj, int timeoutMs);
+        [DllImport("__Internal")] static extern void SS_PortalEvent(string slug, string evt, string data);
         public static bool Embedded => FakePortal != null || SS_IsEmbedded() == 1;
 #else
         public static bool Embedded => FakePortal != null;
@@ -49,8 +50,25 @@ namespace SpecialSoldier
             if (!SettingsStore.Volatile) try { cached = PlayerPrefs.GetString(CacheKey, null); } catch (Exception) { /* no storage */ }
             if (!string.IsNullOrEmpty(cached)) foreach (var id in cached.Split(',')) if (Shop.Get(id) is ShopItem it && it.Kind != ShopKind.Consumable) Own.Owned.Add(id);
             Status = Embedded ? "Connecting to BIT PARK…" : null;
+            Event("ready", "{}");   // the portal player waits for this
             Refresh();
         }
+
+        /// <summary>Tests read the SDK events sent so far ("ready", "levelStart {\"level\":1}", …).</summary>
+        public static readonly List<string> SentEvents = new List<string>();
+
+        /// <summary>BIT PARK SDK event (fire and forget). No levelClear: the portal records clears only after replaying them with a
+        /// verifier, and SPECIAL SOLDIER has none (docs/game-dev/bitpark/SHOP_CONTRACT.md).</summary>
+        public static void Event(string evt, string dataJson)
+        {
+            SentEvents.Add(dataJson == "{}" ? evt : evt + " " + dataJson);
+#if UNITY_WEBGL && !UNITY_EDITOR
+            SS_PortalEvent(Shop.Slug, evt, dataJson);
+#endif
+        }
+
+        /// <summary>A campaign mission starts (1-based, like the web game's levelStart).</summary>
+        public static void LevelStart(int level) => Event("levelStart", "{\"level\":" + level.ToString(CultureInfo.InvariantCulture) + "}");
 
         void OnDestroy() { if (_i == this) _i = null; }
 

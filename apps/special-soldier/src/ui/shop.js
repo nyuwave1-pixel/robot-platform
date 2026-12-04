@@ -14,6 +14,7 @@ export const errText = (e) => ERR[e && e.message] || `Portal error (${(e && e.me
 
 export function initShop() {
   G.portal = createPortal(SLUG);
+  G.portal.ready();   // BIT PARK SDK: the game has loaded (the portal player waits for this)
   let cached = []; try { cached = JSON.parse(localStorage.getItem(CACHE) || '[]'); } catch { cached = []; }
   const own = ownership(cached.map((id) => ({ id, owned: true })));
   own.camoPick = G.save.camoPick || null;

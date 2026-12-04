@@ -20,6 +20,9 @@ export function createPortal(slug, { win = typeof window !== 'undefined' ? windo
   return {
     embedded, call,
     ready() { post({ source: 'bitpark-game', slug, sdk: '1.0.0', event: 'ready', data: {} }); },
+    /** SDK event: a campaign mission (1-based) starts — the portal starts its clock. No levelClear yet: BIT PARK records a
+     *  clear only after replaying it with the game's verifier, and this FPS has none (docs/game-dev/bitpark/SHOP_CONTRACT.md). */
+    levelStart(level) { post({ source: 'bitpark-game', slug, sdk: '1.0.0', event: 'levelStart', data: { level } }); },
     player: () => call('getPlayer').catch(() => ({ signedIn: false })),
     wallet: () => call('getWallet').catch(() => null),
     /** [{ id, name, price, currency, owned, count? }] or null when the shop is unavailable (standalone, guest, old portal). */

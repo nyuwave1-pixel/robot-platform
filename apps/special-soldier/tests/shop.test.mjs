@@ -77,6 +77,11 @@ test('portal bridge: standalone rejects, embedded calls follow the SDK message s
   await assert.rejects(p.buy('special-soldier-armory'), /insufficient_funds/);
   assert.deepEqual(await p.use('special-soldier-revive', 'revive:0:1'), { ok: true, left: 1 });
   assert.deepEqual(await p.wallet(), { PP: 120 });
+  p.ready(); p.levelStart(3);
+  await new Promise((r) => setTimeout(r, 5));
+  assert.deepEqual(seen.filter((m) => m.event).map((m) => ({ source: m.source, slug: m.slug, event: m.event, data: m.data })), [
+    { source: 'bitpark-game', slug: 'special-soldier', event: 'ready', data: {} },
+    { source: 'bitpark-game', slug: 'special-soldier', event: 'levelStart', data: { level: 3 } }]);
   const use = seen.find((m) => m.call === 'useGameItem');
   assert.deepEqual({ source: use.source, slug: use.slug, args: use.args }, { source: 'bitpark-game', slug: 'special-soldier', args: { id: 'special-soldier-revive', ref: 'revive:0:1' } });
 });

@@ -114,6 +114,8 @@ namespace SpecialSoldier
             if (player) { var d = player.GetComponent<Damageable>(); if (d) d.Died += () => { if (Mission != null) Mission.Stats.Deaths++; End(Outcome.Lost); }; }
             Mission = BuildMission();
             Mission.MissionCompleted += () => End(Outcome.Won);
+            _ = PortalShop.I;   // BIT PARK: 'ready' + the player's items
+            if (CampaignIndex >= 0) PortalShop.LevelStart(CampaignIndex + 1);
             Mission.AlarmRaised += OnAlarm;
             Mission.RadioSaid += Radio;
             Mission.WaveRequested += SendWave;
