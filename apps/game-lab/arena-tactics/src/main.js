@@ -29,11 +29,28 @@ function start(i) { mi = i; S = newGame(MISSIONS[i].id); sel = null; started = D
 
 function command(c) {
   const why = canDo(S, c); if (why) return flash({ far: '거기까지 갈 수 없습니다', range: '사거리 밖이거나 벽에 가립니다', moved: '이미 움직였습니다', acted: '이미 행동했습니다', heal: '치료할 수 없습니다' }[why] || why);
+  const before = c.a === 'end' ? structuredClone(S.units) : null;
   apply(S, c);
   if (c.a !== 'move') sel = null;
+  if (before && S.events?.length) return playEnemyTurn(before);
   if (S.result) return finish();
   render();
 }
+/** Show the enemy phase one enemy at a time (the rules already resolved it; this only replays S.events on a copy). */
+let playing = false;
+async function playEnemyTurn(before) {
+  const final = S.units, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  playing = true; S.units = before;
+  for (const ev of S.events) {
+    const u = S.units[ev.u]; u.x = ev.to[0]; u.y = ev.to[1]; marks = { [`${ev.to[0]},${ev.to[1]}`]: 'act' };
+    if (ev.t != null) { const t = S.units[ev.t]; t.hp = Math.max(0, t.hp - ev.dmg); marks[`${t.x},${t.y}`] = 'hurt'; marks.pop = { at: `${t.x},${t.y}`, n: ev.dmg }; }
+    render(); await wait(ev.t != null ? 520 : 300);
+  }
+  S.units = final; marks = {}; playing = false;
+  if (S.result) return finish();
+  render();
+}
+let marks = {};
 function undo() {   // rebuild without the last command of this turn (never past an end-turn)
   if (!S || !S.actions.length || S.actions.at(-1) === 'e') return;
   const keep = S.actions.slice(0, -1); S = newGame(MISSIONS[mi].id); for (const t of keep) apply(S, decode(t)); sel = null; render();
@@ -55,9 +72,9 @@ function render() {
   for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
     const t = S.map[y][x], u = S.units.find((v) => v.hp > 0 && v.x === x && v.y === y), k = `${x},${y}`;
     const target = mine && u && u.side === 'e' && canHit(S, me, u), healable = mine && u && def(me).heal && !canDo(S, { a: 'heal', u: me.id, t: u.id });
-    cells += `<button class="cell t${t === '#' ? 'w' : t} ${moves.has(k) && !u ? 'mv' : ''} ${foeReach.has(k) ? 'danger' : ''} ${target ? 'tg' : ''} ${healable ? 'hl' : ''} ${u && u.id === sel ? 'sel' : ''}" data-x="${x}" data-y="${y}">
+    cells += `<button class="cell t${t === '#' ? 'w' : t} ${moves.has(k) && !u ? 'mv' : ''} ${foeReach.has(k) ? 'danger' : ''} ${target ? 'tg' : ''} ${healable ? 'hl' : ''} ${u && u.id === sel ? 'sel' : ''} ${marks[k] || ''}" data-x="${x}" data-y="${y}">
       ${t === 'c' ? '<i class="deco">▣</i>' : t === 'h' ? '<i class="deco">▲</i>' : ''}
-      ${u ? `<span class="unit ${u.side} ${u.side === 'p' && u.acted ? 'done' : ''}" title="${def(u).name} ${u.hp}/${def(u).hp}">${def(u).icon}<em style="width:${(100 * u.hp) / def(u).hp}%"></em>${target ? `<b class="dmg">−${damage(S, me, u)}</b>` : ''}</span>` : ''}</button>`;
+      ${u ? `<span class="unit ${u.side} ${u.side === 'p' && u.acted ? 'done' : ''}" title="${def(u).name} ${u.hp}/${def(u).hp}">${def(u).icon}<em style="width:${(100 * u.hp) / def(u).hp}%"></em>${target ? `<b class="dmg">−${damage(S, me, u)}</b>` : ''}${marks.pop && marks.pop.at === k ? `<b class="dmg pop">−${marks.pop.n}</b>` : ''}</span>` : ''}</button>`;
   }
   const M = MISSIONS[mi];
   app.innerHTML = `<header class="bar"><b>${mi + 1}. ${M.name}</b><span>턴 ${S.turn}/${TURN_LIMIT} · 기준 ${M.par}</span>
@@ -85,7 +102,7 @@ document.addEventListener('click', (e) => {
   if (d.m) return start(+d.m);
   if ('shop' in d) return shop.open();
   if ('title' in d) return title();
-  if (!S || S.result) return;
+  if (!S || S.result || playing) return;
   if (d.x) return cellClick(+d.x, +d.y);
   if (d.u) { sel = +d.u; return render(); }
   if ('wait' in d && sel != null) return command({ a: 'wait', u: sel });
@@ -93,10 +110,10 @@ document.addEventListener('click', (e) => {
   if ('end' in d) { sel = null; return command({ a: 'end' }); }
 });
 addEventListener('keydown', (e) => {
-  if (!S || S.result || shop.isOpen) return;
+  if (!S || S.result || shop.isOpen || playing) return;
   if (e.code === 'KeyE') { sel = null; command({ a: 'end' }); }
   if (e.code === 'KeyZ') undo();
   const n = ['Digit1', 'Digit2', 'Digit3'].indexOf(e.code); if (n >= 0) { const h = S.units.filter((u) => u.side === 'p')[n]; if (h && h.hp) { sel = h.id; render(); } }
 });
-if (new URLSearchParams(location.search).get('debug')) window.__at = { S: () => S, command, start };
+if (new URLSearchParams(location.search).get('debug')) window.__at = { S: () => S, command, start, busy: () => playing };
 title();

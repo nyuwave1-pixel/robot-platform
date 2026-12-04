@@ -192,10 +192,13 @@ export function plan(S, u) {
   return [m.x, m.y, null];
 }
 function enemyPhase(S) {
+  S.events = [];   // what each enemy did, for the screen to replay step by step (not part of the proof)
   for (const u of S.units) if (u.side === 'e' && u.hp > 0 && alive(S, 'p').length) {
-    const [x, y, t] = plan(S, u);
+    const [x, y, t] = plan(S, u), from = [u.x, u.y];
     u.x = x; u.y = y;
-    if (t && canHit(S, u, t)) hit(S, u, t);
+    const ev = { u: u.id, from, to: [x, y] };
+    if (t && canHit(S, u, t)) { ev.t = t.id; ev.dmg = damage(S, u, t); hit(S, u, t); }
+    S.events.push(ev);
   }
   S.turn++;
   for (const u of S.units) { u.moved = false; u.acted = false; }
