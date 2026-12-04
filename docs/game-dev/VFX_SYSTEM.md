@@ -100,6 +100,7 @@ fx.death(target, { type: 'enemy' });             // type: 'boss' → 보스 격�
 
 | Skill | 출처 | 이번 작업에서 |
 |---|---|---|
+| **create-game-vfx** · **web-game-capture** · **web-game-qa** (새로 설치) | MengTo/Skills · eslamnegm010/web-game-skills, MIT, 폴더마다 `LICENSE`·`PROVENANCE.md` | VFX 명세·검증 체크리스트, 브라우저 스크린샷·휴대폰/태블릿 QA |
 | **game-detail-bar** (새로 설치) | Xyloforge/claude-game-skills, MIT © 2026 Xyloforge, `PROVENANCE.md`·`LICENSE` 포함 | 엔진 무관 게임 감각 규칙: trauma 흔들림(더하지 않고 최대값), HUD 는 흔들지 않음, 히트스톱은 시뮬 시간만, 파티클 상한, 흔들림 슬라이더·번쩍임 줄이기 → 그대로 반영. `scripts/phone_perf.mjs` 는 검토(헤드리스 크롬 측정만) |
 | impact-vfx · explosion-vfx · environment-vfx · muzzle-vfx · gunplay-feel · fps-performance 등 | 이 저장소(Unity FPS 용) | Unity 전용 — 웹 랩 게임에는 설계 참고만(품질 단계 개념 `VfxRules.cs`) |
 | free-asset-pipeline | 이 저장소 | 이번 작업은 외부 에셋을 쓰지 않음(전부 코드로 그림) |
@@ -108,7 +109,9 @@ fx.death(target, { type: 'enemy' });             // type: 'boss' → 보스 격�
 
 | 저장소 | 라이선스 | 스택 호환 | 판단 |
 |---|---|---|---|
-| mengto/skills | MIT | 문서(SKILL.md) — 호환 | `create-game-vfx`(풀·상한·정리·reduced motion·겹침/일시정지/저품질 테스트), `lightning-energy-skill-vfx`(번쩍임 1초 3회 후 32%) 규칙만 참고. 설치 안 함(246개 중 해당 2개, 규칙은 코드에 반영) |
+| MengTo/Skills | MIT | 문서(SKILL.md) — 호환 | **`create-game-vfx` 설치**(사용자 지시 명령 `npx skills add … --global` 로 전역 설치 + 같은 파일을 프로젝트 `.claude/skills/` 에 LICENSE·PROVENANCE 와 함께 복사). 규칙(효과마다 트리거·소유자·수명·상한·정리·reduced-motion 대안 명시, 풀·재사용·프레임당 할당 금지, 겹침·연타·일시정지·최저품질·터치 검증)은 엔진과 6절 시험에 반영 |
+| eslamnegm010/web-game-skills | MIT | Node 22 + Chrome, 의존성 없음 — 호환 | **`web-game-capture`·`web-game-qa` 설치**(스크린샷·기기 에뮬레이션·스모크 QA). `web-game-portals` 는 외부 광고 SDK 를 넣어 PP 전용 경제와 충돌 → 설치 안 함. `game-code-review` 는 아이디어만 |
+| zurelc/claudeskills | MIT | 일반 문서, 일부 React·옛 three | 설치 안 함. `threejs-webgl` 의 인스턴싱·dispose 항목만 참고 |
 | Xyloforge/claude-game-skills | MIT | 엔진 무관 — 호환 | `game-detail-bar` 설치 |
 | Unity-Technologies/VisualEffectGraph-Samples | Unity Companion License | Unity 전용 | 웹 게임에 쓸 수 없음 — 설치 안 함 |
 | Unity-Technologies/VFXToolbox | Unity Companion License | Unity 전용 | 설치 안 함 |
@@ -119,4 +122,56 @@ fx.death(target, { type: 'enemy' });             // type: 'boss' → 보스 격�
 
 ## 6. 테스트·측정 결과
 
-측정 결과는 아래 "측정 기록" 절에 실제 실행한 값만 적습니다.
+모두 이 클라우드 컨테이너에서 **실제로 실행한 값**입니다(헤드리스 Chromium + Playwright, 2026-12-04). 실제 휴대폰에서는 재지 않았습니다.
+"휴대폰" 행은 390×844 / 844×390 터치 에뮬레이션 + CPU 4배 감속입니다.
+
+### 6.1 단위 테스트
+
+`node --test tools/game-lab/fx-tests/*.test.mjs` → **17/17 통과**. 7개 게임 규칙 테스트(`apps/game-lab/*/tests`)도 FX 연결 후 전부 통과.
+`node tools/game-lab/sync-fx.mjs --check` → 7개 게임 사본이 템플릿과 같음. CI(`.github/workflows/game-lab.yml`)가 세 가지를 모두 돌립니다.
+
+### 6.2 7개 게임 실제 플레이 측정 (`fxgames.cjs`, 게임마다 자동 입력으로 약 20초 플레이)
+
+| 게임 | 데스크톱 high | 휴대폰 세로 (medium) | 휴대폰 가로 (medium) | 휴대폰 가로 FX off | low | off | 최대 파티클 (high/med/low) | 오류 |
+|---|---|---|---|---|---|---|---|---|
+| RIFTWARD | 60fps | 60 | **30** | 60 (p95 33ms) | 60 | 60 | 74 / 52 / 30 | 0 |
+| ARENA TACTICS | 60 | 60 | 60 | 60 | 60 | 60 | 163 / 114 / 66 | 0 |
+| HEARTHVALE | 60 | 60 | 60 | 60 | 60 | 60 | 28 / 23 / 11 | 0 |
+| ROGUE LEGENDS | 60 | 60 | 60 | 60 | 60 | 60 | 39 / 29 / 15 | 0 |
+| BEAT LAB | 60 | 60 | 60 | 60 | 60 | 60 | 12 / 9 / 4 | 0 |
+| TURBO LAP | 60 | 60 | 60 | 60 | 60 | 60 | 1 / 14 / 1 | 0 |
+| SURVIVAL WORLD | **20** | **12** | **12** | **12** | 20 | **20** | 28 / 31 / 12 | 0 |
+
+- 모든 행에서 상한 초과로 버린 파티클 0, 페이지 오류 0, 힙 1.5~3.1MB(SURVIVAL WORLD 7~13MB — 게임 자체 Three.js).
+- **SURVIVAL WORLD 20fps 는 FX 와 무관**: FX 를 끈(off) 행도 20fps 입니다. 이 컨테이너에는 GPU 가 없어 WebGL 을 소프트웨어로 그리기 때문입니다.
+  실제 GPU 에서의 fps 는 아직 재지 않았습니다.
+- **RIFTWARD 휴대폰 가로 30fps**: 첫 측정에서는 FX off 도 30fps 였고, 재측정에서는 off 가 60fps(p95 33ms)로 나왔습니다. 두 번 모두 FX 켠 쪽이 30fps 이므로
+  4배 감속 휴대폰 가로 화면에서는 **FX 비용이 있을 수 있습니다**. 자동 품질 낮춤은 파티클 20개 이상일 때만 판단하는데 이 게임은 최대 52개라
+  한 단계(low)까지 내려가지 않았습니다. 후속: 실제 휴대폰에서 확인 후 필요하면 휴대폰 시작 단계를 low 로.
+
+### 6.3 미리보기 페이지 스트레스 (`tools/game-lab/fx-preview/`, `fxstress.cjs`)
+
+| 시험 | 데스크톱 high: 프레임 중앙값 / 최악, 최대 파티클 | 휴대폰 auto(4배 감속) | 데스크톱 low |
+|---|---|---|---|
+| 연타 30회 | 16.7 / 16.8 ms, 112 | 16.7 / **66.5**, 94 | 16.7 / 16.8, 53 |
+| 동시 처치 60 | 16.7 / 16.8, **800(상한)** | 16.7 / 16.8, **380(상한)** | 16.7 / 16.8, **140(상한)** |
+| 파티클 중첩(모든 프리셋×4) | 16.7 / 16.8, 800 | 16.7 / 16.8, 380 | 16.7 / 16.8, 140 |
+| 연쇄 폭발 12 | 16.7 / 16.8, 314 | 16.7 / 16.8, 213 | 16.7 / 16.8, 118 |
+| 화면 전환 중 효과 | 16.7 / 16.8, 171 | 16.7 / 16.8, 126 | 16.7 / 16.8, 69 |
+| 보스 격파 3연속 | 16.7 / 16.8, 296 | 16.7 / 16.8, 203 | 16.7 / 16.8, 106 |
+| 번쩍임 10연속 | 16.7 / 16.8 | 16.7 / 16.8 | 16.7 / 33.3 |
+
+- 상한은 단계별로 정확히 지켜졌고(800/380/140) 넘친 만큼 `dropped` 로 셌습니다. 각 시험 4초 뒤 남은 효과 작업(tasks) 0.
+- 일시정지: 파티클 0·작업 0·루프 정지, 일시정지 중 `burst()` 는 0개 생성, 재개 후 정상 생성.
+- 번쩍임 제한(1초 3회 후 32%)은 단위 테스트로 검증했습니다. 브라우저에서는 오류 없음만 확인했고 밝기를 화면에서 재지는 않았습니다.
+
+### 6.4 장시간 메모리 (120초 연속 혼합 효과, 50ms 마다 타격·10회마다 처치·폭발·보스·승리·전환)
+
+- 효과 프레임 60fps 유지, 힙 1.3 → 1.6~2.3MB 사이에서 오르내림(증가 추세 없음), 풀 생성 수 781 에서 멈춤(재사용).
+- 멈춘 뒤 5초: 파티클 0 · 사용 중 0 · 작업 0 · 애니메이션 0 · 루프 정지. `destroy()` 뒤 오버레이 캔버스 0개, 흔든 요소 transform 원상복구. 오류 0.
+- 이 측정으로 **버그 1개를 찾아 고쳤습니다**: `fx.after()` 콜백이 프레임 안에서 효과를 만들면 rAF 루프가 하나 더 생겨 효과 fps 가 6240 까지
+  올라가던 문제(`raf = -1` 표시로 수정, 커밋 9619663). 위 숫자는 수정 후 값입니다.
+
+### 6.5 확인하지 못한 것
+
+- 실제 휴대폰·태블릿, 실제 GPU 의 SURVIVAL WORLD, 소리(효과는 소리를 내지 않음 — 게임 자체 소리 그대로), 사람이 직접 하는 플레이 감각.

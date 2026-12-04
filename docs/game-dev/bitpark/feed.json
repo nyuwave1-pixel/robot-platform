@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T08:45:20.444Z",
+  "generatedAt": "2026-12-04T09:21:22.716Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
-    "branch": "claude/relaxed-ramanujan-83okpi",
-    "commit": "006fce2"
+    "branch": "claude/sharp-heisenberg-bd7pxt",
+    "commit": "9619663"
   },
   "section": {
     "id": "game-dev-lab",
@@ -689,6 +689,24 @@
   },
   "devlog": [
     {
+      "hash": "9619663",
+      "date": "2026-12-04",
+      "area": "general",
+      "subject": "FX: stop a second rAF loop starting from effects fired inside a frame (fx.after); confetti-only victory on result screens"
+    },
+    {
+      "hash": "b8f9e31",
+      "date": "2026-12-04",
+      "area": "general",
+      "subject": "Shared VFX engine for the game lab + integration into 7 lab games"
+    },
+    {
+      "hash": "3f6fbd3",
+      "date": "2026-12-04",
+      "area": "general",
+      "subject": "SPECIAL SOLDIER multiplayer: eight competitive modes on the Authority"
+    },
+    {
       "hash": "006fce2",
       "date": "2026-12-04",
       "area": "unity-aaa",
@@ -909,24 +927,6 @@
       "date": "2026-11-27",
       "area": "special-soldier",
       "subject": "feat(special-soldier): BIT PARK PP shop — cosmetics, campaign unlocks and server-spent consumables"
-    },
-    {
-      "hash": "0dea61c",
-      "date": "2026-11-27",
-      "area": "general",
-      "subject": "SURVIVAL WORLD Unity: Korean HUD font (Noto Sans KR OFL subset, 85 kB)"
-    },
-    {
-      "hash": "110bf56",
-      "date": "2026-11-27",
-      "area": "survival-world",
-      "subject": "test(survival-world): first Unity compile + run on PC — scene built (7 Blender models), EditMode 347/347, PlayMode 2/2 (new wolf facing / ground normal test), WebGL 18.5 MB; Korean IMGUI text missing in WebGL"
-    },
-    {
-      "hash": "9bbdeb4",
-      "date": "2026-11-27",
-      "area": "hub",
-      "subject": "docs(hub): PC claims the BIT PARK point shop for SPECIAL SOLDIER (web first)"
     }
   ]
 }
