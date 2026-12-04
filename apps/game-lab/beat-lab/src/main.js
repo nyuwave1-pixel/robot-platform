@@ -71,18 +71,38 @@ addEventListener('keydown', (e) => {
   if (e.code === 'Minus' || e.code === 'Equal') { offset += e.code === 'Minus' ? -0.005 : 0.005; store.set('beat-lab.offset', offset); return; }
   if (!session || session.done) { begin(); return; }
   const lane = KEYS.indexOf(e.code); if (lane < 0) return;
+  laneDown(lane);
+});
+addEventListener('keyup', (e) => { const lane = KEYS.indexOf(e.code); if (lane >= 0) laneUp(lane); });
+function laneDown(lane) {
+  if (!session || session.done) return;
   pressed[lane] = now();
   const ms = songMs(); if (ms == null) return;
   events.push({ lane, ms }); session.update(ms / 1000); session.hit(lane, ms / 1000);
-});
-addEventListener('keyup', (e) => {
-  const lane = KEYS.indexOf(e.code); if (lane < 0 || !session || session.done) return;
+}
+function laneUp(lane) {
+  if (!session || session.done) return;
   const ms = songMs(); if (ms == null) return;
   events.push({ lane, ms, up: true }); session.update(ms / 1000); session.release(lane, ms / 1000);
-});
+}
 /** The song clock in whole ms (the replay proof stores exactly these, so verify.js judges the same times). */
 function songMs() { const ms = Math.round((now() - offset) * 1000); return ms >= 0 ? Math.max(ms, events.length ? events.at(-1).ms : 0) : null; }
-addEventListener('pointerdown', () => { if (!shop.isOpen && (!session || session.done)) begin(); });
+// Touch / mouse: tap a lane to hit it (hold for long notes); on the start screen tap a difficulty chip, the shop chip, or anywhere to start.
+const touches = new Map();   // pointerId → lane
+let chips = [];              // start-screen buttons drawn on the canvas: { x, y, w, h, act }
+const laneAt = (x) => { const W = innerWidth, laneW = Math.min(110, W / 6), x0 = (W - laneW * LANES) / 2, l = Math.floor((x - x0) / laneW); return l >= 0 && l < LANES ? l : -1; };
+addEventListener('pointerdown', (e) => {
+  if (shop.isOpen) return;
+  if (!session || session.done) {
+    const c = chips.find((k) => e.clientX >= k.x && e.clientX <= k.x + k.w && e.clientY >= k.y && e.clientY <= k.y + k.h);
+    if (c) return c.act();
+    return begin();
+  }
+  const lane = laneAt(e.clientX); if (lane < 0) return;
+  touches.set(e.pointerId, lane); laneDown(lane);
+});
+const lift = (e) => { const lane = touches.get(e.pointerId); if (lane == null) return; touches.delete(e.pointerId); laneUp(lane); };
+addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
 
 function draw() {
   requestAnimationFrame(draw);
@@ -96,7 +116,7 @@ function draw() {
     ctx.fillStyle = flare ? `rgba(255,211,90,${0.22 + glow * 0.55})` : `rgba(255,255,255,${0.08 + glow * 0.25})`; ctx.fillRect(x0 + l * laneW + 4, hitY - 10, laneW - 8, 20);
     ctx.fillStyle = '#8fa3b5'; ctx.font = '600 16px system-ui'; ctx.textAlign = 'center'; ctx.fillText(LABELS[l], x0 + l * laneW + laneW / 2, hitY + 50);
   }
-  if (!session) { ctx.fillStyle = '#e8ecef'; ctx.font = '600 22px system-ui'; ctx.textAlign = 'center'; ctx.fillText('PRESS ANY KEY / CLICK TO START', W / 2, H / 2); ctx.font = '500 16px system-ui'; ctx.fillText(levelLine(), W / 2, H / 2 + 34); ctx.fillStyle = '#8fa3b5'; ctx.fillText(tr('[P] PP 상점'), W / 2, H / 2 + 62); hud.textContent = 'BEAT LAB'; return; }
+  if (!session) { ctx.fillStyle = '#e8ecef'; ctx.font = '600 22px system-ui'; ctx.textAlign = 'center'; ctx.fillText('PRESS ANY KEY / CLICK TO START', W / 2, H / 2); ctx.font = '500 16px system-ui'; ctx.fillText(levelLine(), W / 2, H / 2 + 34); drawChips(W, H); hud.textContent = 'BEAT LAB'; return; }
   session.update(now() - offset);   // judge on the real audio clock; draw on the smooth one
   for (const n of session.notes) {
     const head = hitY - (n.t - (t - offset)) * SCROLL, x = x0 + n.lane * laneW;
@@ -118,6 +138,14 @@ function draw() {
       stars: { S: 3, A: 2, B: 1 }[r.rank] || 0, proof: { seed, events: encodeEvents(events) } });
   }
   hud.textContent = `BEAT LAB   ${level} · ${chart.bpm} BPM\nSCORE ${Math.round(session.score)}   COMBO ${session.combo}   ACC ${session.accuracy.toFixed(1)}%\nPERFECT ${c.PERFECT}  GREAT ${c.GREAT}  GOOD ${c.GOOD}  MISS ${c.MISS}  HOLD ${session.holds.OK}/${session.holds.OK + session.holds.BREAK}\nOFFSET ${(offset * 1000).toFixed(0)} ms  [ - / = ]` + (session.done ? `\n\nRANK ${session.rank} — MAX COMBO ${session.maxCombo}${session.newBest ? ' — NEW BEST!' : ''}${portal.embedded && session.rp ? ` — +${session.rp} RP` : ''}\n${levelLine()}\npress any key` : '');
+}
+function drawChips(W, H) {
+  const list = [...['EASY', 'NORMAL', 'HARD'].map((id) => ({ label: id, on: level === id, act: () => { level = id; store.set('beat-lab.level', level); } })),
+    { label: tr('[P] PP 상점').replace('[P] ', ''), act: () => shop.open() }];
+  const w = Math.min(120, (W - 40) / 4 - 8), y = H / 2 + 56, x0 = (W - (w + 8) * list.length + 8) / 2;
+  chips = list.map((c, i) => ({ x: x0 + i * (w + 8), y, w, h: 34, act: c.act, label: c.label, on: c.on }));
+  ctx.font = '600 14px system-ui'; ctx.textAlign = 'center';
+  for (const c of chips) { ctx.fillStyle = c.on ? '#5ad1ff' : '#1c2733'; ctx.fillRect(c.x, c.y, c.w, c.h); ctx.fillStyle = c.on ? '#071422' : '#cfd8e3'; ctx.fillText(c.label, c.x + c.w / 2, c.y + 22); }
 }
 function levelLine() { const b = best(); return `[1] EASY  [2] NORMAL  [3] HARD  —  ${level}` + (b ? `   BEST ${b.score} (${b.rank}, ${b.acc}%)` : ''); }
 draw();

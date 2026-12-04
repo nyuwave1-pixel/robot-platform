@@ -29,6 +29,14 @@ addEventListener('resize', resize); resize();
 addEventListener('keydown', (e) => { if (shop.isOpen) return; if (e.code === 'KeyP' && race && (result || race.tick < COUNTDOWN_TICKS)) { keys.clear(); shop.open(); return; } keys.add(e.code); if (e.code === 'KeyR') reset(); if (e.code === 'Space') e.preventDefault(); });
 addEventListener('keyup', (e) => keys.delete(e.code));
 addEventListener('blur', () => keys.clear());
+// Touch pad (index.html #pad): each button holds a key while pressed, so the race reads it exactly like the keyboard.
+if (matchMedia('(pointer: coarse)').matches || new URLSearchParams(location.search).get('touch')) document.body.classList.add('touch');
+for (const b of document.querySelectorAll('#pad [data-k]')) {
+  const k = b.dataset.k, on = (e) => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch { /* synthetic or already released pointer */ } keys.add(k); b.classList.add('on'); }, off = () => { keys.delete(k); b.classList.remove('on'); };
+  b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off);
+}
+document.querySelector('#pad [data-act="restart"]').addEventListener('click', () => reset());
+document.querySelector('#pad [data-act="shop"]').addEventListener('click', () => { if (race && (result || race.tick < COUNTDOWN_TICKS)) { keys.clear(); shop.open(); } });
 
 function reset() {
   race = createRace(LEVELS[0]); masks = []; skids = []; acc = 0; result = null;

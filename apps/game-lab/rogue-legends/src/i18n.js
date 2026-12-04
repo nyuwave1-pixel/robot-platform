@@ -1,7 +1,8 @@
 // ROGUE LEGENDS — English text for the screen (Korean lives in logic.js and in main.js itself). Screen only: the rules and
 // the verifier never read this file. tr('한국어 원문 {n}', { n }) returns the English line when the language is English.
 const KEY = 'rogue-legends.lang';
-let lang = (() => { let saved = null; try { saved = localStorage.getItem(KEY); } catch { /* private mode */ } return saved || ((navigator.language || '').startsWith('ko') ? 'ko' : 'en'); })();
+let lang = (() => { const q = new URLSearchParams(globalThis.location?.search || '').get('lang'); if (q === 'en' || q === 'ko') return q;   // ?lang= wins (portal links)
+  let saved = null; try { saved = localStorage.getItem(KEY); } catch { /* private mode */ } return saved || ((navigator.language || '').startsWith('ko') ? 'ko' : 'en'); })();
 export const getLang = () => lang;
 export function setLang(l) { lang = l === 'en' ? 'en' : 'ko'; try { localStorage.setItem(KEY, lang); } catch { /* private mode */ } document.documentElement.lang = lang; }
 document.documentElement.lang = lang;
