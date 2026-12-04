@@ -1,0 +1,102 @@
+// ARENA TACTICS — browser side: DOM grid over the rules in ./logic.js. Every click becomes a command (apply), so a won
+// mission is a replay proof for BIT PARK (verify.js) and an RP grade for airobotphysical.com (portal.js).
+// Click a hero → blue squares to move, red foes to attack (medic: green allies to heal). Z undo (this turn) · E end turn.
+import { newGame, apply, canDo, decode, reach, canHit, damage, rangeOf, def, MISSIONS, UNITS, TURN_LIMIT, grade } from './logic.js';
+import { LEVELS } from './levels.js';
+import { createPortal } from './portal.js';
+import { createShop } from './shop.js';
+
+const SLUG = 'arena-tactics', BEST = 'arena-tactics.best';
+const portal = createPortal(SLUG); portal.ready();
+const shop = createShop({ portal, slug: SLUG, catalog: [
+  { id: 'arena-tactics-banner-crimson', name: '진홍 분대 깃발', about: '내 분대의 표시 색이 진홍빛으로 바뀝니다.', price: 200 },
+  { id: 'arena-tactics-board-night', name: '야간 전장', about: '전장 보드가 달빛 야간 테마로 바뀝니다.', price: 150 },
+], onChange: (owned) => { document.body.classList.toggle('crimson', owned.has('arena-tactics-banner-crimson')); document.body.classList.toggle('night', owned.has('arena-tactics-board-night')); } });
+
+const $ = (s) => document.querySelector(s), app = $('#app');
+const store = { get: (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private */ } } };
+let S = null, sel = null, started = 0, mi = 0;
+
+function title() {
+  S = null; sel = null; const best = store.get(BEST) || {};
+  app.innerHTML = `<section class="title"><h1>ARENA TACTICS</h1><p class="sub">세 명의 분대로 AI 적과 싸우는 턴제 전술. 확률 없음 — 같은 명령이면 언제나 같은 결과.</p>
+    <div class="missions">${MISSIONS.map((m, i) => `<button data-m="${i}"><b>${i + 1}. ${m.name}</b><span>기준 ${m.par}턴 이내 · ${best[m.id] ? `최고 ${best[m.id].grade} (${best[m.id].turns}턴)` : '기록 없음'}</span></button>`).join('')}</div>
+    <div class="row"><button data-shop>🛒 PP 상점</button></div>
+    <p class="dim">🛡️ 선봉 체력 14·근접 5 · 🏹 사수 체력 10·사거리 4·4 피해 · ✚ 의무병 체력 9·치료 4 — 상자(▣) 위는 원거리 피해 −2, 고지(▲)에서 쏘면 사거리·피해 +1<br>
+    등급: 전원 생존 + 기준 턴 이내 S · 전원 생존 A · 2명 B · 1명 C</p></section>`;
+}
+function start(i) { mi = i; S = newGame(MISSIONS[i].id); sel = null; started = Date.now(); portal.levelStart(i + 1); render(); }
+
+function command(c) {
+  const why = canDo(S, c); if (why) return flash({ far: '거기까지 갈 수 없습니다', range: '사거리 밖이거나 벽에 가립니다', moved: '이미 움직였습니다', acted: '이미 행동했습니다', heal: '치료할 수 없습니다' }[why] || why);
+  apply(S, c);
+  if (c.a !== 'move') sel = null;
+  if (S.result) return finish();
+  render();
+}
+function undo() {   // rebuild without the last command of this turn (never past an end-turn)
+  if (!S || !S.actions.length || S.actions.at(-1) === 'e') return;
+  const keep = S.actions.slice(0, -1); S = newGame(MISSIONS[mi].id); for (const t of keep) apply(S, decode(t)); sel = null; render();
+}
+
+function cellClick(x, y) {
+  const u = S.units.find((v) => v.hp > 0 && v.x === x && v.y === y), me = sel != null ? S.units[sel] : null;
+  if (me && u && u.side === 'e') return command({ a: 'attack', u: me.id, t: u.id });
+  if (me && u && u.side === 'p' && u !== me && def(me).heal && !canDo(S, { a: 'heal', u: me.id, t: u.id })) return command({ a: 'heal', u: me.id, t: u.id });
+  if (u) { sel = u.id; return render(); }
+  if (me) return command({ a: 'move', u: me.id, x, y });
+}
+
+function render() {
+  const me = sel != null ? S.units[sel] : null, mine = me && me.side === 'p' && !me.acted;
+  const moves = new Set(mine && !me.moved ? reach(S, me).map(([x, y]) => `${x},${y}`) : []);
+  const foeReach = new Set(me && me.side === 'e' ? reach(S, me).flatMap(([x, y]) => { const out = []; for (let ty = 0; ty < 8; ty++) for (let tx = 0; tx < 8; tx++) if (Math.abs(tx - x) + Math.abs(ty - y) <= rangeOf(S, me, { x, y })) out.push(`${tx},${ty}`); return out; }) : []);
+  let cells = '';
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+    const t = S.map[y][x], u = S.units.find((v) => v.hp > 0 && v.x === x && v.y === y), k = `${x},${y}`;
+    const target = mine && u && u.side === 'e' && canHit(S, me, u), healable = mine && u && def(me).heal && !canDo(S, { a: 'heal', u: me.id, t: u.id });
+    cells += `<button class="cell t${t === '#' ? 'w' : t} ${moves.has(k) && !u ? 'mv' : ''} ${foeReach.has(k) ? 'danger' : ''} ${target ? 'tg' : ''} ${healable ? 'hl' : ''} ${u && u.id === sel ? 'sel' : ''}" data-x="${x}" data-y="${y}">
+      ${t === 'c' ? '<i class="deco">▣</i>' : t === 'h' ? '<i class="deco">▲</i>' : ''}
+      ${u ? `<span class="unit ${u.side} ${u.side === 'p' && u.acted ? 'done' : ''}" title="${def(u).name} ${u.hp}/${def(u).hp}">${def(u).icon}<em style="width:${(100 * u.hp) / def(u).hp}%"></em>${target ? `<b class="dmg">−${damage(S, me, u)}</b>` : ''}</span>` : ''}</button>`;
+  }
+  const M = MISSIONS[mi];
+  app.innerHTML = `<header class="bar"><b>${mi + 1}. ${M.name}</b><span>턴 ${S.turn}/${TURN_LIMIT} · 기준 ${M.par}</span>
+      <span class="dim">${me ? `${def(me).icon} ${def(me).name} 체력 ${me.hp}/${def(me).hp} · 이동 ${def(me).move} · 사거리 ${rangeOf(S, me)} · 피해 ${def(me).dmg}${def(me).heal ? ` · 치료 ${def(me).heal}` : ''}${me.side === 'e' ? ' — 붉은 칸: 다음 턴에 닿는 범위' : ''}` : '아군을 눌러 선택하세요'}</span></header>
+    <main class="field"><div class="board">${cells}</div>
+      <aside><div class="roster">${S.units.filter((u) => u.side === 'p').map((u) => `<button data-u="${u.id}" class="${u.hp ? '' : 'dead'} ${u.id === sel ? 'on' : ''}">${def(u).icon} ${def(u).name} ${u.hp}/${def(u).hp}<small>${u.hp ? (u.acted ? '행동 끝' : u.moved ? '이동함' : '대기') : '쓰러짐'}</small></button>`).join('')}</div>
+        <div class="row"><button data-wait ${mine ? '' : 'disabled'}>대기</button><button data-undo>되돌리기 (Z)</button><button class="end" data-end>턴 종료 (E)</button></div>
+        <div class="log">${S.log.slice(-8).reverse().map((l) => `<div>${l.turn}턴 · ${l.msg}</div>`).join('')}</div>
+        <button data-title class="dim">임무 선택</button></aside></main><div id="flash"></div>`;
+}
+
+function finish() {
+  const r = S.result, g = grade(S), M = MISSIONS[mi], seconds = Math.round((Date.now() - started) / 1000);
+  const rp = portal.result({ level: mi + 1, score: r.score, grade: g, mode: M.id, seconds, stars: { S: 3, A: 2, B: 1 }[g] || 0, proof: { actions: S.actions.join(',') }, clear: r.won });
+  const best = store.get(BEST) || {}; if (r.won && (!best[M.id] || r.turns < best[M.id].turns)) { best[M.id] = { turns: r.turns, grade: g }; store.set(BEST, best); }
+  app.innerHTML = `<section class="title"><h1>${r.won ? '임무 완료' : '임무 실패'}</h1><p class="big">${g} <span class="dim">${r.score}점</span></p>
+    <p>${r.turns}턴 · 생존 ${r.alive}/3 · 남은 체력 ${r.hpLeft}</p>
+    <p class="dim">${portal.embedded ? `${r.won ? 'BIT PARK에 검증 기록을 보냈습니다. ' : ''}등급 RP ${rp}` : '포털에서 플레이하면 기록과 포인트가 쌓입니다'}</p>
+    <div class="row"><button data-m="${mi}">다시</button>${r.won && mi + 1 < MISSIONS.length ? `<button data-m="${mi + 1}">다음 임무</button>` : ''}<button data-title>임무 선택</button></div></section>`;
+}
+function flash(t) { const f = $('#flash'); if (!f) return; f.textContent = t; f.className = 'on'; clearTimeout(f._t); f._t = setTimeout(() => (f.className = ''), 1600); }
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.m) return start(+d.m);
+  if ('shop' in d) return shop.open();
+  if ('title' in d) return title();
+  if (!S || S.result) return;
+  if (d.x) return cellClick(+d.x, +d.y);
+  if (d.u) { sel = +d.u; return render(); }
+  if ('wait' in d && sel != null) return command({ a: 'wait', u: sel });
+  if ('undo' in d) return undo();
+  if ('end' in d) { sel = null; return command({ a: 'end' }); }
+});
+addEventListener('keydown', (e) => {
+  if (!S || S.result || shop.isOpen) return;
+  if (e.code === 'KeyE') { sel = null; command({ a: 'end' }); }
+  if (e.code === 'KeyZ') undo();
+  const n = ['Digit1', 'Digit2', 'Digit3'].indexOf(e.code); if (n >= 0) { const h = S.units.filter((u) => u.side === 'p')[n]; if (h && h.hp) { sel = h.id; render(); } }
+});
+if (new URLSearchParams(location.search).get('debug')) window.__at = { S: () => S, command, start };
+title();

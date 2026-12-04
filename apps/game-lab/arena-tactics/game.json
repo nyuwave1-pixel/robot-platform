@@ -1,0 +1,47 @@
+{
+  "id": "arena-tactics",
+  "name": "ARENA TACTICS",
+  "genre": "tactics",
+  "status": "playable",
+  "engine": "web (ES modules, DOM/CSS UI, emoji art)",
+  "created": "2026-12-04",
+  "summary": "오리지널 턴제 분대 전술(PvE) — 8×8 격자에서 3인 분대로 AI 적과 싸우는 6개 임무, 엄폐·고지, 확률 없는 결정적 전투, 행동 기록 리플레이 검증.",
+  "learnedFrom": [],
+  "portal": {
+    "airobotphysical": {
+      "message": "game_result",
+      "rpByGrade": {
+        "S": 30,
+        "A": 22,
+        "B": 15,
+        "C": 8
+      },
+      "rpReward": 30
+    },
+    "bitpark": {
+      "sdk": "1.0.0",
+      "verify": "src/verify.js",
+      "levels": "src/levels.js",
+      "status": "verify-ready (not registered)",
+      "metric": "turns (lower is better)"
+    }
+  },
+  "items": [
+    {
+      "id": "arena-tactics-banner-crimson",
+      "name": "진홍 분대 깃발",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 200,
+      "effect": "cosmetic"
+    },
+    {
+      "id": "arena-tactics-board-night",
+      "name": "야간 전장",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 150,
+      "effect": "cosmetic"
+    }
+  ]
+}
