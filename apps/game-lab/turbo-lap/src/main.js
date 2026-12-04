@@ -7,6 +7,9 @@ import { LEVELS } from './levels.js';
 import { encodeInputs } from './verify.js';
 import { createPortal } from './portal.js';
 import { createShop } from './shop.js';
+import { createLang } from './lang.js';
+const { tr, getLang } = createLang('turbo-lap', { '크롬 도색': 'Chrome paint', '내 차가 은빛 크롬과 검은 줄무늬로 바뀝니다.': 'Your car in silver chrome with a black stripe.',
+  '불꽃 부스트': 'Flame boost', '내 차의 부스트가 붉은 불꽃 꼬리로 나옵니다.': 'Your boost comes out as a red flame trail.', '   [P] PP 상점': '   [P] PP shop' });
 
 const SCALE = 3.2;   // pixels per metre
 const COLORS = ['#ffd35a', '#ff5a5a', '#5ad1ff', '#7dff9a'];
@@ -14,9 +17,9 @@ const canvas = document.getElementById('game'), ctx = canvas.getContext('2d'), h
 const keys = new Set(), portal = createPortal('turbo-lap');
 // PP shop (cosmetics only, never in the input proof): [P] during the countdown or after the flag
 let paint = null, flameTrail = false;
-const shop = createShop({ portal, slug: 'turbo-lap', catalog: [
-  { id: 'turbo-lap-paint-chrome', name: '크롬 도색', about: '내 차가 은빛 크롬과 검은 줄무늬로 바뀝니다.', price: 200 },
-  { id: 'turbo-lap-trail-flame', name: '불꽃 부스트', about: '내 차의 부스트가 붉은 불꽃 꼬리로 나옵니다.', price: 150 },
+const shop = createShop({ portal, slug: 'turbo-lap', lang: getLang, catalog: [
+  { id: 'turbo-lap-paint-chrome', name: tr('크롬 도색'), about: tr('내 차가 은빛 크롬과 검은 줄무늬로 바뀝니다.'), price: 200 },
+  { id: 'turbo-lap-trail-flame', name: tr('불꽃 부스트'), about: tr('내 차의 부스트가 붉은 불꽃 꼬리로 나옵니다.'), price: 150 },
 ], onChange: (owned) => { paint = owned.has('turbo-lap-paint-chrome') ? '#dfe6ee' : null; flameTrail = owned.has('turbo-lap-trail-flame'); } });
 const store = { get: (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
 let race, masks, skids, acc, result;
@@ -92,7 +95,7 @@ function draw() {
   const order = finishOrder(race), pos = order.indexOf(player) + 1, fmt = (t) => (t == null ? '—' : `${Math.floor(t / 60)}:${(t % 60).toFixed(2).padStart(5, '0')}`);
   const count = race.tick < COUNTDOWN_TICKS ? Math.ceil((COUNTDOWN_TICKS - race.tick) * TICK) : 0, best = Number(store.get('turbo-lap.best', 0)) || null;
   hud.textContent = `TURBO LAP\nLAP ${Math.min(race.laps, player.lap + 1)}/${race.laps}   POS ${pos}/${cars.length}   ${Math.round(Math.abs(player.speed) * 3.6)} km/h\n` +
-    `TIME ${fmt(race.time)}   LAP BEST ${fmt(player.bestLap)}   RECORD ${fmt(best)}\n${player.boostT > 0 ? 'BOOST!' : player.drifting ? 'DRIFT ' + '▮'.repeat(driftTier(player.driftT) + 1) : '[SPACE] drift → boost'}${race.tick < COUNTDOWN_TICKS || result ? '   [P] PP 상점' : ''}\n` +
+    `TIME ${fmt(race.time)}   LAP BEST ${fmt(player.bestLap)}   RECORD ${fmt(best)}\n${player.boostT > 0 ? 'BOOST!' : player.drifting ? 'DRIFT ' + '▮'.repeat(driftTier(player.driftT) + 1) : '[SPACE] drift → boost'}${race.tick < COUNTDOWN_TICKS || result ? tr('   [P] PP 상점') : ''}\n` +
     (count ? `\n${count}` : result ? `\nFINISHED — P${result.pos} · GRADE ${result.grade} · ${fmt(result.time)}${result.newBest ? ' · NEW RECORD!' : ''}${portal.embedded && result.rp ? ` · +${result.rp} RP` : ''}   [R] race again` : '') +
     `\n\n${order.map((c, i) => `${i + 1}. ${c.name}`).join('\n')}`;
 }

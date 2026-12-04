@@ -6,6 +6,22 @@ import { newGame, step, heightAt, biomeAt, gather, craft, eat, drink, canDrink, 
   save, load, ITEMS, RECIPES, NODE, WORLD, DAY, REACH, snap } from './logic.js';
 import { createPortal } from './portal.js';
 import { createShop } from './shop.js';
+import { createLang } from './lang.js';
+const { tr, getLang, setLang } = createLang('survival-world', {
+  '푸른 모닥불': 'Azure campfire', '모닥불 불꽃과 빛이 푸른색으로 바뀝니다 (온기·늑대 규칙은 그대로).': 'Campfire flames and light turn blue (warmth and wolf rules stay the same).',
+  '물을 마셨다 (+25)': 'You drank (+25)', '물가에서만 마실 수 있다': 'You can only drink at the water', '{i} 먹음': 'Ate {i}', '먹을 것이 없다': 'Nothing to eat',
+  '지을 것이 없다 — C 로 만들기': 'Nothing to build — craft with C', '{i} 설치': 'Placed {i}', '여기에는 놓을 수 없다': 'Cannot place it here', '늑대를 쓰러뜨렸다 (+날고기 2)': 'Wolf down (+2 raw meat)',
+  '{d}일째': 'Day {d}', '🌙 밤 — 늑대 주의': '🌙 Night — wolves', ' · 🔥 따뜻함': ' · 🔥 warm', '{i} 짓기 — 클릭 설치 · R 회전 · B 바꾸기 · Esc 그만': 'Build {i} — click to place · R rotate · B switch · Esc stop',
+  '클릭: 공격': 'Click: attack', '나무 베기': 'chop tree', '돌 캐기': 'mine rock', '열매 따기': 'pick berries', 'F: 물 마시기': 'F: drink', '화면을 클릭하면 둘러볼 수 있습니다': 'Click the screen to look around', '빈손': 'Empty-handed',
+  '제작': 'Crafting', '필요한 재료가 있으면 만들 수 있습니다. 도구는 하나씩, 고기는 모닥불 옆에서.': 'Craft when you have the materials. One of each tool; cook meat next to a campfire.',
+  ' · 모닥불 옆': ' · at a campfire', ' · 공격 {n}': ' · attack {n}', '만들기': 'Craft', '닫기 (C)': 'Close (C)', '{i} 제작': 'Crafted {i}', '재료가 부족하다': 'Not enough materials',
+  '기술 프로토타입 · 시드로 만들어지는 섬에서 살아남으세요. 나무·돌·열매를 모아 도구와 모닥불을 만들고, 밤에는 불 곁에서 늑대를 피하세요.': 'Technical prototype · survive on an island grown from a seed. Gather wood, stone and berries, make tools and a campfire, and stay by the fire when wolves come at night.',
+  '클릭 둘러보기 · WASD 이동 · Shift 달리기 · E 채집 · 클릭 공격/채집 · F 물 마시기(물가) · Q 먹기 · C 제작 · B 짓기(R 회전)': 'Click to look · WASD move · Shift sprint · E gather · click attack/gather · F drink (at water) · Q eat · C craft · B build (R rotate) · L 한국어',
+  '새 섬': 'New island', '이어 하기': 'Continue', 'PP 상점': 'PP shop', '섬 시드 (숫자)': 'Island seed (number)', '저장을 읽지 못했습니다': 'Could not read the save',
+  '{d}일째 — 섬 #{s}': 'Day {d} — island #{s}', '쓰러졌다': 'You fell', '{d}일째 · 생존 {n}일 · 늑대 {k}마리 · 등급 {g}': 'Day {d} · survived {n} days · {k} wolves · grade {g}',
+  '굶주림': 'hunger', '목마름': 'thirst', '추위': 'cold', '늑대': 'wolves', '{c}에 쓰러졌습니다.': 'Taken by {c}.', '처음으로': 'Back to title',
+});
+const iname = (k) => (getLang() === 'en' ? ITEMS[k].en : ITEMS[k].name);
 
 const $ = (s) => document.querySelector(s);
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private */ } } };
@@ -13,8 +29,8 @@ const SAVE = 'survival-world.save';
 const portal = createPortal('survival-world'); portal.ready();
 // PP shop (cosmetic only; warmth and wolves follow the rules, not the colour)
 let azure = false;
-const shop = createShop({ portal, slug: 'survival-world', catalog: [
-  { id: 'survival-world-fire-azure', name: '푸른 모닥불', about: '모닥불 불꽃과 빛이 푸른색으로 바뀝니다 (온기·늑대 규칙은 그대로).', price: 150 },
+const shop = createShop({ portal, slug: 'survival-world', lang: () => getLang(), catalog: [
+  { id: 'survival-world-fire-azure', name: tr('푸른 모닥불'), about: tr('모닥불 불꽃과 빛이 푸른색으로 바뀝니다 (온기·늑대 규칙은 그대로).'), price: 150 },
 ], onChange: (owned) => { azure = owned.has('survival-world-fire-azure'); try { for (const m of fireMeshes.values()) tintFire(m); } catch { /* first call runs before the scene exists */ } } });
 function tintFire(m) { m.userData.flame.material.color.set(azure ? 0x5ac8ff : 0xffa040); m.userData.light.color.set(azure ? 0x6ab8ff : 0xff9a40); }
 
@@ -115,10 +131,10 @@ addEventListener('mousemove', (e) => { if (document.pointerLockElement !== canva
 addEventListener('keydown', (e) => {
   keys.add(e.code); if (!G || ended) return;
   if (e.code === 'KeyE') gatherNearest();
-  if (e.code === 'KeyF') toast(drink(G).ok ? '물을 마셨다 (+25)' : '물가에서만 마실 수 있다');
-  if (e.code === 'KeyQ') { const f = ['cooked', 'berry', 'meat'].find((k) => G.inv[k] > 0); toast(f && eat(G, f).ok ? `${ITEMS[f].name} 먹음` : '먹을 것이 없다'); }
+  if (e.code === 'KeyF') toast(tr(drink(G).ok ? '물을 마셨다 (+25)' : '물가에서만 마실 수 있다'));
+  if (e.code === 'KeyQ') { const f = ['cooked', 'berry', 'meat'].find((k) => G.inv[k] > 0); toast(f && eat(G, f).ok ? tr('{i} 먹음', { i: iname(f) }) : tr('먹을 것이 없다')); }
   if (e.code === 'KeyC') openCraft();
-  if (e.code === 'KeyB') { const opts = ['campfire', 'wall'].filter((k) => G.inv[k] > 0); buildKind = opts.length ? opts[(opts.indexOf(buildKind) + 1) % (opts.length + 1)] || null : null; if (!opts.length) toast('지을 것이 없다 — C 로 만들기'); }
+  if (e.code === 'KeyB') { const opts = ['campfire', 'wall'].filter((k) => G.inv[k] > 0); buildKind = opts.length ? opts[(opts.indexOf(buildKind) + 1) % (opts.length + 1)] || null : null; if (!opts.length) toast(tr('지을 것이 없다 — C 로 만들기')); }
   if (e.code === 'KeyR') buildRot = buildRot ? 0 : Math.PI / 2;
   if (e.code === 'Escape') buildKind = null;
 });
@@ -126,14 +142,14 @@ addEventListener('keyup', (e) => keys.delete(e.code));
 addEventListener('blur', () => keys.clear());
 
 function primary() {
-  if (buildKind) { const t = aimPoint(); if (t && place(G, buildKind, t.x, t.z, buildRot).ok) { toast(`${ITEMS[buildKind].name} 설치`); syncStructures(); if (!(G.inv[buildKind] > 0)) buildKind = null; } else toast('여기에는 놓을 수 없다'); return; }
+  if (buildKind) { const t = aimPoint(); if (t && place(G, buildKind, t.x, t.z, buildRot).ok) { toast(tr('{i} 설치', { i: iname(buildKind) })); syncStructures(); if (!(G.inv[buildKind] > 0)) buildKind = null; } else toast(tr('여기에는 놓을 수 없다')); return; }
   const w = G.wolves.filter((x) => Math.hypot(x.x - G.player.x, x.z - G.player.z) < 2.4).sort((a, b) => Math.hypot(a.x - G.player.x, a.z - G.player.z) - Math.hypot(b.x - G.player.x, b.z - G.player.z))[0];
-  if (w) { const r = attack(G, w); if (r.killed) toast('늑대를 쓰러뜨렸다 (+날고기 2)'); return; }
+  if (w) { const r = attack(G, w); if (r.killed) toast(tr('늑대를 쓰러뜨렸다 (+날고기 2)')); return; }
   gatherNearest();
 }
 function gatherNearest() {
   const n = nearestNode(G); if (!n) return;
-  const r = gather(G, n); if (r.drop) { toast('+ ' + Object.entries(r.drop).map(([k, v]) => `${ITEMS[k].name} ${v}`).join(', ')); refreshNodes(); }
+  const r = gather(G, n); if (r.drop) { toast('+ ' + Object.entries(r.drop).map(([k, v]) => `${iname(k)} ${v}`).join(', ')); refreshNodes(); }
 }
 const ray = new THREE.Raycaster();
 function aimPoint() {
@@ -147,46 +163,47 @@ function hud() {
   const P = G.player, bar = (ic, v, c) => `<div class="bar"><span>${ic}</span><span class="t"><i style="width:${Math.max(0, v)}%;background:${c}"></i></span></div>`;
   $('#bars').innerHTML = bar('❤️', P.hp, 'var(--hp)') + bar('🍖', P.hunger, 'var(--food)') + bar('💧', P.thirst, 'var(--water)') + bar('🔥', P.warmth, 'var(--warm)') + bar('⚡', P.stamina, 'var(--stam)');
   const k = dayPhase(G), hh = Math.floor((k * 24 + 0) % 24), mm = Math.floor(((k * 24) % 1) * 60);
-  $('#clock').textContent = `${G.day}일째 · ${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')} ${isNight(G) ? '🌙 밤 — 늑대 주의' : '☀️'}${nearFire(G) ? ' · 🔥 따뜻함' : ''}`;
+  $('#clock').textContent = `${tr('{d}일째', { d: G.day })} · ${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')} ${isNight(G) ? tr('🌙 밤 — 늑대 주의') : '☀️'}${nearFire(G) ? tr(' · 🔥 따뜻함') : ''}`;
   const n = nearestNode(G), wolfNear = G.wolves.some((w) => Math.hypot(w.x - P.x, w.z - P.z) < 2.4);
-  $('#hint').textContent = buildKind ? `${ITEMS[buildKind].name} 짓기 — 클릭 설치 · R 회전 · B 바꾸기 · Esc 그만` : wolfNear ? '클릭: 공격' : n ? `E: ${{ tree: '나무 베기', rock: '돌 캐기', bush: '열매 따기' }[n.kind]} (${NODE[n.kind].hp - n.hp + 1}/${NODE[n.kind].hp})` : canDrink(G) ? 'F: 물 마시기' : document.pointerLockElement !== canvas ? '화면을 클릭하면 둘러볼 수 있습니다' : '';
+  $('#hint').textContent = buildKind ? tr('{i} 짓기 — 클릭 설치 · R 회전 · B 바꾸기 · Esc 그만', { i: iname(buildKind) }) : wolfNear ? tr('클릭: 공격') : n ? `E: ${tr({ tree: '나무 베기', rock: '돌 캐기', bush: '열매 따기' }[n.kind])} (${NODE[n.kind].hp - n.hp + 1}/${NODE[n.kind].hp})` : canDrink(G) ? tr('F: 물 마시기') : document.pointerLockElement !== canvas ? tr('화면을 클릭하면 둘러볼 수 있습니다') : '';
   const shown = Object.entries(G.inv).filter(([, v]) => v > 0);
-  $('#hotbar').innerHTML = shown.map(([k, v]) => `<div class="slot ${buildKind === k ? 'sel' : ''}"><b>${v}</b>${ITEMS[k].name}</div>`).join('') || '<div class="slot">빈손</div>';
+  $('#hotbar').innerHTML = shown.map(([k, v]) => `<div class="slot ${buildKind === k ? 'sel' : ''}"><b>${v}</b>${iname(k)}</div>`).join('') || `<div class="slot">${tr('빈손')}</div>`;
   const now = performance.now(); msgs = msgs.filter((m) => now - m.at < 3500);
   $('#log').innerHTML = msgs.map((m) => `<div>${m.t}</div>`).join('');
 }
 function panel(html) { const p = $('#panel'); p.hidden = false; p.innerHTML = `<div class="card">${html}</div>`; if (document.pointerLockElement) document.exitPointerLock(); return p; }
 function closePanel() { $('#panel').hidden = true; }
 function openCraft() {
-  const need = (r) => Object.entries(RECIPES[r].need).map(([k, v]) => `${ITEMS[k].name} ${G.inv[k] || 0}/${v}`).join(' · ');
-  const p = panel(`<h2>제작</h2><p>필요한 재료가 있으면 만들 수 있습니다. 도구는 하나씩, 고기는 모닥불 옆에서.</p><div class="recipes">${Object.keys(RECIPES).map((r) => {
+  const need = (r) => Object.entries(RECIPES[r].need).map(([k, v]) => `${iname(k)} ${G.inv[k] || 0}/${v}`).join(' · ');
+  const p = panel(`<h2>${tr('제작')}</h2><p>${tr('필요한 재료가 있으면 만들 수 있습니다. 도구는 하나씩, 고기는 모닥불 옆에서.')}</p><div class="recipes">${Object.keys(RECIPES).map((r) => {
     const okFire = !RECIPES[r].nearFire || nearFire(G), ok = okFire && Object.entries(RECIPES[r].need).every(([k, v]) => (G.inv[k] || 0) >= v) && !(ITEMS[r].tool && G.inv[r]);
-    return `<div class="recipe"><div><b>${ITEMS[r].name}</b><br/><small>${need(r)}${RECIPES[r].nearFire ? ' · 모닥불 옆' : ''}${ITEMS[r].tool ? ` · 공격 ${ITEMS[r].dmg}` : ''}</small></div><button class="btn" data-craft="${r}" ${ok ? '' : 'disabled'}>만들기</button></div>`; }).join('')}</div>
-    <div class="row"><button class="btn primary" data-close>닫기 (C)</button></div>`);
-  p.querySelectorAll('[data-craft]').forEach((b) => (b.onclick = () => { const r = craft(G, b.dataset.craft); toast(r.ok ? `${ITEMS[b.dataset.craft].name} 제작` : '재료가 부족하다'); openCraft(); }));
+    return `<div class="recipe"><div><b>${iname(r)}</b><br/><small>${need(r)}${RECIPES[r].nearFire ? tr(' · 모닥불 옆') : ''}${ITEMS[r].tool ? tr(' · 공격 {n}', { n: ITEMS[r].dmg }) : ''}</small></div><button class="btn" data-craft="${r}" ${ok ? '' : 'disabled'}>${tr('만들기')}</button></div>`; }).join('')}</div>
+    <div class="row"><button class="btn primary" data-close>${tr('닫기 (C)')}</button></div>`);
+  p.querySelectorAll('[data-craft]').forEach((b) => (b.onclick = () => { const r = craft(G, b.dataset.craft); toast(r.ok ? tr('{i} 제작', { i: iname(b.dataset.craft) }) : tr('재료가 부족하다')); openCraft(); }));
   p.querySelector('[data-close]').onclick = closePanel;
   const k = (e) => { if (e.code === 'KeyC' || e.code === 'Escape') { removeEventListener('keydown', k); closePanel(); } }; setTimeout(() => addEventListener('keydown', k), 0);
 }
 
 function title() {
   ended = false; const saved = store.get(SAVE);
-  const p = panel(`<h1>SURVIVAL WORLD</h1><p>기술 프로토타입 · 시드로 만들어지는 섬에서 살아남으세요. 나무·돌·열매를 모아 도구와 모닥불을 만들고, 밤에는 불 곁에서 늑대를 피하세요.</p>
-    <p class="keys">클릭 둘러보기 · WASD 이동 · Shift 달리기 · E 채집 · 클릭 공격/채집 · F 물 마시기(물가) · Q 먹기 · C 제작 · B 짓기(R 회전)</p>
-    <div class="row"><button class="btn primary" data-new>새 섬</button>${saved ? '<button class="btn" data-resume>이어 하기</button>' : ''}<button class="btn" data-shop>PP 상점</button><input id="seed" placeholder="섬 시드 (숫자)" inputmode="numeric" /></div>`);
+  const p = panel(`<h1>SURVIVAL WORLD</h1><p>${tr('기술 프로토타입 · 시드로 만들어지는 섬에서 살아남으세요. 나무·돌·열매를 모아 도구와 모닥불을 만들고, 밤에는 불 곁에서 늑대를 피하세요.')}</p>
+    <p class="keys">${tr('클릭 둘러보기 · WASD 이동 · Shift 달리기 · E 채집 · 클릭 공격/채집 · F 물 마시기(물가) · Q 먹기 · C 제작 · B 짓기(R 회전)')}</p>
+    <div class="row"><button class="btn primary" data-new>${tr('새 섬')}</button>${saved ? `<button class="btn" data-resume>${tr('이어 하기')}</button>` : ''}<button class="btn" data-shop>${tr('PP 상점')}</button><button class="btn" data-lang>${getLang() === 'en' ? '한국어' : 'English'}</button><input id="seed" placeholder="${tr('섬 시드 (숫자)')}" inputmode="numeric" /></div>`);
   p.querySelector('[data-new]').onclick = () => { const v = +$('#seed').value; start(newGame(Number.isFinite(v) && v > 0 ? v >>> 0 : (Date.now() % 1e9) >>> 0)); };
   p.querySelector('[data-shop]').onclick = () => shop.open();
-  const r = p.querySelector('[data-resume]'); if (r) r.onclick = () => { try { start(load(saved)); } catch { toast('저장을 읽지 못했습니다'); start(newGame(1)); } };
+  p.querySelector('[data-lang]').onclick = () => { setLang(getLang() === 'en' ? 'ko' : 'en'); title(); };
+  const r = p.querySelector('[data-resume]'); if (r) r.onclick = () => { try { start(load(saved)); } catch { toast(tr('저장을 읽지 못했습니다')); start(newGame(1)); } };
 }
 function start(g) {
   G = g; ended = false; buildKind = null; closePanel(); $('#hud').hidden = false; buildWorld(); syncStructures(); portal.levelStart(1);
-  yaw = 0; pitch = -0.05; toast(`${G.day}일째 — 섬 #${G.seed}`);
+  yaw = 0; pitch = -0.05; toast(tr('{d}일째 — 섬 #{s}', { d: G.day, s: G.seed }));
 }
 function died() {
   ended = true; store.set(SAVE, ''); const P = G.player, days = G.day - 1 + dayPhase(G);
   const grade = days >= 5 ? 'S' : days >= 3 ? 'A' : days >= 2 ? 'B' : days >= 1 ? 'C' : 'D';
   const rp = portal.result({ level: 1, score: Math.round(days * 100 + G.kills * 20), grade, mode: `seed ${G.seed}`, seconds: Math.round(G.time - DAY * 0.25), clear: false });
-  const p = panel(`<h2>쓰러졌다</h2><p>${G.day}일째 · 생존 ${days.toFixed(1)}일 · 늑대 ${G.kills}마리 · 등급 ${grade}${portal.embedded && rp ? ` · +${rp} RP` : ''}</p>
-    <p>${P.hunger <= 0 ? '굶주림' : P.thirst <= 0 ? '목마름' : P.warmth <= 0 ? '추위' : '늑대'}에 쓰러졌습니다.</p><div class="row"><button class="btn primary" data-again>처음으로</button></div>`);
+  const p = panel(`<h2>${tr('쓰러졌다')}</h2><p>${tr('{d}일째 · 생존 {n}일 · 늑대 {k}마리 · 등급 {g}', { d: G.day, n: days.toFixed(1), k: G.kills, g: grade })}${portal.embedded && rp ? ` · +${rp} RP` : ''}</p>
+    <p>${tr('{c}에 쓰러졌습니다.', { c: tr(P.hunger <= 0 ? '굶주림' : P.thirst <= 0 ? '목마름' : P.warmth <= 0 ? '추위' : '늑대') })}</p><div class="row"><button class="btn primary" data-again>${tr('처음으로')}</button></div>`);
   p.querySelector('[data-again]').onclick = title;
 }
 
