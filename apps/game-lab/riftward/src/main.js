@@ -7,6 +7,7 @@ import { createShop } from './shop.js';
 import { createCloud } from './cloud.js';
 import { createSfx } from './sfx.js';
 import { createLang } from './lang.js';
+import { createFx } from './fx.js';
 
 const { tr, getLang, setLang } = createLang('riftward', {
   '균열에서 나온 괴물이 길을 따라 옵니다. 웨이브 사이에 탑을 짓고 강화해서 막으세요. 확률 없음 — 같은 배치면 언제나 같은 결과.': 'Creatures from the rift walk the road. Build and upgrade towers between waves to stop them. No dice — the same build always plays out the same.',
@@ -19,6 +20,7 @@ const { tr, getLang, setLang } = createLang('riftward', {
   '방어 성공!': 'Defended!', '균열이 무너뜨렸습니다': 'The rift broke through', '{s}점 · 목숨 {l} · 처치 {k} · 놓침 {x}': '{s} pts · {l} lives · {k} kills · {x} leaks',
   'BIT PARK에 검증 기록을 보냈습니다. ': 'Sent to BIT PARK for verification. ', '등급 RP {rp}': 'grade RP {rp}', '포털에서 플레이하면 기록과 포인트가 쌓입니다': 'Play on a portal to keep records and earn points',
   '다시': 'Retry', '다음 맵': 'Next map', '소리 끔 (M)': 'Sound off (M)', '소리 켬 (M)': 'Sound on (M)',
+  '웨이브 {w} 클리어': 'Wave {w} clear',
   '황금 탑': 'Golden towers', '모든 탑이 금빛 테두리로 빛납니다.': 'Every tower gets a golden glow.', '별빛 전장': 'Starlit board', '전장이 밤하늘 테마로 바뀝니다.': 'The board turns to a starry night theme.',
 });
 const tname = (k) => (getLang() === 'en' ? TOWERS[k].en : TOWERS[k].name);
@@ -37,18 +39,42 @@ const shop = createShop({ portal, slug: SLUG, lang: getLang, catalog: [
 const $ = (s) => document.querySelector(s), app = $('#app');
 const store = { get: (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private */ } } };
 let S = null, li = 0, sel = null, speed = 1, started = 0, canvas = null, ctx = null, shots = [], acc = 0, last = 0;
+// Presentation-only FX overlay (shared engine, ./fx.js). Board coordinates are in cells; the board's screen rect is read
+// once per frame (fxRect) so the many shot impacts of a wave don't each force a layout read. Nothing here feeds the rules.
+let fxRect = null;
+const fx = createFx({ slug: SLUG, shakeTarget: null, toggle: { css: 'right:8px;bottom:8px' },
+  toScreen: (x, y) => { if (!canvas) return null; const r = fxRect || canvas.getBoundingClientRect(), c = +canvas.dataset.cell; return { x: r.left + x * c, y: r.top + y * c }; } });
+const FOE_COLOR = { runner: '#7ad15a', swarm: '#5a4a3a', brute: '#9a9a9a', armor: '#4f9a6a', boss: '#c03a4a' };
+function shotFx(e) {   // one impact per tower shot: arrows a few sparks, frost a puff of ice, cannons a small blast sized to their splash
+  const p = { x: e.at[0], y: e.at[1] };
+  if (e.kind === 'cannon') { fx.burst(p, 'explosion', { count: 0.3, speed: 0.45 }); fx.burst(p, 'smoke', { count: 0.25 }); fx.shockwave(p, { radius: 1.1 * (+canvas.dataset.cell), ms: 260, width: 2, color: '#ffb347' }); }
+  else if (e.kind === 'frost') fx.burst(p, 'ice', { count: 0.3, speed: 0.6 });
+  else fx.burst(p, 'spark', { count: 0.15, speed: 0.6 });
+}
+function deathFx(f) {   // foes that died this tick (not leaked): small burst for the small ones, a full death for heavies, bossDefeat for the boss
+  const q = posAt(S.P, f.d), p = { x: q.x, y: q.y };
+  if (f.kind === 'boss') fx.bossDefeat(p, { radius: 0.8 * (+canvas.dataset.cell), color: '#ffd35a' });
+  else if (f.kind === 'brute' || f.kind === 'armor') fx.death(p, { type: 'enemy', color: FOE_COLOR[f.kind] });
+  else { fx.burst(p, 'explosion', { count: 0.18, speed: 0.4 }); fx.burst(p, 'dust', { count: 0.5, color: FOE_COLOR[f.kind] }); }
+}
+function leakFx(f) {   // a foe reached the castle: a red edge and a small shake (bigger for the boss)
+  const end = S.P.pts.at(-1), big = f && f.kind === 'boss';
+  fx.vignette({ color: '#b00', strength: big ? 0.6 : 0.3, duration: big ? 900 : 450 });
+  fx.shake({ intensity: big ? 0.5 : 0.2 });
+  fx.burst({ x: end.x, y: end.y }, 'dust', { count: 0.6, color: '#ff6a5a' });
+}
 
 function title() {
-  S = null; const best = store.get(BEST) || {};
+  fx.clear(); S = null; const best = store.get(BEST) || {};
   app.innerHTML = `<section class="title"><h1>RIFTWARD</h1><p class="sub">${tr('균열에서 나온 괴물이 길을 따라 옵니다. 웨이브 사이에 탑을 짓고 강화해서 막으세요. 확률 없음 — 같은 배치면 언제나 같은 결과.')}</p>
     <div class="levels">${LEVELS.map((L, i) => `<button data-l="${i}"><b>${i + 1}. ${lname(L)}</b><span>${tr('목숨 {l} · 시작 골드 {g} · 웨이브 {w}', { l: L.lives, g: L.gold, w: L.waves.length })}<br>${best[L.id] ? tr('최고 {g} ({s}점)', { g: best[L.id].grade, s: best[L.id].score }) : tr('기록 없음')}</span></button>`).join('')}</div>
     <div class="row"><button data-shop>${tr('🛒 PP 상점')}</button><button data-lang>${getLang() === 'en' ? '한국어' : 'English'}</button></div>
     <p class="dim">${TOWER_IDS.map((k) => `${TOWERS[k].icon} ${tname(k)} ${TOWERS[k].cost}G`).join(' · ')}<br>${tr('빈 칸을 눌러 탑을 짓고, 탑을 눌러 강화·판매하세요. ▶ 로 웨이브 시작 · 2× 빠르게')}<br>${tr('등급: 목숨을 모두 지키면 S · 75% A · 40% B · 그 아래 C')} · M ♪</p></section>`;
 }
 function start(i) {
-  li = i; S = newGame(LEVELS[i].id); sel = null; speed = 1; shots = []; started = Date.now(); portal.levelStart(i + 1);
+  fx.clear(); li = i; S = newGame(LEVELS[i].id); sel = null; speed = 1; shots = []; started = Date.now(); portal.levelStart(i + 1);
   app.innerHTML = `<header class="bar"></header><main class="field"><canvas id="board"></canvas><aside id="side"></aside></main><div id="flash"></div>`;
-  canvas = $('#board'); ctx = canvas.getContext('2d'); layout(); side(); last = performance.now(); requestAnimationFrame(loop);
+  canvas = $('#board'); ctx = canvas.getContext('2d'); fx.setShakeTarget(canvas); layout(); side(); last = performance.now(); requestAnimationFrame(loop);
 }
 function layout() { if (!canvas) return; const w = Math.min(innerWidth - 24, 760), cell = Math.floor(w / COLS); canvas.width = cell * COLS * devicePixelRatio; canvas.height = cell * ROWS * devicePixelRatio; canvas.style.width = `${cell * COLS}px`; canvas.style.height = `${cell * ROWS}px`; canvas.dataset.cell = cell; }
 addEventListener('resize', layout);
@@ -81,12 +107,14 @@ function loop(now) {
   requestAnimationFrame(loop);
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
   if (S.phase === 'wave') {
-    acc += dt * speed; let n = 0;
+    acc += dt * speed; let n = 0; fxRect = canvas.getBoundingClientRect();
     while (acc >= TICK && S.phase === 'wave' && n++ < 20) {
-      acc -= TICK; const before = S.events.length; tick(S);
-      for (const e of S.events.slice(before)) { if (e.shot) { shots.push({ ...e, life: 0.18 }); if (Math.random() < 0.25) sfx.play(e.kind === 'cannon' ? 'hit' : 'click'); } if (e.leak) sfx.play('hurt'); }
+      acc -= TICK; const before = S.events.length, prev = S.foes; tick(S);
+      for (const e of S.events.slice(before)) { if (e.shot) { shots.push({ ...e, life: 0.18 }); shotFx(e); if (Math.random() < 0.25) sfx.play(e.kind === 'cannon' ? 'hit' : 'click'); } if (e.leak) { sfx.play('hurt'); leakFx(prev.find((f) => f.id === e.leak)); } }
+      for (const f of prev) if (f.hp <= 0 && !f.leaked) deathFx(f);   // read-only look at the foes the tick removed
     }
-    if (S.phase !== 'wave') { acc = 0; side(); if (S.result) return finish(); sfx.play('coin'); }
+    fxRect = null;
+    if (S.phase !== 'wave') { acc = 0; side(); if (S.result) return finish(); sfx.play('coin'); fx.text({ x: COLS / 2, y: ROWS / 2 }, tr('웨이브 {w} 클리어', { w: S.wave }), { color: '#ffd35a', size: 1.5, life: 1.2, rise: 30, big: true }); fx.burst({ x: COLS / 2, y: ROWS / 2 }, 'confetti', { count: 0.35 }); }
     else if (n) side();
   }
   shots = shots.filter((s) => (s.life -= dt) > 0);
@@ -124,6 +152,7 @@ function draw() {
 function finish() {
   const r = S.result, L = LEVELS[li];
   sfx.play(r.won ? 'win' : 'lose');
+  if (r.won) fx.victory(); else fx.vignette({ color: '#600', strength: 0.6, duration: 1200 });
   const rp = portal.result({ level: li + 1, score: r.score, grade: r.grade, mode: L.id, seconds: Math.round((Date.now() - started) / 1000), stars: { S: 3, A: 2, B: 1 }[r.grade] || 0, proof: { actions: S.actions.join(',') }, clear: r.won });
   const best = store.get(BEST) || {}; if (r.won && (!best[L.id] || r.score > best[L.id].score)) { best[L.id] = { score: r.score, grade: r.grade }; store.set(BEST, best); }
   canvas = null; cloud.push();
@@ -159,5 +188,5 @@ addEventListener('keydown', (e) => {
   if (e.code === 'Space' && S.phase === 'build') { e.preventDefault(); sel = null; cmd({ a: 'wave' }); }
   const n = ['Digit1', 'Digit2', 'Digit3'].indexOf(e.code); if (n >= 0 && sel && S.phase === 'build') cmd({ a: 'build', x: sel.x, y: sel.y, k: TOWER_IDS[n] });
 });
-if (new URLSearchParams(location.search).get('debug')) window.__rw = { S: () => S, cmd, start };
+if (new URLSearchParams(location.search).get('debug')) { window.__rw = { S: () => S, cmd, start }; window.__fx = fx; }
 title();
