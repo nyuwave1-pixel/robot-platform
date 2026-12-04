@@ -163,7 +163,7 @@ export function createFx({ slug = 'game', host = document.body, shakeTarget = nu
         + `<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-k="auto" ${settings.auto ? 'checked' : ''}>${L.auto}</label>`;
     };
     for (const ev of ['pointerdown', 'pointerup', 'click', 'keydown', 'touchstart', 'mousedown']) { panel.addEventListener(ev, (e) => e.stopPropagation()); btn.addEventListener(ev, (e) => e.stopPropagation()); }
-    btn.addEventListener('click', () => { const open = panel.style.display === 'none'; panel.style.display = open ? 'grid' : 'none'; if (open) render(); });
+    btn.addEventListener('click', () => { const open = panel.style.display === 'none'; panel.style.display = open ? 'grid' : 'none'; if (open) { render(); panel.style.transform = btn.getBoundingClientRect().top < innerHeight / 2 ? 'translateY(38px)' : 'translateY(-38px)'; } });   // opens away from the nearer screen edge
     panel.addEventListener('click', (e) => { const q = e.target.closest?.('[data-q]')?.dataset.q; if (q) { api.setQuality(q); render(); } });
     panel.addEventListener('input', (e) => { const k = e.target.dataset?.k; if (!k) return; api.set({ [k]: k === 'auto' ? e.target.checked : +e.target.value }); });
     host.appendChild(panel); host.appendChild(btn);

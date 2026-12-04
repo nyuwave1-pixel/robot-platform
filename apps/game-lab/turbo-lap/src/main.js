@@ -2,13 +2,14 @@
 // Rules live in ./logic.js and run in fixed 1/60 s ticks (createRace / raceTick), so every race can be replayed exactly:
 // the recorded inputs are the proof the portals check with ./verify.js.
 // Controls: W/↑ throttle, S/↓ brake/reverse, A D/← → steer, Space/Shift drift (let go = boost), R restart.
-import { createRace, raceTick, finishOrder, gradeFor, driftTier, maskOf, TICK, COUNTDOWN_TICKS } from './logic.js';
+import { createRace, raceTick, finishOrder, gradeFor, driftTier, maskOf, locate, TICK, COUNTDOWN_TICKS } from './logic.js';
 import { LEVELS } from './levels.js';
 import { encodeInputs } from './verify.js';
 import { createPortal } from './portal.js';
 import { createShop } from './shop.js';
 import { createCloud } from './cloud.js';
 import { createLang } from './lang.js';
+import { createFx } from './fx.js';
 const { tr, getLang } = createLang('turbo-lap', { '크롬 도색': 'Chrome paint', '내 차가 은빛 크롬과 검은 줄무늬로 바뀝니다.': 'Your car in silver chrome with a black stripe.',
   '불꽃 부스트': 'Flame boost', '내 차의 부스트가 붉은 불꽃 꼬리로 나옵니다.': 'Your boost comes out as a red flame trail.', '   [P] PP 상점': '   [P] PP shop' });
 
@@ -27,7 +28,45 @@ let race, masks, skids, acc, result;
 
 function resize() { canvas.width = innerWidth * devicePixelRatio; canvas.height = innerHeight * devicePixelRatio; ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); }
 addEventListener('resize', resize); resize();
-addEventListener('keydown', (e) => { if (shop.isOpen) return; if (e.code === 'KeyP' && race && (result || race.tick < COUNTDOWN_TICKS)) { keys.clear(); shop.open(); return; } keys.add(e.code); if (e.code === 'KeyR') reset(); if (e.code === 'Space') e.preventDefault(); });
+
+// FX (presentation only, own overlay canvas): grass dust, drift-tier and boost sparks, GO / lap / best-lap popups, finish
+// confetti. They read the race after each frame's ticks (never feed back into it) and only fire on changes, never per frame.
+// toScreen = the chase camera in draw(): world metres → CSS px (one scratch object).
+const fxPt = { x: 0, y: 0 };
+function toScreen(x, y) {
+  const p = race.player, a = -p.heading - Math.PI / 2, dx = (x - p.x) * SCALE, dy = (y - p.y) * SCALE;
+  fxPt.x = innerWidth / 2 + dx * Math.cos(a) - dy * Math.sin(a); fxPt.y = innerHeight * 0.68 + dx * Math.sin(a) + dy * Math.cos(a); return fxPt;
+}
+const fx = createFx({ slug: 'turbo-lap', shakeTarget: canvas, toScreen, toggle: { css: 'right:8px;top:45%' } });
+if (new URLSearchParams(location.search).has('debug')) window.__fx = fx;
+const fxWas = { go: false, lap: 0, best: null, tier: 0, boost: false, onTrack: true, dustAt: 0 };
+const fxRear = { x: 0, y: 0 };
+function playFx(now) {
+  const p = race.player, W = innerWidth, H = innerHeight;
+  const go = race.tick >= COUNTDOWN_TICKS;
+  if (go && !fxWas.go) fx.text({ x: W / 2, y: H * 0.4, screen: true }, 'GO!', { color: '#7dff9a', size: 2.2, life: 0.8, rise: 20, big: true });
+  fxWas.go = go;
+  if (result) return;
+  fxRear.x = p.x - Math.cos(p.heading) * 2.2; fxRear.y = p.y - Math.sin(p.heading) * 2.2;
+  const tier = p.drifting ? driftTier(p.driftT) : 0;
+  if (tier > fxWas.tier) fx.burst(fxRear, 'spark', { count: 0.35 * tier, color: tier === 2 ? '#5ad1ff' : '#ffb347' });
+  fxWas.tier = tier;
+  const boost = p.boostT > 0;
+  if (boost && !fxWas.boost) { fx.burst(fxRear, 'spark', { count: 0.6, color: flameTrail ? '#ff3a1a' : p.boostV > 10 ? '#5ad1ff' : '#ffb347', angle: Math.PI / 2, spread: 0.6 }); fx.shake({ intensity: 0.12 }); }
+  fxWas.boost = boost;
+  if (go && Math.abs(p.speed) > 12) {
+    const onTrack = locate(race.track, p.x, p.y).onTrack;
+    if (!onTrack && fxWas.onTrack && now - fxWas.dustAt > 600) { fxWas.dustAt = now; fx.burst(p, 'dust', { count: 0.8 }); fx.shake({ intensity: 0.15 }); }
+    fxWas.onTrack = onTrack;
+  } else fxWas.onTrack = true;
+  if (p.lap > fxWas.lap && !p.finished) {
+    const improved = fxWas.best != null && p.bestLap < fxWas.best;
+    fx.text({ x: W / 2, y: H * 0.36, screen: true }, `LAP ${p.lap + 1}/${race.laps}`, { color: '#ffffff', size: 1.6, life: 1.1, rise: 25, big: true });
+    if (improved) fx.reward({ x: W / 2, y: H * 0.5, screen: true }, `BEST LAP ${p.bestLap.toFixed(2)}s`, { color: '#ffd35a' });
+  }
+  fxWas.lap = p.lap; fxWas.best = p.bestLap;
+}
+addEventListener('keydown', (e) => { if (shop.isOpen) return; if (e.code === 'KeyP' && race && (result || race.tick < COUNTDOWN_TICKS)) { keys.clear(); fx.clear(); shop.open(); return; } keys.add(e.code); if (e.code === 'KeyR') reset(); if (e.code === 'Space') e.preventDefault(); });
 addEventListener('keyup', (e) => keys.delete(e.code));
 addEventListener('blur', () => keys.clear());
 // Touch pad (index.html #pad): each button holds a key while pressed, so the race reads it exactly like the keyboard.
@@ -37,10 +76,11 @@ for (const b of document.querySelectorAll('#pad [data-k]')) {
   b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off);
 }
 document.querySelector('#pad [data-act="restart"]').addEventListener('click', () => reset());
-document.querySelector('#pad [data-act="shop"]').addEventListener('click', () => { if (race && (result || race.tick < COUNTDOWN_TICKS)) { keys.clear(); shop.open(); } });
+document.querySelector('#pad [data-act="shop"]').addEventListener('click', () => { if (race && (result || race.tick < COUNTDOWN_TICKS)) { keys.clear(); fx.clear(); shop.open(); } });
 
 function reset() {
   race = createRace(LEVELS[0]); masks = []; skids = []; acc = 0; result = null;
+  fx.clear(); Object.assign(fxWas, { go: false, lap: 0, best: null, tier: 0, boost: false, onTrack: true, dustAt: 0 });
   portal.levelStart(1);
 }
 portal.ready(); portal.captureErrors('turbo-lap'); reset();
@@ -58,6 +98,8 @@ function finish() {
   const rp = portal.result({ level: 1, score: Math.max(0, Math.round(10000 - time * 50)) + (5 - pos) * 1000, grade, mode: 'CIRCUIT', seconds: +time.toFixed(2),
     stars: Math.max(0, 4 - pos), proof: { inputs: encodeInputs(masks) } });
   result = { pos, grade, time, newBest, rp }; cloud.push();
+  if (pos <= 3) fx.victory({ text: `P${pos} FINISH` }); else fx.text({ x: innerWidth / 2, y: innerHeight * 0.4, screen: true }, 'FINISH', { size: 1.8, life: 1.2 });
+  if (newBest) fx.reward({ x: innerWidth / 2, y: innerHeight * 0.52, screen: true }, 'NEW RECORD');
 }
 
 let prev = performance.now();
@@ -76,7 +118,7 @@ function frame(now) {
     }
     if (p.finished) finish();
   }
-  draw();
+  draw(); playFx(now);
 }
 requestAnimationFrame(frame);
 
