@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T09:03:31.386Z",
+  "generatedAt": "2026-12-04T09:56:13.678Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/relaxed-ramanujan-83okpi",
-    "commit": "383d187"
+    "commit": "5010b22"
   },
   "section": {
     "id": "game-dev-lab",
@@ -684,10 +684,91 @@
         "tests": 6,
         "path": "apps/game-lab/riftward",
         "screenshot": "docs/game-dev/screenshots/game-lab-riftward.png"
+      },
+      {
+        "slug": "starfall",
+        "name": "STARFALL",
+        "genre": "shmup",
+        "status": "playable",
+        "engine": "web (ES modules, Canvas 2D, Web Audio, shared FX engine)",
+        "summary": "오리지널 세로 슈팅 — 3개 스테이지·보스 3종(다단 페이즈), 그레이즈·폭탄·파워업, 아이템 회수선. 결정적 시뮬레이션(자체 sin/cos), 틱 입력 기록 리플레이 검증, 키보드·터치(끌어서 이동), 한국어/영어.",
+        "created": "2026-12-04",
+        "learnedFrom": [],
+        "portal": {
+          "airobotphysical": {
+            "message": "game_result",
+            "rpByGrade": {
+              "S": 30,
+              "A": 22,
+              "B": 15,
+              "C": 8
+            },
+            "rpReward": 30
+          },
+          "bitpark": {
+            "sdk": "1.0.0",
+            "verify": "src/verify.js",
+            "levels": "src/levels.js",
+            "status": "verify-ready (not registered)",
+            "metric": "score (higher is better)",
+            "proof": "{ inputs: run-length per-tick input codes }"
+          }
+        },
+        "tests": 6,
+        "path": "apps/game-lab/starfall",
+        "screenshot": null
       }
     ]
   },
   "devlog": [
+    {
+      "hash": "5010b22",
+      "date": "2026-12-04",
+      "area": "general",
+      "subject": "MP roster: a living player never shows 0 hp; reset clears the clock"
+    },
+    {
+      "hash": "4abaa9f",
+      "date": "2026-12-04",
+      "area": "general",
+      "subject": "STUDIO_HUB: claim Unity multiplayer connection files"
+    },
+    {
+      "hash": "689c8ab",
+      "date": "2026-12-04",
+      "area": "general",
+      "subject": "BEAT LAB, TURBO LAP, SURVIVAL WORLD: shared FX; FX panel opens away from the nearer edge; per-game VFX results"
+    },
+    {
+      "hash": "9d4ab49",
+      "date": "2026-12-04",
+      "area": "general",
+      "subject": "Merge branch 'claude/relaxed-ramanujan-83okpi' of https://github.com/nyuwave1-pixel/robot-platform into claude/relaxed-ramanujan-83okpi"
+    },
+    {
+      "hash": "943c90e",
+      "date": "2026-12-04",
+      "area": "general",
+      "subject": "RIFTWARD, HEARTHVALE: shared FX (shot impacts, deaths, boss defeat, leaks, wave clear, harvest/coin/heart feedback)"
+    },
+    {
+      "hash": "b01966a",
+      "date": "2026-12-04",
+      "area": "general",
+      "subject": "Merge branch 'claude/relaxed-ramanujan-83okpi' of https://github.com/nyuwave1-pixel/robot-platform into claude/relaxed-ramanujan-83okpi"
+    },
+    {
+      "hash": "b04f1a8",
+      "date": "2026-12-04",
+      "area": "general",
+      "subject": "Unity multiplayer client model (engine-free) + two web MP fixes"
+    },
+    {
+      "hash": "8d7d621",
+      "date": "2026-12-04",
+      "area": "general",
+      "subject": "ROGUE LEGENDS, ARENA TACTICS: shared FX (hits, deaths, boss defeat, heals, rewards, victory)"
+    },
     {
       "hash": "383d187",
       "date": "2026-12-04",
@@ -879,54 +960,6 @@
       "date": "2026-11-30",
       "area": "portal",
       "subject": "docs(portal): regenerate BIT PARK feed (Unity PP shop)"
-    },
-    {
-      "hash": "9f55781",
-      "date": "2026-11-30",
-      "area": "unity-studio",
-      "subject": "feat(unity-studio): PP shop in the Unity edition — same 9 items as the web game, portal SDK over jslib, pause-menu shop, mission select / early gear, server-spent field revive and supply drop"
-    },
-    {
-      "hash": "656e312",
-      "date": "2026-11-30",
-      "area": "hub",
-      "subject": "docs(hub): PC claims the Unity-edition PP shop files"
-    },
-    {
-      "hash": "db699da",
-      "date": "2026-11-27",
-      "area": "general",
-      "subject": "ROGUE LEGENDS: PP cosmetics shop (two hero skins, gilded card frames)"
-    },
-    {
-      "hash": "7aacbc5",
-      "date": "2026-11-27",
-      "area": "general",
-      "subject": "SURVIVAL WORLD Unity: shadowed HUD bar labels (readable on yellow/green bars)"
-    },
-    {
-      "hash": "02c4261",
-      "date": "2026-11-27",
-      "area": "survival-world",
-      "subject": "test(survival-world): Korean HUD font verified in WebGL after 0dea61c; regenerated scene + font metas"
-    },
-    {
-      "hash": "ee35c55",
-      "date": "2026-11-27",
-      "area": "economy",
-      "subject": "docs(economy): consumables only after BIT PARK's server-side useGameItem, never in ranked; SPECIAL SOLDIER shop row; feed"
-    },
-    {
-      "hash": "4da8989",
-      "date": "2026-11-27",
-      "area": "special-soldier",
-      "subject": "feat(special-soldier): BIT PARK PP shop — cosmetics, campaign unlocks and server-spent consumables"
-    },
-    {
-      "hash": "0dea61c",
-      "date": "2026-11-27",
-      "area": "general",
-      "subject": "SURVIVAL WORLD Unity: Korean HUD font (Noto Sans KR OFL subset, 85 kB)"
     }
   ]
 }

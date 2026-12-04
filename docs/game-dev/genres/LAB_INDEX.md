@@ -12,3 +12,4 @@
 | SURVIVAL WORLD | survival | prototype | `apps/game-lab/survival-world` | 오픈월드 생존·제작 기술 프로토타입 — 시드로 만드는 섬, 채집·제작·건축, 배고픔·갈증·체온, 낮밤, 밤의 늑대, 자동 저장. | [object Object], [object Object] |
 | ARENA TACTICS | tactics | playable | `apps/game-lab/arena-tactics` | 오리지널 턴제 분대 전술(PvE) — 8×8 격자에서 3인 분대로 AI 적과 싸우는 10개 임무(새 적 수리병 포함), 엄폐·고지, 확률 없는 결정적 전투, 행동 기록 리플레이 검증. | — |
 | RIFTWARD | tower-defense | playable | `apps/game-lab/riftward` | 오리지널 타워 디펜스 — 화살·서리·대포 탑(3단계 강화)으로 균열의 괴물 5종(보스 포함)을 막는 4개 맵 웨이브 방어. 결정적 시뮬레이션, 행동 기록 리플레이 검증, 마우스·터치, 한국어/영어. | — |
+| STARFALL | shmup | playable | `apps/game-lab/starfall` | 오리지널 세로 슈팅 — 3개 스테이지·보스 3종(다단 페이즈), 그레이즈·폭탄·파워업, 아이템 회수선. 결정적 시뮬레이션(자체 sin/cos), 틱 입력 기록 리플레이 검증, 키보드·터치(끌어서 이동), 한국어/영어. | — |
