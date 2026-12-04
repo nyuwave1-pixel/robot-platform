@@ -9,7 +9,7 @@ import { createSfx } from './sfx.js';
 import { tr, getLang, setLang, unitName, missionName, logLine } from './i18n.js';
 const sfx = createSfx('arena-tactics');   // M: mute
 
-const SLUG = 'arena-tactics', BEST = 'arena-tactics.best';
+const SLUG = 'arena-tactics', BEST = 'arena-tactics.best', GUIDE_OFF = 'arena-tactics.guideOff';
 const portal = createPortal(SLUG); portal.ready();
 const shop = createShop({ portal, slug: SLUG, catalog: [
   { id: 'arena-tactics-banner-crimson', name: tr('진홍 분대 깃발'), about: tr('내 분대의 표시 색이 진홍빛으로 바뀝니다.'), price: 200 },
@@ -69,6 +69,18 @@ function cellClick(x, y) {
   if (me) return command({ a: 'move', u: me.id, x, y });
 }
 
+/** First-mission walkthrough: one hint for whatever the player should do next. Off after the first win or with 안내 끄기. */
+function guide(me, mine) {
+  if (mi !== 0 || store.get(GUIDE_OFF)) return '';
+  const heroes = S.units.filter((u) => u.side === 'p' && u.hp > 0);
+  if (S.turn >= 3) return tr('상자(▣) 위에 서면 원거리 피해 −2, 고지(▲)에서 쏘면 +1 · 실수하면 Z 로 되돌리기');
+  if (!me || me.side !== 'p') return heroes.every((u) => u.acted || u.moved) ? tr('모두 움직였습니다 — 턴 종료(E)를 누르면 적이 움직입니다') : S.turn === 2 ? tr('적을 눌러 보세요 — 붉은 칸이 다음 턴에 적이 닿는 범위입니다') : tr('파란 테두리 아군(선봉·사수·의무병)을 눌러 선택하세요');
+  if (!mine) return tr('이 아군은 행동을 마쳤습니다 — 다른 아군을 고르거나 턴 종료(E)');
+  const canHitNow = S.units.some((t) => t.side === 'e' && t.hp > 0 && canHit(S, me, t));
+  if (canHitNow) return tr('붉은 적을 눌러 공격하세요 — 숫자가 줄 피해입니다');
+  if (!me.moved) return tr('파란 칸을 눌러 이동하세요 ({u} {n}칸) — 이동한 뒤에도 공격할 수 있습니다', { u: unitName(me.kind), n: def(me).move });
+  return tr('닿는 적이 없습니다 — 대기를 누르거나 다른 아군을 고르세요');
+}
 function render() {
   const me = sel != null ? S.units[sel] : null, mine = me && me.side === 'p' && !me.acted;
   const moves = new Set(mine && !me.moved ? reach(S, me).map(([x, y]) => `${x},${y}`) : []);
@@ -81,8 +93,8 @@ function render() {
       ${t === 'c' ? '<i class="deco">▣</i>' : t === 'h' ? '<i class="deco">▲</i>' : ''}
       ${u ? `<span class="unit ${u.side} ${u.side === 'p' && u.acted ? 'done' : ''}" title="${unitName(u.kind)} ${u.hp}/${def(u).hp}">${def(u).icon}<em style="width:${(100 * u.hp) / def(u).hp}%"></em>${target ? `<b class="dmg">−${damage(S, me, u)}</b>` : ''}${marks.pop && marks.pop.at === k ? `<b class="dmg pop ${marks.pop.heal ? 'plus' : ''}">${marks.pop.heal ? '+' : '−'}${marks.pop.n}</b>` : ''}</span>` : ''}</button>`;
   }
-  const M = MISSIONS[mi];
-  app.innerHTML = `<header class="bar"><b>${mi + 1}. ${missionName(M)}</b><span>${tr('턴 {t}/{n} · 기준 {par}', { t: S.turn, n: TURN_LIMIT, par: M.par })}</span>
+  const M = MISSIONS[mi], tip = guide(me, mine);
+  app.innerHTML = `${tip ? `<div class="guide">💡 ${tip} <button data-noguide>${tr('안내 끄기')}</button></div>` : ''}<header class="bar"><b>${mi + 1}. ${missionName(M)}</b><span>${tr('턴 {t}/{n} · 기준 {par}', { t: S.turn, n: TURN_LIMIT, par: M.par })}</span>
       <span class="dim">${me ? `${def(me).icon} ${unitName(me.kind)} ${tr('체력')} ${me.hp}/${def(me).hp} · ${tr('이동')} ${def(me).move} · ${tr('사거리')} ${rangeOf(S, me)} · ${tr('피해')} ${def(me).dmg}${def(me).heal ? ` · ${tr('치료')} ${def(me).heal}` : ''}${me.side === 'e' ? tr(' — 붉은 칸: 다음 턴에 닿는 범위') : ''}` : tr('아군을 눌러 선택하세요')}</span></header>
     <main class="field"><div class="board">${cells}</div>
       <aside><div class="roster">${S.units.filter((u) => u.side === 'p').map((u) => `<button data-u="${u.id}" class="${u.hp ? '' : 'dead'} ${u.id === sel ? 'on' : ''}">${def(u).icon} ${unitName(u.kind)} ${u.hp}/${def(u).hp}<small>${tr(u.hp ? (u.acted ? '행동 끝' : u.moved ? '이동함' : '대기') : '쓰러짐')}</small></button>`).join('')}</div>
@@ -95,6 +107,7 @@ function finish() {
   const r = S.result, g = grade(S), M = MISSIONS[mi], seconds = Math.round((Date.now() - started) / 1000);
   sfx.play(r.won ? 'win' : 'lose');
   const rp = portal.result({ level: mi + 1, score: r.score, grade: g, mode: M.id, seconds, stars: { S: 3, A: 2, B: 1 }[g] || 0, proof: { actions: S.actions.join(',') }, clear: r.won });
+  if (r.won && mi === 0) store.set(GUIDE_OFF, true);
   const best = store.get(BEST) || {}; if (r.won && (!best[M.id] || r.turns < best[M.id].turns)) { best[M.id] = { turns: r.turns, grade: g }; store.set(BEST, best); }
   app.innerHTML = `<section class="title"><h1>${tr(r.won ? '임무 완료' : '임무 실패')}</h1><p class="big">${g} <span class="dim">${tr('{n}점', { n: r.score })}</span></p>
     <p>${tr('{t}턴 · 생존 {a}/3 · 남은 체력 {h}', { t: r.turns, a: r.alive, h: r.hpLeft })}</p>
@@ -113,6 +126,7 @@ document.addEventListener('click', (e) => {
   if (d.x) return cellClick(+d.x, +d.y);
   if (d.u) { sel = +d.u; return render(); }
   if ('wait' in d && sel != null) return command({ a: 'wait', u: sel });
+  if ('noguide' in d) { store.set(GUIDE_OFF, true); return render(); }
   if ('undo' in d) return undo();
   if ('end' in d) { sel = null; return command({ a: 'end' }); }
 });

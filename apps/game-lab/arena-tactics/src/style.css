@@ -35,3 +35,5 @@ aside { width: 260px; } .roster { display: grid; gap: 6px; } .roster button { te
 @keyframes pop { from { transform: translateY(6px); opacity: 0; } }
 .cell.mend { animation: mend .45s; } .dmg.plus { background: #2f9e5b; }
 @keyframes mend { 30% { box-shadow: inset 0 0 0 999px rgba(125,255,154,.45); } }
+.guide { background: #2a3a20; color: #e6f5d6; padding: 8px 16px; font-size: 14px; display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.guide button { padding: 2px 10px; font-size: 12px; }

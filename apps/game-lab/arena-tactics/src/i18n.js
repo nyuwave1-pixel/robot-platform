@@ -7,6 +7,14 @@ let lang = (() => { const q = new URLSearchParams(globalThis.location?.search ||
 export const getLang = () => lang;
 export function setLang(l) { lang = l; try { localStorage.setItem(KEY, l); } catch { /* private */ } document.documentElement.lang = l; }
 const UI = {
+  '안내 끄기': 'Hide tips', '상자(▣) 위에 서면 원거리 피해 −2, 고지(▲)에서 쏘면 +1 · 실수하면 Z 로 되돌리기': 'Standing on crates (▣) cuts ranged damage by 2, shooting from high ground (▲) adds 1 · Z undoes a mistake',
+  '모두 움직였습니다 — 턴 종료(E)를 누르면 적이 움직입니다': 'Everyone has moved — End turn (E) and the enemy moves',
+  '적을 눌러 보세요 — 붉은 칸이 다음 턴에 적이 닿는 범위입니다': 'Tap an enemy — red squares show what it can reach next turn',
+  '파란 테두리 아군(선봉·사수·의무병)을 눌러 선택하세요': 'Tap one of your blue units (Vanguard, Ranger, Medic) to select it',
+  '이 아군은 행동을 마쳤습니다 — 다른 아군을 고르거나 턴 종료(E)': 'This unit is done — pick another or End turn (E)',
+  '붉은 적을 눌러 공격하세요 — 숫자가 줄 피해입니다': 'Tap a red enemy to attack — the number is the damage you will deal',
+  '파란 칸을 눌러 이동하세요 ({u} {n}칸) — 이동한 뒤에도 공격할 수 있습니다': 'Tap a blue square to move ({u}: {n} squares) — you can still attack after moving',
+  '닿는 적이 없습니다 — 대기를 누르거나 다른 아군을 고르세요': 'No enemy in reach — Wait, or pick another unit',
   '세 명의 분대로 AI 적과 싸우는 턴제 전술. 확률 없음 — 같은 명령이면 언제나 같은 결과.': 'Turn-based tactics: a squad of three against AI squads. No dice — the same orders always give the same result.',
   '기준 {par}턴 이내': 'par {par} turns', '최고 {g} ({t}턴)': 'best {g} ({t} turns)', '기록 없음': 'not cleared yet', '🛒 PP 상점': '🛒 PP shop',
   '🛡️ 선봉 체력 14·근접 5 · 🏹 사수 체력 10·사거리 4·4 피해 · ✚ 의무병 체력 9·치료 4 — 상자(▣) 위는 원거리 피해 −2, 고지(▲)에서 쏘면 사거리·피해 +1':
