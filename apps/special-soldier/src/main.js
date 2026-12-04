@@ -14,6 +14,7 @@ import { Enemies } from './game/enemies.js';
 import { Squad } from './game/squad.js';
 import { Gear } from './game/gear.js';
 import { MissionSys, MISSIONS, TRAINING } from './game/missions.js';
+import { HOLDOUT } from './game/holdout.js';
 import { INTEL } from './config/intel.js';
 import { Cine } from './game/cinematics.js';
 import { Hud } from './ui/hud.js';
@@ -68,7 +69,7 @@ async function boot() {
 addEventListener('pointerdown', () => { if (G.state === 'menu' && !G.test) { G.audio.init(); G.audio.music('menu'); } });
 G.toMenu = () => { G.state = 'menu'; G.hud.show(false); G.hud.cinematic(false); G.cine.active = false; G.enemies.clear(); G.squad.clear(); G.fx.reset(); G.gear.reset(); G.input.unlock(); G.audio.hush(); if (G.audio.enabled) { G.audio.stopLoops(); if (!G.test) G.audio.music('menu'); } G.weapons.root.visible = false; G.post.fadeTarget = 0; if (G.mission.heli) { G.scene.remove(G.mission.heli); G.mission.heli = null; } G.cine.menuScene(); G.menu.main(); $('lockHint').style.display = 'none'; };
 G.startMission = (i, skipIntro = false) => {
-  G.audio.init(); G.audio.hush(); G.audio.stopLoops(); G.menu.hide(); G.hud.show(true); G.mission.load(i); shopSupply(i); if (typeof i === 'number') G.portal.levelStart(i + 1); const d = i === 'training' ? TRAINING : MISSIONS[i]; G.player.frozen = false; if (d.training) skipIntro = true;
+  G.audio.init(); G.audio.hush(); G.audio.stopLoops(); G.menu.hide(); G.hud.show(true); G.mission.load(i); shopSupply(i); if (typeof i === 'number') G.portal.levelStart(i + 1); const d = i === 'training' ? TRAINING : i === 'holdout' ? HOLDOUT : MISSIONS[i]; if (d.holdout) skipIntro = true; G.player.frozen = false; if (d.training) skipIntro = true;
   const go = () => { G.state = 'playing'; G.mission.begin(); if (!G.test) G.input.lock(); if (i === 0) G.hud.radio('REAPER: Feet wet. Move up the beach — quiet.'); G.player.updateCamera(0); };
   if (skipIntro) return go();
   const realtime = () => { if (d.intro === 'boat') G.cine.playBoatIntro(go); else G.cine.play(d.intro, go, { showSquad: true }); };
@@ -83,7 +84,7 @@ function shopSupply(i) {
   useConsumable('special-soldier-supply', `supply:${i}:${Date.now()}`).then((ok) => { if (!ok || G.mission.idx !== i) return; G.player.medkits += SUPPLY.medkits; G.weapons.grenades += SUPPLY.grenades; G.hud.toast(`SUPPLY DROP: +${SUPPLY.medkits} MED KITS · +${SUPPLY.grenades} GRENADES`); });
 }
 G.reviveHere = async () => {
-  if (G.state !== 'deadMenu' || G.mission.idx === 'training') return;
+  if (G.state !== 'deadMenu' || G.mission.idx === 'training' || G.mission.idx === 'holdout') return; // HOLDOUT keeps records: no paid revive
   const ok = await useConsumable('special-soldier-revive', `revive:${G.mission.idx}:${Date.now()}`);
   if (!ok || G.state !== 'deadMenu') return G.menu.death(deathKind);
   const P = G.player; P.alive = true; P.health = REVIVE_HP; P.hurt = 0; G.menu.hide(); G.state = 'playing'; if (!G.test) G.input.lock(); G.hud.toast('FIELD REVIVE — BACK IN THE FIGHT');
@@ -100,6 +101,17 @@ G.onMissionComplete = () => {
   // Portal hook: when embedded (AI RobotVerse /games/play/special-soldier), report the result so the host credits RP.
   if (window.parent !== window) { const rp = { S: 60, A: 45, B: 30, C: 15 }[grade]; try { window.parent.postMessage({ type: 'game_result', game: 'special-soldier', score: res.score, rp, mission: res.code, grade }, '*'); } catch (e) {} }
   G.state = 'result'; G.lastResult = res; G.input.unlock(); G.audio.hush(); G.audio.stopLoops(); G.hud.show(false); G.player.frozen = false; G.menu.result(res);
+};
+
+/** HOLDOUT run over (the operator fell or quit from pause): waves cleared, kills, score; best wave and best score are kept. */
+G.onHoldoutEnd = (kind) => {
+  const m = G.mission, st = m.stats, s = G.save, h = m.hold || { cleared: 0, wave: 0 }, acc = st.shots ? Math.round((st.hits / st.shots) * 100) : 0;
+  const old = s.holdout || { best: 0, bestScore: 0, runs: 0 }, score = Math.round(st.score);
+  const res = { cleared: h.cleared, reached: h.wave, kills: st.kills, headshots: st.headshots, acc, hits: st.hits, shots: st.shots, time: st.time, score, kind, newBest: h.cleared > old.best, newScore: score > old.bestScore, prevBest: old.best };
+  s.holdout = { best: Math.max(old.best, h.cleared), bestScore: Math.max(old.bestScore, score), runs: old.runs + 1, last: { cleared: h.cleared, score, at: Date.now() } };
+  s.stats.kills += st.kills; s.stats.headshots += st.headshots; s.stats.shots += st.shots; s.stats.hits += st.hits; s.stats.deaths += 1; s.stats.time += st.time; storeSave(s);
+  if (window.parent !== window) { try { window.parent.postMessage({ type: 'game_result', game: 'special-soldier', score, rp: Math.min(60, h.cleared * 4), mission: 'HOLDOUT', grade: 'W' + h.cleared }, '*'); } catch (e) {} }
+  G.state = 'result'; G.lastResult = res; G.input.unlock(); G.audio.hush(); G.audio.stopLoops(); G.hud.show(false); G.player.frozen = false; G.menu.holdoutResult(res);
 };
 
 /** Boot camp finished: time + accuracy of the timed run recommend a campaign difficulty (stored, applied only if the player accepts). */
@@ -149,7 +161,7 @@ function tick(dt) {
   else if (st === 'playing' || st === 'dead') {
     G.player.update(dt); G.weapons.update(dt); G.gear.update(dt); G.enemies.update(dt); G.squad.update(dt); G.fx.update(dt); if (st === 'playing') G.mission.update(dt);
     G.cine.update(dt); G.world.update(dt); G.sky.update(dt); if (G.state === 'playing' || G.state === 'dead') G.hud.update(dt); ambient(dt);
-    if (st === 'dead' && (deadT -= dt) <= 0 && G.state === 'dead') { G.state = 'deadMenu'; G.input.unlock(); G.menu.death(deathKind); }
+    if (st === 'dead' && (deadT -= dt) <= 0 && G.state === 'dead') { G.state = 'deadMenu'; G.input.unlock(); if (G.mission.def && G.mission.def.holdout) G.onHoldoutEnd(deathKind); else G.menu.death(deathKind); }
     if (G.test && G.input.pressed('Escape')) G.pause(); G.tune.update();
     $('lockHint').style.display = !G.input.locked && !G.test && G.state === 'playing' ? 'block' : 'none';
   }

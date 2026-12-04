@@ -5,6 +5,7 @@ import { fmtTime } from '../core/util.js';
 import { storeSave, resetSave, loadSave, DIFFICULTY } from '../core/save.js';
 import { WEAPONS, burstDps, effectiveDps, hitChance, timeToKill, cycleTime } from '../config/weapons.js';
 import { MISSIONS, unlockedWeapons } from '../game/missions.js';
+import { HOLDOUT, holdoutWave, HOLD_MODS, HOLD_SHOP, HOLD_BREAK_S, MORTAR } from '../game/holdout.js';
 import { GEAR } from '../game/gear.js';
 import { ENEMY_TYPES } from '../game/enemies.js';
 import { CREDITS } from '../config/credits.js';
@@ -16,7 +17,7 @@ import { LANGS, applyLanguage } from './i18n.js';
 import { shopBody, buyItem, refreshShop, pickCamo, SUPPLY } from './shop.js';
 import { missionOpen } from '../config/shop.js';
 
-const MAIN = [['campaign', 'CAMPAIGN', 'Operation: Island Invasion — 5 missions'], ['training', 'BOOT CAMP', 'Firing range · learn the controls · difficulty test'], ['operations', 'OPERATIONS', 'Mission records & intel'], ['weapons', 'WEAPONS', 'Armory, DPS data, loadout'], ['operator', 'OPERATOR', 'Profile, equipment, service record'], ['edition', 'PLAY MODE', 'Classic campaign or the Unity edition'], ['shop', 'PP SHOP', 'BIT PARK points — cosmetics, unlocks, supplies'],['settings', 'SETTINGS', 'Graphics, controls, audio'], ['exit', 'EXIT GAME', '']];
+const MAIN = [['campaign', 'CAMPAIGN', 'Operation: Island Invasion — 5 missions'], ['training', 'BOOT CAMP', 'Firing range · learn the controls · difficulty test'], ['holdout', 'HOLDOUT', 'Wave survival at the airfield LZ · one life'], ['operations', 'OPERATIONS', 'Mission records & intel'], ['weapons', 'WEAPONS', 'Armory, DPS data, loadout'], ['operator', 'OPERATOR', 'Profile, equipment, service record'], ['edition', 'PLAY MODE', 'Classic campaign or the Unity edition'], ['shop', 'PP SHOP', 'BIT PARK points — cosmetics, unlocks, supplies'],['settings', 'SETTINGS', 'Graphics, controls, audio'], ['exit', 'EXIT GAME', '']];
 const KEYS = [['W A S D', 'Move'], ['MOUSE', 'Look'], ['SHIFT', 'Sprint'], ['CTRL / C', 'Crouch · slide while sprinting'], ['Z', 'Prone'], ['SPACE', 'Jump / stand'], ['LMB', 'Fire'], ['RMB', 'Aim down sights (peeks from cover)'], ['R', 'Reload'], ['V', 'Fire mode'], ['1 2 3 · Q · WHEEL', 'Switch weapon'], ['G', 'Frag grenade'], ['E', 'Interact (hold where shown)'], ['F · X', 'Use / cycle tactical equipment'], ['N · T · L', 'Night vision · thermal · tac light'], ['B', 'Recon drone'], ['H', 'Med kit'], ['TAB', 'Tactical map'], ['ESC', 'Pause']];
 export const TIPS = ['A sentry who survives five seconds after spotting you calls a reaction force. Silence him first.',
   'Crouch [CTRL] to steady your aim; go prone [Z] behind low cover.',
@@ -52,6 +53,7 @@ export class Menu {
       case 'playUnity': return this.playUnity(); case 'exit': return this.exit(); case 'pauseBack': return this.pause();
       case 'brief': return this.briefing(+v); case 'deploy': if (+v === 0 && !G.save.training && !G.save.skipTraining && !G.test) return this.firstRun(); return G.startMission(+v);
       case 'training': return G.startMission('training');
+      case 'holdout': return this.holdout(); case 'holdGo': return G.startMission('holdout'); case 'endRun': G.menu.hide(); return G.onHoldoutEnd('quit');
       case 'intel': return this.intelArchive();
       case 'skipTraining': G.save.skipTraining = true; storeSave(G.save); return G.startMission(0);
       case 'trainApply': G.settings.difficulty = v; storeSave(G.save); return this.campaign();
@@ -67,7 +69,7 @@ export class Menu {
   main() {
     this.screen = 'main'; const p = G.save.progress;
     this.open(`<div class="title"><div class="kicker">INTERNATIONAL SPECIAL OPERATIONS COMMAND · SQUAD 07</div><h1>SPECIAL<br><span>SOLDIER</span></h1><div class="sub">OPERATION: ISLAND INVASION</div></div>
-      <nav>${MAIN.map(([a, t, d], i) => `<button data-a="${a}"><em>0${i + 1}</em><b>${t}</b><small>${d}</small></button>`).join('')}</nav>
+      <nav>${MAIN.map(([a, t, d], i) => `<button data-a="${a}"><em>${String(i + 1).padStart(2, '0')}</em><b>${t}</b><small>${d}</small></button>`).join('')}</nav>
       <div class="status"><div><b style="${G.shop.fx.callsignColor ? 'color:' + G.shop.fx.callsignColor : ''}">${G.save.callsign}</b> · CAMPAIGN ${Math.min(p, 5)}/5 · ${DIFFICULTY[G.settings.difficulty].label}</div><div>PLAYABLE PROTOTYPE v0.23 · THREE.JS / WEBGL2 · CHARACTERS: HIGGSFIELD · WORLD: BLENDER 5.3 · TEXTURES & AUDIO: CC0</div></div>`, 'main');
   }
   campaign() {
@@ -174,11 +176,24 @@ export class Menu {
   }
   reviveHtml() {
     const n = G.shop.own.counts['special-soldier-revive'] || 0;
-    return n > 0 && G.mission.idx !== 'training' ? `<button class="primary" data-a="revive">FIELD REVIVE — GET UP HERE (${n} LEFT)</button>` : '';
+    return n > 0 && G.mission.idx !== 'training' && G.mission.idx !== 'holdout' ? `<button class="primary" data-a="revive">FIELD REVIVE — GET UP HERE (${n} LEFT)</button>` : '';
   }
   exit() { this.open(`<div class="panel small"><h2>EXIT GAME</h2><p>Progress is saved automatically.</p><div class="actions"><button class="primary" data-a="exitYes">EXIT</button><button data-a="main">CANCEL</button></div></div>`); }
-  pause() { const m = G.mission; this.open(`<div class="panel small"><h2>PAUSED</h2><p>${m.def.code} — ${m.def.name}<br><small>${m.objText()}</small></p><div class="col"><button class="primary" data-a="resume">RESUME</button><button data-a="restart">RESTART FROM CHECKPOINT</button><button data-a="restartMission">RESTART MISSION</button><button data-a="settings" data-v="pauseBack">SETTINGS</button><button data-a="quit">ABORT TO MAIN MENU</button></div></div>`, 'dim'); }
+  pause() { const m = G.mission; if (m.def.holdout) return this.open(`<div class="panel small"><h2>PAUSED</h2><p>${m.def.code} — ${m.def.name}<br><small>${m.objText()}</small></p><div class="col"><button class="primary" data-a="resume">RESUME</button><button data-a="endRun">END RUN — SEE RESULTS</button><button data-a="restartMission">RESTART RUN</button><button data-a="settings" data-v="pauseBack">SETTINGS</button><button data-a="quit">ABORT TO MAIN MENU (NO RECORD)</button></div></div>`, 'dim'); this.open(`<div class="panel small"><h2>PAUSED</h2><p>${m.def.code} — ${m.def.name}<br><small>${m.objText()}</small></p><div class="col"><button class="primary" data-a="resume">RESUME</button><button data-a="restart">RESTART FROM CHECKPOINT</button><button data-a="restartMission">RESTART MISSION</button><button data-a="settings" data-v="pauseBack">SETTINGS</button><button data-a="quit">ABORT TO MAIN MENU</button></div></div>`, 'dim'); }
   death(kind) { this.open(`<div class="panel small kia"><h2>K.I.A.</h2><p>${{ bullet: 'You were shot.', explosion: 'You were killed by an explosion.', fall: 'You fell.' }[kind] || 'You were killed.'} SQUAD 07 falls back to the last checkpoint.</p>${tip()}<div class="col">${this.reviveHtml()}<button class="primary" data-a="restart">RESTART FROM CHECKPOINT</button><button data-a="restartMission">RESTART MISSION</button><button data-a="quit">ABORT TO MAIN MENU</button></div></div>`, 'red'); }
+  /** HOLDOUT briefing: the rule changes, the supply break, the operator's records. */
+  holdout() {
+    const H = G.save.holdout || { best: 0, bestScore: 0, runs: 0 };
+    this.open(this.frame('HOLDOUT — LANDING ZONE', `<div class="brief"><div><h3>SURVIVAL · AIRFIELD HELIPAD · DUSK</h3>${HOLDOUT.brief.map((b) => `<p>${b}</p>`).join('')}
+      <h3>WAVE RULES</h3><table class="tbl">${[1, 3, 4, 5].map((n) => { const w = holdoutWave(n); return `<tr><td><b>${HOLD_MODS[w.mod].name}</b></td><td>${n === 1 ? 'most waves' : 'waves ' + n + ', ' + (n + 5) + ', ' + (n + 10) + '…'}</td><td>${HOLD_MODS[w.mod].line}</td></tr>`; }).join('')}</table>
+      <h3>SUPPLY BREAK (${HOLD_BREAK_S} s)</h3><ul class="objs"><li><em>AMMO</em> — free, once per break</li><li><em>MED KIT</em> — ${HOLD_SHOP.medkit} pts</li><li><em>MORTAR</em> — ${HOLD_SHOP.mortar} pts: red smoke marks the next entry, ${MORTAR.shells} shells follow that group</li></ul></div>
+      <aside><h3>RECORDS</h3><ul><li>Best wave: <b>${H.best}</b></li><li>Best score: <b>${H.bestScore}</b></li><li>Runs: ${H.runs}</li></ul><h3>LOADOUT</h3><ul>${['primary', 'secondary', 'sidearm'].map((s, k) => `<li><em>${k + 1}</em> ${WEAPONS[G.save.loadout[s]].name}</li>`).join('')}</ul><button data-a="weapons">CHANGE LOADOUT</button><h3>DIFFICULTY</h3><p>${DIFFICULTY[G.settings.difficulty].label}</p></aside></div>
+      <div class="actions"><button class="primary" data-a="holdGo">▶ HOLD THE LZ</button></div>`));
+  }
+  holdoutResult(r) {
+    this.open(`<div class="panel"><header><h2>HOLDOUT — ${r.kind === 'quit' ? 'RUN ENDED' : 'OPERATOR DOWN'}</h2></header><div class="body"><div class="result"><div class="grade gW">${r.cleared}<small>WAVES</small></div><table class="tbl"><tr><td>Waves cleared</td><td>${r.cleared}${r.newBest ? ' <b class="new">NEW BEST</b>' : ` (best ${Math.max(r.prevBest, r.cleared)})`}</td></tr><tr><td>Fell on wave</td><td>${r.kind === 'quit' ? '—' : r.reached}</td></tr><tr><td>Time held</td><td>${fmtTime(r.time)}</td></tr><tr><td>Hostiles neutralised</td><td>${r.kills}</td></tr><tr><td>Headshots</td><td>${r.headshots}</td></tr><tr><td>Accuracy</td><td>${r.acc}% (${r.hits}/${r.shots})</td></tr><tr><td>Score</td><td>${r.score}${r.newScore ? ' <b class="new">NEW BEST</b>' : ''}</td></tr></table></div>
+      <div class="actions"><button class="primary" data-a="holdGo">▶ RUN IT AGAIN</button><button data-a="weapons">ARMORY</button><button data-a="main">MAIN MENU</button></div></div></div>`, 'dim');
+  }
   result(r) {
     this.open(`<div class="panel"><header><h2>AFTER-ACTION REPORT — ${r.code} ${r.name}</h2></header><div class="body"><div class="result"><div class="grade g${r.grade}">${r.grade}</div><table class="tbl"><tr><td>Mission time</td><td>${fmtTime(r.time)}</td></tr><tr><td>Hostiles neutralised</td><td>${r.kills}</td></tr><tr><td>Headshots</td><td>${r.headshots}</td></tr><tr><td>Accuracy</td><td>${r.acc}% (${r.hits}/${r.shots})</td></tr><tr><td>Alarms raised</td><td>${r.alarms}</td></tr><tr><td>Times KIA</td><td>${r.deaths}</td></tr>${r.intelMax ? `<tr><td>Intel collected</td><td>${r.intel} this run · ${((G.save.intel || {})[MISSIONS.findIndex((m) => m.code === r.code)] || []).length}/${r.intelMax} total</td></tr>` : ''}<tr><td>Score</td><td>${r.score}</td></tr></table></div>
       ${r.unlocks.length ? `<h3>UNLOCKED</h3><div class="unl">${r.unlocks.map((u) => `<span>${u}</span>`).join('')}</div>` : ''}
