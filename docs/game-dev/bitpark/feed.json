@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T06:19:47.620Z",
+  "generatedAt": "2026-12-04T07:04:33.130Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/relaxed-ramanujan-83okpi",
-    "commit": "b2d623d"
+    "commit": "ff44f0e"
   },
   "section": {
     "id": "game-dev-lab",
@@ -62,6 +62,7 @@
         "docs/game-dev/screenshots/game-lab-arena-tactics.png",
         "docs/game-dev/screenshots/game-lab-beat-lab.png",
         "docs/game-dev/screenshots/game-lab-hearthvale.png",
+        "docs/game-dev/screenshots/game-lab-riftward.png",
         "docs/game-dev/screenshots/game-lab-rogue-legends-en.png",
         "docs/game-dev/screenshots/game-lab-rogue-legends-map.png",
         "docs/game-dev/screenshots/game-lab-rogue-legends-tide.png",
@@ -651,10 +652,66 @@
         "tests": 8,
         "path": "apps/game-lab/arena-tactics",
         "screenshot": "docs/game-dev/screenshots/game-lab-arena-tactics.png"
+      },
+      {
+        "slug": "riftward",
+        "name": "RIFTWARD",
+        "genre": "tower-defense",
+        "status": "playable",
+        "engine": "web (ES modules, Canvas 2D, DOM side panel, Web Audio)",
+        "summary": "오리지널 타워 디펜스 — 화살·서리·대포 탑(3단계 강화)으로 균열의 괴물 5종(보스 포함)을 막는 4개 맵 웨이브 방어. 결정적 시뮬레이션, 행동 기록 리플레이 검증, 마우스·터치, 한국어/영어.",
+        "created": "2026-12-04",
+        "learnedFrom": [],
+        "portal": {
+          "airobotphysical": {
+            "message": "game_result",
+            "rpByGrade": {
+              "S": 30,
+              "A": 22,
+              "B": 15,
+              "C": 8
+            },
+            "rpReward": 30
+          },
+          "bitpark": {
+            "sdk": "1.0.0",
+            "verify": "src/verify.js",
+            "levels": "src/levels.js",
+            "status": "verify-ready (not registered)",
+            "metric": "score (higher is better)"
+          }
+        },
+        "tests": 6,
+        "path": "apps/game-lab/riftward",
+        "screenshot": "docs/game-dev/screenshots/game-lab-riftward.png"
       }
     ]
   },
   "devlog": [
+    {
+      "hash": "ff44f0e",
+      "date": "2026-12-04",
+      "area": "general",
+      "subject": "ARENA TACTICS: first-mission walkthrough tips (select → move → attack → end turn → enemy range → terrain)"
+    },
+    {
+      "hash": "78f00b5",
+      "date": "2026-12-04",
+      "area": "general",
+      "subject": "SURVIVAL WORLD on phones: left-thumb stick (edge = sprint), drag-to-look, tap to act, action buttons"
+    },
+    {
+      "hash": "4963210",
+      "date": "2026-12-04",
+      "area": "general",
+      "subject": "Phone play: BEAT LAB lane taps + start-screen chips, TURBO LAP touch pad; ROGUE LEGENDS honours ?lang="
+    },
+    {
+      "hash": "f675e45",
+      "date": "2026-12-04",
+      "area": "general",
+      "subject": "ARENA TACTICS campaign 2: missions 7-10 and an enemy Mender that heals hurt allies"
+    },
     {
       "hash": "b2d623d",
       "date": "2026-12-04",
@@ -867,30 +924,6 @@
     },
     {
       "hash": "3ae5af1",
-      "date": "2026-11-27",
-      "area": "portal",
-      "subject": "docs(portal): regenerate BIT PARK feed"
-    },
-    {
-      "hash": "b5ed4bb",
-      "date": "2026-11-27",
-      "area": "unity-studio",
-      "subject": "docs(unity-studio): full run-batch after the terrain fix — EditMode 341/341, PlayMode 37/39, WebGL 22.9 MB"
-    },
-    {
-      "hash": "d3953fc",
-      "date": "2026-11-27",
-      "area": "portal",
-      "subject": "docs(portal): regenerate BIT PARK feed (SURVIVAL WORLD prototype)"
-    },
-    {
-      "hash": "a26486b",
-      "date": "2026-11-27",
-      "area": "general",
-      "subject": "SURVIVAL WORLD: technical prototype — seeded island, gather / craft / build, needs, day-night, wolves"
-    },
-    {
-      "hash": "d7481a4",
       "date": "2026-11-27",
       "area": "portal",
       "subject": "docs(portal): regenerate BIT PARK feed"

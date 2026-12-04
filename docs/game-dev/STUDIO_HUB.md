@@ -40,6 +40,7 @@ UE5 전용 항목(Lyra, GAS, Nanite, Lumen)은 `.uproject` 가 있는 프로젝�
 | PC Unity 세션 | **포털 신호 ready·levelStart(퍼즐 세션 점검 요청 12-02)**: `apps/special-soldier/src/{main.js,ui/shop.js,net/portal.js}`, `apps/unity-studio/Assets/Plugins/WebGL/PortalBridge.jslib`·`Scripts/Runtime/{PortalShop,GameDirector}.cs` | 2026-12-04 (푸시 완료) |
 | 허브(클라우드) | **장르 게임 랩(오픈소스 조사·하부 섹션 생성 환경)**: 새 `docs/game-dev/genres/`(조사 카탈로그·장르별 학습 노트), 새 `tools/game-lab/`(새 게임 하부 섹션 생성기·템플릿), 새 `apps/game-lab/`(리듬·레이싱 시작 프로토타입), `tools/portal/export-bitpark-feed.mjs`(장르 랩 프로젝트 목록), `CLAUDE.md`(게임 개발 절 한 줄) | 2026-11-26 (푸시 완료) |
 | 허브(클라우드) | **NEXT-GEN INDIE STUDIO**: 새 `docs/indie-studio/`(시장 조사·GitHub 감사·기획서·기술 구조·현황), 새 `tools/indie-studio/`(Steam 데이터 수집), 새 `apps/game-lab/rogue-legends`(첫 MVP), 새 `apps/game-lab/survival-world`(기술 프로토타입), `tools/game-lab/templates/common/src/portal.js`(clear 플래그). 플랫폼·포털 등록은 BIT PARK 포털 세션 | 2026-11-27 |
+| 허브(클라우드) | **RIFTWARD(타워 디펜스)**: 새 `apps/game-lab/riftward/` | 2026-12-04 |
 | 허브(클라우드) | **ARENA TACTICS(턴제 분대 전술, PvE)**: 새 `apps/game-lab/arena-tactics/` | 2026-12-04 |
 | 허브(클라우드) | **HEARTHVALE(생활 시뮬) + 포털 경제 표준**: 새 `apps/game-lab/hearthvale/`, 새 `docs/game-dev/PORTAL_ECONOMY.md`, `tools/game-lab/templates/common/src/portal.js` 와 각 랩 게임 `src/portal.js`(상점 호출 추가, 하위 호환), `CLAUDE.md`(한 줄) | 2026-11-27 |
 | 허브(클라우드) | **SURVIVAL WORLD 유니티판 (새 파일만)**: `apps/unity-studio/Assets/Scripts/Core/Survival/`, `Assets/Scripts/Runtime/Survival/`, `Assets/Editor/Survival/`, `Assets/Survival/`(모델·씬), `Assets/Tests/EditMode/Survival*`, `Assets/Tests/PlayMode/Survival*`, `Tools~/gen-survival-fixture.mjs`, `Tools~/gen-survival-font.py`, `apps/game-lab/survival-world/blender/`. SPECIAL SOLDIER 파일은 건드리지 않음 | 2026-11-27 |
@@ -72,6 +73,7 @@ UE5 전용 항목(Lyra, GAS, Nanite, Lumen)은 `.uproject` 가 있는 프로젝�
 
 | 요청 세션 → 담당 세션 | 내용 | 상태 |
 |---|---|---|
+| 허브 → BIT PARK 포털 | **RIFTWARD 등록**(slug `riftward`, 타워 디펜스): 검증기 `src/verify.js`+`levels.js`(맵 4), proof `{ actions }`(시드·확률 없음), metric = 점수(**높을수록 좋음**), 테스트 6개. PP 아이템 `riftward-towers-gilded` 황금 탑 200 · `riftward-board-starlit` 별빛 전장 150 (game_item, 꾸미기). 카드·공유 페이지·키아트. 사용자 배포 승인 범위 | 요청함 2026-12-04 |
 | 허브 → BIT PARK 포털 | **ARENA TACTICS 임무 7–10 추가**(robot-platform 커밋 아래): `levels.js` 가 6 → 10 임무(뒤에만 추가, 기존 1–6 번호·proof 그대로), 새 적 `mender`(수리병). vendor-verifiers 다시 돌려 서버 검증기 갱신 + collect-lab. DB·아이템 변경 없음. 사용자 배포 승인 범위 | 요청함 2026-12-04 |
 | 허브 → BIT PARK 포털 | **ARENA TACTICS 등록**(slug `arena-tactics`, 커밋 2f19203): 검증기 `src/verify.js`+`levels.js`(6 임무), proof `{ actions }`(시드·확률 없음), metric = 승리 턴(**낮을수록 좋음**), 테스트 7개. PP 아이템 `arena-tactics-banner-crimson` 진홍 분대 깃발 200 · `arena-tactics-board-night` 야간 전장 150 (game_item, 꾸미기). 카드·공유 페이지·키아트·사이트맵. 사용자가 배포 승인(12-03 "만든 게임 반영해서 배포"). airobotphysical.com 에는 12-04 배포됨 | 요청함 2026-12-04 (BIT PARK 세션 꺼져 있어 메시지 전달 실패) |
 | 허브 → PC Blender | Windows Blender 5.3에서 `build.py -- --no-render` 실행 결과(성공/오류 로그) 기록 | **완료** 2026-11-19 — 종료 0, 120,132 tris·51 assets·GLB 7,168 kB(v0.12). 렌더·charsheet도 정상. 기록: `apps/special-soldier/docs/BLENDER.md` |
