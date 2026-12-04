@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T07:04:33.130Z",
+  "generatedAt": "2026-12-04T07:26:11.478Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/relaxed-ramanujan-83okpi",
-    "commit": "ff44f0e"
+    "commit": "4ddd54b"
   },
   "section": {
     "id": "game-dev-lab",
@@ -575,7 +575,7 @@
             "status": "verify-ready (not registered)"
           }
         },
-        "tests": 17,
+        "tests": 18,
         "path": "apps/game-lab/rogue-legends",
         "screenshot": "docs/game-dev/screenshots/game-lab-rogue-legends.png"
       },
@@ -688,6 +688,18 @@
     ]
   },
   "devlog": [
+    {
+      "hash": "4ddd54b",
+      "date": "2026-12-04",
+      "area": "hub",
+      "subject": "docs(hub): claim multiplayer prop sync files"
+    },
+    {
+      "hash": "d94d020",
+      "date": "2026-12-04",
+      "area": "general",
+      "subject": "RIFTWARD: original tower defense — 3 towers with 3 levels, 5 creature kinds incl. a boss, 4 maps, replay verifier"
+    },
     {
       "hash": "ff44f0e",
       "date": "2026-12-04",
@@ -915,18 +927,6 @@
       "date": "2026-11-27",
       "area": "general",
       "subject": "ROGUE LEGENDS: Echo and Tide rule-twist variants for A/B playtests"
-    },
-    {
-      "hash": "a1e0779",
-      "date": "2026-11-27",
-      "area": "studio-hub",
-      "subject": "docs(studio-hub): close 11 stale PC Unity requests — covered by the full run-batch since (EditMode 341/341, PlayMode 37/39)"
-    },
-    {
-      "hash": "3ae5af1",
-      "date": "2026-11-27",
-      "area": "portal",
-      "subject": "docs(portal): regenerate BIT PARK feed"
     }
   ]
 }

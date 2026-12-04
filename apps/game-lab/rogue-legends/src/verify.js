@@ -18,6 +18,7 @@ export function verify(levelIndex0, proof) {
   const seed = proof.seed; if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) return { ok: false };
   if (typeof proof.actions !== 'string' || proof.actions.length > 200000) return { ok: false };
   const tokens = proof.actions ? proof.actions.split(',') : [];
+  if (tokens.includes('rv')) return { ok: false, unranked: true };   // a practice revive (feather) never counts
   if (tokens.length > 20000) return { ok: false };
   let S;
   try { S = replay(L, seed, tokens); } catch { return { ok: false }; }

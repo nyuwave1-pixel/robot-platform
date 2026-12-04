@@ -5,12 +5,15 @@ import { newGame, apply, canDo, decode, reach, canHit, damage, rangeOf, def, MIS
 import { LEVELS } from './levels.js';
 import { createPortal } from './portal.js';
 import { createShop } from './shop.js';
+import { createCloud } from './cloud.js';
 import { createSfx } from './sfx.js';
 import { tr, getLang, setLang, unitName, missionName, logLine } from './i18n.js';
 const sfx = createSfx('arena-tactics');   // M: mute
 
 const SLUG = 'arena-tactics', BEST = 'arena-tactics.best', GUIDE_OFF = 'arena-tactics.guideOff';
-const portal = createPortal(SLUG); portal.ready();
+const portal = createPortal(SLUG); portal.ready(); portal.captureErrors('arena-tactics');
+const cloud = createCloud(portal, SLUG, ['arena-tactics.best', 'arena-tactics.guideOff']);   // records follow the BIT PARK account
+cloud.pull().then((changed) => { if (changed && !S) title(); });
 const shop = createShop({ portal, slug: SLUG, catalog: [
   { id: 'arena-tactics-banner-crimson', name: tr('진홍 분대 깃발'), about: tr('내 분대의 표시 색이 진홍빛으로 바뀝니다.'), price: 200 },
   { id: 'arena-tactics-board-night', name: tr('야간 전장'), about: tr('전장 보드가 달빛 야간 테마로 바뀝니다.'), price: 150 },
@@ -108,6 +111,7 @@ function finish() {
   sfx.play(r.won ? 'win' : 'lose');
   const rp = portal.result({ level: mi + 1, score: r.score, grade: g, mode: M.id, seconds, stars: { S: 3, A: 2, B: 1 }[g] || 0, proof: { actions: S.actions.join(',') }, clear: r.won });
   if (r.won && mi === 0) store.set(GUIDE_OFF, true);
+  queueMicrotask(() => cloud.push());
   const best = store.get(BEST) || {}; if (r.won && (!best[M.id] || r.turns < best[M.id].turns)) { best[M.id] = { turns: r.turns, grade: g }; store.set(BEST, best); }
   app.innerHTML = `<section class="title"><h1>${tr(r.won ? '임무 완료' : '임무 실패')}</h1><p class="big">${g} <span class="dim">${tr('{n}점', { n: r.score })}</span></p>
     <p>${tr('{t}턴 · 생존 {a}/3 · 남은 체력 {h}', { t: r.turns, a: r.alive, h: r.hpLeft })}</p>

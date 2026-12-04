@@ -4,6 +4,7 @@
 import { newGame, apply, canDo, tick, decode, posAt, stats, upgradeCost, sellValue, towerAt, canBuildAt, TOWERS, TOWER_IDS, FOES, LEVELS, COLS, ROWS, MAX_LEVEL, TICK } from './logic.js';
 import { createPortal } from './portal.js';
 import { createShop } from './shop.js';
+import { createCloud } from './cloud.js';
 import { createSfx } from './sfx.js';
 import { createLang } from './lang.js';
 
@@ -24,7 +25,9 @@ const tname = (k) => (getLang() === 'en' ? TOWERS[k].en : TOWERS[k].name);
 const lname = (L) => (getLang() === 'en' ? L.en : L.name);
 const sfx = createSfx('riftward');
 const SLUG = 'riftward', BEST = 'riftward.best';
-const portal = createPortal(SLUG); portal.ready();
+const portal = createPortal(SLUG); portal.ready(); portal.captureErrors('riftward');
+const cloud = createCloud(portal, SLUG, ['riftward.best']);
+cloud.pull().then((changed) => { if (changed && !S) title(); });
 let gilded = false, starlit = false;
 const shop = createShop({ portal, slug: SLUG, lang: getLang, catalog: [
   { id: 'riftward-towers-gilded', name: tr('황금 탑'), about: tr('모든 탑이 금빛 테두리로 빛납니다.'), price: 200 },
@@ -123,7 +126,7 @@ function finish() {
   sfx.play(r.won ? 'win' : 'lose');
   const rp = portal.result({ level: li + 1, score: r.score, grade: r.grade, mode: L.id, seconds: Math.round((Date.now() - started) / 1000), stars: { S: 3, A: 2, B: 1 }[r.grade] || 0, proof: { actions: S.actions.join(',') }, clear: r.won });
   const best = store.get(BEST) || {}; if (r.won && (!best[L.id] || r.score > best[L.id].score)) { best[L.id] = { score: r.score, grade: r.grade }; store.set(BEST, best); }
-  canvas = null;
+  canvas = null; cloud.push();
   app.innerHTML = `<section class="title"><h1>${tr(r.won ? '방어 성공!' : '균열이 무너뜨렸습니다')}</h1><p class="big">${r.grade}</p>
     <p>${tr('{s}점 · 목숨 {l} · 처치 {k} · 놓침 {x}', { s: r.score, l: r.lives, k: r.kills, x: r.leaks })}</p>
     <p class="dim">${portal.embedded ? `${r.won ? tr('BIT PARK에 검증 기록을 보냈습니다. ') : ''}${tr('등급 RP {rp}', { rp })}` : tr('포털에서 플레이하면 기록과 포인트가 쌓입니다')}</p>

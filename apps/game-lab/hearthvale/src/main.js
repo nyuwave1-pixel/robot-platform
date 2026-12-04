@@ -7,11 +7,14 @@ import { LEVELS } from './levels.js';
 import { createPortal } from './portal.js';
 import { createSfx } from './sfx.js';
 import { daily } from './daily.js';
+import { createCloud } from './cloud.js';
 import { tr, getLang, setLang, crop, villager, logLine } from './i18n.js';
 const sfx = createSfx('hearthvale');   // M: mute
 
 const SLUG = 'hearthvale', SAVE = 'hearthvale.season', OWNED = 'hearthvale.owned';
-const portal = createPortal(SLUG);
+const portal = createPortal(SLUG); portal.captureErrors('hearthvale');
+const cloud = createCloud(portal, SLUG, [SAVE, 'hearthvale.daily']);   // season in progress + today's best follow the account
+let cur = { unit: 'P', name: 'PP' };   // the portal's own name and unit for its points (never hard-coded)
 const $ = (s) => document.querySelector(s), app = $('#app');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const WEATHER = { sun: ['☀️', '맑음'], rain: ['🌧️', '비 — 심은 밭이 저절로 젖음'], storm: ['⛈️', '폭풍 — 마을이 문을 닫음'] };
@@ -24,7 +27,7 @@ let owned = new Set(store.get(OWNED) || []);   // what the portal last said we o
 async function refreshShop() {
   const list = await portal.items();
   if (list) { items = list; owned = new Set(list.filter((i) => i.owned).map((i) => i.id)); store.set(OWNED, [...owned]); }
-  wallet = await portal.wallet();
+  [wallet, cur] = await Promise.all([portal.wallet(), portal.currency()]);
   applyCosmetics();
 }
 function applyCosmetics() { document.body.classList.toggle('sakura', owned.has('hearthvale-theme-sakura')); }
@@ -46,11 +49,11 @@ const CATALOG = [   // the same list as game.json "items" (the portal's shop_ite
 function shopPanel() {
   const el = $('#shop'); el.hidden = false;
   const live = items ? Object.fromEntries(items.map((i) => [i.id, i])) : null;
-  el.innerHTML = `<div class="card"><h2>${tr('PP 상점')}</h2>
-    <p class="dim">${live ? tr('보유 PP {pp} · 결제는 BIT PARK 포털이 확인 창을 띄운 뒤 서버에서 처리합니다.', { pp: wallet?.PP ?? '—' }) : tr(portal.embedded ? '이 포털에서는 아직 게임 상점을 쓸 수 없습니다.' : 'BIT PARK에서 이 게임을 열면 PP(포털 포인트)로 살 수 있습니다.')}
+  el.innerHTML = `<div class="card"><h2>${esc(cur.name)} ${tr('상점')}</h2>
+    <p class="dim">${live ? tr('보유 {pp} {u} · 결제는 BIT PARK 포털이 확인 창을 띄운 뒤 서버에서 처리합니다.', { pp: wallet?.PP ?? '—', u: esc(cur.unit) }) : tr(portal.embedded ? '이 포털에서는 아직 게임 상점을 쓸 수 없습니다.' : 'BIT PARK에서 이 게임을 열면 PP(포털 포인트)로 살 수 있습니다.')}
     ${tr('유료 아이템은 꾸미기·연습 모드뿐이라 순위 점수에는 영향이 없습니다.')}</p>
     ${CATALOG.map((c) => { const it = live?.[c.id], have = owned.has(c.id);
-      return `<div class="item"><b>${esc(tr(c.name))}</b><span class="dim">${esc(tr(c.about))}</span><span class="price">${it ? `${it.price} ${it.currency}` : `${c.price} PP`}</span>
+      return `<div class="item"><b>${esc(tr(c.name))}</b><span class="dim">${esc(tr(c.about))}</span><span class="price">${it ? it.price : c.price} ${esc(cur.unit)}</span>
       ${have ? `<span class="tag">${tr('보유')}</span>` : it ? `<button data-buy="${c.id}">${tr('구매')}</button>` : ''}</div>`; }).join('')}
     <p id="shop-msg" class="dim">${esc(shopMsg)}</p><button data-close>${tr('닫기')}</button></div>`;
 }
@@ -148,7 +151,7 @@ function villagerView(v) {
 }
 
 function finish() {
-  store.set(SAVE, null); sfx.play(S.result.won ? 'win' : 'lose');
+  store.set(SAVE, null); sfx.play(S.result.won ? 'win' : 'lose'); queueMicrotask(() => cloud.push());
   const r = S.result, seconds = (Date.now() - started) / 1000, proof = { seed: S.seed, actions: S.actions.join(',') };
   let rp = 0, dBest = false, dTop = null;
   if (dailyKey) { const d = daily('hearthvale'); if (d.key === dailyKey) { dBest = d.record(r.score); dTop = d.best(); } }
@@ -191,7 +194,7 @@ document.addEventListener('click', (e) => {
   if (d.talk) return act({ a: 'talk', v: d.talk });
   if (d.gift) return act({ a: 'gift', v: d.gift, c: d.crop });
   if ('sleep' in d) return act({ a: 'sleep' });
-  if ('menu' in d) { persist(); return title(); }
+  if ('menu' in d) { persist(); cloud.push(); return title(); }
 });
 addEventListener('keydown', (e) => {
   if (e.code === 'KeyM' && !e.target.closest('input,select')) { flash(tr(sfx.toggle() ? '소리 끔 (M)' : '소리 켬 (M)')); return; }
@@ -204,3 +207,4 @@ addEventListener('keydown', (e) => {
 // ?debug=1: hooks for automated browser tests
 if (new URLSearchParams(location.search).get('debug')) window.__hv = { S: () => S, act, start, plotClick };
 applyCosmetics(); title(); portal.ready(); refreshShop();
+cloud.pull().then((changed) => { if (changed && !S) title(); });

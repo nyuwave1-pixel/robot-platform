@@ -7,6 +7,7 @@ import { LEVELS } from './levels.js';
 import { encodeInputs } from './verify.js';
 import { createPortal } from './portal.js';
 import { createShop } from './shop.js';
+import { createCloud } from './cloud.js';
 import { createLang } from './lang.js';
 const { tr, getLang } = createLang('turbo-lap', { '크롬 도색': 'Chrome paint', '내 차가 은빛 크롬과 검은 줄무늬로 바뀝니다.': 'Your car in silver chrome with a black stripe.',
   '불꽃 부스트': 'Flame boost', '내 차의 부스트가 붉은 불꽃 꼬리로 나옵니다.': 'Your boost comes out as a red flame trail.', '   [P] PP 상점': '   [P] PP shop' });
@@ -42,7 +43,8 @@ function reset() {
   race = createRace(LEVELS[0]); masks = []; skids = []; acc = 0; result = null;
   portal.levelStart(1);
 }
-portal.ready(); reset();
+portal.ready(); portal.captureErrors('turbo-lap'); reset();
+const cloud = createCloud(portal, 'turbo-lap', ['turbo-lap.best']); cloud.pull();
 
 const held = (...c) => c.some((k) => keys.has(k));
 function playerMask() {
@@ -55,7 +57,7 @@ function finish() {
   if (newBest) store.set('turbo-lap.best', time.toFixed(2));
   const rp = portal.result({ level: 1, score: Math.max(0, Math.round(10000 - time * 50)) + (5 - pos) * 1000, grade, mode: 'CIRCUIT', seconds: +time.toFixed(2),
     stars: Math.max(0, 4 - pos), proof: { inputs: encodeInputs(masks) } });
-  result = { pos, grade, time, newBest, rp };
+  result = { pos, grade, time, newBest, rp }; cloud.push();
 }
 
 let prev = performance.now();

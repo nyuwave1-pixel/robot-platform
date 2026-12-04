@@ -401,8 +401,21 @@ export function legal(S) {
 }
 
 /** Apply one action; throws on an illegal one (verify turns that into a rejected proof). Returns S. */
+/** Practice revive (portal consumable 'rogue-legends-feather'): stand up once after a defeat with half health and walk on.
+ *  A revived run is UNRANKED — verify.js rejects any proof that contains it, so it can never earn a ranked score. */
+export function canRevive(S) {
+  if (S.phase !== 'defeat' || S.revived) return false;
+  if (S.map[S.node]?.type === 'boss') return true;   // fall at a boss → face it again
+  const was = S.phase; S.phase = 'map'; const ok = choices(S).length > 0; S.phase = was; return ok;
+}
 export function apply(S, act) {
   const bad = (why) => { throw new Error(`illegal ${JSON.stringify(act)} in ${S.phase}: ${why}`); };
+  if (act.a === 'revive') {
+    if (!canRevive(S)) bad('no revive');
+    S.actions++; S.revived = 1; S.unranked = true; S.result = null; S.hp = Math.ceil(S.maxHp / 2);
+    if (S.map[S.node]?.type === 'boss') { S.path.pop(); enterNode(S, S.node); } else S.phase = 'map';
+    return S;
+  }
   S.actions++;
   if (S.phase === 'map') {
     if (act.a !== 'go' || !choices(S).includes(act.k)) bad('not a reachable node');
@@ -472,7 +485,7 @@ export function encode(act) {
     case 'go': return 'g' + act.k; case 'play': return `p${act.i}.${act.t}`; case 'end': return 'e';
     case 'take': return 't' + act.i; case 'skip': return 's'; case 'rest': return act.o === 'heal' ? 'rh' : 'rs';
     case 'buy': return 'b' + act.i; case 'remove': return 'r'; case 'leave': return 'l';
-    case 'opt': return 'o' + act.i; case 'pick': return 'k' + act.i; case 'cancel': return 'c';
+    case 'opt': return 'o' + act.i; case 'pick': return 'k' + act.i; case 'cancel': return 'c'; case 'revive': return 'rv';
     default: throw new Error('cannot encode ' + JSON.stringify(act));
   }
 }
@@ -482,6 +495,7 @@ export function decode(tok) {
   if ((m = /^p(\d+)\.(-?\d+)$/.exec(tok))) return { a: 'play', i: +m[1], t: +m[2] };
   if (tok === 'e') return { a: 'end' }; if (tok === 's') return { a: 'skip' };
   if (tok === 'rh') return { a: 'rest', o: 'heal' }; if (tok === 'rs') return { a: 'rest', o: 'smith' };
+  if (tok === 'rv') return { a: 'revive' };
   if (tok === 'r') return { a: 'remove' }; if (tok === 'l') return { a: 'leave' }; if (tok === 'c') return { a: 'cancel' };
   if ((m = /^([tbok])(-?\d+)$/.exec(tok))) return { a: { t: 'take', b: 'buy', o: 'opt', k: 'pick' }[m[1]], i: +m[2] };
   return null;

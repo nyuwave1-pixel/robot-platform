@@ -2,57 +2,39 @@
 // clicks / keys into actions. The run is saved as its action list (localStorage) and replayed on load — the same list is the
 // replay proof the portals check with ./verify.js. Keys: 1–9 play a card · Tab next target · E end turn · D deck · Esc cancel.
 // Gamepad (Steam Deck): D-pad / stick move the focus · A select · B cancel · X end turn · Y deck · LB / RB change target.
-import { newRun, apply, legal, choices, cardDef, HEROES, RELICS, EVENT_TEXT, ENEMIES, FLOORS, ACTS, RULES_VERSION, VARIANTS, SWELL, ECHO_EVERY, depth, enemyBonus, encode, decode, grade } from './logic.js';
+import { canRevive, newRun, apply, legal, choices, cardDef, HEROES, RELICS, EVENT_TEXT, ENEMIES, FLOORS, ACTS, RULES_VERSION, VARIANTS, SWELL, ECHO_EVERY, depth, enemyBonus, encode, decode, grade } from './logic.js';
 import { LEVELS } from './levels.js';
 import { ENEMY_ART, HERO_ART, CARD_ICON, cardIcon, RELIC_ICON, NODE_ICON } from './art.js';
 import { createPortal } from './portal.js';
 import { daily } from './daily.js';
+import { createShop } from './shop.js';
+import { createCloud } from './cloud.js';
 import { music, toggleMusic, musicOn } from './music.js';
 import { tr, getLang, setLang, cardName, cardText, enemyName, relicName, relicText, heroTitle, heroDesc, eventText, stLabel, stTip } from './i18n.js';
 
 const $ = (s) => document.querySelector(s);
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const store = { get: (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } } };
-const SAVE = 'rogue-legends.run', BEST = 'rogue-legends.best', HISTORY = 'rogue-legends.history', OWNED = 'rogue-legends.owned';
-// PP shop (docs/game-dev/PORTAL_ECONOMY.md): cosmetics only — they never enter the action log, so verified scores are untouched.
-// Same list as game.json "items"; the portal's shop_items rows are made from it. The portal confirms and pays.
+const SAVE = 'rogue-legends.run', BEST = 'rogue-legends.best', HISTORY = 'rogue-legends.history', FEATHER = 'rogue-legends-feather';
+// Point shop (docs/game-dev/PORTAL_ECONOMY.md) through the shared shop.js: cosmetics, plus one unranked consumable (the feather).
+// None of them enter the action log, so verified scores are untouched. Same list as game.json "items".
 const SHOP = [
   { id: 'rogue-legends-skin-warden-frost', name: '수호자 스킨: 서리 갑주', about: '수호자의 갑옷이 차가운 서리빛으로 바뀝니다.', price: 300 },
   { id: 'rogue-legends-skin-arcanist-void', name: '비전술사 스킨: 공허', about: '비전술사의 불꽃이 보랏빛 공허로 바뀝니다.', price: 300 },
   { id: 'rogue-legends-cards-gilded', name: '황금 카드 테두리', about: '모든 카드에 금박 테두리와 빛이 들어갑니다.', price: 250 },
+  { id: FEATHER, name: '부활의 깃털', about: '원정에서 쓰러졌을 때 체력 절반으로 다시 일어섭니다. 쓴 원정은 순위·포인트에서 빠집니다 (연습용).', price: 80, consumable: true },
 ];
-let owned = new Set(store.get(OWNED) || []), shopItems = null, shopWallet = null, shopOpen = false, shopMsg = '';
-async function refreshShop() {
-  const list = await portal.items();
-  if (list) { shopItems = list; owned = new Set(list.filter((i) => i.owned).map((i) => i.id)); store.set(OWNED, [...owned]); }
-  shopWallet = await portal.wallet(); applyCosmetics();
-}
-function applyCosmetics() { for (const it of SHOP) document.body.classList.toggle(it.id, owned.has(it.id)); }
-async function buyItem(id) {
-  shopMsg = tr('포털 확인 창을 기다리는 중…'); render();
-  try { await portal.buy(id); await refreshShop(); shopMsg = tr('구매 완료!'); } catch (e) {
-    shopMsg = tr({ not_signed_in: 'BIT PARK에 로그인해야 합니다', insufficient_funds: 'PP가 부족합니다', already_owned: '이미 가지고 있습니다', cancelled: '구매를 취소했습니다',
-      item_unavailable: '지금은 판매하지 않는 아이템입니다', unknown_call: '이 포털은 아직 게임 상점을 지원하지 않습니다', portal_timeout: '포털이 응답하지 않습니다' }[e.message] || '구매하지 못했습니다');
-  }
-  render();
-}
-function shopHtml() {
-  const live = shopItems ? Object.fromEntries(shopItems.map((i) => [i.id, i])) : null;
-  return `<div class="shopOverlay"><div class="shopCard"><h2>${tr('PP 상점')}</h2>
-    <p class="note">${live ? tr('보유 PP {pp} · 결제는 BIT PARK 포털이 확인 창을 띄운 뒤 서버에서 처리합니다.', { pp: shopWallet?.PP ?? '—' }) : portal.embedded ? tr('이 포털에서는 아직 게임 상점을 쓸 수 없습니다.') : tr('BIT PARK에서 이 게임을 열면 PP(포털 포인트)로 살 수 있습니다.')}
-    ${tr('꾸미기 아이템이라 점수·순위에는 영향이 없습니다.')}</p>
-    ${SHOP.map((c) => { const it = live?.[c.id], have = owned.has(c.id); return `<div class="shopItem"><div><b>${esc(tr(c.name))}</b><br/><span class="note">${esc(tr(c.about))}</span></div>
-      <span class="price">${it ? `${it.price} ${it.currency}` : `${c.price} PP`}</span>${have ? `<span class="owned">${tr('보유')}</span>` : it ? `<button class="btn primary" data-buy="${c.id}">${tr('구매')}</button>` : ''}</div>`; }).join('')}
-    <p class="note" id="shopMsg">${esc(shopMsg)}</p><button class="btn" data-shopclose>${tr('닫기')}</button></div></div>`;
-}
-
 let interacted = false;   // music may start only after a click / key / pad press (browser autoplay rules)
 for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => { if (!interacted) { interacted = true; music(moodNow()); } }, { capture: true });
 const moodNow = () => (S && S.phase === 'combat' ? (S.combat.enemies.some((e) => ENEMIES[e.kind].boss) ? 'boss' : 'combat') : 'map');
-const portal = createPortal('rogue-legends'); portal.ready();
-setTimeout(() => refreshShop().then(() => { if (shopOpen) render(); }), 0);
+
 
 let S = null, run = null, armed = -1, target = 0, overlay = null, started = 0, reported = false;
+const portal = createPortal('rogue-legends'); portal.ready(); portal.captureErrors('rogue-legends');
+const shop = createShop({ portal, slug: 'rogue-legends', lang: getLang, catalog: SHOP.map((c) => ({ ...c, name: tr(c.name), about: tr(c.about) })),
+  onChange: (owned) => { for (const it of SHOP) if (!it.consumable) document.body.classList.toggle(it.id, owned.has(it.id)); if (S?.result && !S.result.won) render(); } });
+const cloud = createCloud(portal, 'rogue-legends', [BEST, HISTORY, 'rogue-legends.daily']);   // records follow the BIT PARK account
+cloud.pull().then((changed) => { if (changed && !S) render(); });
 let pickHero = 'warden', pickLevel = 0, pickVariant = 'classic';
 
 // ------------------------------------------------------------ audio (tiny synth, no files)
@@ -95,9 +77,21 @@ function act(a) {
   if (S.result) finishRun();
 }
 
+/** Spend one feather through the portal, then stand up (rules: apply 'revive'); the run becomes practice from here on. */
+async function revive() {
+  if (!S?.result || S.result.won || !canRevive(S)) return;
+  if (!(await shop.use(FEATHER, `${run.seed}:${run.tokens.length}`))) return toast(tr('깃털을 쓰지 못했습니다'));
+  apply(S, { a: 'revive' }); run.tokens.push('rv'); run.unranked = true; reported = false; store.set(SAVE, run);
+  sfx('win'); toast(tr('다시 일어섰다! 이 원정은 연습 기록이 됩니다')); render();
+}
 function finishRun() {
   if (reported) return; reported = true;
   const g = grade(S), r = S.result;
+  if (run.unranked) {   // revived with a feather: no ranked score, no RP, no daily record — history only
+    r.unranked = true;
+    const hist = store.get(HISTORY) || []; hist.push({ rules: RULES_VERSION, at: new Date().toISOString(), hero: run.hero, level: run.level, variant: run.variant || 'classic', seed: run.seed, actions: run.tokens.join(','), unranked: true, won: r.won, score: r.score, grade: g });
+    store.set(HISTORY, hist.slice(-60)); cloud.push(); sfx(r.won ? 'win' : 'die'); render(); return;
+  }
   const best = store.get(BEST) || {}, key = `${run.hero}-${run.level}`;
   if (!best[key] || r.score > best[key].score) { best[key] = { score: r.score, won: r.won, grade: g }; store.set(BEST, best); r.newBest = true; }
   if (run.daily) { const d = daily('rogue-legends'); if (d.key === run.daily) { r.dailyBest = d.record(r.score); r.dailyTop = d.best(); } }
@@ -107,7 +101,7 @@ function finishRun() {
   const hist = store.get(HISTORY) || [];
   hist.push({ rules: RULES_VERSION, at: new Date().toISOString(), hero: run.hero, level: run.level, variant: run.variant || 'classic', seed: run.seed, actions: run.tokens.join(','),
     seconds: Math.round((Date.now() - started) / 1000), won: r.won, act: r.act, floor: r.floor + 1, score: r.score, grade: g });
-  store.set(HISTORY, hist.slice(-60));
+  store.set(HISTORY, hist.slice(-60)); cloud.push();
   sfx(r.won ? 'win' : 'die');
   render();
 }
@@ -144,12 +138,10 @@ function titleHtml() {
     <div class="row"><button class="btn primary" data-start>${tr('원정 시작')}</button><button class="btn" data-daily title="${esc(tr('오늘은 모두가 같은 지도·같은 카드로 겨룹니다 (난이도 0, 기본 규칙)'))}">📅 ${tr('오늘의 도전')} ${daily('rogue-legends').key.slice(5)}${daily('rogue-legends').best() != null ? ` · ${tr('최고')} ${daily('rogue-legends').best()}` : ''}</button>${saved && !saved.done ? `<button class="btn" data-resume>${tr('이어 하기')}</button>` : ''}<button class="btn" data-lang>${getLang() === 'en' ? '한국어' : 'English'}</button><button class="btn" data-shop>🛒 ${tr('PP 상점')}</button></div>
     ${hist.length ? `<p class="note">${tr('플레이 기록 {n}판 · 승리 {w}', { n: hist.length, w: hist.filter((h) => h.won).length })} · <button class="btn" data-export>${tr('기록 내보내기 (JSON)')}</button></p>` : ''}
     <p class="note">${tr('두 개의 탑(각 13층)을 올라 잿불 거상과 심연의 조수룡을 쓰러뜨리세요 · 카드 숫자키 1–9 · Tab 대상 · E 턴 종료 · D 덱 보기 · M 음악')}<br/>${tr('모든 원정은 행동 기록으로 저장되고, 같은 기록으로 결과를 다시 계산해 확인할 수 있습니다.')}</p>
-  </div></div>${shopOpen ? shopHtml() : ''}`;
+  </div></div>`;
 }
 function bindTitle() {
-  $('[data-shop]').onclick = () => { shopOpen = true; shopMsg = ''; render(); refreshShop().then(() => { if (shopOpen) render(); }); };
-  const sc = $('[data-shopclose]'); if (sc) sc.onclick = () => { shopOpen = false; render(); };
-  document.querySelectorAll('[data-buy]').forEach((b) => (b.onclick = () => buyItem(b.dataset.buy)));
+  $('[data-shop]').onclick = () => shop.open();
   document.querySelectorAll('[data-hero]').forEach((b) => (b.onclick = () => { pickHero = b.dataset.hero; render(); }));
   document.querySelectorAll('[data-level]').forEach((b) => (b.onclick = () => { pickLevel = +b.dataset.level; render(); }));
   document.querySelectorAll('[data-variant]').forEach((b) => (b.onclick = () => { pickVariant = b.dataset.variant; if (pickVariant !== 'classic') pickLevel = 0; render(); }));
@@ -310,8 +302,11 @@ function openPanel() {
       <tr><td>${tr('턴')}</td><td>${r.turns}</td></tr><tr><td>${tr('남은 체력')}</td><td>${r.hp} / ${r.maxHp}</td></tr><tr><td>${tr('점수')}</td><td>${r.score}${r.newBest ? tr(' · 최고 기록!') : ''}</td></tr>${run.daily ? `<tr><td>${tr('오늘의 도전')} ${run.daily.slice(5)}</td><td>${tr('오늘 최고')} ${r.dailyTop ?? r.score}${r.dailyBest ? tr(' · 갱신!') : ''}</td></tr>` : ''}
       ${portal.embedded && r.rp ? `<tr><td>${tr('포털 보상')}</td><td>+${r.rp} RP</td></tr>` : ''}</table>
       <p class="lead">${tr('이 원정의 행동 {n}개가 저장되었고, 같은 기록으로 결과를 다시 계산해 확인할 수 있습니다.', { n: run.tokens.length })}</p>
-      <div class="actions" style="justify-content:center"><button class="btn primary" data-again>${tr('새 원정')}</button></div></div>`);
+      ${r.unranked ? `<p class="lead">${tr('부활의 깃털을 쓴 연습 원정이라 순위·포인트에 들어가지 않습니다.')}</p>` : ''}
+      <div class="actions" style="justify-content:center">${!r.won && canRevive(S) && shop.count(FEATHER) ? `<button class="btn" data-revive>🪶 ${tr('부활의 깃털 쓰기 ({n}개) — 이 원정은 연습이 됩니다', { n: shop.count(FEATHER) })}</button>` : !r.won && canRevive(S) && portal.embedded ? `<button class="btn" data-shop2>🪶 ${tr('부활의 깃털 (상점)')}</button>` : ''}<button class="btn primary" data-again>${tr('새 원정')}</button></div></div>`);
     o.querySelector('[data-again]').onclick = () => { store.set(SAVE, null); S = null; render(); };
+    const rv = o.querySelector('[data-revive]'); if (rv) rv.onclick = () => revive();
+    const s2 = o.querySelector('[data-shop2]'); if (s2) s2.onclick = () => shop.open();
   }
 }
 function showDeck() {
@@ -338,7 +333,7 @@ addEventListener('keydown', (e) => {
 let gpOn = false, gpIndex = 0, gpPrev = [], gpRepeat = 0;
 function focusables() {
   const sel = overlay
-    ? '#overlay [data-take], #overlay [data-o], #overlay [data-buy]:not([disabled]):not(.off), #overlay [data-remove]:not([disabled]), #overlay [data-opt]:not([disabled]), #overlay [data-pick], #overlay [data-skip], #overlay [data-leave], #overlay [data-cancel], #overlay [data-again], #overlay [data-close]'
+    ? '#overlay [data-take], #overlay [data-o], #overlay [data-buy]:not([disabled]):not(.off), #overlay [data-remove]:not([disabled]), #overlay [data-opt]:not([disabled]), #overlay [data-pick], #overlay [data-skip], #overlay [data-leave], #overlay [data-cancel], #overlay [data-again], #overlay [data-revive], #overlay [data-shop2], #overlay [data-close]'
     : !S ? '[data-hero], [data-level], [data-start], [data-daily], [data-resume], [data-lang]'
     : S.phase === 'map' ? '.mnode.can' : S.phase === 'combat' ? '[data-card], [data-end]' : '';
   return sel ? [...document.querySelectorAll(sel)] : [];
