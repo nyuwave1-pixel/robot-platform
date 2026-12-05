@@ -68,11 +68,13 @@ export const GUIDES: Guide[] = [
       { q: "Do I need both an ampoule and a serum?", a: "No. One well-formulated vitamin C step is enough for most routines. Add other serums only if they target a different need, such as hydration." },
       { q: "When should I apply a vitamin C ampoule?", a: "After cleansing and toner (or a sheet mask), before moisturizer. In the morning, finish with sunscreen." },
       { q: "What is the difference between an essence and an ampoule?", a: "An essence is usually the thinnest, most watery layer and goes on first after toner. An ampoule is a more concentrated serum-type step that follows. The general rule is thin to thick, but follow each product's directions." },
+      // Search research 2026-12-05: "ampoule vs essence vs serum difference order".
+      { q: "What order do I apply essence, serum and ampoule?", a: "Go from thinnest to thickest texture, after cleansing and before moisturizer. The names are not regulated, so judge by how runny each product is rather than by its label. The UNI&CORE Vita C 13.5 ampoule goes on clean skin as 2 pumps, followed by cream and mist." },
       { q: "Where can I buy the UNI&CORE vitamin C ampoule?", a: "On Amazon.com through the official UNI&CORE listing. Use the Shop on Amazon button in this guide." },
     ],
     products: ["ampoule"],
     published: "2026-11-05",
-    updated: "2026-11-15",
+    updated: "2026-12-05",
   },
   {
     slug: "how-to-use-enzyme-powder-cleanser",
