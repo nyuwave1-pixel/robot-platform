@@ -46,7 +46,7 @@ namespace SpecialSoldier
                 if (w.Reloading) Bar(W / 2 - 60, H / 2 + 40, 120, 6, w.ReloadProgress, Color.white);
 
                 // crosshair gap grows with spread + bloom
-                float spread = (weapon.Aiming ? w.Stats.AdsSpread : w.Stats.Spread) + weapon.Bloom;
+                float spread = weapon.Cone;   // base + bloom + movement / air / stance
                 float gap = 6f + spread * 6f, len = 8f;
                 if (!weapon.Aiming || spread > 0.5f)
                 {

@@ -17,6 +17,7 @@ import { WEAPONS } from '../config/weapons.js';
 import { earnedLoadout } from '../game/missions.js';
 import { damp } from '../core/util.js';
 import { MpUi } from '../ui/mp.js';
+import { MpObjectives } from '../ui/mpobj.js';
 
 const ZONES = [[1.64, 0.15, 'head'], [1.3, 0.27, 'torso'], [0.98, 0.26, 'torso'], [0.55, 0.2, 'limb'], [0.2, 0.17, 'limb']];
 const _o = new THREE.Vector3(), _d = new THREE.Vector3();
@@ -34,7 +35,7 @@ export class MP {
   constructor() {
     this.id = newId(); this.active = false; this.connected = false; this.transport = null; this.auth = null; this.roster = null;
     this.remotes = new Map(); this.sendT = 0; this.shots = []; this.endLocal = 0; this.myTeam = null; this.respawnAt = 0; this.stats = { sent: 0, recv: 0 };
-    this.ui = new MpUi(this);
+    this.ui = new MpUi(this); this.obj = new MpObjectives(this);
     // leaving to the main menu always leaves the room
     const toMenu = G.toMenu; G.toMenu = () => { if (this.connected) this.leave(false); toMenu(); };
   }
@@ -59,7 +60,7 @@ export class MP {
   leave(toLobby = true) {
     if (this.transport) { if (this.isHost() && this.auth) this.auth = null; this.transport.close(); }
     this.transport = null; this.connected = false; this.auth = null; this.roster = null; this.active = false; this.myTeam = null;
-    for (const r of this.remotes.values()) G.scene.remove(r.model); this.remotes.clear(); this.ui.hideHud();
+    for (const r of this.remotes.values()) G.scene.remove(r.model); this.remotes.clear(); this.obj.clear(); this.ui.hideHud();
     if (toLobby) this.ui.openLobby();
   }
 
@@ -67,6 +68,8 @@ export class MP {
   start() { if (this.auth) this.auth.start(); else if (this.transport && this.transport.kind === 'ws') this.transport.send({ k: 'start' }); }
   setMode(mode) { this.wantMode = mode; if (this.auth) this.auth.setMode(mode); else if (this.transport && this.transport.kind === 'ws') this.transport.send({ k: 'mode', mode }); }
   setTeam(team) { this.toHost({ k: 'team', team }); }
+  /** Custom room rules (leader, lobby only): { scoreLimit, timeLimit, roundsToWin, roundTime, respawn, perTeam }. */
+  setRules(rules) { if (this.auth) this.auth.setRules(rules); else if (this.transport && this.transport.kind === 'ws') this.transport.send({ k: 'rules', rules }); }
   backToLobby() { if (this.auth) this.auth.reset(); else if (this.transport && this.transport.kind === 'ws') this.transport.send({ k: 'reset' }); }
 
   // ---------- host side (Supabase rooms: the oldest peer runs the Authority) ----------
@@ -98,6 +101,7 @@ export class MP {
       case 'prop': A.prop(m.f, m.idx); break;
       case 'team': A.setTeam(m.f, m.team); break;
       case 'st': A.state(m.f, m.p); break;
+      case 'use': A.use(m.f, m.on); break;
     }
   }
 
@@ -112,20 +116,23 @@ export class MP {
     if (m.k === 'disconnected') { this.ui.status('Disconnected from the server.'); this.leave(true); return; }
     if (m.to === 'host' && this.auth) { this.hostHandle(m); return; }
     if (m.to === 'host') return; // a claim for the host (Supabase broadcasts reach every peer), not an event
-    if (['roster', 'start', 'spawn', 'dmg', 'kill', 'end', 'left', 'full', 'reject', 'chat', 'prop'].includes(m.k)) this.onEvent(m);
+    if (['roster', 'start', 'spawn', 'dmg', 'kill', 'end', 'left', 'full', 'reject', 'chat', 'prop', 'round', 'obj', 'score'].includes(m.k)) this.onEvent(m);
   }
   onEvent(e) {
     switch (e.k) {
       case 'roster': {
         this.roster = e; const me = e.players.find((p) => p.i === this.id); this.myTeam = me ? me.tm : this.myTeam;
-        if (e.left) this.endLocal = nowS() + e.left;
+        if (e.phase === 'live') this.endLocal = e.left ? nowS() + e.left : 0;
         for (const p of e.players) { const r = this.remotes.get(p.i); if (r) { r.name = p.n; if (r.team !== p.tm) this.setRemoteTeam(r, p.tm); } }
-        if (e.phase === 'live' && !this.active) this.beginMatch();
+        if (e.phase === 'live' && !this.active) { this.beginMatch(); this.obj.fromRoster(e); }
         if (this.active && e.broken) for (const idx of e.broken) this.breakProp(idx); // joined mid-match: catch up on what is already broken
         if (e.phase === 'lobby' && this.active) this.endMatch(null);
         this.ui.refresh(); break;
       }
-      case 'start': this.endLocal = nowS() + e.left; this.beginMatch(); break;
+      case 'start': this.endLocal = e.left ? nowS() + e.left : 0; if (this.roster) { this.roster.mode = e.mode; if (e.rules) this.roster.rules = e.rules; } this.beginMatch(); break;
+      case 'round': this.obj.onRound(e); this.ui.refresh(); break;
+      case 'obj': this.obj.onObj(e); break;
+      case 'score': if (this.roster) this.roster.score = e.score; break;
       case 'spawn': if (e.i === this.id) this.spawnMe(e); else { const r = this.remotes.get(e.i); if (r) { r.alive = true; r.deadT = 0; r.buf.length = 0; r.pos.set(e.x, G.world.groundAt(e.x, e.z, 999), e.z); } } break;
       case 'dmg': if (e.i === this.id) this.hurtMe(e); else if (e.by === this.id) G.hud.hitMarker(e.z === 'head', e.hp <= 0); break;
       case 'kill': this.onKill(e); break;
@@ -182,7 +189,8 @@ export class MP {
   hitTest(o, d, max) {
     let best = null, bt = max;
     for (const r of this.remotes.values()) {
-      if (!r.alive || r.team === this.myTeam) continue; const dx = r.pos.x - o.x, dz = r.pos.z - o.z; if (dx * dx + dz * dz > (max + 4) * (max + 4)) continue;
+      if (!r.alive || (this.myTeam !== 'ffa' && r.team === this.myTeam)) continue; // free for all: everyone else is a target
+      const dx = r.pos.x - o.x, dz = r.pos.z - o.z; if (dx * dx + dz * dz > (max + 4) * (max + 4)) continue;
       const cr = 1 - r.crouch * 0.3;
       for (const [zy, rad, zone] of ZONES) { const t = raySphere(o, d, r.pos.x, r.pos.y + zy * (zy > 0.6 ? cr : 1), r.pos.z, rad, bt); if (t >= 0 && t < bt) { bt = t; best = { remote: r, zone, t }; } }
     }
@@ -214,6 +222,7 @@ export class MP {
     const M = G.mission; M.objs = []; M.oi = 0; M.def = null; M.completeT = -1; M.interactables.length = 0; M.intelItems = []; M.boss = null; M.stats = M.newStats();
     G.audio.init(); G.audio.hush(); G.audio.stopLoops(); G.menu.hide(); this.ui.closeLobby(); G.hud.show(true); G.hud.objective(MODES[this.roster ? this.roster.mode : this.wantMode].name + ' — ' + this.room);
     G.weapons.equip(earnedLoadout(G.save.loadout, G.save.progress)); G.weapons.root.visible = true; G.player.reset(); G.player.alive = false; G.state = 'playing';
+    this.obj.build(this.roster ? this.roster.mode : this.wantMode);
     this.ui.showHud(); if (!G.test) G.input.lock();
   }
   spawnMe(e) {
@@ -228,16 +237,16 @@ export class MP {
     const name = (id) => { if (id === this.id) return this.name; const p = this.roster && this.roster.players.find((q) => q.i === id); return p ? p.n : '?'; };
     const team = (id) => { if (id === this.id) return this.myTeam; const p = this.roster && this.roster.players.find((q) => q.i === id); return p ? p.tm : 'red'; };
     this.ui.feed(name(e.by), team(e.by), name(e.i), team(e.i), e.z);
-    if (this.roster) { this.roster.score = e.score; for (const p of this.roster.players) { if (p.i === e.by) p.k++; if (p.i === e.i) { p.d++; p.al = false; } } }
+    if (this.roster) { this.roster.score = e.score; for (const p of this.roster.players) { if (p.i === e.by && e.by !== e.i) p.k++; if (p.i === e.i) { p.d++; p.al = false; } if (e.as && e.as.includes(p.i)) p.a = (p.a || 0) + 1; } }
     if (e.by === this.id) { G.hud.hitMarker(e.z === 'head', true); G.audio.play('kill'); G.mission.stats.kills++; if (e.z === 'head') G.mission.stats.headshots++; }
-    if (e.i === this.id) { const P = G.player; P.health = 0; P.alive = false; G.mission.stats.deaths++; this.respawnAt = nowS() + e.respawn; this.ui.respawn(e.respawn, name(e.by)); }
+    if (e.i === this.id) { const P = G.player; P.health = 0; P.alive = false; G.mission.stats.deaths++; this.respawnAt = e.respawn ? nowS() + e.respawn : 0; this.ui.respawn(e.respawn, name(e.by), !e.respawn); }
     else { const r = this.remotes.get(e.i); if (r) { r.alive = false; r.deadT = 0; r.killedAt = nowS(); } }
     this.ui.refresh();
   }
   endMatch(e) {
     if (!this.active) return; this.active = false; G.input.unlock(); G.hud.show(false); G.weapons.root.visible = false;
     for (const r of this.remotes.values()) if (r.model) r.model.visible = false;
-    G.state = 'menu'; if (e) this.ui.result(e); else this.ui.openLobby();
+    this.obj.clear(); G.state = 'menu'; if (e) this.ui.result(e); else this.ui.openLobby();
   }
 
   // ---------- per frame (called from the main loop in every state) ----------
@@ -256,7 +265,8 @@ export class MP {
         if (this.auth) this.auth.state(this.id, m.p);
         T.send(m); this.stats.sent++;
       }
-      this.ui.tick(this.respawnAt ? Math.max(0, this.respawnAt - nowS()) : 0, Math.max(0, this.endLocal - nowS()));
+      this.obj.update();
+      this.ui.tick(this.respawnAt ? Math.max(0, this.respawnAt - nowS()) : 0, this.obj.clock(this.endLocal ? Math.max(0, this.endLocal - nowS()) : -1), this.obj.line);
     }
   }
   /** Invite link / tests: ?mp=ROOM[&server=wss://…][&mode=tdm][&name=…] joins on boot. */

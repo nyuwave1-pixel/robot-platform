@@ -94,9 +94,10 @@ check('thermal shows the other player hot, drone blocked', gearRes.meshes > 0 &&
 // destructible props: A breaks a crate and a barrel; the Authority syncs both to B and deals the barrel blast to B
 await B.waitForFunction(() => SS.player.alive, null, { timeout: 9000 }).catch(() => {}); await sleep(2300); // respawn + spawn protection
 // alive only: the grenade above may have broken some
-const props = await A.evaluate(() => SS.world.colliders.filter((c) => c.hp0 !== undefined && c.alive && c.idx < SS.world.staticCount).map((c) => ({ idx: c.idx, x: (c.min.x + c.max.x) / 2, y: c.min.y, z: (c.min.z + c.max.z) / 2, ex: c.explosive || 0 })));
+// gy: where B would stand 2.5 m beside it (a barrel under a roof would put B on the roof, out of the blast: skip those)
+const props = await A.evaluate(() => SS.world.colliders.filter((c) => c.hp0 !== undefined && c.alive && c.idx < SS.world.staticCount).map((c) => { const x = (c.min.x + c.max.x) / 2, z = (c.min.z + c.max.z) / 2; return { idx: c.idx, x, y: c.min.y, z, ex: c.explosive || 0, gy: SS.world.groundAt(x + 2.5, z, 999) }; }));
 const a1 = await A.evaluate(() => [SS.player.pos.x, SS.player.pos.z]), near = (p) => Math.hypot(p.x - a1[0], p.z - a1[1]);
-const crate = props.filter((p) => !p.ex).sort((p, q) => near(p) - near(q))[0], barrel = props.filter((p) => p.ex).sort((p, q) => near(p) - near(q))[0];
+const crate = props.filter((p) => !p.ex).sort((p, q) => near(p) - near(q))[0], barrel = props.filter((p) => p.ex && Math.abs(p.gy - p.y) < 1.5).sort((p, q) => near(p) - near(q))[0];
 if (crate && barrel) {
   await A.evaluate((i) => SS.world.damageCollider(SS.world.colliders[i], 9999), crate.idx); await sleep(900);
   const cB = await B.evaluate((i) => ({ alive: SS.world.colliders[i].alive, broken: (SS.mp.roster.broken || []).includes(i) }), crate.idx);

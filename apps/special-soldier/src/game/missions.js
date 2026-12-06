@@ -11,6 +11,7 @@ import { makeHeli } from './models.js';
 import { INTEL } from '../config/intel.js';
 import { storeSave } from '../core/save.js';
 import { Gunner } from './gunner.js';
+import { HOLDOUT } from './holdout.js';
 
 const E = () => G.enemies, sp = (k, x, z, o) => G.enemies.spawn(k, x, z, o);
 const top = (x, z) => G.world.groundAt(x, z, 999);
@@ -184,7 +185,7 @@ export class MissionSys {
   /** Build the level state for mission i (enemies, sky, player, squad) without starting play. */
   load(i) {
     for (const c of this.trainProps || []) { c.alive = false; if (c.mesh) G.world.group.remove(c.mesh); } this.trainProps = []; this.trainGroups = {}; this.trainResult = null;
-    const d = (this.def = i === 'training' ? TRAINING : MISSIONS[i]); this.idx = i; this.flags = {}; this.stats = this.newStats(); this.interactables.length = 0; this.oi = -1; this.objs = d.objectives; this.boss = null; this.heliLanded = false; this.camDetect = 0; this.waveT = 0; this.defT = 0; this.completeT = -1;
+    const d = (this.def = i === 'training' ? TRAINING : i === 'holdout' ? HOLDOUT : MISSIONS[i]); this.hold = null; this.idx = i; this.flags = {}; this.stats = this.newStats(); this.interactables.length = 0; this.oi = -1; this.objs = d.objectives; this.boss = null; this.heliLanded = false; this.camDetect = 0; this.waveT = 0; this.defT = 0; this.completeT = -1;
     if (this.heli) { G.scene.remove(this.heli); this.heli = null; G.audio.loop('heli', 0); }
     if (!G.gunner) G.gunner = new Gunner(); if (G.gunner.active) G.gunner.stop();
     G.enemies.clear(); G.fx.reset(); G.sky.set(d.sky, true); this.restoreWorld();
@@ -223,7 +224,7 @@ export class MissionSys {
   /** One task of an any-order objective finished; the objective completes when every task is done. */
   partDone(k) { const p = this.parts && this.parts[k]; if (!p || p.ok) return; p.ok = true; if (p.done) p.done(this); G.audio.play('ui:ok');
     if (this.parts.every((q) => q.ok)) this.advance(); else { G.hud.toast('TASK COMPLETE — ' + p.text.toUpperCase()); G.hud.objective(this.objText(), true); } }
-  objText() { const o = this.obj; if (!o) return 'Mission complete';
+  objText() { const o = this.obj; if (!o) return 'Mission complete'; if (o.textFn) return o.textFn(this);
     if (o.type === 'any' && this.parts) return o.text + ': ' + this.parts.map((p) => (p.ok ? '✓ ' : '○ ') + (p.type === 'kill' && !p.ok ? `${p.text} (${G.enemies.count(p.group)})` : p.text)).join('   '); if (o.type === 'kill') return `${o.text} — ${G.enemies.count(o.group)} left`; if (o.type === 'defend') return `${o.text} — ${fmtTime(this.defT)}`; return o.text; }
   marker() { let o = this.obj; if (!o) return null;
     if (o.type === 'any' && this.parts) { const P = G.player.pos; let best = null, bd = 1e9; for (const p of this.parts) { if (p.ok) continue; const m = p.marker ? p.marker() : p.at ? p.at() : p; const d = Math.hypot(m.x - P.x, m.z - P.z); if (d < bd) { bd = d; best = m; } } return best; } if (o.marker) return o.marker(); if (o.at) return o.at(); if (o.x !== undefined) return o; if (o.type === 'kill') { let best = null, bd = 1e9; for (const e of G.enemies.list) if (e.alive && e.group === o.group) { const d = e.pos.distanceToSquared(G.player.pos); if (d < bd) { bd = d; best = e.pos; } } return best; } return null; }

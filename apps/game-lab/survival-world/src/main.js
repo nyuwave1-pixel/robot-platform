@@ -8,6 +8,7 @@ import { createPortal } from './portal.js';
 import { createShop } from './shop.js';
 import { createCloud } from './cloud.js';
 import { createLang } from './lang.js';
+import { createFx } from './fx.js';
 const { tr, getLang, setLang } = createLang('survival-world', {
   '푸른 모닥불': 'Azure campfire', '모닥불 불꽃과 빛이 푸른색으로 바뀝니다 (온기·늑대 규칙은 그대로).': 'Campfire flames and light turn blue (warmth and wolf rules stay the same).',
   '물을 마셨다 (+25)': 'You drank (+25)', '물가에서만 마실 수 있다': 'You can only drink at the water', '{i} 먹음': 'Ate {i}', '먹을 것이 없다': 'Nothing to eat',
@@ -48,6 +49,21 @@ const hemi = new THREE.HemisphereLight(0xcfe6ff, 0x4a5a32, 0.9), sun = new THREE
 scene.add(hemi, sun, sun.target);
 function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
+
+// FX (presentation only, own overlay canvas above the WebGL view): gather / attack sparks, damage numbers, red vignette when
+// hurt, player death, item drops, crafting and new-day popups. The game has no camera shake of its own, so the small FX
+// shake moves the WebGL canvas (the HUD stays still). World points go through the camera (one scratch vector).
+const _fxV = new THREE.Vector3(), _fxP = { x: 0, y: 0 };
+function toScreen(x, y, z) {
+  _fxV.set(x, y, z).project(camera);
+  if (_fxV.z > 1 || _fxV.z < -1 || Math.abs(_fxV.x) > 1.1 || Math.abs(_fxV.y) > 1.1) return null;   // behind the camera / off screen
+  _fxP.x = (_fxV.x + 1) / 2 * innerWidth; _fxP.y = (1 - _fxV.y) / 2 * innerHeight; return _fxP;
+}
+const fx = createFx({ slug: 'survival-world', shakeTarget: canvas, toScreen, toggle: { css: 'right:8px;bottom:8px' } });
+const NODE_FX = { tree: '#c8a070', rock: '#e6e2da', bush: '#7dff9a' };
+const fxCentre = { x: 0, y: 0, screen: true };
+const centre = (dy = 0) => { fxCentre.x = innerWidth / 2; fxCentre.y = innerHeight / 2 + dy; return fxCentre; };
+let fxHp = null, fxHurt = 0, fxDay = 0;
 
 let G = null, world = null, inst = {}, fireMeshes = new Map(), wallMeshes = new Map(), wolfMeshes = new Map(), ghost = null;
 let yaw = 0, pitch = 0, keys = new Set(), buildKind = null, buildRot = 0, lastSave = 0, ended = false, msgs = [];
@@ -182,14 +198,26 @@ if (TOUCH) {
 }
 
 function primary() {
-  if (buildKind) { const t = aimPoint(); if (t && place(G, buildKind, t.x, t.z, buildRot).ok) { toast(tr('{i} 설치', { i: iname(buildKind) })); syncStructures(); if (!(G.inv[buildKind] > 0)) buildKind = null; } else toast(tr('여기에는 놓을 수 없다')); return; }
+  if (buildKind) { const t = aimPoint(); if (t && place(G, buildKind, t.x, t.z, buildRot).ok) { toast(tr('{i} 설치', { i: iname(buildKind) })); syncStructures(); fx.burst({ x: snap(t.x), y: heightAt(G.seed, snap(t.x), snap(t.z)) + 0.2, z: snap(t.z) }, 'dust', { count: 0.8 }); if (!(G.inv[buildKind] > 0)) buildKind = null; } else toast(tr('여기에는 놓을 수 없다')); return; }
   const w = G.wolves.filter((x) => Math.hypot(x.x - G.player.x, x.z - G.player.z) < 2.4).sort((a, b) => Math.hypot(a.x - G.player.x, a.z - G.player.z) - Math.hypot(b.x - G.player.x, b.z - G.player.z))[0];
-  if (w) { const r = attack(G, w); if (r.killed) toast(tr('늑대를 쓰러뜨렸다 (+날고기 2)')); return; }
+  if (w) { const hp0 = w.hp, r = attack(G, w); if (r.killed) toast(tr('늑대를 쓰러뜨렸다 (+날고기 2)')); if (r.ok) attackFx(w, hp0 - w.hp, r.killed); return; }
   gatherNearest();
 }
 function gatherNearest() {
   const n = nearestNode(G); if (!n) return;
   const r = gather(G, n); if (r.drop) { toast('+ ' + Object.entries(r.drop).map(([k, v]) => `${iname(k)} ${v}`).join(', ')); refreshNodes(); }
+  if (r.ok) gatherFx(n, r);
+}
+function gatherFx(n, r) {
+  const at = { x: n.x, y: n.y + (n.kind === 'tree' ? 1.3 : 0.6), z: n.z };
+  fx.hit(at, { type: 'light', color: NODE_FX[n.kind] });
+  if (r.drop) { fx.itemDrop(at); fx.burst(at, n.kind === 'bush' ? 'heal' : 'dust', { count: 0.6 }); }
+}
+function attackFx(w, dmg, killed) {
+  const at = { x: w.x, y: Math.max(0, heightAt(G.seed, w.x, w.z)) + 0.7, z: w.z };
+  fx.hit(at, { type: dmg >= 15 ? 'heavy' : 'normal', color: '#ff8a6a' });
+  fx.damageNumber(at, dmg, { critical: !!killed });
+  if (killed) { fx.death(at, { type: 'enemy', color: '#4a4a52' }); fx.itemDrop(at, { color: '#e07a6a' }); }
 }
 const ray = new THREE.Raycaster();
 function aimPoint() {
@@ -214,18 +242,20 @@ function hud() {
 function panel(html) { const p = $('#panel'); p.hidden = false; p.innerHTML = `<div class="card">${html}</div>`; if (document.pointerLockElement) document.exitPointerLock(); return p; }
 function closePanel() { $('#panel').hidden = true; }
 function openCraft() {
+  if ($('#panel').hidden) fx.clear();   // opening the panel pauses the game
   const need = (r) => Object.entries(RECIPES[r].need).map(([k, v]) => `${iname(k)} ${G.inv[k] || 0}/${v}`).join(' · ');
   const p = panel(`<h2>${tr('제작')}</h2><p>${tr('필요한 재료가 있으면 만들 수 있습니다. 도구는 하나씩, 고기는 모닥불 옆에서.')}</p><div class="recipes">${Object.keys(RECIPES).map((r) => {
     const okFire = !RECIPES[r].nearFire || nearFire(G), ok = okFire && Object.entries(RECIPES[r].need).every(([k, v]) => (G.inv[k] || 0) >= v) && !(ITEMS[r].tool && G.inv[r]);
     return `<div class="recipe"><div><b>${iname(r)}</b><br/><small>${need(r)}${RECIPES[r].nearFire ? tr(' · 모닥불 옆') : ''}${ITEMS[r].tool ? tr(' · 공격 {n}', { n: ITEMS[r].dmg }) : ''}</small></div><button class="btn" data-craft="${r}" ${ok ? '' : 'disabled'}>${tr('만들기')}</button></div>`; }).join('')}</div>
     <div class="row"><button class="btn primary" data-close>${tr('닫기 (C)')}</button></div>`);
-  p.querySelectorAll('[data-craft]').forEach((b) => (b.onclick = () => { const r = craft(G, b.dataset.craft); toast(r.ok ? tr('{i} 제작', { i: iname(b.dataset.craft) }) : tr('재료가 부족하다')); openCraft(); }));
+  p.querySelectorAll('[data-craft]').forEach((b) => (b.onclick = () => { const id = b.dataset.craft, r = craft(G, id); toast(r.ok ? tr('{i} 제작', { i: iname(id) }) : tr('재료가 부족하다')); openCraft();
+    if (r.ok) { if (ITEMS[id].tool) fx.levelUp(centre(-60), { text: iname(id) }); else fx.reward(centre(-60), `+1 ${iname(id)}`); } }));
   p.querySelector('[data-close]').onclick = closePanel;
   const k = (e) => { if (e.code === 'KeyC' || e.code === 'Escape') { removeEventListener('keydown', k); closePanel(); } }; setTimeout(() => addEventListener('keydown', k), 0);
 }
 
 function title() {
-  ended = false; const saved = store.get(SAVE);
+  fx.clear(); ended = false; const saved = store.get(SAVE);
   const p = panel(`<h1>SURVIVAL WORLD</h1><p>${tr('기술 프로토타입 · 시드로 만들어지는 섬에서 살아남으세요. 나무·돌·열매를 모아 도구와 모닥불을 만들고, 밤에는 불 곁에서 늑대를 피하세요.')}</p>
     <p class="keys">${TOUCH ? tr('왼쪽 손가락 이동(끝까지 밀면 달리기) · 오른쪽 끌어서 둘러보기 · 오른쪽 짧게 탭 채집/공격/설치 · 아래 버튼 물·먹기·제작·짓기') : tr('클릭 둘러보기 · WASD 이동 · Shift 달리기 · E 채집 · 클릭 공격/채집 · F 물 마시기(물가) · Q 먹기 · C 제작 · B 짓기(R 회전)')}</p>
     <div class="row"><button class="btn primary" data-new>${tr('새 섬')}</button>${saved ? `<button class="btn" data-resume>${tr('이어 하기')}</button>` : ''}<button class="btn" data-shop>${tr('PP 상점')}</button><button class="btn" data-lang>${getLang() === 'en' ? '한국어' : 'English'}</button><input id="seed" placeholder="${tr('섬 시드 (숫자)')}" inputmode="numeric" /></div>`);
@@ -235,10 +265,11 @@ function title() {
   const r = p.querySelector('[data-resume]'); if (r) r.onclick = () => { try { start(load(saved)); } catch { toast(tr('저장을 읽지 못했습니다')); start(newGame(1)); } };
 }
 function start(g) {
-  G = g; ended = false; buildKind = null; closePanel(); $('#hud').hidden = false; buildWorld(); syncStructures(); portal.levelStart(1);
+  G = g; ended = false; buildKind = null; closePanel(); fx.clear(); fxHp = null; fxHurt = 0; fxDay = G.day; $('#hud').hidden = false; buildWorld(); syncStructures(); portal.levelStart(1);
   yaw = 0; pitch = -0.05; toast(tr('{d}일째 — 섬 #{s}', { d: G.day, s: G.seed }));
 }
 function died() {
+  fx.death(centre(), { type: 'player', color: '#c0392b' });
   ended = true; store.set(SAVE, ''); cloud.push(); const P = G.player, days = G.day - 1 + dayPhase(G);
   const grade = days >= 5 ? 'S' : days >= 3 ? 'A' : days >= 2 ? 'B' : days >= 1 ? 'C' : 'D';
   const rp = portal.result({ level: 1, score: Math.round(days * 100 + G.kills * 20), grade, mode: `seed ${G.seed}`, seconds: Math.round(G.time - DAY * 0.25), clear: false });
@@ -260,6 +291,7 @@ if (q.get('debug')) window.__sw = { G: () => G, primary, gatherNearest, openCraf
     if (!f && !r && Math.hypot(stick.f, stick.r) > 0.15) { f = stick.f; r = stick.r; gain = Math.min(1, Math.hypot(f, r)); }   // touch stick: analog
     if (f || r) { const sp = (sprint ? 7 : 4.2) * dt * gain, L = Math.hypot(f, r); movePlayer(G, ((-Math.sin(yaw) * f + Math.cos(yaw) * r) / L) * sp, ((-Math.cos(yaw) * f - Math.sin(yaw) * r) / L) * sp); }
     step(G, dt, { sprinting: sprint && (f || r) });
+    hurtFx();
     syncWolves();
     if (!G.player.alive) died();
     if (now - lastSave > 10000) { store.set(SAVE, save(G)); lastSave = now; if (now - lastCloud > 60000) { lastCloud = now; cloud.push(); } }
@@ -273,6 +305,17 @@ if (q.get('debug')) window.__sw = { G: () => G, primary, gatherNearest, openCraf
   }
   renderer.render(scene, camera);
 }
+/** Red vignette when hp drops: a bite (or raw meat) at once, slow hunger / thirst / cold drain every 3 hp. Reads G only. */
+function hurtFx() {
+  const hp = G.player.hp;
+  if (fxHp != null && hp < fxHp) {
+    const d = fxHp - hp;
+    if (d >= 3) { fx.vignette({ color: '#a00', strength: Math.min(0.8, 0.35 + d * 0.04), duration: 650 }); fx.shake({ intensity: 0.22 }); fx.damageNumber(centre(40), Math.round(d), { color: '#ff6a5a' }); }
+    else if ((fxHurt += d) >= 3) { fxHurt = 0; fx.vignette({ color: '#a00', strength: 0.25, duration: 500 }); }
+  }
+  fxHp = hp;
+  if (G.day > fxDay) { if (fxDay) fx.levelUp(centre(-120), { text: tr('{d}일째', { d: G.day }) }); fxDay = G.day; }
+}
 // regrowth is detected by comparing hp against what was drawn
 setInterval(() => { if (!G) return; let changed = false; for (const n of G.world.nodes) { const v = n.hp > 0 ? 1 : 0; if (n._drawn !== v) { n._drawn = v; changed = true; } } if (changed) refreshNodes(); }, 1000);
 
@@ -283,3 +326,4 @@ if (q.get('seed')) start(newGame(+q.get('seed') >>> 0)); else { title(); cloud.p
 requestAnimationFrame(frame);
 // ?debug=1: hooks for automated browser tests (teleport, time) — not used by the game itself
 if (q.get('debug')) window.__sw = { G: () => G, primary, gatherNearest, openCraft, setBuild: (k) => { buildKind = k; }, aim: (p) => { pitch = p; }, turn: (y) => { yaw = y; } };
+if (q.get('debug')) window.__fx = fx;

@@ -11,6 +11,7 @@ import { createShop } from './shop.js';
 import { createCloud } from './cloud.js';
 import { music, toggleMusic, musicOn } from './music.js';
 import { tr, getLang, setLang, cardName, cardText, enemyName, relicName, relicText, heroTitle, heroDesc, eventText, stLabel, stTip } from './i18n.js';
+import { createFx } from './fx.js';
 
 const $ = (s) => document.querySelector(s);
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -36,6 +37,10 @@ const shop = createShop({ portal, slug: 'rogue-legends', lang: getLang, catalog:
 const cloud = createCloud(portal, 'rogue-legends', [BEST, HISTORY, 'rogue-legends.daily']);   // records follow the BIT PARK account
 cloud.pull().then((changed) => { if (changed && !S) render(); });
 let pickHero = 'warden', pickLevel = 0, pickVariant = 'classic';
+// Shared VFX engine (docs/game-dev/VFX_GUIDE.md): presentation only, it reads the state after a rule step and never feeds back.
+// Shake moves the play screen only (#screen), never the top HUD. The existing .float numbers and .hit wobble stay as they are.
+const fx = createFx({ slug: 'rogue-legends', shakeTarget: $('#screen'), toggle: { css: 'left:8px;bottom:8px' } });
+if (new URLSearchParams(location.search).has('debug')) window.__fx = fx;
 
 // ------------------------------------------------------------ audio (tiny synth, no files)
 let ac = null;
@@ -54,18 +59,18 @@ function startRun(hero, levelIdx, fixedSeed = null, variant = 'classic', dailyKe
   const L = LEVELS.find((l) => l.hero === hero && l.level === levelIdx && (l.variant || 'classic') === variant);
   const seed = fixedSeed != null ? fixedSeed >>> 0 : (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0;
   run = { seed, hero, level: levelIdx, variant, li: LEVELS.indexOf(L), tokens: [], daily: dailyKey };
-  S = newRun({ seed, hero, level: levelIdx, variant }); started = Date.now(); reported = false; armed = -1; target = 0;
+  S = newRun({ seed, hero, level: levelIdx, variant }); started = Date.now(); reported = false; armed = -1; target = 0; fx.clear();
   store.set(SAVE, run); portal.levelStart(run.li + 1); render();
 }
 function resume() {
   const r = store.get(SAVE); if (!r) return false;
-  try { const s = newRun({ seed: r.seed, hero: r.hero, level: r.level, variant: r.variant || 'classic' }); for (const t of r.tokens) apply(s, decode(t)); run = r; S = s; started = Date.now(); reported = !!s.result; return true; }
+  try { const s = newRun({ seed: r.seed, hero: r.hero, level: r.level, variant: r.variant || 'classic' }); for (const t of r.tokens) apply(s, decode(t)); run = r; S = s; started = Date.now(); reported = !!s.result; fx.clear(); return true; }
   catch { store.set(SAVE, null); return false; }
 }
 
 function act(a) {
   if (!S || S.result) return;
-  const beforeHp = S.combat ? S.combat.P.hp : S.hp;
+  const beforeHp = S.combat ? S.combat.P.hp : S.hp, pre = fxBefore();
   try { apply(S, a); } catch (e) { toast(tr('할 수 없는 행동입니다')); console.warn(e.message); return; }
   run.tokens.push(encode(a)); store.set(SAVE, run);
   if (a.a === 'play') sfx('card');
@@ -74,6 +79,7 @@ function act(a) {
   if (S.combat && S.combat.enemies[target]?.hp <= 0) target = S.combat.enemies.findIndex((e) => e.hp > 0);
   render();
   if (S.combat) showFx(S.combat.fx, beforeHp);
+  fxAfter(pre);
   if (S.result) finishRun();
 }
 
@@ -83,6 +89,7 @@ async function revive() {
   if (!(await shop.use(FEATHER, `${run.seed}:${run.tokens.length}`))) return toast(tr('깃털을 쓰지 못했습니다'));
   apply(S, { a: 'revive' }); run.tokens.push('rv'); run.unranked = true; reported = false; store.set(SAVE, run);
   sfx('win'); toast(tr('다시 일어섰다! 이 원정은 연습 기록이 됩니다')); render();
+  fx.heal($('#u-p') || $('#top .stat'), S.hp);
 }
 function finishRun() {
   if (reported) return; reported = true;
@@ -104,12 +111,18 @@ function finishRun() {
   store.set(HISTORY, hist.slice(-60)); cloud.push();
   sfx(r.won ? 'win' : 'die');
   render();
+  if (r.won) {   // run cleared: confetti, then the stars / RP the end panel reports
+    fx.victory();   // no banner text: the end panel's heading already says it
+    const stars = { S: 3, A: 2, B: 1 }[g] || 0;
+    if (stars) fx.reward($('#overlay .end .big'), '★'.repeat(stars));
+    if (portal.embedded && r.rp) fx.reward(null, `+${r.rp} RP`);
+  }
 }
 
 // ------------------------------------------------------------ rendering
 function render() {
   const top = $('#top'), scr = $('#screen');
-  if (!S) { top.hidden = true; scr.innerHTML = titleHtml(); bindTitle(); closeOverlay(); applyFocus(); if (interacted) music('map'); return; }
+  if (!S) { fx.clear(); top.hidden = true; scr.innerHTML = titleHtml(); bindTitle(); closeOverlay(); applyFocus(); if (interacted) music('map'); return; }
   top.hidden = false; top.innerHTML = topHtml();
   top.querySelector('[data-deck]').onclick = () => showDeck();
   top.querySelector('[data-music]').onclick = () => { toggleMusic(); render(); };
@@ -257,6 +270,45 @@ function showFx(fx, beforeHp) {
   }
   if (fx.some((f) => f.n && f.who !== 'p')) sfx(fx.some((f) => f.burn) ? 'burn' : 'hit');
   if (S.combat && S.combat.P.hp < beforeHp) sfx('hit'); else if (fx.some((f) => f.blocked && f.who === 'p')) sfx('block');
+}
+
+// ------------------------------------------------------------ VFX (shared engine; reads state only)
+const centre = (el) => { if (!el) return null; const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, screen: true }; };
+/** Where every unit is on screen and how it stands, taken just before a rule step (dead / finished units leave the DOM after it). */
+function fxBefore() {
+  if (!S) return null;
+  const c = S.combat;
+  if (!c) return { hp: S.hp };
+  return { hp: c.P.hp, block: c.P.block, combat: c, p: centre($('#u-p')),
+    enemies: c.enemies.map((e) => ({ e, hp: e.hp, at: centre(document.getElementById('u-' + e.id)), boss: !!ENEMIES[e.kind].boss, elite: !!ENEMIES[e.kind].elite })) };
+}
+function fxAfter(pre) {
+  if (!pre || !S) return;
+  const c = pre.combat, live = c && S.combat === c;
+  if (!c) {   // out of combat: campfire rest / events that heal
+    if (S.hp > pre.hp && !S.combat) fx.heal($('#top .stat'), S.hp - pre.hp);
+    return;
+  }
+  const spot = (who) => (live && document.getElementById('u-' + who)) || (who === 'p' ? pre.p : pre.enemies.find((x) => x.e.id === who)?.at);
+  for (const f of c.fx) {
+    const t = spot(f.who); if (!t) continue;
+    if (f.echo) fx.burst(t, 'energy', { count: 0.6 });
+    else if (f.n > 0) fx.hit(t, { type: f.n >= 20 ? 'heavy' : f.burn || f.rot || f.thorns ? 'light' : 'normal', element: f.burn ? 'fire' : f.rot ? 'poison' : undefined, color: f.who === 'p' ? '#ff6a5a' : undefined });
+    else if (f.blocked) fx.burst(t, 'spark', { count: 0.5, color: '#63b4e6' });
+  }
+  for (const x of pre.enemies) if (x.hp > 0 && x.e.hp <= 0 && x.at) {
+    if (x.boss) fx.bossDefeat(x.at, { radius: 70 });
+    else fx.death(x.at, { type: 'enemy', color: x.elite ? '#b58cff' : '#ff6a5a' });
+  }
+  if (live) {
+    if (c.P.hp > pre.hp) fx.heal($('#u-p'), c.P.hp - pre.hp);
+    if (c.P.block > pre.block) fx.burst($('#u-p'), 'spark', { count: 0.6, color: '#63b4e6' });
+  } else if (S.result && !S.result.won) fx.death(pre.p, { type: 'player' });
+  else if (S.phase === 'reward' && S.reward) {   // combat won → reward panel
+    // act clear: a burst on the panel heading (it already names the act); otherwise the gold popup
+    if (S.reward.actClear) fx.levelUp($('#overlay .panel h2'), { text: '' });
+    else if (S.reward.gold) fx.reward(null, tr('골드 +{n}', { n: S.reward.gold }));
+  }
 }
 
 // panels

@@ -54,6 +54,8 @@ wss.on('connection', (ws, req) => {
       case 'boom': r.auth.boom(id, m.id, m.p); break;
       case 'prop': r.auth.prop(id, m.idx); break;
       case 'team': r.auth.setTeam(id, m.team); break;
+      case 'use': r.auth.use(id, m.on); break;
+      case 'rules': if (id === r.leader) r.auth.setRules(m.rules); break;
       case 'mode': if (id === r.leader) r.auth.setMode(m.mode); break;
       case 'start': if (id === r.leader) r.auth.start(); break;
       case 'reset': if (id === r.leader) r.auth.reset(); break;
