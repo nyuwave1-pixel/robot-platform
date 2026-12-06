@@ -23,6 +23,7 @@ run in the Editor), **partial**, **not started**. Nothing is "done" without a ch
 
 - Playable Unity build and a Windows/Steam build: `run-batch.ps1` or Control Center ▸ Build on the PC. Steam upload needs the
   user's Steamworks app ID and SDK (not in the repo) — **user decision**.
+  Ship builds go through `SliceBuilder.BuildReleaseIl2Cpp` (IL2CPP, not the Mono dev build; reason in `docs/game-dev/UNITY_COMMUNITY_LESSONS.md` §1).
 - PlayMode check of footsteps and the pipeline import (requests filed in `docs/game-dev/STUDIO_HUB.md` "요청").
 
 ## Next order of work

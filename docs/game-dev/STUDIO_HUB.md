@@ -78,6 +78,7 @@ UE5 전용 항목(Lyra, GAS, Nanite, Lumen)은 `.uproject` 가 있는 프로젝�
 | 허브(클라우드) | `apps/unity-studio/Assets/Scripts/Runtime/{SliceFx,WeaponController,EnemyAgent,Grenade,PlayerMotor}.cs`, `Core/SfxSynth.cs` — 효과음 2차 | 2026-11-25 (이 커밋에서 완료) |
 | 클라우드 (Special Soldier) | `apps/special-soldier/{SETUP.md,scripts/,package.json}`, `.devcontainer/` — macOS/Linux/Codespaces 세팅, `npm run assets` | 2026-11-21 (이 커밋에서 완료) |
 | 허브(클라우드, sharp-heisenberg) | **오디오 보이스·음악 규칙(12-06, base 의 AAA 파이프라인 위에 병합)**: 새 `apps/unity-studio/Assets/Scripts/Core/Audio/AudioRules.cs`·`Tests/EditMode/AudioRulesTests.cs`, 수정 `Runtime/SliceFx.cs`(보이스 우선순위·동시 수 제한·변주·전투 음악 6 초 유지 — 카운터·발소리 경로 그대로). 겹치던 Blender/Editor 구현은 base(5ffce63) 것을 쓰고 이쪽 것은 뺌. EditMode 432/433(1 skip), Unity 6 DLL 컴파일 통과, PlayMode 는 PC | 2026-12-06 |
+| 허브(클라우드, sharp-heisenberg) | **Unity 스터디 대화 교훈 반영(12-06)**: 새 `docs/game-dev/UNITY_COMMUNITY_LESSONS.md`, 수정 `apps/unity-studio/Assets/Editor/Slice/SliceBuilder.cs`(새 `BuildReleaseIl2Cpp` 메서드만 — 기존 빌드 그대로)·`docs/game-dev/{HANDOFF,UNITY_CLAUDE_INTEGRATION,UNITY_LEARNING_PATH}.md`(링크 줄)·`unity-aaa/pipeline/DEVELOPMENT_ROADMAP.md`(한 줄). Unity 6 DLL 컴파일 통과, IL2CPP 실제 빌드는 PC | 2026-12-06 |
 
 ## 요청
 

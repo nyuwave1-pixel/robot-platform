@@ -34,6 +34,35 @@ namespace SpecialSoldier.EditorTools
             EditorApplication.Exit(report.summary.result == BuildResult.Succeeded ? 0 : 11);
         }
 
+        /// <summary>
+        /// Release build for distribution (Steam / itch): IL2CPP instead of Mono. A Mono build ships the game code as
+        /// managed DLLs that any decompiler (and any AI reverse-engineering tool) turns back into readable C#; IL2CPP ships
+        /// native code. Not tamper-proof — only raises the cost of lifting the code. Output: Builds/Release/SpecialSoldier.exe.
+        /// Needs the "Windows Build Support (IL2CPP)" module and the C++ toolchain on the PC; without the module it stops
+        /// (exit 14) instead of silently shipping Mono. The project's scripting backend is put back afterwards, so
+        /// BuildSliceAndPlayer and the dev loop stay on Mono (faster builds).
+        ///   Unity.exe -batchmode -projectPath apps/unity-studio -executeMethod SpecialSoldier.EditorTools.SliceBuilder.BuildReleaseIl2Cpp -quit -logFile -
+        /// </summary>
+        public static void BuildReleaseIl2Cpp()
+        {
+            var engine = BuildPipeline.GetPlaybackEngineDirectory(BuildTarget.StandaloneWindows64, BuildOptions.None);
+            var variations = Path.Combine(engine ?? "", "Variations");
+            bool hasIl2Cpp = Directory.Exists(variations) && Directory.GetDirectories(variations).Any(d => d.Contains("il2cpp"));
+            if (!hasIl2Cpp) { Debug.LogError("[Slice] IL2CPP module not installed (Unity Hub > Add modules > Windows Build Support (IL2CPP))"); EditorApplication.Exit(14); return; }
+            if (!BuildScene() || !BuildCampaignScenes()) { EditorApplication.Exit(10); return; }
+            var target = UnityEditor.Build.NamedBuildTarget.Standalone;
+            var before = PlayerSettings.GetScriptingBackend(target);
+            try
+            {
+                PlayerSettings.SetScriptingBackend(target, ScriptingImplementation.IL2CPP);
+                var opts = new BuildPlayerOptions { scenes = BuildScenes(), locationPathName = "Builds/Release/SpecialSoldier.exe", target = BuildTarget.StandaloneWindows64 };
+                var report = BuildPipeline.BuildPlayer(opts);
+                Debug.Log($"[Slice] release (IL2CPP) build {report.summary.result}, {report.summary.totalSize / 1024} kB, errors {report.summary.totalErrors}");
+                EditorApplication.Exit(report.summary.result == BuildResult.Succeeded ? 0 : 15);
+            }
+            finally { PlayerSettings.SetScriptingBackend(target, before); }
+        }
+
         /// <summary>Browser build for the BIT PARK portal: Builds/WebGL/index.html (static files, no server code).
         /// Gzip + decompression fallback so it also runs on hosts that do not send Content-Encoding headers.</summary>
         public static void BuildWebGL()
