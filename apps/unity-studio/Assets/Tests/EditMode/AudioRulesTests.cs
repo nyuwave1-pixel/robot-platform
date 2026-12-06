@@ -5,41 +5,9 @@ using SpecialSoldier.Core.Audio;
 
 namespace SpecialSoldier.Core.Tests
 {
-    /// <summary>Audio rules: footstep surfaces, voice limiting/priority, variation, dynamic music, attenuation.</summary>
+    /// <summary>Audio rules: voice limiting/priority, variation, dynamic music, attenuation.</summary>
     public class AudioRulesTests
     {
-        [TestCase("Grass_Layer", FootSurface.Grass)]
-        [TestCase("TL_Rock_Cliff", FootSurface.Stone)]
-        [TestCase("Concrete_Wall", FootSurface.Stone)]
-        [TestCase("Container_Roof", FootSurface.Metal)]
-        [TestCase("Pier_Planks", FootSurface.Wood)]
-        [TestCase("Shallow_Water", FootSurface.Water)]
-        [TestCase("SnowField", FootSurface.Snow)]
-        [TestCase("Beach_Sand", FootSurface.Sand)]
-        [TestCase("Mud_Path", FootSurface.Dirt)]
-        [TestCase("Ground_03", FootSurface.Gravel)]
-        [TestCase("", FootSurface.Gravel)]
-        [TestCase(null, FootSurface.Gravel)]
-        public void FootSurfaceFromName(string name, FootSurface expected) => Assert.AreEqual(expected, FootSurfaces.FromName(name));
-
-        [Test]
-        public void StrongestTerrainLayerWins()
-        {
-            var names = new[] { "Sand", "Grass", "Rock" };
-            Assert.AreEqual(FootSurface.Grass, FootSurfaces.FromLayerWeights(names, new[] { 0.2f, 0.7f, 0.1f }));
-            Assert.AreEqual(FootSurface.Stone, FootSurfaces.FromLayerWeights(names, new[] { 0.1f, 0.1f, 0.8f }));
-            Assert.AreEqual(FootSurface.Gravel, FootSurfaces.FromLayerWeights(new string[0], new float[0]));
-        }
-
-        [Test]
-        public void EverySurfaceHasAClipName()
-        {
-            foreach (FootSurface s in System.Enum.GetValues(typeof(FootSurface)))
-                StringAssert.StartsWith("step-", FootSurfaces.ClipBase(s));
-            Assert.AreEqual("step-mud", FootSurfaces.ClipBase(FootSurface.Dirt));
-            Assert.AreEqual("step-grass", FootSurfaces.ClipBase(FootSurface.Grass));
-        }
-
         [Test]
         public void FreeVoicesAreUsedFirstAndFinishedVoicesAreReused()
         {

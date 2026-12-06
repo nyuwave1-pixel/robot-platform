@@ -1,4 +1,2 @@
-exports/*
-!exports/.gitkeep
+logs/
 __pycache__/
-*.blend1

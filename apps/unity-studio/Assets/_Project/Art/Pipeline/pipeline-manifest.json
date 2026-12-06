@@ -1,0 +1,222 @@
+{
+  "schema": "ss-asset-manifest/1",
+  "generator": "apps/unity-studio/BlenderPipeline~/pipeline.py",
+  "blender": "5.3.0",
+  "assets": [
+    {
+      "name": "SM_BasaltRock",
+      "category": "environment",
+      "source": "samples.py:BasaltRock",
+      "sourceSha256": "procedural",
+      "fbx": "SM_BasaltRock/SM_BasaltRock.fbx",
+      "fbxSha256": "df7aa58fa75aa7b9cd96d5a773a1ad728b8840ad3608af42301c4441a26d241a",
+      "lods": [
+        {
+          "level": 0,
+          "tris": 1280
+        },
+        {
+          "level": 1,
+          "tris": 640
+        },
+        {
+          "level": 2,
+          "tris": 320
+        },
+        {
+          "level": 3,
+          "tris": 128
+        }
+      ],
+      "lodScreenHeights": [
+        0.5,
+        0.22,
+        0.08,
+        0.02
+      ],
+      "collision": "mesh",
+      "materials": [
+        "M_BasaltRock"
+      ],
+      "size": [
+        2.3244,
+        1.1,
+        1.8262
+      ],
+      "scale": 1.174315,
+      "pivot": "bottom-center",
+      "lightmapUV": true,
+      "warnings": [
+        "generated UVs: UV0+UV1"
+      ],
+      "recipeSha256": "ba828ab7927eecedda278765dddf36274717f959867002bad425bc7bd42c5a79"
+    },
+    {
+      "name": "SM_JerseyBarrier",
+      "category": "environment",
+      "source": "samples.py:JerseyBarrier",
+      "sourceSha256": "procedural",
+      "fbx": "SM_JerseyBarrier/SM_JerseyBarrier.fbx",
+      "fbxSha256": "a3f02bb39cb4bc9f49425c0c8bd0195ab83074f6dddf5a04aa846f84d393b21a",
+      "lods": [
+        {
+          "level": 0,
+          "tris": 28
+        }
+      ],
+      "lodScreenHeights": [
+        0.5
+      ],
+      "collision": "mesh",
+      "materials": [
+        "M_JerseyBarrier"
+      ],
+      "size": [
+        3.0,
+        0.81,
+        0.6
+      ],
+      "scale": 1.0,
+      "pivot": "bottom-center",
+      "lightmapUV": true,
+      "warnings": [
+        "generated UVs: UV0+UV1"
+      ],
+      "recipeSha256": "14bb415ee8fe7c17698b6a99b70b9545f0f6112fc173a56b5ee0bc431b88a318"
+    },
+    {
+      "name": "SM_SandbagWall",
+      "category": "environment",
+      "source": "samples.py:SandbagWall",
+      "sourceSha256": "procedural",
+      "fbx": "SM_SandbagWall/SM_SandbagWall.fbx",
+      "fbxSha256": "df527f9729782239301894584e921fbb1e645a39eb39c52f641534eeae749c1e",
+      "lods": [
+        {
+          "level": 0,
+          "tris": 1188
+        },
+        {
+          "level": 1,
+          "tris": 594
+        },
+        {
+          "level": 2,
+          "tris": 296
+        },
+        {
+          "level": 3,
+          "tris": 116
+        }
+      ],
+      "lodScreenHeights": [
+        0.5,
+        0.22,
+        0.08,
+        0.02
+      ],
+      "collision": "mesh",
+      "materials": [
+        "M_SandbagWall"
+      ],
+      "size": [
+        2.2176,
+        0.48,
+        0.34
+      ],
+      "scale": 1.0,
+      "pivot": "bottom-center",
+      "lightmapUV": true,
+      "warnings": [
+        "generated UVs: UV0+UV1"
+      ],
+      "recipeSha256": "d737e0b8bf603616c17ae99687a38db04d1cb4e453a47c6e00f4cc2b4107dc4c"
+    },
+    {
+      "name": "SM_SteelDrum",
+      "category": "prop",
+      "source": "samples.py:SteelDrum",
+      "sourceSha256": "procedural",
+      "fbx": "SM_SteelDrum/SM_SteelDrum.fbx",
+      "fbxSha256": "7d5c675456cc3e21a94920ac5a0442ee39c8171e716f2f389c168220eab8c146",
+      "lods": [
+        {
+          "level": 0,
+          "tris": 276
+        },
+        {
+          "level": 1,
+          "tris": 138
+        },
+        {
+          "level": 2,
+          "tris": 68
+        }
+      ],
+      "lodScreenHeights": [
+        0.5,
+        0.22,
+        0.08
+      ],
+      "collision": "convex",
+      "materials": [
+        "M_SteelDrum"
+      ],
+      "size": [
+        0.604,
+        0.88,
+        0.604
+      ],
+      "scale": 1.0,
+      "pivot": "bottom-center",
+      "lightmapUV": true,
+      "warnings": [
+        "generated UVs: UV0+UV1"
+      ],
+      "recipeSha256": "38ef1e493b8aa45972c6ed5516bb1bc25e7de8ce890bb1b5a2a91a21edfcda47"
+    },
+    {
+      "name": "SM_SupplyCrate",
+      "category": "prop",
+      "source": "samples.py:SupplyCrate",
+      "sourceSha256": "procedural",
+      "fbx": "SM_SupplyCrate/SM_SupplyCrate.fbx",
+      "fbxSha256": "e34e0a1b724ee61f56f1c56dad50dc1d6853a24ffe26ba1c74576c65ad93b033",
+      "lods": [
+        {
+          "level": 0,
+          "tris": 180
+        },
+        {
+          "level": 1,
+          "tris": 90
+        },
+        {
+          "level": 2,
+          "tris": 64
+        }
+      ],
+      "lodScreenHeights": [
+        0.5,
+        0.22,
+        0.08
+      ],
+      "collision": "convex",
+      "materials": [
+        "M_SupplyCrate"
+      ],
+      "size": [
+        0.912,
+        0.916,
+        0.94
+      ],
+      "scale": 1.0,
+      "pivot": "bottom-center",
+      "lightmapUV": true,
+      "warnings": [
+        "generated UVs: UV0+UV1"
+      ],
+      "recipeSha256": "07f795270a2bd6a5843bbafcfe8f8f22f81cadc0db55eb8d067056a592cf71ee"
+    }
+  ]
+}

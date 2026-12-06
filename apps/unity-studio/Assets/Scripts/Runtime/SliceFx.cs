@@ -24,9 +24,7 @@ namespace SpecialSoldier
         readonly VoiceLimiter _voices = new VoiceLimiter(16);
         readonly Variation _var = new Variation();
         readonly MusicDirector _music = new MusicDirector();
-        readonly Dictionary<FootSurface, AudioClip[]> _footsteps = new Dictionary<FootSurface, AudioClip[]>();
-        /// <summary>Surface of the last footstep (PlayMode tests and the Control Center read it).</summary>
-        public static FootSurface LastStepSurface;
+        /// <summary>Sounds skipped because every voice was busy with something more important (Control Center / tests).</summary>
         public static int VoicesDropped => _i ? _i._voices.Dropped : 0;
         AudioSource _stealth, _combat, _battle;
         AudioClip _explosion;
@@ -43,16 +41,7 @@ namespace SpecialSoldier
             _steps = new AudioClip[4];
             for (int k = 0; k < 4; k++) _steps[k] = Resources.Load<AudioClip>($"Audio/step_gravel{k + 1}");
 
-            // per-surface footsteps (CC0 plinkfx takes, Resources/Audio/Footsteps/step-<surface>-1..4); gravel keeps the
-            // original Freesound set when the folder is missing
-            foreach (FootSurface fs in System.Enum.GetValues(typeof(FootSurface)))
-            {
-                var takes = new List<AudioClip>();
-                for (int k = 1; k <= FootSurfaces.Takes; k++) { var c = Resources.Load<AudioClip>($"Audio/Footsteps/{FootSurfaces.ClipBase(fs)}-{k}"); if (c) takes.Add(c); }
-                if (takes.Count > 0) _footsteps[fs] = takes.ToArray();
-            }
             _voices.SetCap("shot", 6); _voices.SetCap("impact", 8); _voices.SetCap("step", 4);
-
             _pool = new AudioSource[_voices.Count];
             for (int k = 0; k < _pool.Length; k++)
             {
@@ -121,7 +110,7 @@ namespace SpecialSoldier
         {
             if (!clip) return;
             int v = _voices.Allocate(group ?? clip.name, priority, Time.unscaledTimeAsDouble, clip.length / Mathf.Max(0.05f, Mathf.Abs(pitch)));
-            if (v < 0) return;   // pool full of more important sounds
+            if (v < 0) return;   // every voice is busy with something more important
             var a = _pool[v];
             a.transform.position = pos; a.spatialBlend = spatial ? 1f : 0f; a.volume = vol; a.pitch = pitch; a.clip = clip; a.Play();
         }
@@ -180,33 +169,11 @@ namespace SpecialSoldier
             return "concrete";
         }
 
-        /// <summary>What the feet stand on: terrain layer under the point (strongest weight), else the collider's
-        /// PhysicsMaterial name, else its GameObject name (Core FootSurfaces rules).</summary>
-        public static FootSurface SurfaceUnder(Vector3 pos)
-        {
-            if (!Physics.Raycast(pos + Vector3.up * 0.3f, Vector3.down, out var hit, 1.6f, ~0, QueryTriggerInteraction.Ignore)) return FootSurface.Gravel;
-            if (hit.collider is TerrainCollider tc && tc.terrainData && tc.terrainData.terrainLayers.Length > 0)
-            {
-                var td = tc.terrainData; var t = tc.transform.position;
-                int x = Mathf.Clamp((int)((hit.point.x - t.x) / td.size.x * td.alphamapWidth), 0, td.alphamapWidth - 1);
-                int z = Mathf.Clamp((int)((hit.point.z - t.z) / td.size.z * td.alphamapHeight), 0, td.alphamapHeight - 1);
-                var w = td.GetAlphamaps(x, z, 1, 1);
-                var names = new string[td.terrainLayers.Length]; var weights = new float[names.Length];
-                for (int i = 0; i < names.Length; i++) { names[i] = td.terrainLayers[i] ? td.terrainLayers[i].name : ""; weights[i] = w[0, 0, i]; }
-                return FootSurfaces.FromLayerWeights(names, weights);
-            }
-            var pm = hit.collider.sharedMaterial;
-            if (pm && FootSurfaces.FromName(pm.name) != FootSurface.Gravel) return FootSurfaces.FromName(pm.name);
-            return FootSurfaces.FromName(hit.collider.gameObject.name);
-        }
-
         public void Step(Vector3 pos, bool sprint)
         {
             Steps++;
-            var surface = LastStepSurface = SurfaceUnder(pos);
-            var takes = _footsteps.TryGetValue(surface, out var t) ? t : _steps;
-            if (takes == null || takes.Length == 0) return;
-            Play(takes[_var.Pick("step:" + surface, takes.Length)], pos, false, sprint ? 0.32f : 0.2f, _var.Around1(0.1f), SoundPriority.Footstep, "step");
+            if (Audio.FootstepAudio.Active) return;   // surface-aware recorded steps play instead (Runtime/Audio/FootstepAudio)
+            Play(_steps[_var.Pick("step", _steps.Length)], pos, false, sprint ? 0.32f : 0.2f, _var.Around1(0.1f), SoundPriority.Footstep, "step");
         }
 
         public void MuzzleFlash(Vector3 pos)
@@ -232,11 +199,11 @@ namespace SpecialSoldier
             bool fighting = false;
             var d = GameDirector.Instance;
             if (d) foreach (var e in d.enemies) if (e && e.Alive && e.Brain != null && e.Brain.State == Core.AlertState.Combat) { fighting = true; break; }
-            // music level from the settings (0.5 = the levels tuned on the PC); master volume is AudioListener.volume.
-            // MusicDirector: combat music starts at once, returns to stealth only after 6 s without fighting, 1.5 s fades.
+            // music level from the settings (0.5 = the levels tuned on the PC); master volume is AudioListener.volume
             var set = SettingsStore.Current;
             float music = set.Music / 0.5f;
             AudioListener.volume = set.Volume;
+            // MusicDirector: combat music starts at once and returns to stealth only after 6 s without fighting (1.5 s fades)
             _music.Update(Time.deltaTime, fighting);
             if (_combat.clip) _combat.volume = 0.4f * music * _music.CombatLevel;
             if (_stealth.clip) _stealth.volume = 0.35f * music * _music.ExploreLevel;

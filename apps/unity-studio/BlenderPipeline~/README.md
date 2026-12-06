@@ -1,18 +1,28 @@
-# BlenderPipeline~ (Blender → Unity)
+# BlenderPipeline~ — Blender 5.3 → Unity
 
-`~` 로 끝나는 폴더라 Unity 는 이 안을 임포트하지 않습니다. 산출물 `exports/` 는 커밋하지 않고, Unity 에 복사된 파일(`Assets/Art/`)만 커밋합니다.
+Unity ignores this folder (name ends in `~`). Turns a source model into a Unity-ready FBX with LODs, collision and a manifest.
 
+```bash
+# whole sample set, incremental (only changed recipes rebuild), with preview renders
+python apps/unity-studio/BlenderPipeline~/run.py --samples --previews apps/unity-studio/BlenderPipeline~/previews
+# one outside model
+python apps/unity-studio/BlenderPipeline~/run.py --source path/to/old_crate.fbx --category prop
+# with the Blender app instead of the bpy module
+"$BLENDER_EXE" --background --factory-startup --python apps/unity-studio/BlenderPipeline~/run.py -- --samples
+# tests (13)
+python apps/unity-studio/BlenderPipeline~/test_pipeline.py
 ```
-python3 scripts/pipeline.py build [--only SM_Crate,WP_Blade] [--no-preview] [--force]   # bpy 로 (pip install bpy==5.3.0)
-blender -b --factory-startup -P scripts/pipeline.py -- build                             # 또는 Blender 로 ($BLENDER_EXE)
-python3 scripts/pipeline.py process --blend props/SM_Chair.blend --name SM_Chair --category props
-python3 scripts/verify_exports.py     # FBX/GLB 를 다시 읽어 LOD·콜라이더·본·클립·크기 확인
-python3 scripts/sync_unity.py [--dry-run] [--prune]   # 바뀐 에셋만 Assets/Art/<Category>/<Name>/ 로 복사
-```
 
-- 바뀜 판단은 **소스 해시**(스펙 JSON + pipeline.py + .blend 바이트). Blender 의 UV 패킹과 PNG 기록이 실행마다 달라 결과 파일 해시는 못 씀.
-- 이름: props `SM_`, characters `SK_`, weapons `WP_`, environments `ENV_` + PascalCase. 자식: `<Name>_LOD0..n`, `<Name>_Collider`, `Socket_*`.
-- 축·단위: FBX `-Z forward, Y up`, 미터, 변환 굽기. 텍스처: `_BaseColor`(sRGB), `_Normal`, `_MetallicGloss`(R 금속, A 매끄러움), 최대 1024.
-- 애드온: `addons/unity_pipeline.py` → Blender 3D 뷰 사이드바 › Unity (Check / Export to Unity).
-- Unity 쪽: `Assets/Editor/Pipeline/BlenderAssetPostprocessor.cs`, 메뉴 `SPECIAL SOLDIER/Control Center`.
-- 빈 폴더(characters, animations, materials, textures, simulations …)는 아티스트 .blend 와 소스 자리입니다.
+`python` = Python 3.13 with `pip install bpy==5.3.0`, or use the Blender binary. In Unity: **Tools ▸ Special Soldier ▸ Control Center ▸ Asset Pipeline**.
+
+| File | Does |
+|---|---|
+| `pipeline.py` | import → join → validate → apply transforms → per-shell cleanup (merge, degenerate, loose, n-gons → tris, normals) → pivot bottom-centre → optional height → PascalCase name with prefix → UV0 + lightmap UV1 → material names → texture budget → LODs (collapse decimate, stops when it cannot reduce) → collision (`UCX_` convex hull or mesh) → FBX (Unity axes, scale 1) / GLB → manifest |
+| `samples.py` | 5 procedural island props (crate, steel drum, basalt rock, sandbag wall, jersey barrier) |
+| `budgets.json` | triangles, textures, LOD count, collision per category — mirrored by `Core/Pipeline/AssetRules.cs` (parity test) |
+| `run.py` | CLI, incremental by recipe hash, logs to `logs/` |
+| `test_pipeline.py` | re-imports the FBX and checks LOD names, UCX, scale 1, pivot, size, budgets, incremental skip |
+| `previews/` | 3/4-view PNGs (Cycles CPU) for review |
+
+Output: `Assets/_Project/Art/Pipeline/<Name>/<Name>.fbx` + `pipeline-manifest.json`.
+Unity side: `Assets/Editor/Pipeline/BlenderModelPostprocessor.cs` (import settings, LODGroup heights, colliders, hash record).

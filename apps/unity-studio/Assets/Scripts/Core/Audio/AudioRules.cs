@@ -3,47 +3,6 @@ using System.Collections.Generic;
 
 namespace SpecialSoldier.Core.Audio
 {
-    /// <summary>What the player stands on, for footsteps. Finer than <see cref="Vfx.Surface"/> (bullet impacts) because a
-    /// step on grass and on dirt sound different while a bullet hitting either just kicks up dirt.</summary>
-    public enum FootSurface { Gravel, Dirt, Grass, Stone, Metal, Wood, Water, Snow, Sand }
-
-    /// <summary>Footstep surface rules. Unity looks up, in order: the terrain layer under the player (TerrainLayer name),
-    /// the PhysicsMaterial name, then the GameObject name. Artists change sounds by naming layers/materials, not code.
-    /// Clip ids follow the CC0 plinkfx naming the pipeline renders: "step-&lt;surface&gt;" with 4 takes each
-    /// (Resources/Audio/Footsteps/step-grass-1 … -4).</summary>
-    public static class FootSurfaces
-    {
-        public const int Takes = 4;
-
-        /// <summary>Surface from a name. Unknown and empty names are gravel — the island slice's original footstep set.</summary>
-        public static FootSurface FromName(string name)
-        {
-            if (string.IsNullOrEmpty(name)) return FootSurface.Gravel;
-            string n = name.ToLowerInvariant();
-            if (n.Contains("water") || n.Contains("puddle") || n.Contains("shallow") || n.Contains("river")) return FootSurface.Water;
-            if (n.Contains("snow") || n.Contains("ice")) return FootSurface.Snow;
-            if (n.Contains("metal") || n.Contains("steel") || n.Contains("container") || n.Contains("grate") || n.Contains("deck")) return FootSurface.Metal;
-            if (n.Contains("wood") || n.Contains("plank") || n.Contains("crate") || n.Contains("pier") || n.Contains("dock")) return FootSurface.Wood;
-            if (n.Contains("grass") || n.Contains("moss") || n.Contains("meadow") || n.Contains("leaf")) return FootSurface.Grass;
-            if (n.Contains("sand") || n.Contains("beach") || n.Contains("dune")) return FootSurface.Sand;
-            if (n.Contains("mud") || n.Contains("dirt") || n.Contains("soil") || n.Contains("earth")) return FootSurface.Dirt;
-            if (n.Contains("stone") || n.Contains("rock") || n.Contains("concrete") || n.Contains("asphalt") || n.Contains("cliff") || n.Contains("tile")) return FootSurface.Stone;
-            return FootSurface.Gravel;
-        }
-
-        /// <summary>Picks the surface for a terrain point from its layer weights (the strongest layer wins; ties: first).</summary>
-        public static FootSurface FromLayerWeights(IReadOnlyList<string> layerNames, IReadOnlyList<float> weights)
-        {
-            if (layerNames == null || weights == null || layerNames.Count == 0) return FootSurface.Gravel;
-            int best = 0;
-            for (int i = 1; i < Math.Min(layerNames.Count, weights.Count); i++) if (weights[i] > weights[best]) best = i;
-            return FromName(layerNames[best]);
-        }
-
-        /// <summary>The sound name the plinkfx library uses for this surface (dirt plays its "mud" step).</summary>
-        public static string ClipBase(FootSurface s) => s == FootSurface.Dirt ? "step-mud" : "step-" + s.ToString().ToLowerInvariant();
-    }
-
     /// <summary>Sound priority. When the pool is full a sound may take the voice of a lower or equal priority sound (the
     /// oldest one); it never takes a higher one. Ambient sounds never steal.</summary>
     public enum SoundPriority { Ambient = 0, Footstep = 1, Ui = 2, Combat = 3, Critical = 4 }

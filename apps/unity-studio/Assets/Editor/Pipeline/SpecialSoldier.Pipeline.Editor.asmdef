@@ -1,10 +1,9 @@
 {
     "name": "SpecialSoldier.Pipeline.Editor",
-    "rootNamespace": "SpecialSoldier.EditorTools.Pipeline",
+    "rootNamespace": "SpecialSoldier.PipelineEditor",
     "references": [
         "SpecialSoldier.Core",
-        "UnityEditor.TestRunner",
-        "UnityEngine.TestRunner"
+        "SpecialSoldier.Runtime"
     ],
     "includePlatforms": [
         "Editor"
@@ -14,7 +13,15 @@
     "overrideReferences": false,
     "precompiledReferences": [],
     "autoReferenced": true,
-    "defineConstraints": [],
-    "versionDefines": [],
+    "defineConstraints": [
+        "SS_HAS_INPUT",
+        "SS_HAS_NAV",
+        "SS_HAS_URP"
+    ],
+    "versionDefines": [
+        { "name": "com.unity.inputsystem", "expression": "1.0.0", "define": "SS_HAS_INPUT" },
+        { "name": "com.unity.ai.navigation", "expression": "1.0.0", "define": "SS_HAS_NAV" },
+        { "name": "com.unity.render-pipelines.universal", "expression": "1.0.0", "define": "SS_HAS_URP" }
+    ],
     "noEngineReferences": false
 }
