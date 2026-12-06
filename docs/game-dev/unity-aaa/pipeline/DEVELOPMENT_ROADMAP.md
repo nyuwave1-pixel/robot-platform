@@ -8,8 +8,8 @@ run in the Editor), **partial**, **not started**. Nothing is "done" without a ch
 | 1 | Environment analysis + 6 documents | **done** (cloud scope) | this folder; Editor-only facts (Hub version, frame times) wait for a PC |
 | 2 | GitHub research, licences, registry | **done** | `LICENSE_AUDIT.md`, `apps/unity-studio/ASSET_SOURCE_REGISTRY.json`, `THIRD_PARTY_NOTICES.md`; policy test passes. Stars not recorded (API unreachable) |
 | 3 | Blender automation + Unity auto-import | **done**, Unity side **PC check pending** | `BlenderPipeline~/pipeline.py` 24 functions, `test_pipeline.py` 13/13; `Editor/Pipeline/BlenderModelPostprocessor.cs` (LODGroup, UCX colliders, hash record) compiles vs 6000.6.9f1 |
-| 4 | VFX + shaders | partial (rules only, earlier session) | `Core/Vfx/VfxRules.cs`. Next: install VFX Graph on PC, import `keijiro/VfxGraphAssets`, impact/muzzle effects per surface |
-| 5 | SFX, spatial audio | **partial** | Surface-aware footsteps: `Core/Audio/Footsteps.cs` (tested), `Runtime/Audio/FootstepAudio.cs` (compiles; PlayMode pending). Voice priority + per-sound caps, take variation and combat-music hysteresis (6 s calm before leaving combat): `Core/Audio/AudioRules.cs` (tested) wired into `Runtime/SliceFx.cs` (compiles against Unity 6 DLLs; PlayMode pending). Next: AudioMixer groups + snapshots, distance layers for shots |
+| 4 | VFX + shaders | **partial** | `Core/Vfx/VfxRules.cs`; per-surface impact bursts `Core/Vfx/ImpactLook.cs` (tested) used by `Runtime/SliceFx.Impact` — sand/dirt/wood/concrete/metal/water colours and counts, metal sparks, counts scaled by the quality budget; `SliceFx.SurfaceOf` now reads the PhysicsMaterial first (compiles against Unity 6 DLLs; PlayMode look pending). Next: VFX Graph on PC, decals, `keijiro/VfxGraphAssets` |
+| 5 | SFX, spatial audio | **partial** | Surface-aware footsteps: `Core/Audio/Footsteps.cs` (tested), `Runtime/Audio/FootstepAudio.cs` (compiles; PlayMode pending). Voice priority + per-sound caps, take variation and combat-music hysteresis (6 s calm before leaving combat): `Core/Audio/AudioRules.cs` (tested) wired into `Runtime/SliceFx.cs` (compiles against Unity 6 DLLs; PlayMode pending). Distance layers for other people's shots and explosions — speed-of-sound delay, low-pass by distance, duller far pitch, near crack fading out — and music/ambience ducking on blasts and when hurt: `Core/Audio/MixRules.cs` (tested) in `SliceFx` (compiles; PlayMode listening pending). Next: AudioMixer asset + snapshots (PC), indoor reverb zones |
 | 6 | Characters + animation | not started (here) | existing UAL soldier animator; Animation Rigging not installed |
 | 7 | World / environment CGI | partial | 5 procedural props ready for placement; terrain/foliage already in Core (earlier work) |
 | 8 | Core gameplay systems | existing | weapons/missions/AI in Core (401 earlier tests); no new work this round |
@@ -28,8 +28,15 @@ run in the Editor), **partial**, **not started**. Nothing is "done" without a ch
 
 ## Next order of work
 
-1. PC: open project, Control Center ▸ Asset Pipeline ▸ Import changed → confirm LODGroup + colliders; place props in IslandSlice.
-2. PC: walk on sand / wood / concrete in IslandSlice, confirm `FootstepAudio.Played` grows and the surfaces change.
-3. Phase 4: VFX Graph package + first impact effects (cloud writes rules/tests; PC checks visuals).
-4. Phase 5: AudioMixer + shot distance layers.
-5. Phase 9: baseline numbers on the PC, then LOD/culling work driven by them.
+Backlog as of 2026-12-06 (cloud = can be built and tested here with dotnet / Unity DLL compile; PC = needs the Unity Editor).
+
+| # | Item | Where | Why now |
+|---|---|---|---|
+| 1 | Open project, Control Center ▸ Asset Pipeline ▸ Import changed → LODGroup + colliders; place the 5 props | PC | unblocks phase 3/7 "PC check pending" |
+| 2 | Listen/look test in IslandSlice: footsteps per surface, far shots arrive late and dull, blast ducks music, impact colours per surface; read `SliceFx.DelayedSounds`, `DuckLevel`, `VoicesDropped` | PC | phase 4/5 changes this round are compile-checked only |
+| 3 | First IL2CPP release build `SliceBuilder.BuildReleaseIl2Cpp` (size, time, no game DLLs in `Managed/`) | PC | Windows build is Mono today (`docs/game-dev/UNITY_COMMUNITY_LESSONS.md` §1) |
+| 4 | Graphics quality setting → `SliceFx.Budget` (Low…Cinematic) in the settings menu | cloud + PC | impact counts already follow the budget; nothing picks it yet |
+| 5 | Indoor reverb zones + occlusion flag for `ShotLayers.LowPassHz(occluded)` (raycast listener→source) | cloud rules, PC tuning | the occluded path exists but nothing sets it |
+| 6 | Data-driven pickups/modifiers for HOLDOUT-style runs (stack rules: add, multiply, cap; ScriptableObject data) | cloud | item-combo pattern from the study chat; only after a mode needs it |
+| 7 | VFX Graph package + decals per surface (`SurfaceDefinition.Decal`) | PC | replaces the built-in particle bursts |
+| 8 | Phase 9 baseline numbers, then LOD/culling work driven by them | PC | no measurements yet |

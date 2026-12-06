@@ -32,7 +32,8 @@
 3. 장르 벤치마크 로드맵(§10.3)은 v0.23으로 모두 완료. 다음 후보: 번역 검수(사람), 사람 플레이 테스트, 멀티 서버 호스팅.
 4. 사람 플레이 테스트(실제 GPU·인터넷 2인 대전) — 자동 테스트는 SwiftShader·로컬에서만 함.
 5. PC: 배포용 IL2CPP 빌드 `SliceBuilder.BuildReleaseIl2Cpp` 첫 실행(지금 Windows 빌드는 Mono 라 코드가 쉽게 역분석됨). 배경은 `UNITY_COMMUNITY_LESSONS.md`.
-6. 막힌 것: Gemini 키(400), Flow 영상, PC 원격 연결 없을 때의 Unity 작업.
+6. Unity 다음 작업 목록(PC/클라우드 구분, 우선순위): `docs/game-dev/unity-aaa/pipeline/DEVELOPMENT_ROADMAP.md` "Next order of work" 표.
+7. 막힌 것: Gemini 키(400), Flow 영상, PC 원격 연결 없을 때의 Unity 작업.
 
 ## 4. 규칙 (요약)
 - 작업 전 `git pull`, 끝나면 push. 다른 세션과 겹치는 파일은 STUDIO_HUB "작업 중" 표에 먼저 적기.

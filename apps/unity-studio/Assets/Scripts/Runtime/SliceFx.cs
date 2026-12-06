@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using SpecialSoldier.Core;
 using SpecialSoldier.Core.Audio;
+using SpecialSoldier.Core.Vfx;
 using UnityEngine;
 
 namespace SpecialSoldier
@@ -24,6 +25,14 @@ namespace SpecialSoldier
         readonly VoiceLimiter _voices = new VoiceLimiter(16);
         readonly Variation _var = new Variation();
         readonly MusicDirector _music = new MusicDirector();
+        // distance layers for shots (speed-of-sound delay, low-pass, duller far boom) and music/ambience ducking on loud
+        // events: Core/Audio/MixRules.cs (EditMode tests: MixRulesTests)
+        readonly Ducker _duck = new Ducker();
+        AudioLowPassFilter[] _lp;
+        AudioListener _listener;
+        /// <summary>Current music/ambience gain from ducking (1 = none) and how many sounds were started late for distance.</summary>
+        public static float DuckLevel => _i ? _i._duck.Level : 1f;
+        public static int DelayedSounds;
         /// <summary>Sounds skipped because every voice was busy with something more important (Control Center / tests).</summary>
         public static int VoicesDropped => _i ? _i._voices.Dropped : 0;
         AudioSource _stealth, _combat, _battle;
@@ -43,11 +52,13 @@ namespace SpecialSoldier
 
             _voices.SetCap("shot", 6); _voices.SetCap("impact", 8); _voices.SetCap("step", 4);
             _pool = new AudioSource[_voices.Count];
+            _lp = new AudioLowPassFilter[_pool.Length];
             for (int k = 0; k < _pool.Length; k++)
             {
                 var go = new GameObject("Sfx" + k); go.transform.SetParent(transform);
                 var a = go.AddComponent<AudioSource>(); a.playOnAwake = false; a.rolloffMode = AudioRolloffMode.Linear; a.minDistance = 4f; a.maxDistance = 140f; a.dopplerLevel = 0f;
                 _pool[k] = a;
+                _lp[k] = go.AddComponent<AudioLowPassFilter>(); _lp[k].cutoffFrequency = 22000f;
             }
             _explosion = Resources.Load<AudioClip>("Audio/explosion");
             // the web game's procedural sounds, rendered once by the engine-free Core.SfxSynth (reload, click, hit, kill, hurt, whiz, impacts)
@@ -106,13 +117,23 @@ namespace SpecialSoldier
             return ps;
         }
 
-        void Play(AudioClip clip, Vector3 pos, bool spatial, float vol, float pitch, SoundPriority priority = SoundPriority.Combat, string group = null)
+        void Play(AudioClip clip, Vector3 pos, bool spatial, float vol, float pitch, SoundPriority priority = SoundPriority.Combat, string group = null,
+                  float delay = 0f, float cutoff = 22000f)
         {
             if (!clip) return;
-            int v = _voices.Allocate(group ?? clip.name, priority, Time.unscaledTimeAsDouble, clip.length / Mathf.Max(0.05f, Mathf.Abs(pitch)));
+            int v = _voices.Allocate(group ?? clip.name, priority, Time.unscaledTimeAsDouble, delay + clip.length / Mathf.Max(0.05f, Mathf.Abs(pitch)));
             if (v < 0) return;   // every voice is busy with something more important
             var a = _pool[v];
-            a.transform.position = pos; a.spatialBlend = spatial ? 1f : 0f; a.volume = vol; a.pitch = pitch; a.clip = clip; a.Play();
+            a.transform.position = pos; a.spatialBlend = spatial ? 1f : 0f; a.volume = vol; a.pitch = pitch; a.clip = clip;
+            _lp[v].cutoffFrequency = cutoff;
+            if (delay > 0f) { DelayedSounds++; a.PlayDelayed(delay); } else a.Play();
+        }
+
+        /// <summary>Metres from the active AudioListener (the player's camera) to a sound; 0 when there is none.</summary>
+        float ListenerDistance(Vector3 pos)
+        {
+            if (!_listener || !_listener.isActiveAndEnabled) _listener = FindAnyObjectByType<AudioListener>();
+            return _listener ? Vector3.Distance(_listener.transform.position, pos) : 0f;
         }
 
         /// <summary>A gunshot. Player shots are 2D and louder; enemy shots are positional so you can hear where they come from.
@@ -122,15 +143,20 @@ namespace SpecialSoldier
         {
             Shots++;
             string cls = weaponClass ?? (player ? null : "ENEMY");
+            // other people's shots: later, duller and lower the farther they are (the player's own gun stays dry and immediate)
+            float dist = player ? 0f : ListenerDistance(pos);
+            float delay = ShotLayers.Delay(dist), cut = ShotLayers.LowPassHz(dist), far = ShotLayers.Pitch(dist);
             if (cls == null || !SfxSynth.ShotProfiles.TryGetValue(cls, out var p))
             {
-                Play(_shot, pos, !player, (player ? 0.55f : 0.8f) * Mathf.Clamp01(loudness), _var.Around1(0.08f) * (player ? 1f : 0.95f), player ? SoundPriority.Critical : SoundPriority.Combat, "shot");
+                Play(_shot, pos, !player, (player ? 0.55f : 0.8f) * Mathf.Clamp01(loudness), _var.Around1(0.08f) * (player ? 1f : 0.95f) * far, player ? SoundPriority.Critical : SoundPriority.Combat, "shot", delay, cut);
                 return;
             }
             float vol = (player ? 0.7f : 0.85f) * Mathf.Clamp01(loudness);
             var pri = player ? SoundPriority.Critical : SoundPriority.Combat;
-            if (_shotBody.TryGetValue(cls, out var body)) Play(body, pos, !player, vol, 1f, pri, "shot");
-            if (p.rate > 0f) Play(_shot, pos, !player, Mathf.Clamp01(vol * p.sampleGain), p.rate * _var.Around1(0.04f), pri, "shot");
+            if (_shotBody.TryGetValue(cls, out var body)) Play(body, pos, !player, vol, far, pri, "shot", delay, cut);
+            // the bright recorded crack is the near layer: it fades out as the shot gets far, the synthetic body carries on
+            float crack = Mathf.Clamp01(vol * p.sampleGain) * (player ? 1f : Mathf.Lerp(0.35f, 1f, ShotLayers.NearWeight(dist)));
+            if (p.rate > 0f) Play(_shot, pos, !player, crack, p.rate * _var.Around1(0.04f) * far, pri, "shot", delay, cut);
         }
 
         void Synth(string name, Vector3 pos, bool spatial, float vol = 1f, SoundPriority priority = SoundPriority.Combat)
@@ -142,14 +168,18 @@ namespace SpecialSoldier
         public void Explosion(Vector3 pos)
         {
             Sounds++;
-            Play(_explosion, pos, true, 1f, _var.Around1(0.1f), SoundPriority.Critical, "explosion");
-            Synth("explosion-body", pos, true, 0.9f, SoundPriority.Critical);
+            float dist = ListenerDistance(pos);
+            float delay = ShotLayers.Delay(dist), cut = ShotLayers.LowPassHz(dist);
+            Play(_explosion, pos, true, 1f, _var.Around1(0.1f), SoundPriority.Critical, "explosion", delay, cut);
+            if (_synth.TryGetValue("explosion-body", out var b)) { Sounds++; Play(b, pos, true, 0.9f, 1f, SoundPriority.Critical, "explosion-body", delay, cut); }
+            // a near blast pushes music and ambience down so it reads; a far one barely touches them
+            if (dist < 60f) _duck.Duck(Mathf.Lerp(0.3f, 0.85f, dist / 60f), 0.6f);
         }
 
         public void Reload(float reloadSeconds) { Sounds++; Play(ReloadClip(reloadSeconds), Vector3.zero, false, 1f, 1f); }
         public void Click() => Synth("click", Vector3.zero, false, 1f, SoundPriority.Ui);
         public void HitConfirm(bool kill) => Synth(kill ? "kill" : "hit", Vector3.zero, false);
-        public void Hurt() => Synth("hurt", Vector3.zero, false);
+        public void Hurt() { Synth("hurt", Vector3.zero, false); _duck.Duck(0.6f, 0.25f); }
         /// <summary>A bullet passed within 1.6 m of your head (web: fx bullets → 'whiz').</summary>
         public void Whiz() => Synth("whiz", Vector3.zero, false);
         /// <summary>Distant thunder after a storm lightning strike (web: play('thunder')).</summary>
@@ -157,17 +187,19 @@ namespace SpecialSoldier
         /// <summary>Base alarm siren (web audio 'alarm', played at HQ).</summary>
         public void Alarm(Vector3 pos) => Synth("alarm", pos, true, 1f);
 
-        /// <summary>Surface of a collider for impact sounds, from the slice's object names (Ground = sand, Cover = wood crates,
-        /// walls = concrete). Real projects would use a PhysicsMaterial or a tag.</summary>
+        /// <summary>Surface of a collider for impacts: its PhysicsMaterial name first (artists change surfaces with materials),
+        /// then the object name (Ground = sand, Cover / crates = wood, containers = metal, walls = concrete; terrain = sand).
+        /// Shared keyword rules: Core/Vfx/VfxRules.cs Surfaces.FromName (same as the footsteps).</summary>
         public static string SurfaceOf(Collider c)
         {
             if (!c) return "concrete";
-            string n = c.gameObject.name;
-            if (n.StartsWith("Ground")) return "sand";
-            if (n.StartsWith("Cover") || n.Contains("Crate")) return "wood";
-            if (n.Contains("Metal") || n.Contains("Container")) return "metal";
-            return "concrete";
+            var mat = c.sharedMaterial;
+            if (mat && Surfaces.FromName(mat.name) != Surface.Concrete) return Surfaces.SoundKey(Surfaces.FromName(mat.name));
+            return Surfaces.SoundKey(Surfaces.FromName(c is TerrainCollider ? "Ground" : c.gameObject.name));
         }
+
+        /// <summary>Quality budget for impact particle counts (no graphics-quality setting yet: High, as tuned on the PC).</summary>
+        public static VfxBudget Budget = VfxBudget.For(VfxQuality.High);
 
         public void Step(Vector3 pos, bool sprint)
         {
@@ -181,14 +213,28 @@ namespace SpecialSoldier
             _flash.transform.position = pos; _flash.intensity = 6f; _flashT = 0.05f;
         }
 
-        /// <summary>Bullet impact: dust on the ground and walls, a spark burst when it hits a character.</summary>
+        /// <summary>Bullet impact, per surface (Core/Vfx/ImpactLook): sand and dirt throw a big tan/brown puff, wood brown chips,
+        /// concrete grey dust, metal a little grey dust plus bright sparks, water a pale splash; characters a spark burst.
+        /// Counts follow <see cref="Budget"/>; surfaces without their own sound borrow the closest one.</summary>
         public void Impact(Vector3 point, Vector3 normal, bool character, string surface = null)
         {
             Impacts++;
-            Synth("impact:" + (character ? "flesh" : surface ?? "concrete"), point, true, 0.8f);
-            var ps = character ? _spark : _dust;
-            ps.transform.SetPositionAndRotation(point + normal * 0.03f, Quaternion.LookRotation(normal.sqrMagnitude > 0 ? normal : Vector3.up));
-            ps.Emit(character ? 6 : 10);
+            var s = character ? Surface.Flesh : Surfaces.FromName(surface ?? "concrete");
+            Synth(ImpactLook.Sound(s), point, true, 0.8f);
+            var (dust, sparks) = ImpactLook.Burst(s, Budget);
+            var rot = Quaternion.LookRotation(normal.sqrMagnitude > 0 ? normal : Vector3.up);
+            if (dust > 0)
+            {
+                var c = ImpactLook.DustColor(s);
+                var main = _dust.main; main.startColor = new Color(c.r, c.g, c.b, c.a);   // applies to the particles emitted next
+                _dust.transform.SetPositionAndRotation(point + normal * 0.03f, rot);
+                _dust.Emit(dust);
+            }
+            if (sparks > 0)
+            {
+                _spark.transform.SetPositionAndRotation(point + normal * 0.03f, rot);
+                _spark.Emit(sparks);
+            }
         }
 
         void Update()
@@ -205,10 +251,12 @@ namespace SpecialSoldier
             AudioListener.volume = set.Volume;
             // MusicDirector: combat music starts at once and returns to stealth only after 6 s without fighting (1.5 s fades)
             _music.Update(Time.deltaTime, fighting);
-            if (_combat.clip) _combat.volume = 0.4f * music * _music.CombatLevel;
-            if (_stealth.clip) _stealth.volume = 0.35f * music * _music.ExploreLevel;
+            _duck.Update(Time.unscaledDeltaTime);
+            float duck = _duck.Level;
+            if (_combat.clip) _combat.volume = 0.4f * music * _music.CombatLevel * duck;
+            if (_stealth.clip) _stealth.volume = 0.35f * music * _music.ExploreLevel * duck;
             if (_combat.clip && !_combat.isPlaying) _combat.Play();
-            if (_battle.clip) _battle.volume = 0.18f * _music.CombatLevel;   // distant firefight bed (web: loop 'battle')
+            if (_battle.clip) _battle.volume = 0.18f * _music.CombatLevel * duck;   // distant firefight bed (web: loop 'battle')
         }
 
         void OnDestroy() { if (_i == this) _i = null; }
