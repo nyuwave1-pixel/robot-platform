@@ -8,6 +8,7 @@ import { G } from '../core/ctx.js';
 import { fmtTime } from '../core/util.js';
 import { POI } from '../world/build.js';
 
+import { FIELD_MODS, COMBOS, computeMods, offerFor, modPrice, newCombos } from '../config/fieldmods.js';
 import { HOLD_SOURCES, HOLD_SNIPERS, HOLD_BREAK_S, HOLD_FIRST_S, HOLD_STALL_S, HOLD_SHOP, MORTAR, HOLD_MODS, holdoutWave, supplyLeft } from '../config/holdout.js';
 export * from '../config/holdout.js';
 
@@ -25,19 +26,21 @@ const E = () => G.enemies;
 export const HOLDOUT = {
   code: 'HOLDOUT', name: 'LANDING ZONE', zone: 'SURVIVAL · AIRFIELD HELIPAD', sky: 'dusk', holdout: true, unlocks: [],
   spawn: () => ({ x: PAD().x - 4, z: PAD().z + 2, yaw: Math.PI / 2 }),
-  brief: ['Hold the airfield helipad against endless BLACK COBRA waves. One life — the run ends when you fall.', 'Every fifth wave changes the rules: armour, sniper overwatch, an elite strike from two sides.', 'Between waves: free ammo at the supply crate; spend your score on a med kit or a mortar strike on the next entry.'],
+  brief: ['Hold the airfield helipad against endless BLACK COBRA waves. One life — the run ends when you fall.', 'Every fifth wave changes the rules: armour, sniper overwatch, an elite strike from two sides.', 'Between waves: free ammo at the supply crate; spend your score on a med kit, a mortar strike on the next entry, or one of two FIELD MODS — own the right pair and a COMBO switches on.'],
   setup(M) {
-    const p = PAD(); M.hold = { wave: 0, cleared: 0, phase: 'break', t: HOLD_FIRST_S, spent: 0, mortar: false, strike: null, waveT: 0, plan: null, stallT: 0 };
+    const p = PAD(); M.hold = { wave: 0, cleared: 0, phase: 'break', t: HOLD_FIRST_S, spent: 0, mortar: false, strike: null, waveT: 0, plan: null, stallT: 0, mods: [] };
+    G.mods = computeMods([]);
     if (M.holdCrate) G.scene.remove(M.holdCrate); const c = (M.holdCrate = supplyCrate()), cx = p.x - 7, cz = p.z + 6; c.position.set(cx, top(cx, cz), cz); G.scene.add(c);
     const y = top(cx, cz) + 0.8, at = { x: cx, y, z: cz }, open = () => M.hold.phase === 'break';
     M.holdItems = [
       { ...at, r: 2.4, label: 'RESUPPLY AMMO — FREE', hold: 0.6, repeat: 1.2, enabled: () => open() && !M.hold.ammo, act: () => { M.hold.ammo = true; G.weapons.resupply(); } },
       { x: cx + 1.3, y, z: cz, r: 2.4, label: `BUY MED KIT — ${HOLD_SHOP.medkit} PTS`, hold: 0.6, repeat: 1.2, enabled: () => open() && supplyLeft(M.stats.score, M.hold.spent) >= HOLD_SHOP.medkit, act: () => { M.hold.spent += HOLD_SHOP.medkit; G.player.medkits++; G.hud.toast(`MED KIT +1 · ${G.player.medkits} CARRIED`); G.audio.play('heal'); } },
+      ...[0, 1].map((slot) => modItem(M, slot, { x: cx + (slot ? 0.65 : -0.65), y, z: cz - 1.3 }, open)),
       { x: cx - 1.3, y, z: cz, r: 2.4, label: `CALL MORTAR ON NEXT ENTRY — ${HOLD_SHOP.mortar} PTS`, hold: 0.9, repeat: 1.2, enabled: () => open() && !M.hold.mortar && supplyLeft(M.stats.score, M.hold.spent) >= HOLD_SHOP.mortar, act: () => { M.hold.spent += HOLD_SHOP.mortar; M.hold.mortar = true; G.hud.radio('FIRE BASE: Copy, mortar laid on the next entry. Shells out when they show.'); G.audio.play('radio'); } },
     ];
   },
   objectives: [{ type: 'custom', text: 'Hold the landing zone', marker: () => { const h = G.mission.hold; return h && h.phase === 'break' ? { x: G.mission.holdCrate.position.x, z: G.mission.holdCrate.position.z } : null; }, check: () => false,
-    textFn: (M) => { const h = M.hold; if (!h) return ''; const pts = supplyLeft(M.stats.score, h.spent); if (h.phase === 'break') return `${h.wave ? 'WAVE ' + h.wave + ' CLEARED — ' : ''}SUPPLY BREAK ${fmtTime(Math.max(0, h.t))} · ${pts} PTS · crate: ammo / med kit / mortar`; return `WAVE ${h.wave} · ${HOLD_MODS[h.plan.mod].name} — ${E().count('hold')} hostiles · ${pts} PTS`; } }],
+    textFn: (M) => { const h = M.hold; if (!h) return ''; const pts = supplyLeft(M.stats.score, h.spent); if (h.phase === 'break') return `${h.wave ? 'WAVE ' + h.wave + ' CLEARED — ' : ''}SUPPLY BREAK ${fmtTime(Math.max(0, h.t))} · ${pts} PTS · crate: ammo / med kit / mortar / field mods${h.mods.length ? ' · MODS ' + h.mods.length : ''}`; return `WAVE ${h.wave} · ${HOLD_MODS[h.plan.mod].name} — ${E().count('hold')} hostiles · ${pts} PTS`; } }],
   tick(M, dt) {
     const h = M.hold; if (!h) return;
     M.interactables.length = 0; if (h.phase === 'break') M.interactables.push(...M.holdItems);
@@ -67,11 +70,32 @@ function startWave(M) {
   G.hud.objective(M.objText(), true);
 }
 function endWave(M) {
-  const h = M.hold; h.cleared = h.wave; h.phase = 'break'; h.t = HOLD_BREAK_S; const bonus = 100 * h.wave; M.stats.score += bonus;
+  const h = M.hold; h.cleared = h.wave; h.phase = 'break'; h.t = HOLD_BREAK_S; const bonus = Math.round(100 * h.wave * (G.mods ? G.mods.bonus : 1)); M.stats.score += bonus; h.offer = offerFor(h.wave, h.mods);
   G.hud.banner(`WAVE ${h.wave} CLEARED`, `+${bonus} PTS · SUPPLY BREAK ${HOLD_BREAK_S}s`); G.audio.play('ui:ok');
   if (G.player.health < 100) G.player.health = Math.min(100, G.player.health + 25); // a breather heals a little; med kits do the rest
   G.hud.objective(M.objText(), true);
 }
+/** A FIELD MOD slot at the crate: shows one of this break's offers (config/fieldmods.js offerFor) and buys it with supply points. */
+function modItem(M, slot, at, open) {
+  const id = () => { const h = M.hold; return (h.offer || offerFor(h.wave, h.mods))[slot]; };
+  const price = () => modPrice(M.hold.mods.length);
+  return {
+    ...at, r: 1.6, hold: 0.9, repeat: 1.2,
+    get label() { const m = FIELD_MODS[id()]; return m ? `FIELD MOD: ${m.name} — ${price()} PTS · ${m.line}` : ''; },
+    enabled: () => open() && !!id() && supplyLeft(M.stats.score, M.hold.spent) >= price(),
+    act: () => {
+      const h = M.hold, mid = id(), m = FIELD_MODS[mid]; if (!m) return;
+      const fresh = newCombos(h.mods, mid);
+      h.spent += price(); h.mods.push(mid); G.mods = computeMods(h.mods);
+      h.offer = offerFor(h.wave, h.mods); // the other slot refreshes so you never see an owned mod
+      if (m.armorNow) G.player.armor = Math.min(100, G.player.armor + m.armorNow);
+      G.hud.toast(`${m.name} INSTALLED · ${h.mods.length} MOD${h.mods.length > 1 ? 'S' : ''}`); G.audio.play('ui:ok');
+      for (const c of fresh) { G.hud.banner(`COMBO: ${COMBOS[c].name}`, COMBOS[c].line); G.audio.play('radio'); }
+      G.hud.objective(M.objText(), true);
+    },
+  };
+}
+
 function tickMortar(h, dt) {
   const s = h.strike; s.t += dt; if (s.t < 0) return;
   while (s.n < MORTAR.shells && s.t >= s.n * MORTAR.gap) {

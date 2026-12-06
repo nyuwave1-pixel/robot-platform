@@ -62,7 +62,7 @@ export class FX {
     this.sparks(x, y + 0.5, z, 16); this.debris(x, y + 0.5, z, 16, 0x3a3a34, 11, 1, 1, 1, 0.2);
     const pl = G.player, hurt = (tx, ty, tz, r) => { const d = Math.hypot(tx - x, ty - y, tz - z); if (d > r) return 0; let k = 1 - d / r; if (d > 1.5 && !G.world.los(_a.set(x, y + 0.6, z), _b.set(tx, ty, tz))) k *= 0.25; return dmg * k; };
     if (pl && pl.alive) { const d = Math.hypot(pl.pos.x - x, pl.pos.y - y, pl.pos.z - z); pl.shake = Math.max(pl.shake, clamp(1.6 - d / 30, 0, 1.4)); const h = hurt(pl.pos.x, pl.pos.y + 1, pl.pos.z, radius); if (h > 1) pl.damage(h * (owner === 'player' ? 0.6 : 1), x, z, 'explosion'); if (d < 25) G.post.flash = Math.max(G.post.flash, 0.5 - d / 50); }
-    if (G.enemies) for (const e of G.enemies.list) if (e.alive) { const h = hurt(e.pos.x, e.pos.y + 1, e.pos.z, radius * (e.type.vehicle ? 1.4 : 1)); if (h > 1) G.enemies.damage(e, h * (e.type.vehicle ? 2.2 : 1), 'torso', owner, true); }
+    if (G.enemies) for (const e of G.enemies.list) if (e.alive) { const h = hurt(e.pos.x, e.pos.y + 1, e.pos.z, radius * (e.type.vehicle ? 1.4 : 1)); if (h > 1) G.enemies.damage(e, h * (e.type.vehicle ? 2.2 * (owner === 'player' && G.mods ? G.mods.vehicleDmg : 1) : 1), 'torso', owner, true); }
     if (G.squad && owner === 'enemy') for (const m of G.squad.list) { const h = hurt(m.pos.x, m.pos.y + 1, m.pos.z, radius); if (h > 1) G.squad.damage(m, h * 0.5); }
     for (const c of G.world.near(x, z, radius, [])) { if (c.hp === undefined) continue; const cx = clamp(x, c.min.x, c.max.x), cy = clamp(y, c.min.y, c.max.y), cz = clamp(z, c.min.z, c.max.z), d = Math.hypot(cx - x, cy - y, cz - z); if (d < radius) { const dd = dmg * (1 - d / radius) * 1.5; if (c.explosive && c.hp - dd <= 0) { c.hp = 999; setTimeout(() => { c.hp = 0; G.world.damageCollider(c, 1); }, 120 + Math.random() * 250); } else G.world.damageCollider(c, dd); } }
     if (G.enemies) G.enemies.hear(x, y, z, 170, 'explosion');
@@ -86,7 +86,7 @@ export class FX {
       const dmgBase = damageAt(b.spec, b.dist + tHit);
       if (target) {
         const hx = b.p.x + _d.x * tHit, hy = b.p.y + _d.y * tHit, hz = b.p.z + _d.z * tHit; dead = true;
-        if (target.enemy) { G.enemies.damage(target.enemy, dmgBase * BODY_MULT[target.zone], target.zone, b.owner); this.puff(hx, hy, hz, target.enemy.type.vehicle ? 0xaaaaaa : 0x8a0e0e, 0.35, 0.35, 0.7, _d.x, 0.5, _d.z, false, 3); if (target.enemy.type.vehicle) this.sparks(hx, hy, hz, 4, -_d.x, 0.5, -_d.z); G.audio.play(target.enemy.type.vehicle ? 'impact:metal' : 'impact:flesh', { x: hx, y: hy, z: hz }); }
+        if (target.enemy) { G.enemies.damage(target.enemy, dmgBase * BODY_MULT[target.zone] * (b.owner === 'player' && G.mods ? G.mods.dmg * (target.enemy.type.vehicle ? G.mods.vehicleDmg : 1) : 1), target.zone, b.owner); this.puff(hx, hy, hz, target.enemy.type.vehicle ? 0xaaaaaa : 0x8a0e0e, 0.35, 0.35, 0.7, _d.x, 0.5, _d.z, false, 3); if (target.enemy.type.vehicle) this.sparks(hx, hy, hz, 4, -_d.x, 0.5, -_d.z); G.audio.play(target.enemy.type.vehicle ? 'impact:metal' : 'impact:flesh', { x: hx, y: hy, z: hz }); }
         else if (target.player) G.player.damage(dmgBase * (target.zone === 'head' ? 1.5 : target.zone === 'limb' ? 0.8 : 1), b.p.x - _d.x * b.dist, b.p.z - _d.z * b.dist, 'bullet');
         else if (target.mate) G.squad.damage(target.mate, dmgBase * 0.35);
         else if (target.remote) { G.mp.claimHit(target.remote, dmgBase * BODY_MULT[target.zone], target.zone, [hx, hy, hz]); this.puff(hx, hy, hz, 0x8a0e0e, 0.35, 0.35, 0.7, _d.x, 0.5, _d.z, false, 3); }

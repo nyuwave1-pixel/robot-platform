@@ -1,5 +1,5 @@
 // HOLDOUT in a real browser: menu entry → briefing → waves fought by the QA bot (real gunfire) → supply break with
-// free ammo / med kit / mortar bought at the crate (hold E) → the strike lands on the next entry → death ends the run
+// free ammo / med kit / mortar / field mods bought at the crate (hold E) → the strike lands on the next entry → death ends the run
 // with the record saved. Screens at 1280×720 and a phone landscape 844×390.
 //   npm run build && node tests/holdout.mjs
 import { createRequire } from 'node:module';
@@ -54,6 +54,15 @@ await ev(() => { SS.skipRender = false; }); await ev(([c]) => { QA.tp(c.x - 1.3,
 await use(-1.3, 1.2); const mort = await ev(() => ({ on: SS.mission.hold.mortar, spent: SS.mission.hold.spent, line: SS.mission.objText() }));
 check('mortar bought for 1500 pts; HUD shows the points left', mort.on && mort.spent === 2000 && /600 PTS/.test(mort.line), JSON.stringify(mort));
 await use(-1.3, 1.2); check('mortar cannot be bought twice for one wave', await ev(() => SS.mission.hold.spent === 2000));
+// field mods behind the crate: two offers, each bought once, prices climb, stats change (config/fieldmods.js)
+const useMod = async (slot) => { await ev(([c, k]) => { QA.tp(c.x + (k ? 0.65 : -0.65), c.z - 2.1); SS.player.yaw = Math.PI; }, [crate, slot]); await run(0.2); await ev(() => SS.input.keys.add('KeyE')); await run(1.1); await ev(() => SS.input.keys.delete('KeyE')); await run(0.1); };
+await ev(() => { SS.mission.stats.score += 1500; });
+const offer = await ev(() => [...SS.mission.hold.offer]);
+await useMod(0); const m1 = await ev(() => ({ mods: [...SS.mission.hold.mods], spent: SS.mission.hold.spent, offer: [...SS.mission.hold.offer], label: SS.player.interact && SS.player.interact.label, g: SS.mods }));
+check('field mod bought for 600 pts; the offer refreshes without it', m1.mods.length === 1 && m1.mods[0] === offer[0] && m1.spent === 2600 && !m1.offer.includes(offer[0]), JSON.stringify({ offer, ...m1, g: undefined }));
+check('the mod changes the run stats (and only them)', m1.g && Object.entries(m1.g).some(([k, v]) => k !== 'combos' && v !== { dmg: 1, vehicleDmg: 1, reload: 1, reserve: 1, grenades: 0, blast: 1, taken: 1, regenCap: 40, regenDelay: 7, speed: 1, bonus: 1 }[k]), JSON.stringify(m1.g));
+await useMod(1); const m2 = await ev(() => ({ mods: [...SS.mission.hold.mods], spent: SS.mission.hold.spent }));
+check('second mod costs 900 pts', m2.mods.length === 2 && m2.spent === 3500, JSON.stringify(m2));
 
 // ---------- wave 2 + the strike ----------
 const t2 = await ev(() => SS.mission.hold.t); await run(t2 + 0.2);
