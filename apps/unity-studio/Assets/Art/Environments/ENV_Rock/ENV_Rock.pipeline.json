@@ -1,0 +1,36 @@
+{
+  "name": "ENV_Rock",
+  "category": "environments",
+  "pipelineVersion": 1,
+  "blender": "5.3.0",
+  "fbx": "ENV_Rock.fbx",
+  "glb": "ENV_Rock.glb",
+  "preview": "ENV_Rock_preview.png",
+  "sha256": "d362b7e4b17d066d92a00626b5bde35331f8edd69a729ac7587ee8180e349df3",
+  "fileSha256": {
+    "fbx": "6496adc451123175d9db3f64a7a1766ab2b0facb167c8740363dd0c87c6d009c"
+  },
+  "lodTriangles": [
+    306,
+    122,
+    44
+  ],
+  "lodScreenHeights": [],
+  "collider": "ENV_Rock_Collider",
+  "rig": null,
+  "animationType": "None",
+  "clips": [],
+  "textures": {
+    "BaseColor": "textures/ENV_Rock_BaseColor.png",
+    "Normal": "textures/ENV_Rock_Normal.png",
+    "MetallicGloss": "textures/ENV_Rock_MetallicGloss.png"
+  },
+  "material": "rock",
+  "sockets": [],
+  "scaleUnit": "meter",
+  "axes": {
+    "forward": "-Z",
+    "up": "Y"
+  },
+  "source": "procedural:rock"
+}

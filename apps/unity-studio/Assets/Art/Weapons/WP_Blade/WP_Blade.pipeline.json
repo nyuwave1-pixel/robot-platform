@@ -1,0 +1,37 @@
+{
+  "name": "WP_Blade",
+  "category": "weapons",
+  "pipelineVersion": 1,
+  "blender": "5.3.0",
+  "fbx": "WP_Blade.fbx",
+  "glb": "WP_Blade.glb",
+  "preview": "WP_Blade_preview.png",
+  "sha256": "83509957593857cd901adf1e01f1c68d601963a7e6134f6d558f8c0ad4e4ea36",
+  "fileSha256": {
+    "fbx": "0315643c3cd7e0d71b4e2d526ee8e2b9103c289c46200eaa29b9617a6145ecf0"
+  },
+  "lodTriangles": [
+    248,
+    124
+  ],
+  "lodScreenHeights": [],
+  "collider": "WP_Blade_Collider",
+  "rig": null,
+  "animationType": "None",
+  "clips": [],
+  "textures": {
+    "BaseColor": "textures/WP_Blade_BaseColor.png",
+    "Normal": "textures/WP_Blade_Normal.png",
+    "MetallicGloss": "textures/WP_Blade_MetallicGloss.png"
+  },
+  "material": "steel",
+  "sockets": [
+    "Socket_Grip"
+  ],
+  "scaleUnit": "meter",
+  "axes": {
+    "forward": "-Z",
+    "up": "Y"
+  },
+  "source": "procedural:blade"
+}

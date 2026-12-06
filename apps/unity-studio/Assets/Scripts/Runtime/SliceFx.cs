@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using SpecialSoldier.Core;
+using SpecialSoldier.Core.Audio;
 using UnityEngine;
 
 namespace SpecialSoldier
@@ -17,7 +18,16 @@ namespace SpecialSoldier
         public static int Shots, Steps, Impacts, Sounds;
 
         AudioClip _shot; AudioClip[] _steps;
-        AudioSource[] _pool; int _next;
+        AudioSource[] _pool;
+        // which pooled voice a sound gets (priority, per-sound caps), take variation and the combat-music hysteresis:
+        // engine-free rules in Core/Audio/AudioRules.cs (EditMode tests: AudioRulesTests)
+        readonly VoiceLimiter _voices = new VoiceLimiter(16);
+        readonly Variation _var = new Variation();
+        readonly MusicDirector _music = new MusicDirector();
+        readonly Dictionary<FootSurface, AudioClip[]> _footsteps = new Dictionary<FootSurface, AudioClip[]>();
+        /// <summary>Surface of the last footstep (PlayMode tests and the Control Center read it).</summary>
+        public static FootSurface LastStepSurface;
+        public static int VoicesDropped => _i ? _i._voices.Dropped : 0;
         AudioSource _stealth, _combat, _battle;
         AudioClip _explosion;
         readonly Dictionary<string, AudioClip> _synth = new Dictionary<string, AudioClip>();
@@ -33,7 +43,17 @@ namespace SpecialSoldier
             _steps = new AudioClip[4];
             for (int k = 0; k < 4; k++) _steps[k] = Resources.Load<AudioClip>($"Audio/step_gravel{k + 1}");
 
-            _pool = new AudioSource[16];
+            // per-surface footsteps (CC0 plinkfx takes, Resources/Audio/Footsteps/step-<surface>-1..4); gravel keeps the
+            // original Freesound set when the folder is missing
+            foreach (FootSurface fs in System.Enum.GetValues(typeof(FootSurface)))
+            {
+                var takes = new List<AudioClip>();
+                for (int k = 1; k <= FootSurfaces.Takes; k++) { var c = Resources.Load<AudioClip>($"Audio/Footsteps/{FootSurfaces.ClipBase(fs)}-{k}"); if (c) takes.Add(c); }
+                if (takes.Count > 0) _footsteps[fs] = takes.ToArray();
+            }
+            _voices.SetCap("shot", 6); _voices.SetCap("impact", 8); _voices.SetCap("step", 4);
+
+            _pool = new AudioSource[_voices.Count];
             for (int k = 0; k < _pool.Length; k++)
             {
                 var go = new GameObject("Sfx" + k); go.transform.SetParent(transform);
@@ -97,10 +117,12 @@ namespace SpecialSoldier
             return ps;
         }
 
-        void Play(AudioClip clip, Vector3 pos, bool spatial, float vol, float pitch)
+        void Play(AudioClip clip, Vector3 pos, bool spatial, float vol, float pitch, SoundPriority priority = SoundPriority.Combat, string group = null)
         {
             if (!clip) return;
-            var a = _pool[_next]; _next = (_next + 1) % _pool.Length;
+            int v = _voices.Allocate(group ?? clip.name, priority, Time.unscaledTimeAsDouble, clip.length / Mathf.Max(0.05f, Mathf.Abs(pitch)));
+            if (v < 0) return;   // pool full of more important sounds
+            var a = _pool[v];
             a.transform.position = pos; a.spatialBlend = spatial ? 1f : 0f; a.volume = vol; a.pitch = pitch; a.clip = clip; a.Play();
         }
 
@@ -113,29 +135,30 @@ namespace SpecialSoldier
             string cls = weaponClass ?? (player ? null : "ENEMY");
             if (cls == null || !SfxSynth.ShotProfiles.TryGetValue(cls, out var p))
             {
-                Play(_shot, pos, !player, (player ? 0.55f : 0.8f) * Mathf.Clamp01(loudness), Random.Range(0.92f, 1.08f) * (player ? 1f : 0.95f));
+                Play(_shot, pos, !player, (player ? 0.55f : 0.8f) * Mathf.Clamp01(loudness), _var.Around1(0.08f) * (player ? 1f : 0.95f), player ? SoundPriority.Critical : SoundPriority.Combat, "shot");
                 return;
             }
             float vol = (player ? 0.7f : 0.85f) * Mathf.Clamp01(loudness);
-            if (_shotBody.TryGetValue(cls, out var body)) Play(body, pos, !player, vol, 1f);
-            if (p.rate > 0f) Play(_shot, pos, !player, Mathf.Clamp01(vol * p.sampleGain), p.rate * Random.Range(0.96f, 1.04f));
+            var pri = player ? SoundPriority.Critical : SoundPriority.Combat;
+            if (_shotBody.TryGetValue(cls, out var body)) Play(body, pos, !player, vol, 1f, pri, "shot");
+            if (p.rate > 0f) Play(_shot, pos, !player, Mathf.Clamp01(vol * p.sampleGain), p.rate * _var.Around1(0.04f), pri, "shot");
         }
 
-        void Synth(string name, Vector3 pos, bool spatial, float vol = 1f)
+        void Synth(string name, Vector3 pos, bool spatial, float vol = 1f, SoundPriority priority = SoundPriority.Combat)
         {
-            if (_synth.TryGetValue(name, out var c)) { Sounds++; Play(c, pos, spatial, vol, 1f); }
+            if (_synth.TryGetValue(name, out var c)) { Sounds++; Play(c, pos, spatial, vol, 1f, priority, name.StartsWith("impact:") ? "impact" : name); }
         }
 
         /// <summary>Grenade / barrel blast: the CC0 recording plus the synthetic low-end body, positional.</summary>
         public void Explosion(Vector3 pos)
         {
             Sounds++;
-            Play(_explosion, pos, true, 1f, Random.Range(0.9f, 1.1f));
-            Synth("explosion-body", pos, true, 0.9f);
+            Play(_explosion, pos, true, 1f, _var.Around1(0.1f), SoundPriority.Critical, "explosion");
+            Synth("explosion-body", pos, true, 0.9f, SoundPriority.Critical);
         }
 
         public void Reload(float reloadSeconds) { Sounds++; Play(ReloadClip(reloadSeconds), Vector3.zero, false, 1f, 1f); }
-        public void Click() => Synth("click", Vector3.zero, false);
+        public void Click() => Synth("click", Vector3.zero, false, 1f, SoundPriority.Ui);
         public void HitConfirm(bool kill) => Synth(kill ? "kill" : "hit", Vector3.zero, false);
         public void Hurt() => Synth("hurt", Vector3.zero, false);
         /// <summary>A bullet passed within 1.6 m of your head (web: fx bullets → 'whiz').</summary>
@@ -157,10 +180,33 @@ namespace SpecialSoldier
             return "concrete";
         }
 
+        /// <summary>What the feet stand on: terrain layer under the point (strongest weight), else the collider's
+        /// PhysicsMaterial name, else its GameObject name (Core FootSurfaces rules).</summary>
+        public static FootSurface SurfaceUnder(Vector3 pos)
+        {
+            if (!Physics.Raycast(pos + Vector3.up * 0.3f, Vector3.down, out var hit, 1.6f, ~0, QueryTriggerInteraction.Ignore)) return FootSurface.Gravel;
+            if (hit.collider is TerrainCollider tc && tc.terrainData && tc.terrainData.terrainLayers.Length > 0)
+            {
+                var td = tc.terrainData; var t = tc.transform.position;
+                int x = Mathf.Clamp((int)((hit.point.x - t.x) / td.size.x * td.alphamapWidth), 0, td.alphamapWidth - 1);
+                int z = Mathf.Clamp((int)((hit.point.z - t.z) / td.size.z * td.alphamapHeight), 0, td.alphamapHeight - 1);
+                var w = td.GetAlphamaps(x, z, 1, 1);
+                var names = new string[td.terrainLayers.Length]; var weights = new float[names.Length];
+                for (int i = 0; i < names.Length; i++) { names[i] = td.terrainLayers[i] ? td.terrainLayers[i].name : ""; weights[i] = w[0, 0, i]; }
+                return FootSurfaces.FromLayerWeights(names, weights);
+            }
+            var pm = hit.collider.sharedMaterial;
+            if (pm && FootSurfaces.FromName(pm.name) != FootSurface.Gravel) return FootSurfaces.FromName(pm.name);
+            return FootSurfaces.FromName(hit.collider.gameObject.name);
+        }
+
         public void Step(Vector3 pos, bool sprint)
         {
             Steps++;
-            Play(_steps[Random.Range(0, _steps.Length)], pos, false, sprint ? 0.32f : 0.2f, Random.Range(0.9f, 1.1f));
+            var surface = LastStepSurface = SurfaceUnder(pos);
+            var takes = _footsteps.TryGetValue(surface, out var t) ? t : _steps;
+            if (takes == null || takes.Length == 0) return;
+            Play(takes[_var.Pick("step:" + surface, takes.Length)], pos, false, sprint ? 0.32f : 0.2f, _var.Around1(0.1f), SoundPriority.Footstep, "step");
         }
 
         public void MuzzleFlash(Vector3 pos)
@@ -186,15 +232,16 @@ namespace SpecialSoldier
             bool fighting = false;
             var d = GameDirector.Instance;
             if (d) foreach (var e in d.enemies) if (e && e.Alive && e.Brain != null && e.Brain.State == Core.AlertState.Combat) { fighting = true; break; }
-            float k = Time.deltaTime / 1.5f;
-            // music level from the settings (0.5 = the levels tuned on the PC); master volume is AudioListener.volume
+            // music level from the settings (0.5 = the levels tuned on the PC); master volume is AudioListener.volume.
+            // MusicDirector: combat music starts at once, returns to stealth only after 6 s without fighting, 1.5 s fades.
             var set = SettingsStore.Current;
             float music = set.Music / 0.5f;
             AudioListener.volume = set.Volume;
-            if (_combat.clip) _combat.volume = Mathf.MoveTowards(_combat.volume, fighting ? 0.4f * music : 0f, k * 0.4f);
-            if (_stealth.clip) _stealth.volume = Mathf.MoveTowards(_stealth.volume, fighting ? 0f : 0.35f * music, k * 0.35f);
+            _music.Update(Time.deltaTime, fighting);
+            if (_combat.clip) _combat.volume = 0.4f * music * _music.CombatLevel;
+            if (_stealth.clip) _stealth.volume = 0.35f * music * _music.ExploreLevel;
             if (_combat.clip && !_combat.isPlaying) _combat.Play();
-            if (_battle.clip) _battle.volume = Mathf.MoveTowards(_battle.volume, fighting ? 0.18f : 0f, k * 0.18f);   // distant firefight bed (web: loop 'battle')
+            if (_battle.clip) _battle.volume = 0.18f * _music.CombatLevel;   // distant firefight bed (web: loop 'battle')
         }
 
         void OnDestroy() { if (_i == this) _i = null; }

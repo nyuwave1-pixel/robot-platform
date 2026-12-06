@@ -1,0 +1,111 @@
+{
+  "pipelineVersion": 1,
+  "blender": "5.3.0",
+  "syncedAt": "2026-12-06T10:11:16Z",
+  "assets": [
+    {
+      "name": "ENV_Rock",
+      "category": "environments",
+      "sha256": "d362b7e4b17d066d92a00626b5bde35331f8edd69a729ac7587ee8180e349df3",
+      "fbx": "environments/ENV_Rock/ENV_Rock.fbx",
+      "lodTriangles": [
+        306,
+        122,
+        44
+      ],
+      "bones": 0,
+      "clips": [],
+      "textures": [
+        "textures/ENV_Rock_BaseColor.png",
+        "textures/ENV_Rock_Normal.png",
+        "textures/ENV_Rock_MetallicGloss.png"
+      ],
+      "hasCollider": true,
+      "unityFolder": "Assets/Art/Environments/ENV_Rock"
+    },
+    {
+      "name": "SK_Dummy",
+      "category": "characters",
+      "sha256": "84624774eacbd60b7323f461d78b3bd7fef1d695c567e87a21019a870894eec2",
+      "fbx": "characters/SK_Dummy/SK_Dummy.fbx",
+      "lodTriangles": [
+        748
+      ],
+      "bones": 18,
+      "clips": [
+        "Attack",
+        "Death",
+        "HitReact",
+        "Idle",
+        "Run",
+        "Walk"
+      ],
+      "textures": [
+        "textures/SK_Dummy_BaseColor.png",
+        "textures/SK_Dummy_Normal.png",
+        "textures/SK_Dummy_MetallicGloss.png"
+      ],
+      "hasCollider": false,
+      "unityFolder": "Assets/Art/Characters/SK_Dummy"
+    },
+    {
+      "name": "SM_Barrel",
+      "category": "props",
+      "sha256": "a9cd0cf70b4bceb9c1120785ccb87045f553d63c434653a026213a65ccb37fef",
+      "fbx": "props/SM_Barrel/SM_Barrel.fbx",
+      "lodTriangles": [
+        428,
+        214,
+        106
+      ],
+      "bones": 0,
+      "clips": [],
+      "textures": [
+        "textures/SM_Barrel_BaseColor.png",
+        "textures/SM_Barrel_Normal.png",
+        "textures/SM_Barrel_MetallicGloss.png"
+      ],
+      "hasCollider": true,
+      "unityFolder": "Assets/Art/Props/SM_Barrel"
+    },
+    {
+      "name": "SM_Crate",
+      "category": "props",
+      "sha256": "7b424fd6fd7e96351cf62357d12d4e969b0d17bb1cc8af6de84593687f05a221",
+      "fbx": "props/SM_Crate/SM_Crate.fbx",
+      "lodTriangles": [
+        204,
+        102,
+        50
+      ],
+      "bones": 0,
+      "clips": [],
+      "textures": [
+        "textures/SM_Crate_BaseColor.png",
+        "textures/SM_Crate_Normal.png",
+        "textures/SM_Crate_MetallicGloss.png"
+      ],
+      "hasCollider": true,
+      "unityFolder": "Assets/Art/Props/SM_Crate"
+    },
+    {
+      "name": "WP_Blade",
+      "category": "weapons",
+      "sha256": "83509957593857cd901adf1e01f1c68d601963a7e6134f6d558f8c0ad4e4ea36",
+      "fbx": "weapons/WP_Blade/WP_Blade.fbx",
+      "lodTriangles": [
+        248,
+        124
+      ],
+      "bones": 0,
+      "clips": [],
+      "textures": [
+        "textures/WP_Blade_BaseColor.png",
+        "textures/WP_Blade_Normal.png",
+        "textures/WP_Blade_MetallicGloss.png"
+      ],
+      "hasCollider": true,
+      "unityFolder": "Assets/Art/Weapons/WP_Blade"
+    }
+  ]
+}

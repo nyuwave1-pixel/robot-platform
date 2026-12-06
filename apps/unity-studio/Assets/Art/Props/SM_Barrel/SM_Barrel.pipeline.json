@@ -1,0 +1,36 @@
+{
+  "name": "SM_Barrel",
+  "category": "props",
+  "pipelineVersion": 1,
+  "blender": "5.3.0",
+  "fbx": "SM_Barrel.fbx",
+  "glb": "SM_Barrel.glb",
+  "preview": "SM_Barrel_preview.png",
+  "sha256": "a9cd0cf70b4bceb9c1120785ccb87045f553d63c434653a026213a65ccb37fef",
+  "fileSha256": {
+    "fbx": "90a9d42414796824ce7f680bce192112481bcdf0af0d9461ad466f09273ca972"
+  },
+  "lodTriangles": [
+    428,
+    214,
+    106
+  ],
+  "lodScreenHeights": [],
+  "collider": "SM_Barrel_Collider",
+  "rig": null,
+  "animationType": "None",
+  "clips": [],
+  "textures": {
+    "BaseColor": "textures/SM_Barrel_BaseColor.png",
+    "Normal": "textures/SM_Barrel_Normal.png",
+    "MetallicGloss": "textures/SM_Barrel_MetallicGloss.png"
+  },
+  "material": "metal_painted",
+  "sockets": [],
+  "scaleUnit": "meter",
+  "axes": {
+    "forward": "-Z",
+    "up": "Y"
+  },
+  "source": "procedural:barrel"
+}

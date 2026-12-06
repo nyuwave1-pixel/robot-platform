@@ -1,0 +1,20 @@
+{
+    "name": "SpecialSoldier.Pipeline.Editor",
+    "rootNamespace": "SpecialSoldier.EditorTools.Pipeline",
+    "references": [
+        "SpecialSoldier.Core",
+        "UnityEditor.TestRunner",
+        "UnityEngine.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

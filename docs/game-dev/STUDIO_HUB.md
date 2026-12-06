@@ -78,6 +78,7 @@ UE5 전용 항목(Lyra, GAS, Nanite, Lumen)은 `.uproject` 가 있는 프로젝�
 | 허브(클라우드) | `apps/unity-studio/Assets/Scripts/Core/AwarenessBrain.cs`, `Runtime/EnemyAgent.cs`(Perceive 부분만), `Tests/EditMode/HealthAndAwarenessTests.cs`·새 `AwarenessParityTests.cs` — 적 인지 웹 일치(감쇠 0.18/s, 밤·웅크림·비·경계 시야). **PC 세션의 4묶음 푸시 뒤에 병합** | 2026-11-25 (병합·푸시 완료) |
 | 허브(클라우드) | `apps/unity-studio/Assets/Scripts/Runtime/{SliceFx,WeaponController,EnemyAgent,Grenade,PlayerMotor}.cs`, `Core/SfxSynth.cs` — 효과음 2차 | 2026-11-25 (이 커밋에서 완료) |
 | 클라우드 (Special Soldier) | `apps/special-soldier/{SETUP.md,scripts/,package.json}`, `.devcontainer/` — macOS/Linux/Codespaces 세팅, `npm run assets` | 2026-11-21 (이 커밋에서 완료) |
+| 허브(클라우드) | **AAA 파이프라인(사용자 지시 12-06: Blender↔Unity·오픈소스 조사·SFX·Control Center)**: 새 `apps/unity-studio/BlenderPipeline~/`·`Assets/Art/`·`Assets/Editor/Pipeline/`·`Assets/Scripts/Core/{Pipeline,Audio}/`·`Assets/Resources/Audio/Footsteps/`·`Tests/EditMode/{AssetPipeline,AudioRules}Tests.cs`·`docs/game-dev/aaa-pipeline/`, 수정 `Runtime/SliceFx.cs`(발소리 표면·보이스 우선순위·음악 히스테리시스 — 기존 카운터·자갈 소리 유지)·`apps/unity-studio/ASSET_LICENSES.md`(한 줄). EditMode 434/435(1 skip). Unity 컴파일·PlayMode 는 PC 확인 전(`aaa-pipeline/DEVELOPMENT_ROADMAP.md` PC 할 일) | 2026-12-06 |
 
 ## 요청
 
