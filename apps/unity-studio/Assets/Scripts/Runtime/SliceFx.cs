@@ -160,6 +160,7 @@ namespace SpecialSoldier
         public void Step(Vector3 pos, bool sprint)
         {
             Steps++;
+            if (Audio.FootstepAudio.Active) return;   // surface-aware recorded steps play instead (Runtime/Audio/FootstepAudio)
             Play(_steps[Random.Range(0, _steps.Length)], pos, false, sprint ? 0.32f : 0.2f, Random.Range(0.9f, 1.1f));
         }
 

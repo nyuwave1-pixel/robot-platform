@@ -34,3 +34,8 @@ crashlytics-build.properties
 # test-runner leftovers when a PlayMode run is interrupted
 /Assets/InitTestScene*.unity
 /Assets/InitTestScene*.unity.meta
+
+# Unity compile check (dotnet) output
+/UnityCompileCheck~/bin/
+/UnityCompileCheck~/obj/
+!/UnityCompileCheck~/UnityCompileCheck.csproj
