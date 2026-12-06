@@ -23,6 +23,7 @@ namespace SpecialSoldier
         Label _fovV, _sensV, _volV, _musicV, _diffNote, _mission;
         readonly System.Collections.Generic.List<(Button b, string id)> _diffButtons = new System.Collections.Generic.List<(Button, string)>();
         readonly System.Collections.Generic.List<(Button b, string id)> _skyButtons = new System.Collections.Generic.List<(Button, string)>();
+        readonly System.Collections.Generic.List<(Button b, string id)> _fxButtons = new System.Collections.Generic.List<(Button, string)>();
         string _diffAtStart;
 
         void Awake() { Instance = this; _diffAtStart = GameDirector.CurrentDifficulty.Id; }
@@ -69,6 +70,14 @@ namespace SpecialSoldier
             {
                 var id = p.Id; var b = new Button(() => { SettingsStore.Edit(s => s.SkyId = id); Refresh(); }) { text = id.ToUpper() };
                 b.AddToClassList("pause-choice"); skyRow.Add(b); _skyButtons.Add((b, id));
+            }
+            // effects quality: particle counts and effect caps (Core/Vfx VfxBudget); applies to the next effect, no restart
+            Text(right, "EFFECTS QUALITY", "pause-head");
+            var fxRow = new VisualElement(); fxRow.AddToClassList("pause-buttons"); right.Add(fxRow);
+            foreach (SpecialSoldier.Core.Vfx.VfxQuality q in System.Enum.GetValues(typeof(SpecialSoldier.Core.Vfx.VfxQuality)))
+            {
+                var id = q.ToString().ToLowerInvariant(); var b = new Button(() => { SettingsStore.Edit(s => s.EffectsId = id); Refresh(); }) { text = id.ToUpper() };
+                b.AddToClassList("pause-choice"); fxRow.Add(b); _fxButtons.Add((b, id));
             }
 
             var actions = new VisualElement(); actions.AddToClassList("pause-actions"); card.Add(actions);
@@ -213,6 +222,7 @@ namespace SpecialSoldier
             foreach (var (b, id) in _diffButtons) b.EnableInClassList("pause-on", id == s.DifficultyId);
             var sky = SkyDirector.Instance;
             foreach (var (b, id) in _skyButtons) b.EnableInClassList("pause-on", sky != null ? id == sky.Target.Id : id == s.SkyId);
+            foreach (var (b, id) in _fxButtons) b.EnableInClassList("pause-on", id == s.EffectsId);
             _diffNote.text = s.DifficultyId != _diffAtStart ? $"{Difficulty.FromId(s.DifficultyId).Label} applies when you restart the mission" : $"Playing on {GameDirector.CurrentDifficulty.Label}";
             var m = GameDirector.Instance ? GameDirector.Instance.Mission : null;
             _mission.text = m != null ? $"{m.Code} · {m.Name} · {HudMath.Clock(m.Stats.Time)}" : "";

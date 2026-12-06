@@ -35,8 +35,8 @@ Backlog as of 2026-12-06 (cloud = can be built and tested here with dotnet / Uni
 | 1 | Open project, Control Center ▸ Asset Pipeline ▸ Import changed → LODGroup + colliders; place the 5 props | PC | unblocks phase 3/7 "PC check pending" |
 | 2 | Listen/look test in IslandSlice: footsteps per surface, far shots arrive late and dull, blast ducks music, impact colours per surface; read `SliceFx.DelayedSounds`, `DuckLevel`, `VoicesDropped` | PC | phase 4/5 changes this round are compile-checked only |
 | 3 | First IL2CPP release build `SliceBuilder.BuildReleaseIl2Cpp` (size, time, no game DLLs in `Managed/`) | PC | Windows build is Mono today (`docs/game-dev/UNITY_COMMUNITY_LESSONS.md` §1) |
-| 4 | Graphics quality setting → `SliceFx.Budget` (Low…Cinematic) in the settings menu | cloud + PC | impact counts already follow the budget; nothing picks it yet |
-| 5 | Indoor reverb zones + occlusion flag for `ShotLayers.LowPassHz(occluded)` (raycast listener→source) | cloud rules, PC tuning | the occluded path exists but nothing sets it |
+| 4 | ~~Effects quality setting → `SliceFx.Budget`~~ **done (cloud)**: pause menu ▸ EFFECTS QUALITY (Low…Cinematic), saved as `effects` in the settings JSON, default High; PC: look at the buttons and the impact counts | PC check | — |
+| 5 | Occlusion **done (cloud)**: one line cast listener→source per enemy shot / explosion (soldiers and triggers ignored) → duller sound behind walls, counter `SliceFx.OccludedSounds`. Still open: indoor reverb zones (PC tuning) | PC | — |
 | 6 | Data-driven pickups/modifiers for HOLDOUT-style runs (stack rules: add, multiply, cap; ScriptableObject data) | cloud | item-combo pattern from the study chat; only after a mode needs it |
 | 7 | VFX Graph package + decals per surface (`SurfaceDefinition.Decal`) | PC | replaces the built-in particle bursts |
 | 8 | Phase 9 baseline numbers, then LOD/culling work driven by them | PC | no measurements yet |

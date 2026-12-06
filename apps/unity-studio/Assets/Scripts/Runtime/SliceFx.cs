@@ -145,7 +145,9 @@ namespace SpecialSoldier
             string cls = weaponClass ?? (player ? null : "ENEMY");
             // other people's shots: later, duller and lower the farther they are (the player's own gun stays dry and immediate)
             float dist = player ? 0f : ListenerDistance(pos);
-            float delay = ShotLayers.Delay(dist), cut = ShotLayers.LowPassHz(dist), far = ShotLayers.Pitch(dist);
+            bool wall = !player && Occluded(pos, dist);
+            if (wall) OccludedSounds++;
+            float delay = ShotLayers.Delay(dist), cut = ShotLayers.LowPassHz(dist, wall), far = ShotLayers.Pitch(dist);
             if (cls == null || !SfxSynth.ShotProfiles.TryGetValue(cls, out var p))
             {
                 Play(_shot, pos, !player, (player ? 0.55f : 0.8f) * Mathf.Clamp01(loudness), _var.Around1(0.08f) * (player ? 1f : 0.95f) * far, player ? SoundPriority.Critical : SoundPriority.Combat, "shot", delay, cut);
@@ -169,7 +171,9 @@ namespace SpecialSoldier
         {
             Sounds++;
             float dist = ListenerDistance(pos);
-            float delay = ShotLayers.Delay(dist), cut = ShotLayers.LowPassHz(dist);
+            bool wall = Occluded(pos, dist);
+            if (wall) OccludedSounds++;
+            float delay = ShotLayers.Delay(dist), cut = ShotLayers.LowPassHz(dist, wall);
             Play(_explosion, pos, true, 1f, _var.Around1(0.1f), SoundPriority.Critical, "explosion", delay, cut);
             if (_synth.TryGetValue("explosion-body", out var b)) { Sounds++; Play(b, pos, true, 0.9f, 1f, SoundPriority.Critical, "explosion-body", delay, cut); }
             // a near blast pushes music and ambience down so it reads; a far one barely touches them
@@ -198,8 +202,29 @@ namespace SpecialSoldier
             return Surfaces.SoundKey(Surfaces.FromName(c is TerrainCollider ? "Ground" : c.gameObject.name));
         }
 
-        /// <summary>Quality budget for impact particle counts (no graphics-quality setting yet: High, as tuned on the PC).</summary>
-        public static VfxBudget Budget = VfxBudget.For(VfxQuality.High);
+        /// <summary>Quality budget for impact particle counts: the pause menu's EFFECTS QUALITY (GameSettings.EffectsQuality,
+        /// default High = the levels tuned on the PC). Cached per quality, so changing it applies to the next impact.</summary>
+        public static VfxBudget Budget
+        {
+            get
+            {
+                var q = SettingsStore.Current.EffectsQuality;
+                if (_budget == null || _budget.Quality != q) _budget = VfxBudget.For(q);
+                return _budget;
+            }
+        }
+        static VfxBudget _budget;
+
+        /// <summary>Is there solid world between the listener and a sound? (one line cast, triggers ignored; the last metre at
+        /// the source is skipped so the shooter's own body never counts; a soldier in the way is not a wall). Walls make far shots duller (ShotLayers.LowPassHz).</summary>
+        bool Occluded(Vector3 pos, float dist)
+        {
+            if (!_listener || dist < 3f) return false;
+            var from = _listener.transform.position;
+            var to = Vector3.MoveTowards(pos, from, 1f);
+            return Physics.Linecast(from, to, out var hit, ~0, QueryTriggerInteraction.Ignore) && !(hit.collider is CharacterController) && !hit.collider.GetComponentInParent<Damageable>();
+        }
+        public static int OccludedSounds;
 
         public void Step(Vector3 pos, bool sprint)
         {
