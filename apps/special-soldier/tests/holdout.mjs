@@ -74,6 +74,17 @@ check('the strike follows the group from the marked entry: at least a quarter of
 await ev(() => QA.fight('hold', 90)); await run(0.5);
 check('wave 2 cleared', await ev(() => SS.mission.hold.cleared === 2));
 
+// ---------- a combo: the crate offers the missing half of a pair you own; buying it switches the combo on ----------
+const pre = await ev(() => ({ mods: [...SS.mission.hold.mods], offer: [...SS.mission.hold.offer], score: Math.round(SS.mission.stats.score), spent: SS.mission.hold.spent }));
+const PAIRS = { hollow: 'speedload', pouch: 'speedload', ap: 'grenadier' }; // partners of the two mods bought in wave 1's break
+const partner = pre.offer.find((id) => PAIRS[id] && pre.mods.includes(PAIRS[id]));
+check('after the break the crate offers the missing half of a combo', !!partner, JSON.stringify(pre));
+const price3 = 600 + 300 * pre.mods.length;
+if (pre.score - pre.spent < price3) await ev((n) => { SS.mission.stats.score += n; }, price3 - (pre.score - pre.spent)); // test top-up only if the run scored less
+await useMod(pre.offer.indexOf(partner));
+const cb = await ev(() => ({ mods: [...SS.mission.hold.mods], combos: [...SS.mods.combos], banner: document.querySelector('#banner h2').textContent, dmg: SS.mods.dmg, reload: SS.mods.reload, vehicleDmg: SS.mods.vehicleDmg }));
+check('buying it switches the combo on: COMBO banner + combo stats', cb.mods.length === 3 && cb.combos.length >= 1 && /COMBO/.test(cb.banner), JSON.stringify(cb));
+
 // ---------- wave 3 rule change, then the run ends on death ----------
 const t3 = await ev(() => SS.mission.hold.t); await run(t3 + 0.2);
 const w3 = await ev(() => ({ mod: SS.mission.hold.plan.mod, snipers: SS.enemies.list.filter((e) => e.alive && e.kind === 'sniper').length }));

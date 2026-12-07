@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T12:02:47.315Z",
+  "generatedAt": "2026-12-07T01:20:15.034Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/sharp-heisenberg-bd7pxt",
-    "commit": "924adda"
+    "commit": "89ed852"
   },
   "section": {
     "id": "game-dev-lab",
@@ -758,6 +758,66 @@
   },
   "devlog": [
     {
+      "hash": "89ed852",
+      "date": "2026-12-06",
+      "area": "general",
+      "subject": "HOLDOUT field mods and combos (work in progress)"
+    },
+    {
+      "hash": "fc1ca83",
+      "date": "2026-12-06",
+      "area": "general",
+      "subject": "Unity: effects quality setting in the pause menu, sound occlusion"
+    },
+    {
+      "hash": "395ab26",
+      "date": "2026-12-06",
+      "area": "general",
+      "subject": "Unity: shot distance layers + ducking, per-surface impact bursts, backlog"
+    },
+    {
+      "hash": "8c91d39",
+      "date": "2026-12-06",
+      "area": "general",
+      "subject": "Unity study-group lessons: doc + opt-in IL2CPP release build"
+    },
+    {
+      "hash": "e516d15",
+      "date": "2026-12-06",
+      "area": "general",
+      "subject": "Merge base AAA pipeline (5ffce63); keep only audio voice/music rules from this branch"
+    },
+    {
+      "hash": "06d8a35",
+      "date": "2026-12-06",
+      "area": "general",
+      "subject": "Unity AAA pipeline: Blender→Unity automation, CC0 footsteps, audio rules, Control Center"
+    },
+    {
+      "hash": "5ffce63",
+      "date": "2026-12-06",
+      "area": "general",
+      "subject": "Unity x Blender asset pipeline (phases 1-3), surface footsteps, Control Center"
+    },
+    {
+      "hash": "91bac7a",
+      "date": "2026-12-06",
+      "area": "general",
+      "subject": "STUDIO_HUB: GEARHOP status as of 12-06 (scheduled deploys did not run; roadmap link)"
+    },
+    {
+      "hash": "84c8342",
+      "date": "2026-12-04",
+      "area": "general",
+      "subject": "STUDIO_HUB: GEARHOP row — portal registration prepared, production deploy pending (PC), handoff doc link"
+    },
+    {
+      "hash": "213494f",
+      "date": "2026-12-04",
+      "area": "general",
+      "subject": "GEARHOP: new original 2D action platformer in the game lab"
+    },
+    {
       "hash": "924adda",
       "date": "2026-12-04",
       "area": "general",
@@ -936,66 +996,6 @@
       "date": "2026-12-04",
       "area": "general",
       "subject": "Merge branch 'claude/relaxed-ramanujan-83okpi' of https://github.com/nyuwave1-pixel/robot-platform into claude/relaxed-ramanujan-83okpi"
-    },
-    {
-      "hash": "e927c6e",
-      "date": "2026-12-04",
-      "area": "special-soldier",
-      "subject": "feat(special-soldier): multiplayer destructible prop sync"
-    },
-    {
-      "hash": "94ee494",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "Portal integration v2 for all lab games: portal currency names, cloud save, consumables, error reports"
-    },
-    {
-      "hash": "4ddd54b",
-      "date": "2026-12-04",
-      "area": "hub",
-      "subject": "docs(hub): claim multiplayer prop sync files"
-    },
-    {
-      "hash": "d94d020",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "RIFTWARD: original tower defense — 3 towers with 3 levels, 5 creature kinds incl. a boss, 4 maps, replay verifier"
-    },
-    {
-      "hash": "ff44f0e",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "ARENA TACTICS: first-mission walkthrough tips (select → move → attack → end turn → enemy range → terrain)"
-    },
-    {
-      "hash": "78f00b5",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "SURVIVAL WORLD on phones: left-thumb stick (edge = sprint), drag-to-look, tap to act, action buttons"
-    },
-    {
-      "hash": "4963210",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "Phone play: BEAT LAB lane taps + start-screen chips, TURBO LAP touch pad; ROGUE LEGENDS honours ?lang="
-    },
-    {
-      "hash": "f675e45",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "ARENA TACTICS campaign 2: missions 7-10 and an enemy Mender that heals hurt allies"
-    },
-    {
-      "hash": "b2d623d",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "Daily challenge for ROGUE LEGENDS and HEARTHVALE: one seed per day (Korea time) for every player"
-    },
-    {
-      "hash": "e6a0737",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "English for SURVIVAL WORLD, BEAT LAB and TURBO LAP shops; shared lang.js in the template"
     }
   ]
 }
