@@ -4,16 +4,22 @@ export type ConsentDoc = { type: "PRIVACY_COLLECT" | "EVENT_PROCESSING" | "GIFT_
 export type EventConfig = {
   eventName: string; phase: "OPEN" | "UPCOMING" | "ENDED" | "CLOSED"; startDate: string | null; endDate: string | null;
   minChars: number; maxChars: number; titleMaxChars: number; requireImages: boolean; requireOrderNumber: boolean; requireAddress: boolean;
-  maxImageBytes: number; maxImagePixels: number; winnerCount: number;
+  maxImageBytes: number; maxImagePixels: number; winnerCount: number; maxEntries: number; entryIntervalDays: number;
   rewards: { participation: { productName: string; quantity: number }; winner: { productName: string; quantity: number }; winnersAlsoGetParticipation: boolean };
   skinTypes: string[]; usagePeriods: string[]; consentVersion: string; consents: ConsentDoc[];
 };
 export type Uploaded = { uploadId: number; token: string; width: number; height: number; size: number };
-export type SubmitResult = { applicationNumber: string; name: string; submittedAt: string; rewards: { participation: { productName: string; quantity: number }; winner: { productName: string; quantity: number }; winnerCount: number } };
+export type SubmitResult = { applicationNumber: string; entryNo: number; name: string; submittedAt: string; rewards: { participation: { productName: string; quantity: number }; winner: { productName: string; quantity: number }; winnerCount: number } };
+export type LookupEntry = {
+  entryNo: number; applicationNumber: string; submittedAt: string; reviewStatus: string; reviewStatusLabel: string; statusReason: string; canRevise: boolean;
+  review: { title: string; content: string; rating: number; ratingExperience: number | null };
+  /** 본인 사진 — API 기준 상대 경로(5분짜리 서명 URL). 화면에서 apiBase 를 앞에 붙인다 */
+  photos: { before: string | null; after: string | null }; isWinner: boolean;
+};
 export type LookupResult = {
-  applicationNumber: string; name: string; submittedAt: string; reviewStatus: string; reviewStatusLabel: string; statusReason: string; canRevise: boolean;
-  review: { title: string; content: string; rating: number; ratingExperience: number | null } | null;
-  photos: { before: boolean; after: boolean }; isWinner: boolean;
+  name: string; entryCount: number; maxEntries: number; entryIntervalDays: number;
+  nextEntry: { entryNo: number; availableAt: string; availableNow: boolean } | null;
+  isWinner: boolean; entries: LookupEntry[];
   rewards: { type: string; typeLabel: string; productName: string; quantity: number; status: string; statusLabel: string; carrier: string | null; trackingNumber: string | null }[];
 };
 
@@ -41,8 +47,9 @@ async function call<T>(method: string, path: string, body?: unknown, headers: Re
 /** lang 이 "en" 이면 영문 사이트용 기준(주소 필수·주소가 포함된 동의 문서)을 받는다 */
 export const getConfig = (lang: "ko" | "en" = "ko") => call<EventConfig>("GET", lang === "en" ? "/config?lang=en" : "/config");
 export const submitReview = (payload: unknown) => call<SubmitResult>("POST", "/submit", payload);
-export const lookupReview = (phone: string) => call<LookupResult>("POST", "/lookup", { phone });
-export const reviseReview = (payload: unknown) => call<{ applicationNumber: string; reviewStatusLabel: string }>("POST", "/revise", payload);
+export const lookupReview = (phone: string, memberNumber: string) => call<LookupResult>("POST", "/lookup", { phone, memberNumber });
+export const photoUrl = (path: string | null) => (path ? reviewEvent.apiBase + path : null);
+export const reviseReview = (payload: unknown) => call<{ applicationNumber: string; entryNo: number; reviewStatusLabel: string }>("POST", "/revise", payload);
 export const deleteUpload = (u: Uploaded) => call<{ deleted: boolean }>("DELETE", `/uploads/${u.uploadId}`, undefined, { "x-br-upload-token": u.token }).catch(() => ({ deleted: false }));
 
 /** 사진 1장 업로드 — 진행률 표시와 취소를 위해 XMLHttpRequest 사용 */

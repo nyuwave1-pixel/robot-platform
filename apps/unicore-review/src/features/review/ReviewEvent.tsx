@@ -6,7 +6,7 @@ import { keyIngredients } from "@/data/ingredients";
 import { howto } from "@/data/howto";
 import { clinical } from "@/data/clinical";
 import { track } from "@/lib/track";
-import { ApiError, getConfig, lookupReview, reviseReview, type EventConfig, type LookupResult, type SubmitResult } from "./api";
+import { ApiError, getConfig, lookupReview, photoUrl, reviseReview, type EventConfig, type LookupEntry, type LookupResult, type SubmitResult } from "./api";
 import ReviewForm from "./ReviewForm";
 import BgMusic from "./BgMusic";
 import HeroVideo from "./HeroVideo";
@@ -241,7 +241,7 @@ export default function ReviewEvent() {
         <section className={s.section} id="lookup" aria-labelledby="lookup-title">
           <p className={s.eyebrow}>MY ENTRY</p>
           <h2 id="lookup-title" className={s.titleKoBig}>내 접수 확인</h2>
-          <p className={s.titleKo}>접수하신 휴대폰 번호로 검토 상태와 사은품 지급 현황을 확인하세요.</p>
+          <p className={s.titleKo}>휴대폰 번호와 회원번호로 차수별 검토 상태, 사진 변화, 사은품 지급 현황을 확인하세요.</p>
           <Lookup config={config} />
         </section>
 
@@ -277,10 +277,11 @@ function Complete({ result, onLookup }: { result: SubmitResult; onLookup: () => 
 
         <dl className={s.receipt} aria-label="참여 완료 정보">
           <div><dt>신청자 이름</dt><dd>{result.name}</dd></div>
+          {result.entryNo > 1 && <div><dt>참여 차수</dt><dd>{`${result.entryNo}차 참여`}</dd></div>}
           <div><dt>접수 번호</dt><dd className={s.receiptNo}>{result.applicationNumber}<button type="button" onClick={copy} aria-live="polite">{copied ? "복사됨" : "복사"}</button></dd></div>
           <div><dt>접수 날짜</dt><dd>{kDate(result.submittedAt)}</dd></div>
         </dl>
-        <p className={s.keepNote}>접수하신 휴대폰 번호로 언제든지 신청 내용과 지급 현황을 확인하실 수 있습니다.</p>
+        <p className={s.keepNote}>휴대폰 번호와 회원번호로 언제든지 신청 내용과 지급 현황을 확인하실 수 있습니다. 며칠 더 사용하신 뒤 같은 번호로 <b>다음 차수</b>에 참여하시면 차수별 사진 변화를 한눈에 비교해 보실 수 있습니다.</p>
 
         <section className={s.completeRewards} aria-label="참여 보상 안내">
           <div><small>모든 정상 참여자</small><p><b>{result.rewards.participation.productName}</b>를 드립니다.</p></div>
@@ -296,54 +297,97 @@ function Complete({ result, onLookup }: { result: SubmitResult; onLookup: () => 
   );
 }
 
-/* ---------- 내 접수 확인 + 수정 요청 재제출 ---------- */
+/* ---------- 내 접수 확인 (차수별 사진 변화) + 수정 요청 재제출 ---------- */
 function Lookup({ config }: { config: EventConfig | null }) {
   const [phone, setPhone] = useState(""); const [member, setMember] = useState("");
   const [busy, setBusy] = useState(false); const [error, setError] = useState("");
   const [res, setRes] = useState<LookupResult | null>(null);
+  const [editNo, setEditNo] = useState<number | null>(null);
   const [title, setTitle] = useState(""); const [content, setContent] = useState(""); const [rating, setRating] = useState(5);
   const [before, setBefore] = useState<PhotoState>(emptyPhoto); const [after, setAfter] = useState<PhotoState>(emptyPhoto);
   const [saved, setSaved] = useState("");
   const [zoom, setZoom] = useState<string | null>(null);
 
-  const find = async (e?: React.FormEvent) => {
-    e?.preventDefault(); setBusy(true); setError(""); setSaved("");
-    try { const r = await lookupReview(phone); setRes(r); if (r.review) { setTitle(r.review.title); setContent(r.review.content); setRating(r.review.rating); } }
+  const pickEdit = (e: LookupEntry | undefined) => {
+    setEditNo(e ? e.entryNo : null);
+    if (e) { setTitle(e.review.title); setContent(e.review.content); setRating(e.review.rating); }
+  };
+  const find = async (ev?: React.FormEvent) => {
+    ev?.preventDefault(); setBusy(true); setError(""); setSaved("");
+    try { const r = await lookupReview(phone, member); setRes(r); pickEdit([...r.entries].reverse().find((x) => x.canRevise)); }
     catch (x) { setRes(null); setError((x as ApiError).message); } finally { setBusy(false); }
   };
+  const editing = res?.entries.find((x) => x.entryNo === editNo) || null;
   const resend = async () => {
+    if (!editing) return;
     setBusy(true); setError("");
     try {
-      const r = await reviseReview({ phone, memberNumber: member, title, content, rating, ratingExperience: res?.review?.ratingExperience ?? null,
+      const r = await reviseReview({ phone, memberNumber: member, entryNo: editing.entryNo, title, content, rating, ratingExperience: editing.review.ratingExperience ?? null,
         images: { ...(before.uploaded ? { before: { uploadId: before.uploaded.uploadId, token: before.uploaded.token } } : {}), ...(after.uploaded ? { after: { uploadId: after.uploaded.uploadId, token: after.uploaded.token } } : {}) } });
-      setSaved(`다시 제출했습니다. 현재 상태: ${r.reviewStatusLabel}`); setBefore(emptyPhoto); setAfter(emptyPhoto); await find();
+      setBefore(emptyPhoto); setAfter(emptyPhoto); await find(); setSaved(`${r.entryNo}차 후기를 다시 제출했습니다. 현재 상태: ${r.reviewStatusLabel}`);
     } catch (x) { setError((x as ApiError).message); } finally { setBusy(false); }
   };
   const n = [...content.trim()].length;
+  const first = res?.entries[0], last = res?.entries[res.entries.length - 1];
   return (
     <div className={s.lookup}>
       <form onSubmit={find} className={s.lookupForm}>
         <label className={s.label} htmlFor="lk-phone">휴대폰 번호</label>
         <input id="lk-phone" className={s.input} value={phone} onChange={(e) => setPhone(e.target.value.replace(/[^\d-]/g, "").slice(0, 13))} type="tel" inputMode="numeric" placeholder="010-0000-0000" autoComplete="tel-national" required />
+        <label className={s.label} htmlFor="lk-member">유니앤코어 회원번호</label>
+        <input id="lk-member" className={s.input} value={member} maxLength={30} onChange={(e) => setMember(e.target.value.replace(/[^A-Za-z0-9-]/g, ""))} placeholder="접수할 때 입력한 회원번호" autoComplete="off" autoCapitalize="characters" required />
+        <p className={s.hint}>본인 사진을 보여 드리기 때문에 회원번호까지 맞아야 확인하실 수 있습니다.</p>
         <button className={s.btnGhost} disabled={busy}>{busy ? "확인 중…" : "접수 내용 확인"}</button>
       </form>
       {error && <p className={s.formError} role="alert">{error}</p>}
       {saved && <p className={s.okNote} role="status">{saved}</p>}
-      {res && (
+      {res && first && last && (
         <div className={s.lookupResult} aria-live="polite">
-          <p className={s.lookupHead}><b>{res.name}</b> 님 · {res.applicationNumber}<small>{kDate(res.submittedAt)} 접수</small></p>
+          <p className={s.lookupHead}><b data-notranslate>{res.name}</b>{` 님 · 총 ${res.entryCount}회 참여`}<small>{`최근 ${kDate(last.submittedAt)} 접수`}</small></p>
+
+          {/* 1차 사용 전 → 최근 차수 사용 후 한눈에 */}
+          {res.entries.length > 1 && (photoUrl(first.photos.before) || photoUrl(last.photos.after)) && (
+            <div className={s.progressHero}>
+              <figure>{photoUrl(first.photos.before) ? <button type="button" onClick={() => setZoom(photoUrl(first.photos.before))}><img src={photoUrl(first.photos.before)!} alt="1차 사용 전 사진" loading="lazy" /></button> : <span>사진 없음</span>}<figcaption>1차 · 사용 전</figcaption></figure>
+              <i aria-hidden="true">→</i>
+              <figure>{photoUrl(last.photos.after) ? <button type="button" onClick={() => setZoom(photoUrl(last.photos.after))}><img src={photoUrl(last.photos.after)!} alt={`${last.entryNo}차 사용 후 사진`} loading="lazy" /></button> : <span>사진 없음</span>}<figcaption>{`${last.entryNo}차 · 사용 후`}</figcaption></figure>
+            </div>
+          )}
+
+          <ol className={s.timeline}>
+            {res.entries.map((e) => (
+              <li key={e.applicationNumber}>
+                <div className={s.tlHead}>
+                  <b>{`${e.entryNo}차 참여`}</b>
+                  <span className={s.pill} data-st={e.reviewStatus}>{e.reviewStatusLabel}</span>
+                  {e.isWinner && <span className={s.pill} data-st="WIN">우수 후기 🎉</span>}
+                  <small>{kDay(e.submittedAt)}</small><small data-notranslate>{e.applicationNumber}</small>
+                </div>
+                <div className={s.tlPhotos}>
+                  {(["before", "after"] as const).map((k) => {
+                    const u = photoUrl(e.photos[k]);
+                    return <figure key={k}>{u ? <button type="button" onClick={() => setZoom(u)}><img src={u} alt={`${e.entryNo}차 ${k === "before" ? "사용 전" : "사용 후"} 사진`} loading="lazy" /></button> : <span>미제출</span>}<figcaption>{k === "before" ? "사용 전" : "사용 후"}</figcaption></figure>;
+                  })}
+                </div>
+                {e.statusReason && <p className={s.reason}><b>{e.reviewStatus === "REJECTED" ? "반려 사유" : "수정 요청 내용"}</b>{e.statusReason}</p>}
+                {e.canRevise && editNo !== e.entryNo && <button type="button" className={s.btnGhost} onClick={() => pickEdit(e)}>{`${e.entryNo}차 후기 수정하기`}</button>}
+              </li>
+            ))}
+          </ol>
+          <p className={s.hint}>사진 링크는 보안을 위해 5분 동안만 열립니다. 사진이 보이지 않으면 &lsquo;접수 내용 확인&rsquo;을 다시 눌러 주세요.</p>
+
           <dl>
-            <div><dt>후기 검토</dt><dd><span className={s.pill} data-st={res.reviewStatus}>{res.reviewStatusLabel}</span></dd></div>
-            <div><dt>사진</dt><dd>사용 전 {res.photos.before ? "제출" : "미제출"} · 사용 후 {res.photos.after ? "제출" : "미제출"}</dd></div>
-            {res.isWinner && <div><dt>우수 후기</dt><dd><span className={s.pill} data-st="WIN">선정되셨습니다 🎉</span></dd></div>}
             {res.rewards.map((r) => <div key={r.type}><dt>{r.productName}</dt><dd><span className={s.pill} data-st={r.status}>{r.statusLabel}</span>{r.trackingNumber && <small>{r.carrier} {r.trackingNumber}</small>}</dd></div>)}
-            {!res.rewards.length && res.reviewStatus === "PENDING" && <div><dt>사은품</dt><dd>후기 확인 후 지급 대상으로 등록됩니다</dd></div>}
+            {!res.rewards.length && <div><dt>사은품</dt><dd>후기 확인 후 지급 대상으로 등록됩니다</dd></div>}
+            <div><dt>다음 참여</dt><dd>{res.nextEntry
+              ? res.nextEntry.availableNow ? <a href="#write" className={s.pill} data-st="APPROVED">{`${res.nextEntry.entryNo}차 참여 가능`}</a> : `${res.nextEntry.entryNo}차 참여는 ${kDate(res.nextEntry.availableAt)}부터`
+              : res.entryCount >= res.maxEntries ? `최대 ${res.maxEntries}회 모두 참여하셨습니다` : "지금은 참여를 받고 있지 않습니다"}</dd></div>
           </dl>
-          {res.statusReason && <p className={s.reason}><b>{res.reviewStatus === "REJECTED" ? "반려 사유" : "수정 요청 내용"}</b>{res.statusReason}</p>}
-          {res.canRevise && config && (
+          <p className={s.hint}>사은품과 우수 후기 선정은 여러 번 참여하셔도 한 분당 1번입니다.</p>
+
+          {editing && config && (
             <div className={s.revise}>
-              <p className={s.label}>후기를 수정해 다시 제출해 주세요</p>
-              <input className={s.input} value={member} maxLength={30} onChange={(e) => setMember(e.target.value.replace(/[^A-Za-z0-9-]/g, ""))} placeholder="본인 확인: 유니앤코어 회원번호" aria-label="유니앤코어 회원번호" autoComplete="off" />
+              <p className={s.label}>{`${editing.entryNo}차 후기를 수정해 다시 제출해 주세요`}</p>
               <input className={s.input} value={title} maxLength={config.titleMaxChars} onChange={(e) => setTitle(e.target.value)} aria-label="후기 제목" />
               <textarea className={s.textarea} rows={7} value={content} onChange={(e) => setContent(e.target.value)} aria-label="후기 내용" />
               <div className={s.counter}><b>{n.toLocaleString()}</b> / {config.maxChars.toLocaleString()}자 <i>(최소 {config.minChars}자)</i></div>
@@ -352,7 +396,7 @@ function Lookup({ config }: { config: EventConfig | null }) {
                 <PhotoField kind="BEFORE" label="사용 전 사진" state={before} maxBytes={config.maxImageBytes} onChange={setBefore} onZoom={setZoom} />
                 <PhotoField kind="AFTER" label="사용 후 사진" state={after} maxBytes={config.maxImageBytes} onChange={setAfter} onZoom={setZoom} />
               </div>
-              <button type="button" className={s.btnGold} onClick={resend} disabled={busy || [before, after].some((p) => p.status === "uploading" || p.status === "processing")}>수정한 후기 다시 제출</button>
+              <button type="button" className={s.btnGold} onClick={resend} disabled={busy || [before, after].some((p) => p.status === "uploading" || p.status === "processing")}>{`수정한 ${editing.entryNo}차 후기 다시 제출`}</button>
             </div>
           )}
         </div>

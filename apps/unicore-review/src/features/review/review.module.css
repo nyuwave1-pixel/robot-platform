@@ -385,3 +385,21 @@
   .dust i, .heroGlow, .burst i { animation: none; }
   .jar { transform: none; }
 }
+
+/* 내 접수 확인 — 차수별 사진 변화 */
+.progressHero { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin: 6px 0 18px; }
+.progressHero > i { font-style: normal; font-size: 22px; color: var(--champ); }
+.progressHero figure, .tlPhotos figure { margin: 0; text-align: center; }
+.progressHero button, .tlPhotos button { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #000; cursor: zoom-in; }
+.progressHero img, .tlPhotos img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.progressHero figure > span, .tlPhotos figure > span { display: grid; place-items: center; aspect-ratio: 1; border: 1px dashed var(--line); border-radius: 6px; font-size: 14px; color: var(--dim); }
+.progressHero figcaption, .tlPhotos figcaption { margin-top: 6px; font-size: 14px; color: var(--dim); }
+.progressHero figcaption { font-weight: 700; color: var(--champ); }
+.timeline { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 14px; }
+.timeline > li { padding: 14px 0 4px; border-top: 1px solid rgba(198, 161, 106, 0.16); display: grid; gap: 10px; }
+.tlHead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tlHead > b { font-size: 18px; color: var(--champ); }
+.tlHead > small { flex-basis: 100%; font-size: 14px; color: var(--dim); }
+.tlPhotos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.timeline .btnGhost { justify-self: start; }
+.lookupResult dl > div { grid-template-columns: auto minmax(0, 1fr); } .lookupResult dt { white-space: nowrap; }

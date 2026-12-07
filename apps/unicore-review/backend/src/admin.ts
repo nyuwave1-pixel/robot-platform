@@ -66,6 +66,8 @@ export async function updateEvent(a: PromoActor, b: any) {
       const w = await q1<{ n: string }>(`SELECT count(*) AS n FROM birthday_review_winners WHERE event_id = $1`, [ev.id], c);
       if (Number(w?.n || 0) > st.winnerCount) fail(409, "WINNERS_EXCEED", `이미 ${w!.n}명이 선정되어 있습니다. 선정을 먼저 취소해 주세요.`);
     }
+    if (x.maxEntries !== undefined) st.maxEntries = num(x.maxEntries, 1, 20, "1인 최대 참여 횟수");
+    if (x.entryIntervalDays !== undefined) st.entryIntervalDays = num(x.entryIntervalDays, 0, 60, "차수 간 최소 간격(일)");
     if (x.retentionDays !== undefined) st.retentionDays = num(x.retentionDays, 30, 1825, "개인정보 보유 기간(일)");
     if (x.consentVersion !== undefined) { const v = s(x.consentVersion, 40); if (!v) fail(400, "VALIDATION", "동의 문서 버전을 입력해 주세요."); st.consentVersion = v; }
     const p = b.rewardPolicy || {};
@@ -141,7 +143,7 @@ const REVIEW_FROM = `FROM birthday_reviews r
 const normPostal = (v: unknown) => String(v ?? "").replace(/[^0-9A-Za-z -]/g, "").replace(/\s+/g, " ").trim().slice(0, 12).toUpperCase();
 const REVIEW_COLS = `r.id, r.application_number, r.submitted_at, r.applicant_name, r.phone_enc, r.phone_last4, r.member_claimed, r.member_login_id, r.order_number,
   r.review_title, r.rating, r.rating_experience, r.review_status, r.is_candidate, r.duplicate_flag, r.duplicate_cleared_at, r.duplicate_reason, r.distributor_code,
-  r.is_test, r.purged_at, r.image_marketing_consent, r.skin_type, r.usage_period, r.version, r.site_lang,
+  r.is_test, r.purged_at, r.image_marketing_consent, r.skin_type, r.usage_period, r.version, r.site_lang, r.entry_no,
   COALESCE(im.has_before, false) AS has_before, COALESCE(im.has_after, false) AS has_after,
   w.id AS winner_id, w.winner_rank, w.status AS winner_status,
   rp.id AS rp_id, rp.reward_status AS rp_status, rw.id AS rw_id, rw.reward_status AS rw_status`;
@@ -157,7 +159,7 @@ function listRow(a: PromoActor, r: any) {
     isCandidate: r.is_candidate, flagged: r.duplicate_flag && !r.duplicate_cleared_at, flagReason: r.duplicate_reason,
     distributorCode: r.distributor_code, isTest: r.is_test, purged: !!r.purged_at, marketingConsent: r.image_marketing_consent,
     skinType: r.skin_type, usagePeriod: r.usage_period, version: r.version, siteLang: r.site_lang || "ko",
-    hasBefore: r.has_before, hasAfter: r.has_after,
+    hasBefore: r.has_before, hasAfter: r.has_after, entryNo: Number(r.entry_no || 1),
     winner: r.winner_id ? { id: Number(r.winner_id), rank: r.winner_rank, status: r.winner_status } : null,
     participationReward: r.rp_id ? { id: Number(r.rp_id), status: r.rp_status, statusLabel: REWARD_STATUS_LABEL[r.rp_status] } : null,
     winnerReward: r.rw_id ? { id: Number(r.rw_id), status: r.rw_status, statusLabel: REWARD_STATUS_LABEL[r.rw_status] } : null,
@@ -197,7 +199,7 @@ export async function dashboard(a: PromoActor) {
       count(*) FILTER (WHERE r.review_status = 'APPROVED') AS approved,
       count(*) FILTER (WHERE r.review_status = 'REJECTED') AS rejected,
       count(*) FILTER (WHERE r.review_status = 'REVISION_REQUESTED') AS revision,
-      count(*) FILTER (WHERE r.is_candidate) AS candidates,
+      count(*) FILTER (WHERE r.is_candidate) AS candidates, count(DISTINCT r.phone_hash) AS people, count(*) FILTER (WHERE r.entry_no > 1) AS repeat_entries,
       count(*) FILTER (WHERE r.duplicate_flag AND r.duplicate_cleared_at IS NULL) AS flagged,
       count(*) FILTER (WHERE (SELECT count(DISTINCT image_type) FROM birthday_review_images i WHERE i.review_id = r.id AND i.deleted_at IS NULL) = 2) AS photos_done,
       round(avg(r.rating)::numeric, 2) AS avg_rating ${base}`, p);
@@ -216,7 +218,7 @@ export async function dashboard(a: PromoActor) {
       shakeWaiting: cnt("PARTICIPATION", WAIT), shakeDelivered: cnt("PARTICIPATION", ["DELIVERED"]),
       creamWaiting: cnt("WINNER", WAIT), creamDelivered: cnt("WINNER", ["DELIVERED"]),
     },
-    extra: { approved: Number(k.approved), rejected: Number(k.rejected), revision: Number(k.revision), candidates: Number(k.candidates), flagged: Number(k.flagged), avgRating: k.avg_rating == null ? null : Number(k.avg_rating) },
+    extra: { approved: Number(k.approved), rejected: Number(k.rejected), revision: Number(k.revision), candidates: Number(k.candidates), people: Number(k.people), repeatEntries: Number(k.repeat_entries), flagged: Number(k.flagged), avgRating: k.avg_rating == null ? null : Number(k.avg_rating) },
     recent: recent.map((r) => listRow(a, r)),
   };
 }
@@ -249,10 +251,16 @@ export async function reviewDetail(a: PromoActor, id: number) {
   const related = r.purged_at ? [] : await q<any>(
     `SELECT id, application_number, applicant_name, review_status, submitted_at,
        (phone_hash = $2) AS same_phone, (order_number_norm IS NOT NULL AND order_number_norm = $3) AS same_order
-     FROM birthday_reviews WHERE event_id = $4 AND id <> $1 AND purged_at IS NULL AND (phone_hash = $2 OR (order_number_norm IS NOT NULL AND order_number_norm = $3)) ORDER BY id LIMIT 20`,
+     FROM birthday_reviews WHERE event_id = $4 AND id <> $1 AND purged_at IS NULL AND phone_hash IS DISTINCT FROM $2 AND order_number_norm IS NOT NULL AND order_number_norm = $3 ORDER BY id LIMIT 20`,
     [id, r.phone_hash, r.order_number_norm, r.event_id]);
   if (pii && !r.purged_at) await log(undefined, a, Number(r.event_id), "review.view_pii", "review", id);
   if (canImg && imgs.length) await log(undefined, a, Number(r.event_id), "image.view", "review", id, null, { images: imgs.map((i) => Number(i.id)) });
+  // 같은 참여자의 차수별 사진 변화 (1차 → 2차 …)
+  const progress = r.purged_at || !r.phone_hash ? [] : await q<any>(
+    `SELECT r.id, r.entry_no, r.application_number, r.review_status, r.submitted_at,
+       (SELECT id FROM birthday_review_images i WHERE i.review_id = r.id AND i.image_type = 'BEFORE' AND i.deleted_at IS NULL LIMIT 1) AS before_id,
+       (SELECT id FROM birthday_review_images i WHERE i.review_id = r.id AND i.image_type = 'AFTER' AND i.deleted_at IS NULL LIMIT 1) AS after_id
+     FROM birthday_reviews r WHERE r.event_id = $1 AND r.phone_hash = $2 AND r.purged_at IS NULL ORDER BY r.entry_no`, [r.event_id, r.phone_hash]);
   const address = tryDecrypt(r.address_enc);
   return {
     id: Number(r.id), applicationNumber: r.application_number, entryNo: r.entry_no, submittedAt: r.submitted_at, updatedAt: r.updated_at, version: r.version,
@@ -276,6 +284,9 @@ export async function reviewDetail(a: PromoActor, id: number) {
     rewards: rewards.map((x) => rewardView(a, x)),
     related: related.map((x) => ({ id: Number(x.id), applicationNumber: x.application_number, name: pii ? x.applicant_name : maskName(x.applicant_name || ""), reviewStatus: x.review_status,
       reviewStatusLabel: REVIEW_STATUS_LABEL[x.review_status], submittedAt: x.submitted_at, samePhone: x.same_phone, sameOrder: x.same_order })),
+    progress: progress.map((x) => ({ id: Number(x.id), entryNo: x.entry_no, applicationNumber: x.application_number, reviewStatus: x.review_status,
+      reviewStatusLabel: REVIEW_STATUS_LABEL[x.review_status], submittedAt: x.submitted_at, current: Number(x.id) === id,
+      before: canImg && x.before_id ? signedImagePath(Number(x.before_id)) : null, after: canImg && x.after_id ? signedImagePath(Number(x.after_id)) : null })),
     logs: logs.map((l) => ({ id: Number(l.id), actorType: l.actor_type, actor: l.actor_label, action: l.action_type, previous: l.previous_value, next: l.new_value, reason: l.reason, at: l.created_at })),
   };
 }
@@ -300,6 +311,9 @@ async function ensureReward(c: Queryable, a: PromoActor, ev: PromoEvent, r: any,
   const policy = policyOf(ev);
   // 영문(미국) 사이트 접수는 참가 보상이 파우더 워시 + 선크림
   const pol = type === "PARTICIPATION" ? participationFor(policy, r.site_lang) : policy.winner;
+  // 참가 보상은 한 사람(휴대폰 번호)에 1번 — 다른 차수에 살아 있는 참가 보상이 있으면 만들지 않는다
+  if (type === "PARTICIPATION" && r.phone_hash && await q1(`SELECT 1 FROM birthday_review_rewards x JOIN birthday_reviews o ON o.id = x.review_id
+      WHERE o.event_id = $1 AND o.phone_hash = $2 AND o.id <> $3 AND x.reward_type = 'PARTICIPATION' AND x.reward_status <> 'CANCELED'`, [ev.id, r.phone_hash, r.id], c)) return;
   const ins = await q1<any>(
     `INSERT INTO birthday_review_rewards (event_id, review_id, reward_type, product_name, quantity, recipient_name, recipient_phone_enc, postal_code, shipping_address_enc)
      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) ON CONFLICT (review_id, reward_type) DO NOTHING RETURNING id`,
@@ -309,12 +323,18 @@ async function ensureReward(c: Queryable, a: PromoActor, ev: PromoEvent, r: any,
   if (back) await log(c, a, ev.id, "reward.reopen", "reward", back.id, null, { reviewId: Number(r.id), type, status: "ELIGIBLE" });
 }
 /** 승인이 풀리거나 선정이 취소될 때 보상을 멈춘다. 이미 발송된 보상이 있으면 막는다 */
-async function stopReward(c: Queryable, a: PromoActor, ev: PromoEvent, reviewId: number, type: "PARTICIPATION" | "WINNER", to: "CANCELED" | "ON_HOLD", why: string) {
+async function stopReward(c: Queryable, a: PromoActor, ev: PromoEvent, reviewId: number, type: "PARTICIPATION" | "WINNER", to: "CANCELED" | "ON_HOLD", why: string, reassign = true) {
   const x = await q1<any>(`SELECT id, reward_status FROM birthday_review_rewards WHERE review_id = $1 AND reward_type = $2 FOR UPDATE`, [reviewId, type], c);
   if (!x || x.reward_status === "CANCELED" || x.reward_status === to) return;
   if (["SHIPPING", "DELIVERED"].includes(x.reward_status)) fail(409, "REWARD_SHIPPED", `${REWARD_TYPE_LABEL[type]}이(가) 이미 ${REWARD_STATUS_LABEL[x.reward_status]} 상태입니다. 사은품 지급 관리에서 먼저 처리해 주세요.`);
   await q(`UPDATE birthday_review_rewards SET reward_status = $2, version = version + 1 WHERE id = $1`, [x.id, to], c);
   await log(c, a, ev.id, "reward.status", "reward", x.id, { status: x.reward_status }, { status: to }, why);
+  // 참가 보상이 취소되면 같은 사람의 다른 승인 차수로 넘긴다 (한 사람 1번 지급 유지)
+  if (type === "PARTICIPATION" && to === "CANCELED" && reassign) {
+    const o = await q1<any>(`SELECT o.* FROM birthday_reviews o JOIN birthday_reviews r ON r.id = $2 WHERE o.event_id = $1 AND o.phone_hash = r.phone_hash AND o.id <> r.id
+        AND o.review_status = 'APPROVED' AND NOT o.is_test AND o.purged_at IS NULL ORDER BY o.entry_no DESC LIMIT 1`, [ev.id, reviewId], c);
+    if (o) await ensureReward(c, a, ev, o, "PARTICIPATION");
+  }
 }
 
 // ===== 후기 검토 =====
@@ -478,6 +498,8 @@ export async function selectWinner(a: PromoActor, b: any) {
     const cur = await q<any>(`SELECT review_id, winner_rank, status FROM birthday_review_winners WHERE event_id = $1 ORDER BY winner_rank`, [ev.id], c);
     if (cur.some((x) => x.status === "CONFIRMED")) fail(409, "CONFIRMED", "최종 확정된 상태입니다. 확정을 해제한 뒤 변경해 주세요.");
     if (cur.some((x) => Number(x.review_id) === reviewId)) fail(409, "DUPLICATE", "이미 우수 후기로 선정된 후기입니다.");
+    if (r.phone_hash && await q1(`SELECT 1 FROM birthday_review_winners w JOIN birthday_reviews o ON o.id = w.review_id WHERE w.event_id = $1 AND o.phone_hash = $2`, [ev.id, r.phone_hash], c))
+      fail(409, "PERSON_WINNER", "같은 참여자의 다른 차수가 이미 우수 후기로 선정되어 있습니다. 우수 후기는 한 사람당 1번입니다.");
     if (cur.length >= st.winnerCount) fail(409, "FULL", `우수 후기는 ${st.winnerCount}명까지 선정할 수 있습니다.`);
     const used = new Set(cur.map((x) => Number(x.winner_rank)));
     let rank = int(b.rank, 0);
@@ -488,7 +510,7 @@ export async function selectWinner(a: PromoActor, b: any) {
     await q(`UPDATE birthday_reviews SET is_candidate = true WHERE id = $1`, [reviewId], c);
     await ensureReward(c, a, ev, r, "WINNER");                                  // 추가 보상: 벌스데이 크림
     if (pol.winnersAlsoGetParticipation) await ensureReward(c, a, ev, r, "PARTICIPATION"); // 기본 참가 보상도 유지
-    else await stopReward(c, a, ev, reviewId, "PARTICIPATION", "CANCELED", "우수 후기 선정(중복 지급 안 함 정책)");
+    else await stopReward(c, a, ev, reviewId, "PARTICIPATION", "CANCELED", "우수 후기 선정(중복 지급 안 함 정책)", false);
     await log(c, a, ev.id, "winner.select", "review", reviewId, null, { winnerId: Number(w.id), rank }, note);
     return { winnerId: Number(w.id), rank };
   });
@@ -636,9 +658,10 @@ export async function issueParticipation(a: PromoActor) {
   return tx(async (c) => {
     const ev = await lockEvent(c);
     const pol = policyOf(ev);
-    const rows = await q<any>(`SELECT r.* FROM birthday_reviews r WHERE r.event_id = $1 AND r.review_status = 'APPROVED' AND NOT r.is_test AND r.purged_at IS NULL
-        AND NOT EXISTS (SELECT 1 FROM birthday_review_rewards x WHERE x.review_id = r.id AND x.reward_type = 'PARTICIPATION')
-        AND ($2 OR NOT EXISTS (SELECT 1 FROM birthday_review_winners w WHERE w.review_id = r.id)) ORDER BY r.id`, [ev.id, pol.winnersAlsoGetParticipation], c);
+    // 한 사람에 1건: 같은 휴대폰 번호의 승인 차수 중 가장 최근 것만, 그 사람에게 살아 있는 참가 보상이 없을 때
+    const rows = await q<any>(`SELECT DISTINCT ON (r.phone_hash) r.* FROM birthday_reviews r WHERE r.event_id = $1 AND r.review_status = 'APPROVED' AND NOT r.is_test AND r.purged_at IS NULL
+        AND NOT EXISTS (SELECT 1 FROM birthday_review_rewards x JOIN birthday_reviews o ON o.id = x.review_id WHERE o.event_id = r.event_id AND o.phone_hash = r.phone_hash AND x.reward_type = 'PARTICIPATION' AND x.reward_status <> 'CANCELED')
+        AND ($2 OR NOT EXISTS (SELECT 1 FROM birthday_review_winners w WHERE w.review_id = r.id)) ORDER BY r.phone_hash, r.entry_no DESC`, [ev.id, pol.winnersAlsoGetParticipation], c);
     for (const r of rows) await ensureReward(c, a, ev, r, "PARTICIPATION");
     return { created: rows.length };
   });
@@ -682,10 +705,10 @@ export async function exportRows(a: PromoActor, f: URLSearchParams) {
       rw.reward_status AS rw_status, rw.carrier AS rw_carrier, rw.tracking_number AS rw_tracking, rw.delivered_at AS rw_delivered
       ${REVIEW_FROM} WHERE ${wh.sql} ORDER BY r.id DESC LIMIT 5000`, wh.params);
   const kst = (v: any) => v ? new Date(new Date(v).getTime() + 9 * 3600e3).toISOString().slice(0, 16).replace("T", " ") : "";
-  const header = ["접수번호", "접수일시", "이름", "휴대폰", "회원번호", "우편번호", "주소", "후기 제목", "후기 내용", "제품 만족도", "사용 경험", "피부 타입", "사용 기간", "추천 이유",
+  const header = ["접수번호", "참여 차수", "접수일시", "이름", "휴대폰", "회원번호", "우편번호", "주소", "후기 제목", "후기 내용", "제품 만족도", "사용 경험", "피부 타입", "사용 기간", "추천 이유",
     "사용 전 사진", "사용 후 사진", "검토 상태", "검토 사유", "우수 후기 순위", "우수 후기 확정", "참가 보상(프로틴 쉐이크)", "참가 보상 택배사", "참가 보상 운송장", "참가 보상 완료일",
     "추가 보상(벌스데이 크림)", "추가 보상 택배사", "추가 보상 운송장", "추가 보상 완료일", "마케팅 활용 동의", "총판 코드", "확인 대상", "확인 사유", "테스트", "관리자 메모", "접수 사이트"];
-  const data = rows.map((r) => [r.application_number, kst(r.submitted_at), r.purged_at ? "(파기됨)" : r.applicant_name, r.purged_at ? "" : fmtPhone(tryDecrypt(r.phone_enc)),
+  const data = rows.map((r) => [r.application_number, `${r.entry_no || 1}차`, kst(r.submitted_at), r.purged_at ? "(파기됨)" : r.applicant_name, r.purged_at ? "" : fmtPhone(tryDecrypt(r.phone_enc)),
     r.member_login_id || "", r.postal_code || "", tryDecrypt(r.address_enc).replace(/\n/g, " "),
     r.review_title, r.review_content, r.rating, r.rating_experience ?? "", r.skin_type || "", r.usage_period || "", r.recommend_reason || "",
     r.has_before ? "제출" : "미제출", r.has_after ? "제출" : "미제출", REVIEW_STATUS_LABEL[r.review_status], r.status_reason || "", r.winner_rank ?? "", r.winner_status === "CONFIRMED" ? "확정" : r.winner_rank ? "선정" : "",

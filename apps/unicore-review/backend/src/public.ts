@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { q, q1, tx, fail, s, int, maskName, hmac, encrypt, decrypt, randomToken, sha256, rateLimit, ipHash, normPhone, PHONE_RE, allowedOrigins, testOrigins } from "./core.ts";
 import type { Queryable } from "./platform.ts";
 import { sanitizeImage, ImageError } from "./imagesafe.ts";
-import { imageStore } from "./storage.ts";
+import { imageStore, signedImagePath } from "./storage.ts";
 
 export const EVENT_SLUG = "birthday-review";
 export const SKIN_TYPES = ["건성", "지성", "복합성", "민감성", "중성", "잘 모르겠어요"] as const;
@@ -20,10 +20,13 @@ export const REWARD_TYPE_LABEL: Record<string, string> = { PARTICIPATION: "참�
 export type EventSettings = {
   minChars: number; maxChars: number; titleMaxChars: number; requireImages: boolean; requireOrderNumber: boolean; requireAddress: boolean;
   maxImageBytes: number; maxImagePixels: number; winnerCount: number; retentionDays: number; consentVersion: string;
+  /** 한 사람(휴대폰 번호)이 참여할 수 있는 최대 차수, 직전 참여 뒤 다음 차수까지 기다려야 하는 일수 */
+  maxEntries: number; entryIntervalDays: number;
 };
 export const DEFAULT_SETTINGS: EventSettings = {
   minChars: 30, maxChars: 2000, titleMaxChars: 60, requireImages: true, requireOrderNumber: true, requireAddress: true,
   maxImageBytes: 4 * 1024 * 1024, maxImagePixels: 6000, winnerCount: 3, retentionDays: 180, consentVersion: "2026-11-13",
+  maxEntries: 5, entryIntervalDays: 3,
 };
 export type RewardPolicy = { participation: { productName: string; quantity: number }; winner: { productName: string; quantity: number }; winnersAlsoGetParticipation: boolean };
 export const DEFAULT_POLICY: RewardPolicy = {
@@ -105,6 +108,7 @@ export function publicConfig(ev: PromoEvent, siteLang: SiteLang = "ko") {
     minChars: st.minChars, maxChars: st.maxChars, titleMaxChars: st.titleMaxChars,
     requireImages: st.requireImages, requireOrderNumber: st.requireOrderNumber, requireAddress: needAddress(st, siteLang),
     maxImageBytes: st.maxImageBytes, maxImagePixels: st.maxImagePixels, winnerCount: st.winnerCount,
+    maxEntries: st.maxEntries, entryIntervalDays: st.entryIntervalDays,
     rewards: { participation: participationFor(pol, siteLang), winner: pol.winner, winnersAlsoGetParticipation: pol.winnersAlsoGetParticipation },
     skinTypes: SKIN_TYPES, usagePeriods: USAGE_PERIODS,
     consentVersion: st.consentVersion, consents: consentDocs(st, siteLang),
@@ -118,6 +122,7 @@ export const normMember = (v: unknown) => String(v ?? "").toUpperCase().replace(
 export const normOrder = (v: string) => v.toUpperCase().replace(/[^A-Z0-9가-힣]/g, "");
 export const charCount = (v: string) => [...v].length;
 const cleanText = (v: unknown, max: number) => String(v ?? "").replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").trim().slice(0, max * 4);
+const kstDateTime = (d: Date) => { const k = new Date(d.getTime() + 9 * 3600e3); return `${k.getUTCMonth() + 1}월 ${k.getUTCDate()}일 ${String(k.getUTCHours()).padStart(2, "0")}:${String(k.getUTCMinutes()).padStart(2, "0")}`; };
 const kstYmd = (d = new Date()) => new Date(d.getTime() + 9 * 3600e3).toISOString().slice(2, 10).replace(/-/g, "");
 
 function requireOpen(ev: PromoEvent) {
@@ -264,27 +269,41 @@ export async function submitReview(req: Request, b: any, isTest: boolean) {
   return tx(async (c) => {
     // 같은 번호의 동시 접수를 한 줄로 세운다 (유일 인덱스가 최종 방어선)
     await q(`SELECT pg_advisory_xact_lock(hashtextextended($1, 0))`, [`br:${ev.id}:${ph}`], c);
-    const prev = await q1<{ n: string; mx: number | null }>(`SELECT count(*) AS n, max(entry_no) AS mx FROM birthday_reviews WHERE event_id = $1 AND phone_hash = $2`, [ev.id, ph], c);
-    let entryNo = 1, reentryId: number | null = null;
-    if (Number(prev?.n || 0) > 0) {
-      const allow = await q1<{ id: string }>(`SELECT id FROM birthday_review_reentries WHERE event_id = $1 AND phone_hash = $2 AND used_at IS NULL ORDER BY id LIMIT 1 FOR UPDATE`, [ev.id, ph], c);
-      if (!allow) fail(409, "DUPLICATE", "이 휴대폰 번호로 이미 접수된 후기가 있습니다. 접수 내용은 '내 접수 확인'에서 확인하실 수 있습니다.");
-      reentryId = Number(allow!.id); entryNo = Number(prev!.mx || 1) + 1;
+    // 차수 참여: 같은 번호로 1차·2차… 접수. 직전 접수 뒤 entryIntervalDays 일이 지나야 하고 maxEntries 회까지 (관리자 예외 승인으로 넘길 수 있다)
+    const prev = await q1<{ n: string; mx: number | null; last: string | null; members: string[] | null }>(
+      `SELECT count(*) AS n, max(entry_no) AS mx, max(submitted_at) AS last, array_agg(DISTINCT member_login_id) FILTER (WHERE member_login_id IS NOT NULL) AS members
+       FROM birthday_reviews WHERE event_id = $1 AND phone_hash = $2`, [ev.id, ph], c);
+    const prevCount = Number(prev?.n || 0);
+    const entryNo = prevCount > 0 ? Number(prev!.mx || prevCount) + 1 : 1;
+    let reentryId: number | null = null;
+    if (prevCount > 0) {
+      const nextAt = new Date(new Date(prev!.last!).getTime() + st.entryIntervalDays * 86400e3);
+      const tooMany = prevCount >= st.maxEntries, tooSoon = Date.now() < nextAt.getTime();
+      if (tooMany || tooSoon) {
+        const allow = await q1<{ id: string }>(`SELECT id FROM birthday_review_reentries WHERE event_id = $1 AND phone_hash = $2 AND used_at IS NULL ORDER BY id LIMIT 1 FOR UPDATE`, [ev.id, ph], c);
+        if (!allow) {
+          if (tooMany) fail(409, "ENTRY_LIMIT", `한 분당 최대 ${st.maxEntries}회까지 참여하실 수 있습니다. 지난 참여 내용은 '내 접수 확인'에서 보실 수 있습니다.`);
+          fail(409, "ENTRY_TOO_SOON", `${entryNo}차 참여는 ${kstDateTime(nextAt)}부터 가능합니다. (직전 참여 후 ${st.entryIntervalDays}일 뒤)`);
+        }
+        reentryId = Number(allow!.id);
+      }
     }
     // 관리자 확인 대상(중복·부정 참여 의심) 판별 — 접수는 받되 표시해 둔다
     const reasons: string[] = [];
-    if (reentryId) reasons.push("관리자 예외 승인으로 재참여");
+    if (reentryId) reasons.push("관리자 예외 승인으로 추가 참여");
+    if (prevCount > 0 && (prev!.members || []).some((m) => m.toUpperCase() !== v.memberLoginId.toUpperCase())) reasons.push("이전 차수와 회원번호가 다름");
     if (orderNorm.length >= 6) {
-      const o = await q1<{ n: string }>(`SELECT count(*) AS n FROM birthday_reviews WHERE event_id = $1 AND order_number_norm = $2 AND purged_at IS NULL`, [ev.id, orderNorm], c);
-      if (Number(o?.n || 0) > 0) reasons.push(`같은 주문번호로 접수된 후기 ${o!.n}건`);
+      const o = await q1<{ n: string }>(`SELECT count(*) AS n FROM birthday_reviews WHERE event_id = $1 AND order_number_norm = $2 AND phone_hash IS DISTINCT FROM $3 AND purged_at IS NULL`, [ev.id, orderNorm, ph], c);
+      if (Number(o?.n || 0) > 0) reasons.push(`같은 주문번호로 접수된 다른 참여자 후기 ${o!.n}건`);
     }
     if (v.memberLoginId) {
-      const m = await q1<{ n: string }>(`SELECT count(*) AS n FROM birthday_reviews WHERE event_id = $1 AND lower(member_login_id) = lower($2) AND purged_at IS NULL`, [ev.id, v.memberLoginId], c);
-      if (Number(m?.n || 0) > 0) reasons.push(`같은 회원번호로 접수된 후기 ${m!.n}건`);
+      // 같은 사람의 이전 차수는 정상 — 다른 휴대폰 번호로 같은 회원번호를 쓴 경우만 표시
+      const m = await q1<{ n: string }>(`SELECT count(*) AS n FROM birthday_reviews WHERE event_id = $1 AND lower(member_login_id) = lower($2) AND phone_hash IS DISTINCT FROM $3 AND purged_at IS NULL`, [ev.id, v.memberLoginId, ph], c);
+      if (Number(m?.n || 0) > 0) reasons.push(`다른 휴대폰 번호로 같은 회원번호 접수 ${m!.n}건`);
     }
     if (ip) {
-      const i = await q1<{ n: string }>(`SELECT count(*) AS n FROM birthday_reviews WHERE event_id = $1 AND ip_hash = $2 AND submitted_at > now() - interval '7 days'`, [ev.id, ip], c);
-      if (Number(i?.n || 0) >= 3) reasons.push(`같은 접속 환경에서 7일 내 ${i!.n}건 접수`);
+      const i = await q1<{ n: string }>(`SELECT count(DISTINCT phone_hash) AS n FROM birthday_reviews WHERE event_id = $1 AND ip_hash = $2 AND phone_hash IS DISTINCT FROM $3 AND submitted_at > now() - interval '7 days'`, [ev.id, ip, ph], c);
+      if (Number(i?.n || 0) >= 2) reasons.push(`같은 접속 환경에서 7일 내 다른 참여자 ${i!.n}명 접수`);
     }
     const seq = await q1<{ n: string }>(`SELECT nextval('birthday_review_no_seq') AS n`, [], c);
     const applicationNumber = `BD${kstYmd()}-${String(seq!.n).padStart(5, "0")}`;
@@ -307,52 +326,78 @@ export async function submitReview(req: Request, b: any, isTest: boolean) {
     }
     const hashes = await bindImages(c, ev.id, reviewId, refs);
     if (hashes.length) {
-      const same = await q1<{ n: string }>(`SELECT count(*) AS n FROM birthday_review_images WHERE event_id = $1 AND review_id IS NOT NULL AND review_id <> $2 AND deleted_at IS NULL AND sha256 = ANY($3::text[])`, [ev.id, reviewId, hashes], c);
-      if (Number(same?.n || 0) > 0) reasons.push("다른 접수와 동일한 사진 사용");
+      // 다른 참여자의 사진과 같으면 표시. 본인의 이전 차수 사진(특히 사용 전 사진)은 다시 써도 된다
+      const same = await q1<{ n: string }>(`SELECT count(*) AS n FROM birthday_review_images i JOIN birthday_reviews r ON r.id = i.review_id
+          WHERE i.event_id = $1 AND i.review_id <> $2 AND i.deleted_at IS NULL AND i.sha256 = ANY($3::text[]) AND r.phone_hash IS DISTINCT FROM $4`, [ev.id, reviewId, hashes, ph], c);
+      if (Number(same?.n || 0) > 0) reasons.push("다른 참여자의 접수와 동일한 사진 사용");
       if (hashes.length === 2 && hashes[0] === hashes[1]) reasons.push("사용 전·후 사진이 동일한 파일");
+      if (prevCount > 0) {
+        const sameAfter = await q1(`SELECT 1 FROM birthday_review_images i JOIN birthday_reviews r ON r.id = i.review_id
+            WHERE r.event_id = $1 AND r.phone_hash = $2 AND i.review_id <> $3 AND i.image_type = 'AFTER' AND i.deleted_at IS NULL
+              AND i.sha256 = (SELECT sha256 FROM birthday_review_images WHERE review_id = $3 AND image_type = 'AFTER' AND deleted_at IS NULL LIMIT 1)`, [ev.id, ph, reviewId], c);
+        if (sameAfter) reasons.push("이전 차수와 같은 사용 후 사진");
+      }
     }
     if (reasons.length) await q(`UPDATE birthday_reviews SET duplicate_flag = true, duplicate_reason = $2 WHERE id = $1`, [reviewId, reasons.join(" · ").slice(0, 400)], c);
     if (reentryId) await q(`UPDATE birthday_review_reentries SET used_at = now(), used_review_id = $2 WHERE id = $1`, [reentryId, reviewId], c);
     await q(`INSERT INTO promotion_admin_logs (event_id, actor_type, actor_label, action_type, target_type, target_id, new_value, ip_hash)
              VALUES ($1,'PARTICIPANT','참여자','review.submit','review',$2,$3,$4)`,
-      [ev.id, String(reviewId), JSON.stringify({ applicationNumber, photos: Object.keys(refs).length, flagged: reasons.length > 0, isTest }), ip || null], c);
+      [ev.id, String(reviewId), JSON.stringify({ applicationNumber, entryNo, photos: Object.keys(refs).length, flagged: reasons.length > 0, isTest }), ip || null], c);
     return {
-      applicationNumber, name: v.name, submittedAt: row.submitted_at,
+      applicationNumber, entryNo, name: v.name, submittedAt: row.submitted_at,
       rewards: { participation: participationFor(pol, v.siteLang), winner: pol.winner, winnerCount: st.winnerCount },
     };
   });
 }
 
-// ---- 접수 조회 (접수 번호 + 휴대폰 번호가 모두 맞을 때만) ----
-/** 내 접수 찾기 — 휴대폰 번호로 조회(같은 번호의 가장 최근 접수). needMember=true 면 회원번호도 일치해야 한다 */
-async function findOwn(b: any, c?: Queryable, lock = false, needMember = false) {
+// ---- 접수 조회 (휴대폰 번호 + 회원번호가 모두 맞을 때만) ----
+/** 내 접수 찾기 — 휴대폰 번호의 모든 차수. 회원번호가 어느 차수와도 맞지 않으면 거절(사진을 보여 주므로) */
+async function findOwnAll(b: any, c?: Queryable, lock = false) {
   const phone = normPhone(b.phone);
   if (!PHONE_RE.test(phone)) fail(400, "VALIDATION", "휴대폰 번호를 정확히 입력해 주세요.");
+  const member = normMember(b.memberNumber);
+  if (member.length < 4) fail(400, "VALIDATION", "유니앤코어 회원번호를 입력해 주세요.");
   const ev = await eventBySlug(EVENT_SLUG, c);
-  const r = await q1<any>(`SELECT * FROM birthday_reviews WHERE event_id = $1 AND phone_hash = $2 AND purged_at IS NULL ORDER BY entry_no DESC LIMIT 1${lock ? " FOR UPDATE" : ""}`, [ev.id, phoneHash(phone)], c);
-  if (!r) fail(404, "NOT_FOUND", "이 휴대폰 번호로 접수된 내역이 없습니다. 번호를 다시 확인해 주세요.");
-  if (needMember && normMember(b.memberNumber) !== String(r.member_login_id || "")) fail(403, "MEMBER_MISMATCH", "회원번호가 접수 내용과 일치하지 않습니다.");
-  return r;
+  const rows = await q<any>(`SELECT * FROM birthday_reviews WHERE event_id = $1 AND phone_hash = $2 AND purged_at IS NULL ORDER BY entry_no${lock ? " FOR UPDATE" : ""}`, [ev.id, phoneHash(phone)], c);
+  if (!rows.length) fail(404, "NOT_FOUND", "이 휴대폰 번호로 접수된 내역이 없습니다. 번호를 다시 확인해 주세요.");
+  if (!rows.some((r) => String(r.member_login_id || "") === member)) fail(403, "MEMBER_MISMATCH", "회원번호가 접수 내용과 일치하지 않습니다.");
+  return { ev, rows };
 }
 export async function lookup(req: Request, b: any) {
   await rateLimit("br-look:" + ipHash(req), 12, 900);
-  const r = await findOwn(b);
+  const { ev, rows } = await findOwnAll(b);
+  const st = settingsOf(ev);
+  const ids = rows.map((r) => Number(r.id));
+  const latest = rows[rows.length - 1];
   // 한국어 사이트 접수이고 주소를 받지 않는 설정(세미나 현장 지급)이면 배송 대신 현장 지급 상태 이름을 보여 준다
-  const onSite = (r.site_lang || "ko") === "ko" && !needAddress(settingsOf(await eventBySlug(EVENT_SLUG)), "ko");
-  const label = (st: string) => (onSite ? ONSITE_STATUS_LABEL[st] : undefined) ?? REWARD_STATUS_LABEL[st];
-  const rewards = await q<any>(`SELECT reward_type, product_name, quantity, reward_status, carrier, tracking_number, shipped_at, delivered_at FROM birthday_review_rewards WHERE review_id = $1 ORDER BY reward_type`, [r.id]);
-  const win = await q1<any>(`SELECT status FROM birthday_review_winners WHERE review_id = $1`, [r.id]);
-  const imgs = await q<any>(`SELECT image_type FROM birthday_review_images WHERE review_id = $1 AND deleted_at IS NULL`, [r.id]);
-  const showReason = ["REJECTED", "REVISION_REQUESTED"].includes(r.review_status);
+  const onSite = (latest.site_lang || "ko") === "ko" && !needAddress(st, "ko");
+  const label = (x: string) => (onSite ? ONSITE_STATUS_LABEL[x] : undefined) ?? REWARD_STATUS_LABEL[x];
+  const rewards = await q<any>(`SELECT review_id, reward_type, product_name, quantity, reward_status, carrier, tracking_number FROM birthday_review_rewards WHERE review_id = ANY($1::bigint[]) ORDER BY reward_type, id`, [ids]);
+  const wins = await q<any>(`SELECT review_id, status FROM birthday_review_winners WHERE review_id = ANY($1::bigint[])`, [ids]);
+  const imgs = await q<any>(`SELECT id, review_id, image_type FROM birthday_review_images WHERE review_id = ANY($1::bigint[]) AND deleted_at IS NULL`, [ids]);
+  const confirmed = (id: number) => wins.some((w) => Number(w.review_id) === id && w.status === "CONFIRMED");   // 최종 확정 전에는 알리지 않는다
+  const photo = (id: number, type: string) => { const i = imgs.find((x) => Number(x.review_id) === id && x.image_type === type); return i ? signedImagePath(Number(i.id)) : null; };
+  const entries = rows.map((r) => {
+    const id = Number(r.id), showReason = ["REJECTED", "REVISION_REQUESTED"].includes(r.review_status);
+    return {
+      entryNo: r.entry_no, applicationNumber: r.application_number, submittedAt: r.submitted_at,
+      reviewStatus: r.review_status, reviewStatusLabel: REVIEW_STATUS_LABEL[r.review_status], statusReason: showReason ? r.status_reason || "" : "",
+      canRevise: r.review_status === "REVISION_REQUESTED",
+      review: { title: r.review_title, content: r.review_content, rating: r.rating, ratingExperience: r.rating_experience },
+      photos: { before: photo(id, "BEFORE"), after: photo(id, "AFTER") },
+      isWinner: confirmed(id),
+    };
+  });
+  // 참가 보상은 한 사람에 1번 — 차수와 상관없이 모아서 보여 준다
+  const visible = rewards.filter((x) => x.reward_status !== "CANCELED" && (x.reward_type !== "WINNER" || confirmed(Number(x.review_id))));
+  const nextAt = new Date(new Date(latest.submitted_at).getTime() + st.entryIntervalDays * 86400e3);
+  const open = phaseOf(ev) === "OPEN" && rows.length < st.maxEntries;
   return {
-    applicationNumber: r.application_number, name: maskName(r.applicant_name || ""), submittedAt: r.submitted_at,
-    reviewStatus: r.review_status, reviewStatusLabel: REVIEW_STATUS_LABEL[r.review_status],
-    statusReason: showReason ? r.status_reason || "" : "",
-    canRevise: r.review_status === "REVISION_REQUESTED",
-    review: r.review_status === "REVISION_REQUESTED" ? { title: r.review_title, content: r.review_content, rating: r.rating, ratingExperience: r.rating_experience } : null,
-    photos: { before: imgs.some((i) => i.image_type === "BEFORE"), after: imgs.some((i) => i.image_type === "AFTER") },
-    isWinner: win?.status === "CONFIRMED",   // 최종 확정 전에는 알리지 않는다
-    rewards: rewards.filter((x) => x.reward_status !== "CANCELED" && (x.reward_type !== "WINNER" || win?.status === "CONFIRMED")).map((x) => ({
+    name: maskName(latest.applicant_name || ""), entryCount: rows.length, maxEntries: st.maxEntries, entryIntervalDays: st.entryIntervalDays,
+    nextEntry: open ? { entryNo: Number(latest.entry_no) + 1, availableAt: nextAt.toISOString(), availableNow: Date.now() >= nextAt.getTime() } : null,
+    isWinner: entries.some((e) => e.isWinner),
+    entries,
+    rewards: visible.map((x) => ({
       type: x.reward_type, typeLabel: REWARD_TYPE_LABEL[x.reward_type], productName: x.product_name, quantity: x.quantity,
       status: x.reward_status, statusLabel: label(x.reward_status),
       carrier: !onSite && ["SHIPPING", "DELIVERED"].includes(x.reward_status) ? x.carrier : null,
@@ -372,8 +417,11 @@ export async function revise(req: Request, b: any) {
   const refs = imageRefs(b);
   const replaced: string[] = [];
   const out = await tx(async (c) => {
-    const r = await findOwn(b, c, true, true);
-    if (Number(r.event_id) !== ev.id) fail(404, "NOT_FOUND", "일치하는 접수 내역이 없습니다.");
+    const { rows } = await findOwnAll(b, c, true);
+    // 고친 차수: entryNo 를 보냈으면 그 차수, 아니면 수정 요청을 받은 가장 최근 차수
+    const want = b.entryNo == null ? null : int(b.entryNo, 0);
+    const r = want ? rows.find((x) => Number(x.entry_no) === want) : [...rows].reverse().find((x) => x.review_status === "REVISION_REQUESTED") || rows[rows.length - 1];
+    if (!r || Number(r.event_id) !== ev.id) fail(404, "NOT_FOUND", "일치하는 접수 내역이 없습니다.");
     if (r.review_status !== "REVISION_REQUESTED") fail(409, "NOT_REVISABLE", "수정 요청을 받은 후기만 다시 제출할 수 있습니다.");
     for (const type of ["BEFORE", "AFTER"] as const) {
       if (!refs[type]) continue;
@@ -390,7 +438,7 @@ export async function revise(req: Request, b: any) {
     await q(`INSERT INTO promotion_admin_logs (event_id, actor_type, actor_label, action_type, target_type, target_id, previous_value, new_value, ip_hash)
              VALUES ($1,'PARTICIPANT','참여자','review.revise','review',$2,$3,$4,$5)`,
       [ev.id, String(r.id), JSON.stringify({ status: "REVISION_REQUESTED" }), JSON.stringify({ status: "PENDING", photosReplaced: Object.keys(refs) }), ipHash(req) || null], c);
-    return { applicationNumber: r.application_number, reviewStatus: "PENDING", reviewStatusLabel: REVIEW_STATUS_LABEL.PENDING };
+    return { applicationNumber: r.application_number, entryNo: r.entry_no, reviewStatus: "PENDING", reviewStatusLabel: REVIEW_STATUS_LABEL.PENDING };
   });
   for (const p of replaced) await imageStore.del(p).catch(() => {});   // 저장이 확정된 뒤에 이전 사진 파일 삭제
   return out;

@@ -3,7 +3,7 @@
 //   POST   /public/uploads?type=   사진 1장 업로드(본문=이미지 바이너리) → 업로드 번호·토큰
 //   DELETE /public/uploads/:id     접수 전 사진 삭제 (x-br-upload-token)
 //   POST   /public/submit          후기 접수 → 접수 번호
-//   POST   /public/lookup          접수 번호 + 휴대폰 번호로 내 접수 확인
+//   POST   /public/lookup          휴대폰 번호 + 회원번호로 내 접수(전체 차수·사진) 확인
 //   POST   /public/revise          수정 요청을 받은 후기 다시 제출
 //   *      /admin/*                관리자 (routes.ts)
 import { ok, fail, errorResponse, readJson, ApiError } from "./core.ts";
@@ -78,7 +78,7 @@ export async function handle(req: Request, basePath = ""): Promise<Response> {
   } catch (e) {
     // 같은 번호로 동시에 들어온 접수 중 진 쪽 — 유일 인덱스 위반을 중복 접수 안내로 바꾼다
     if ((e as any)?.code === "23505" && String((e as any)?.constraint || "").includes("birthday_reviews_phone_uq")) {
-      return withHeaders(errorResponse(new ApiError(409, "DUPLICATE", "이 휴대폰 번호로 이미 접수된 후기가 있습니다.")), headers);
+      return withHeaders(errorResponse(new ApiError(409, "DUPLICATE", "같은 번호로 동시에 접수가 들어왔습니다. 잠시 후 '내 접수 확인'에서 접수 여부를 확인해 주세요.")), headers);
     }
     return withHeaders(errorResponse(e), headers);
   }
