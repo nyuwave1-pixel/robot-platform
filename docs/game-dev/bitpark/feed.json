@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T01:20:15.034Z",
+  "generatedAt": "2026-12-07T05:22:15.063Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/sharp-heisenberg-bd7pxt",
-    "commit": "89ed852"
+    "commit": "d22a4c0"
   },
   "section": {
     "id": "game-dev-lab",
@@ -63,6 +63,7 @@
         "docs/game-dev/screenshots/game-lab-beat-lab.png",
         "docs/game-dev/screenshots/game-lab-gearhop.png",
         "docs/game-dev/screenshots/game-lab-hearthvale.png",
+        "docs/game-dev/screenshots/game-lab-nightbloom.png",
         "docs/game-dev/screenshots/game-lab-riftward.png",
         "docs/game-dev/screenshots/game-lab-rogue-legends-en.png",
         "docs/game-dev/screenshots/game-lab-rogue-legends-map.png",
@@ -753,10 +754,49 @@
         "tests": 6,
         "path": "apps/game-lab/starfall",
         "screenshot": "docs/game-dev/screenshots/game-lab-starfall.png"
+      },
+      {
+        "slug": "nightbloom",
+        "name": "NIGHTBLOOM",
+        "genre": "survivor",
+        "status": "playable",
+        "engine": "web (ES modules, Canvas 2D, Web Audio, shared FX engine)",
+        "summary": "오리지널 서바이버 액션 — 등불지기가 밤의 정원에서 몰려오는 생물을 버팁니다. 무기 5종·부적 5종(레벨업마다 3개 중 선택), 밤 3개·보스 3종(씨앗 탄막·분노·새벽 제한), 정예. 결정적 시뮬레이션(자체 sin/cos), 틱 입력 기록 리플레이 검증, 키보드·터치 스틱, 한국어/영어.",
+        "created": "2026-12-07",
+        "learnedFrom": [],
+        "portal": {
+          "airobotphysical": {
+            "message": "game_result",
+            "rpByGrade": {
+              "S": 30,
+              "A": 22,
+              "B": 15,
+              "C": 8
+            },
+            "rpReward": 30
+          },
+          "bitpark": {
+            "sdk": "1.0.0",
+            "verify": "src/verify.js",
+            "levels": "src/levels.js",
+            "status": "verify-ready (not registered)",
+            "metric": "score (higher is better)",
+            "proof": "{ inputs: run-length per-tick input codes }"
+          }
+        },
+        "tests": 9,
+        "path": "apps/game-lab/nightbloom",
+        "screenshot": "docs/game-dev/screenshots/game-lab-nightbloom.png"
       }
     ]
   },
   "devlog": [
+    {
+      "hash": "d22a4c0",
+      "date": "2026-12-07",
+      "area": "general",
+      "subject": "HOLDOUT: e2e check that buying a combo partner switches the combo on"
+    },
     {
       "hash": "89ed852",
       "date": "2026-12-06",
@@ -990,12 +1030,6 @@
       "date": "2026-12-04",
       "area": "unity-studio",
       "subject": "fix(unity-studio): shop catalog test runs under dotnet test again; claim AAA FPS files"
-    },
-    {
-      "hash": "1af3179",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "Merge branch 'claude/relaxed-ramanujan-83okpi' of https://github.com/nyuwave1-pixel/robot-platform into claude/relaxed-ramanujan-83okpi"
     }
   ]
 }
