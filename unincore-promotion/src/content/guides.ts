@@ -324,12 +324,14 @@ export const GUIDES: Guide[] = [
       // Search research 2026-11-20: "vitamin c serum before or after sunscreen".
       { q: "Do I apply vitamin C serum before or after sunscreen?", a: "Before. In the morning, apply vitamin C serum after cleansing, then moisturizer, and finish with sunscreen as the last step. Vitamin C works alongside sunscreen; it does not replace it." },
       // Search research 2026-11-28: "is vitamin C serum good for oily acne-prone skin".
+      // Search research 2026-12-07: "vitamin C serum before or after hyaluronic acid".
+      { q: "Do I apply vitamin C serum before or after hyaluronic acid?", a: "Most routines put vitamin C first on clean, dry skin, let it absorb for a minute or two, then add a hyaluronic acid serum before moisturizer. The UNI&CORE Vita C 13.5 ampoule already includes hyaluronic acid and panthenol in its formula, so many people go straight to cream." },
       { q: "Is vitamin C serum good for oily skin?", a: "It can be. Many people with oily skin use a lightweight vitamin C serum, let it absorb, then follow with a light moisturizer. If you also use salicylic acid or other exfoliating acids, try vitamin C in the morning and acids at night. Patch test first, and see a dermatologist for persistent breakouts." },
       { q: "Where can I buy the UNI&CORE vitamin C serum?", a: "On Amazon.com through the official UNI&CORE listing. Use the Shop on Amazon button in this guide." },
     ],
     products: ["ampoule"],
     published: "2026-11-10",
-    updated: "2026-11-28",
+    updated: "2026-12-07",
   },
   {
     slug: "vitamin-c-for-sensitive-skin",
