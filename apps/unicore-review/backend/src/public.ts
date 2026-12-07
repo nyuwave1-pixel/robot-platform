@@ -350,17 +350,17 @@ export async function submitReview(req: Request, b: any, isTest: boolean) {
   });
 }
 
-// ---- 접수 조회 (휴대폰 번호 + 회원번호가 모두 맞을 때만) ----
-/** 내 접수 찾기 — 휴대폰 번호의 모든 차수. 회원번호가 어느 차수와도 맞지 않으면 거절(사진을 보여 주므로) */
-async function findOwnAll(b: any, c?: Queryable, lock = false) {
+// ---- 접수 조회 (휴대폰 번호) ----
+/** 내 접수 찾기 — 휴대폰 번호의 모든 차수. needMember=true(후기 수정)면 회원번호도 어느 차수와 맞아야 한다 */
+async function findOwnAll(b: any, c?: Queryable, lock = false, needMember = false) {
   const phone = normPhone(b.phone);
   if (!PHONE_RE.test(phone)) fail(400, "VALIDATION", "휴대폰 번호를 정확히 입력해 주세요.");
   const member = normMember(b.memberNumber);
-  if (member.length < 4) fail(400, "VALIDATION", "유니앤코어 회원번호를 입력해 주세요.");
+  if (needMember && member.length < 4) fail(400, "VALIDATION", "유니앤코어 회원번호를 입력해 주세요.");
   const ev = await eventBySlug(EVENT_SLUG, c);
   const rows = await q<any>(`SELECT * FROM birthday_reviews WHERE event_id = $1 AND phone_hash = $2 AND purged_at IS NULL ORDER BY entry_no${lock ? " FOR UPDATE" : ""}`, [ev.id, phoneHash(phone)], c);
   if (!rows.length) fail(404, "NOT_FOUND", "이 휴대폰 번호로 접수된 내역이 없습니다. 번호를 다시 확인해 주세요.");
-  if (!rows.some((r) => String(r.member_login_id || "") === member)) fail(403, "MEMBER_MISMATCH", "회원번호가 접수 내용과 일치하지 않습니다.");
+  if (needMember && !rows.some((r) => String(r.member_login_id || "") === member)) fail(403, "MEMBER_MISMATCH", "회원번호가 접수 내용과 일치하지 않습니다.");
   return { ev, rows };
 }
 export async function lookup(req: Request, b: any) {
@@ -417,7 +417,7 @@ export async function revise(req: Request, b: any) {
   const refs = imageRefs(b);
   const replaced: string[] = [];
   const out = await tx(async (c) => {
-    const { rows } = await findOwnAll(b, c, true);
+    const { rows } = await findOwnAll(b, c, true, true);
     // 고친 차수: entryNo 를 보냈으면 그 차수, 아니면 수정 요청을 받은 가장 최근 차수
     const want = b.entryNo == null ? null : int(b.entryNo, 0);
     const r = want ? rows.find((x) => Number(x.entry_no) === want) : [...rows].reverse().find((x) => x.review_status === "REVISION_REQUESTED") || rows[rows.length - 1];

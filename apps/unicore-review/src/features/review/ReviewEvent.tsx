@@ -241,7 +241,7 @@ export default function ReviewEvent() {
         <section className={s.section} id="lookup" aria-labelledby="lookup-title">
           <p className={s.eyebrow}>MY ENTRY</p>
           <h2 id="lookup-title" className={s.titleKoBig}>내 접수 확인</h2>
-          <p className={s.titleKo}>휴대폰 번호와 회원번호로 차수별 검토 상태, 사진 변화, 사은품 지급 현황을 확인하세요.</p>
+          <p className={s.titleKo}>접수하신 휴대폰 번호로 차수별 검토 상태, 사진 변화, 사은품 지급 현황을 확인하세요.</p>
           <Lookup config={config} />
         </section>
 
@@ -281,7 +281,7 @@ function Complete({ result, onLookup }: { result: SubmitResult; onLookup: () => 
           <div><dt>접수 번호</dt><dd className={s.receiptNo}>{result.applicationNumber}<button type="button" onClick={copy} aria-live="polite">{copied ? "복사됨" : "복사"}</button></dd></div>
           <div><dt>접수 날짜</dt><dd>{kDate(result.submittedAt)}</dd></div>
         </dl>
-        <p className={s.keepNote}>휴대폰 번호와 회원번호로 언제든지 신청 내용과 지급 현황을 확인하실 수 있습니다. 며칠 더 사용하신 뒤 같은 번호로 <b>다음 차수</b>에 참여하시면 차수별 사진 변화를 한눈에 비교해 보실 수 있습니다.</p>
+        <p className={s.keepNote}>접수하신 휴대폰 번호로 언제든지 신청 내용과 지급 현황을 확인하실 수 있습니다. 며칠 더 사용하신 뒤 같은 번호로 <b>다음 차수</b>에 참여하시면 차수별 사진 변화를 한눈에 비교해 보실 수 있습니다.</p>
 
         <section className={s.completeRewards} aria-label="참여 보상 안내">
           <div><small>모든 정상 참여자</small><p><b>{result.rewards.participation.productName}</b>를 드립니다.</p></div>
@@ -314,7 +314,7 @@ function Lookup({ config }: { config: EventConfig | null }) {
   };
   const find = async (ev?: React.FormEvent) => {
     ev?.preventDefault(); setBusy(true); setError(""); setSaved("");
-    try { const r = await lookupReview(phone, member); setRes(r); pickEdit([...r.entries].reverse().find((x) => x.canRevise)); }
+    try { const r = await lookupReview(phone); setRes(r); pickEdit([...r.entries].reverse().find((x) => x.canRevise)); }
     catch (x) { setRes(null); setError((x as ApiError).message); } finally { setBusy(false); }
   };
   const editing = res?.entries.find((x) => x.entryNo === editNo) || null;
@@ -334,9 +334,6 @@ function Lookup({ config }: { config: EventConfig | null }) {
       <form onSubmit={find} className={s.lookupForm}>
         <label className={s.label} htmlFor="lk-phone">휴대폰 번호</label>
         <input id="lk-phone" className={s.input} value={phone} onChange={(e) => setPhone(e.target.value.replace(/[^\d-]/g, "").slice(0, 13))} type="tel" inputMode="numeric" placeholder="010-0000-0000" autoComplete="tel-national" required />
-        <label className={s.label} htmlFor="lk-member">유니앤코어 회원번호</label>
-        <input id="lk-member" className={s.input} value={member} maxLength={30} onChange={(e) => setMember(e.target.value.replace(/[^A-Za-z0-9-]/g, ""))} placeholder="접수할 때 입력한 회원번호" autoComplete="off" autoCapitalize="characters" required />
-        <p className={s.hint}>본인 사진을 보여 드리기 때문에 회원번호까지 맞아야 확인하실 수 있습니다.</p>
         <button className={s.btnGhost} disabled={busy}>{busy ? "확인 중…" : "접수 내용 확인"}</button>
       </form>
       {error && <p className={s.formError} role="alert">{error}</p>}
@@ -388,6 +385,7 @@ function Lookup({ config }: { config: EventConfig | null }) {
           {editing && config && (
             <div className={s.revise}>
               <p className={s.label}>{`${editing.entryNo}차 후기를 수정해 다시 제출해 주세요`}</p>
+              <input className={s.input} value={member} maxLength={30} onChange={(e) => setMember(e.target.value.replace(/[^A-Za-z0-9-]/g, ""))} placeholder="본인 확인: 유니앤코어 회원번호" aria-label="유니앤코어 회원번호" autoComplete="off" />
               <input className={s.input} value={title} maxLength={config.titleMaxChars} onChange={(e) => setTitle(e.target.value)} aria-label="후기 제목" />
               <textarea className={s.textarea} rows={7} value={content} onChange={(e) => setContent(e.target.value)} aria-label="후기 내용" />
               <div className={s.counter}><b>{n.toLocaleString()}</b> / {config.maxChars.toLocaleString()}자 <i>(최소 {config.minChars}자)</i></div>

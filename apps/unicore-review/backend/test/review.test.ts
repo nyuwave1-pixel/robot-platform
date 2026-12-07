@@ -525,9 +525,9 @@ test("후기 검토: 승인 시 참가 보상(프로틴 쉐이크) 자동 등록
   assert.equal(look.data.entries.length, 1); assert.equal(e1.applicationNumber, b.no); assert.equal(e1.entryNo, 1); assert.equal(look.data.name, "김*니", "이름은 일부만 표시");
   assert.equal(e1.canRevise, true); assert.match(e1.statusReason, /흐립니다/); assert.equal(e1.review.title, "피부가 달라졌어요");
   assert.ok(e1.photos.before && e1.photos.after, "본인 사진은 서명 URL 로 볼 수 있다");
-  assert.equal((await b.v.call("POST", "/lookup", { phone: b.phone })).status, 400, "회원번호 없이는 조회 불가");
-  assert.equal((await b.v.call("POST", "/lookup", { phone: b.phone, memberNumber: "UC000000" })).error.code, "MEMBER_MISMATCH", "회원번호가 맞아야 사진·내역 조회");
-  assert.equal((await b.v.call("POST", "/lookup", { phone: "01099998888", memberNumber: "UC000000" })).status, 404, "접수하지 않은 번호는 조회 불가");
+  assert.equal((await b.v.call("POST", "/lookup", { phone: b.phone })).data.entries[0].applicationNumber, b.no, "휴대폰 번호만으로 조회");
+  assert.equal((await b.v.call("POST", "/lookup", { phone: "01099998888" })).status, 404, "접수하지 않은 번호는 조회 불가");
+  assert.equal((await b.v.call("POST", "/revise", { phone: b.phone, title: "남이 고침", content: CONTENT, rating: 1 })).status, 400, "재제출은 회원번호 필수");
   const newAfter = await b.v.upload("AFTER", jpeg(1000, 800, 4242));
   assert.equal((await b.v.call("POST", "/revise", { phone: b.phone, memberNumber: "UC000000", title: "남이 고침", content: CONTENT, rating: 1 })).error.code, "MEMBER_MISMATCH", "재제출은 회원번호가 맞아야 함");
   const rev = await b.v.call("POST", "/revise", { phone: b.phone, memberNumber: b.p.memberNumber, title: "다시 씁니다", content: CONTENT + " 사진을 다시 찍어 올립니다.", rating: 4, images: { after: newAfter } });

@@ -3,7 +3,7 @@
 //   POST   /public/uploads?type=   사진 1장 업로드(본문=이미지 바이너리) → 업로드 번호·토큰
 //   DELETE /public/uploads/:id     접수 전 사진 삭제 (x-br-upload-token)
 //   POST   /public/submit          후기 접수 → 접수 번호
-//   POST   /public/lookup          휴대폰 번호 + 회원번호로 내 접수(전체 차수·사진) 확인
+//   POST   /public/lookup          휴대폰 번호로 내 접수(전체 차수·사진) 확인
 //   POST   /public/revise          수정 요청을 받은 후기 다시 제출
 //   *      /admin/*                관리자 (routes.ts)
 import { ok, fail, errorResponse, readJson, ApiError } from "./core.ts";

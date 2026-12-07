@@ -47,7 +47,7 @@ async function call<T>(method: string, path: string, body?: unknown, headers: Re
 /** lang 이 "en" 이면 영문 사이트용 기준(주소 필수·주소가 포함된 동의 문서)을 받는다 */
 export const getConfig = (lang: "ko" | "en" = "ko") => call<EventConfig>("GET", lang === "en" ? "/config?lang=en" : "/config");
 export const submitReview = (payload: unknown) => call<SubmitResult>("POST", "/submit", payload);
-export const lookupReview = (phone: string, memberNumber: string) => call<LookupResult>("POST", "/lookup", { phone, memberNumber });
+export const lookupReview = (phone: string) => call<LookupResult>("POST", "/lookup", { phone });
 export const photoUrl = (path: string | null) => (path ? reviewEvent.apiBase + path : null);
 export const reviseReview = (payload: unknown) => call<{ applicationNumber: string; entryNo: number; reviewStatusLabel: string }>("POST", "/revise", payload);
 export const deleteUpload = (u: Uploaded) => call<{ deleted: boolean }>("DELETE", `/uploads/${u.uploadId}`, undefined, { "x-br-upload-token": u.token }).catch(() => ({ deleted: false }));
