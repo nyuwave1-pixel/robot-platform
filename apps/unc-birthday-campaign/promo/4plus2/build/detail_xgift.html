@@ -6,9 +6,10 @@
 <title>UNI&amp;CORE Christmas Ampoule Gift Detail 1000×2000</title>
 <link rel="stylesheet" href="../src/base.css">
 <link rel="stylesheet" href="../src/xmas.css">
+<link rel="stylesheet" href="../src/gift.css">
 <style>
   .stage { width: 1000px; height: 2000px; }
-  .bg { left: 0; top: -270px; width: 1000px; height: 1778px; background: url(../assets/c01_tall.jpg) center / cover; transform-origin: 50% 70%; }
+  .bg { left: 0; top: -310px; width: 1000px; height: 1778px; background: url(../assets/c01_tall.jpg) center / cover; transform-origin: 50% 70%; }
   .shade { left: 0; right: 0; top: 0; height: 2000px; background:
       linear-gradient(180deg, #07130e 0%, rgba(7,19,14,.94) 14%, rgba(7,19,14,.55) 26%, rgba(7,19,14,0) 38%, rgba(7,19,14,0) 48%, rgba(7,19,14,.4) 53%, #07130e 56.5%, #07130e 100%); }
   .grade { left: 0; right: 0; top: 0; height: 1200px; background:
@@ -124,45 +125,46 @@
   /* --- ampoule gift overrides --- */
   .merry { font-size: 32px; }
   .headline { font-size: 56px; }
-  .glow { top: 820px; }
-  .ring { top: 820px; }
-  .jar { left: 96px; top: 650px; width: 410px; margin-left: 0; }
-  .amp { left: 586px; top: 556px; height: 470px; filter: drop-shadow(0 30px 30px rgba(0,0,0,.6)); }
+  .glow { top: 780px; }
+  .ring { top: 780px; }
+  .jar { left: 96px; top: 610px; width: 410px; margin-left: 0; }
+  .amp { left: 586px; top: 516px; height: 470px; filter: drop-shadow(0 30px 30px rgba(0,0,0,.6)); }
   .amp img { height: 100%; display: block; }
-  .shadow { left: 80px; top: 1002px; width: 860px; margin-left: 0; }
-  .hplus { left: 516px; top: 760px; font: 500 84px/1 "Cormorant", serif; color: var(--gold-hi); text-shadow: 0 0 24px rgba(233,200,140,.5); }
-  .seal { left: 440px; top: 494px; width: 138px; height: 138px; }
+  .shadow { left: 80px; top: 962px; width: 860px; margin-left: 0; }
+  .hplus { left: 516px; top: 720px; font: 500 84px/1 "Cormorant", serif; color: var(--gold-hi); text-shadow: 0 0 24px rgba(233,200,140,.5); }
+  .seal { left: 440px; top: 456px; width: 138px; height: 138px; }
   .seal .disc, .seal .txt { inset: 13px; }
   .seal text { font-size: 11px; }
   .seal .gift { font: 700 13px/1 "Inter", sans-serif; letter-spacing: .3em; margin: 0 0 6px 4px; }
   .seal .mx { font: 600 15px/1 "Pretendard", sans-serif; letter-spacing: .02em; }
   .seal .mx b { font: 600 42px/0.9 "Cormorant", serif; margin: 0 2px; }
-  .pcap { top: 1046px; font: 600 12px/1 "Inter", sans-serif; letter-spacing: .26em; color: var(--gold); text-align: center; }
+  .pcap { top: 1004px; font: 600 12px/1 "Inter", sans-serif; letter-spacing: .26em; color: var(--gold); text-align: center; }
   .pcap span { display: block; font: 500 14px/1 "Pretendard", sans-serif; letter-spacing: 0; color: var(--mute); margin-top: 8px; }
 
-  .offers { left: 80px; right: 80px; top: 1100px; display: flex; gap: 20px; }
-  .offer { position: relative; flex: 1; height: 410px; border: 1px solid rgba(214,178,118,.34); border-radius: 12px; background: linear-gradient(180deg, rgba(11,36,26,.8), rgba(6,16,12,.92)); overflow: hidden; }
-  .offer.best { border-color: rgba(233,207,152,.8); box-shadow: 0 0 0 1px rgba(233,207,152,.18), 0 0 40px rgba(233,200,140,.16); }
-  .offer .tag { position: absolute; left: 28px; top: 26px; font: 600 12px/1 "Inter", sans-serif; letter-spacing: .3em; color: var(--gold); }
+  .offers { left: 80px; right: 80px; top: 1060px; }
+  .offer { position: absolute; left: 0; right: 0; border: 1px solid rgba(214,178,118,.34); border-radius: 12px; background: linear-gradient(180deg, rgba(11,36,26,.8), rgba(6,16,12,.92)); overflow: hidden; }
+  .offer.o1 { top: 0; height: 196px; }
+  .offer.o2 { top: 212px; height: 282px; border-color: rgba(233,207,152,.8); box-shadow: 0 0 0 1px rgba(233,207,152,.18), 0 0 40px rgba(233,200,140,.16); }
+  .offer .tag { position: absolute; left: 28px; top: 24px; font: 600 12px/1 "Inter", sans-serif; letter-spacing: .3em; color: var(--gold); }
   .offer .chip { position: absolute; right: 22px; top: 18px; font: 700 13px/1 "Pretendard", sans-serif; letter-spacing: .04em; padding: 7px 11px; border-radius: 3px; color: #1d140d; background: var(--gold-hi); }
   .offer .chip.red { color: #fff3e6; background: linear-gradient(180deg, #b8283f, #7e1024); box-shadow: inset 0 0 0 1px rgba(240,212,160,.5); }
-  .offer .light { position: absolute; left: 50%; top: 150px; width: 340px; height: 150px; margin-left: -170px; border-radius: 50%; background: radial-gradient(closest-side, rgba(246,214,160,.3), rgba(246,214,160,0)); }
-  .offer .floor { position: absolute; left: 30px; right: 30px; top: 236px; height: 1px; background: linear-gradient(90deg, rgba(214,178,118,0), rgba(214,178,118,.6), rgba(214,178,118,0)); }
-  .offer img { position: absolute; display: block; filter: drop-shadow(0 12px 12px rgba(0,0,0,.55)); }
-  .offer .op { position: absolute; font: 500 40px/1 "Cormorant", serif; color: var(--gold-hi); }
-  .offer .k { position: absolute; left: 0; right: 0; top: 256px; text-align: center; font-size: 19px; color: var(--mute); font-weight: 500; }
+  .offer .light { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(246,214,160,.26), rgba(246,214,160,0)); }
+  .offer .floor { position: absolute; height: 1px; background: linear-gradient(90deg, rgba(214,178,118,0), rgba(214,178,118,.6), rgba(214,178,118,0)); }
+  .offer .lineup { --lbsize: 14px; --lbgap: 10px; }
+  .offer .vr { position: absolute; width: 1px; background: rgba(214,178,118,.25); }
+  .offer .k { position: absolute; font-size: 20px; color: var(--mute); font-weight: 500; white-space: nowrap; }
   .offer .k b { color: var(--ivory); font-weight: 600; }
-  .offer .v { position: absolute; left: 0; right: 0; top: 284px; display: flex; justify-content: center; align-items: baseline; gap: 8px; font-weight: 700; font-size: 30px; letter-spacing: -.02em; }
+  .offer .v { position: absolute; display: flex; align-items: baseline; gap: 8px; font-weight: 700; font-size: 30px; letter-spacing: -.02em; white-space: nowrap; }
   .offer .v .n { font: 600 76px/1 "Cormorant", serif; }
   .offer .v .n small { font: 700 26px/1 "Pretendard", sans-serif; margin-left: 2px; }
-  .offer .rule { position: absolute; left: 30px; right: 30px; top: 364px; height: 1px; background: rgba(214,178,118,.22); }
-  .offer .pr { position: absolute; left: 0; right: 0; top: 376px; text-align: center; font-size: 15px; color: var(--mute); }
-  .offer .pr b { font: 600 22px/1 "Cormorant", serif; color: var(--ivory); margin: 0 2px 0 6px; }
-  .offer .pr s { font: 500 16px/1 "Cormorant", serif; color: var(--dim); margin-left: 8px; text-decoration-color: var(--gold-hi); }
+  .offer .pr { position: absolute; font-size: 15px; color: var(--mute); white-space: nowrap; }
+  .offer .pr b { font: 600 24px/1 "Cormorant", serif; color: var(--ivory); margin: 0 2px 0 6px; }
+  .offer .pr s { font: 500 17px/1 "Cormorant", serif; color: var(--dim); margin-left: 8px; text-decoration-color: var(--gold-hi); }
   .offer .pr .dot { color: var(--gold); margin: 0 6px; }
-  .period { top: 1534px; }
-  .cards { top: 1650px; }
-  .foot { top: 1846px; }
+  .o2 .rule { position: absolute; left: 30px; right: 30px; top: 206px; height: 1px; background: rgba(214,178,118,.22); }
+  .period { top: 1558px; }
+  .cards { top: 1668px; }
+  .foot { top: 1854px; }
   .flogo, .fnote { top: 1928px; }
 </style>
 </head>
@@ -249,8 +251,8 @@
   <div class="abs merry script">Merry Christmas &amp; Happy New Year</div>
 
   <div class="abs eyebrow"><i></i><span>연말연시 앰플 증정 이벤트</span><i class="r"></i></div>
-  <div class="abs center-x headline">버스데이 크림을 고르면,<br>비타 C 앰플은 <b class="gold-text">크리스마스 선물</b>로.</div>
-  <div class="abs center-x lead">1ST 버스데이 크림 구매 고객께 <b>비타 씨 글루타글로우 수퍼 브라이트닝 앰플 30g</b>을 함께 드립니다.<br>1개 구매 시 <b>앰플 1개</b>, 4+2 구매 시 <b>앰플 4개</b> — <b>12월 31일(목)</b>까지 만나 보세요.</div>
+  <div class="abs center-x headline">벌스데이 크림을 고르면,<br>비타 C 앰플은 <b class="gold-text">크리스마스 선물</b>로.</div>
+  <div class="abs center-x lead">1ST 벌스데이 크림 구매 고객께 <b>비타 씨 글루타글로우 수퍼 브라이트닝 앰플 30g</b>을 함께 드립니다.<br>1개 구매 시 <b>앰플 1개</b>, 4+2 구매 시 <b>앰플 4개</b> — <b>12월 31일(목)</b>까지 만나 보세요.</div>
 
   <div class="abs glow"></div>
   <div class="abs ring r1"></div>
@@ -265,46 +267,39 @@
     <div class="disc"></div>
     <div class="txt"><div class="gift">GIFT</div><div class="mx">최대<b>4</b>개</div></div>
   </div>
-  <div class="abs pcap" style="left:96px;width:410px">1ST BIRTHDAY CREAM<span>1ST 버스데이 크림 50g</span></div>
+  <div class="abs pcap" style="left:96px;width:410px">1ST BIRTHDAY CREAM<span>1ST 벌스데이 크림 50g</span></div>
   <div class="abs pcap" style="left:560px;width:380px">GIFT · VITA C AMPOULE<span>비타 씨 글루타글로우 수퍼 브라이트닝 앰플 30g</span></div>
 
   <div class="abs offers">
-    <div class="offer">
+    <div class="offer o1">
       <span class="tag">OFFER 01</span><span class="chip">단품 구매</span>
-      <i class="light"></i><i class="floor"></i>
-      <img src="../assets/jar.webp" alt="" style="left:58px;top:92px;width:156px">
-      <span class="op" style="left:222px;top:150px">+</span>
-      <img src="../assets/ampoule_bottle.png" alt="" style="left:262px;top:52px;height:186px">
-      <div class="k">버스데이 크림 <b>1개</b> 구매 시</div>
-      <div class="v">앰플<span class="n gold-text">1<small>개</small></span>증정</div>
-      <i class="rule"></i>
-      <div class="pr">단품<b>249,000</b>원<span class="dot">·</span>226PV · 158CV</div>
+      <i class="light" style="left:30px;top:60px;width:330px;height:130px"></i><i class="floor" style="left:40px;width:310px;top:172px"></i>
+      <div class="lineup" style="left:40px;width:310px;top:20px;height:152px"><div class="grp "><div class="imgs"><img src="../assets/jar.webp" alt="" style="width:132px"></div></div><span class="op" style="font-size:44px;margin:0 14px 40px">+</span><div class="grp g-amp"><div class="imgs"><img src="../assets/ampoule_bottle.png" alt="" style="height:146px"></div></div></div>
+      <i class="vr" style="left:390px;top:40px;bottom:40px"></i>
+      <div class="k" style="left:430px;top:42px">벌스데이 크림 <b>1개</b> 구매 시</div>
+      <div class="v" style="left:428px;top:68px">앰플<span class="n gold-text">1<small>개</small></span>증정</div>
+      <div class="pr" style="left:430px;top:156px">단품<b>249,000</b>원<span class="dot">·</span>226PV · 158CV</div>
     </div>
-    <div class="offer best">
+    <div class="offer o2">
       <span class="tag">OFFER 02</span><span class="chip red">4+2 패키지 · 26% OFF</span>
-      <i class="light"></i><i class="floor"></i>
-      <img src="../assets/jar.webp" alt="" style="left:26px;top:108px;width:138px">
-      <span class="op" style="left:168px;top:150px">+</span>
-      <img src="../assets/ampoule_bottle.png" alt="" style="left:200px;top:84px;height:152px">
-      <img src="../assets/ampoule_bottle.png" alt="" style="left:236px;top:74px;height:162px">
-      <img src="../assets/ampoule_bottle.png" alt="" style="left:272px;top:64px;height:172px">
-      <img src="../assets/ampoule_bottle.png" alt="" style="left:308px;top:54px;height:182px">
-      <div class="k">버스데이 크림 <b>4+2</b> 구매 시</div>
-      <div class="v">앰플<span class="n gold-text">4<small>개</small></span>증정</div>
+      <i class="light" style="left:80px;top:60px;width:680px;height:150px"></i><i class="floor" style="left:40px;right:40px;top:162px"></i>
+      <div class="lineup" style="left:0;right:0;top:40px;height:150px"><div class="grp "><div class="imgs"><img src="../assets/jar.webp" alt="" style="width:80px"><img src="../assets/jar.webp" alt="" style="width:80px;margin-left:-6px"><img src="../assets/jar.webp" alt="" style="width:80px;margin-left:-6px"><img src="../assets/jar.webp" alt="" style="width:80px;margin-left:-6px"></div><span class="lb">구매 <b>4</b></span></div><span class="op" style="font-size:32px;margin:0 8px 48px">+</span><div class="grp g-gift"><div class="imgs"><img src="../assets/jar.webp" alt="" style="width:80px"><img src="../assets/jar.webp" alt="" style="width:80px;margin-left:-6px"></div><span class="lb">증정 <b>2</b></span></div><span class="op" style="font-size:50px;margin:0 16px 44px">+</span><div class="grp g-amp"><div class="imgs"><img src="../assets/ampoule_bottle.png" alt="" style="height:100px"><img src="../assets/ampoule_bottle.png" alt="" style="height:100px;margin-left:6px"><img src="../assets/ampoule_bottle.png" alt="" style="height:100px;margin-left:6px"><img src="../assets/ampoule_bottle.png" alt="" style="height:100px;margin-left:6px"></div><span class="lb">앰플 증정 <b>4</b></span></div></div>
       <i class="rule"></i>
-      <div class="pr">총 6개<b>1,100,000</b>원<s>1,494,000</s><span class="dot">·</span>1,000PV · 700CV</div>
+      <div class="k" style="left:30px;top:222px">벌스데이 크림 <b>4+2</b> 구매 시</div>
+      <div class="pr" style="left:30px;top:250px">총 6개<b>1,100,000</b>원<s>1,494,000</s><span class="dot">·</span>1,000PV · 700CV</div>
+      <div class="v" style="right:30px;top:204px">앰플<span class="n gold-text">4<small>개</small></span>증정</div>
     </div>
   </div>
 
   <div class="abs period">
     <div class="k">PERIOD<span>이벤트 기간</span></div>
     <div class="bar"></div>
-    <div class="range">2026. 12. 31(목)까지<small>기간 내 1ST 버스데이 크림 구매 시 앰플 증정</small></div>
+    <div class="range">2026. 12. 31(목)까지<small>기간 내 1ST 벌스데이 크림 구매 시 앰플 증정</small></div>
     <div class="end"><div class="lab">올해 마지막 혜택 · 종료</div><div class="d gold-text">12월 31일</div></div>
   </div>
 
   <div class="abs cards">
-    <div class="card"><h4>1ST 버스데이 크림 · 핵심 성분</h4><ul>
+    <div class="card"><h4>1ST 벌스데이 크림 · 핵심 성분</h4><ul>
       <li>3세대 인삼유래 PDRN — 차세대 PDRN 리프팅</li>
       <li>EGF · IGF · FGF · KGF — 노벨상 성분 4GF 성장인자</li>
       <li>아세틸헥사펩타이드-8 — 깊은 주름 · 표정주름 케어</li>
@@ -314,7 +309,7 @@
       <li class="st"><span class="v gold-text"><b>19.06</b><small>%</small></span><span class="t">목 주름 지수 개선율<small>55.74→45.12</small></span></li>
       <li class="st"><span class="v gold-text"><b>0</b><small>건</small></span><span class="t">4주간 피부 이상반응</span></li></ul></div>
   </div>
-  <div class="abs foot">*한국피부과학연구원 인체적용시험(KIDS-BEL087-USU), 만 27~67세 성인 남녀 21명, 2025.12.24~2026.01.21. 4주간 1일 2회 사용 후 ANTERA 3D 측정: 볼 함몰 부피(Depressions medium) 3.03→1.56mm³, 목 주름 지수(Wrinkles large) 55.74→45.12(p&lt;.001). 피부 이상반응 0건. 완제품 시험 결과이며 개인차가 있을 수 있습니다. 증정 앰플은 1ST 버스데이 크림 1개 구매 시 1개, 4+2 패키지 구매 시 4개이며, 프로모션 가격은 6개(4+2) 패키지 기준입니다.</div>
+  <div class="abs foot">*한국피부과학연구원 인체적용시험(KIDS-BEL087-USU), 만 27~67세 성인 남녀 21명, 2025.12.24~2026.01.21. 4주간 1일 2회 사용 후 ANTERA 3D 측정: 볼 함몰 부피(Depressions medium) 3.03→1.56mm³, 목 주름 지수(Wrinkles large) 55.74→45.12(p&lt;.001). 피부 이상반응 0건. 완제품 시험 결과이며 개인차가 있을 수 있습니다. 증정 앰플은 1ST 벌스데이 크림 1개 구매 시 1개, 4+2 패키지 구매 시 4개이며, 프로모션 가격은 6개(4+2) 패키지 기준입니다.</div>
   <div class="abs logo flogo"><svg version="1.1" id="레이어_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px"
 	 y="0px" viewBox="0 0 201.26 28.35" style="enable-background:new 0 0 201.26 28.35;" xml:space="preserve">
 
@@ -396,7 +391,7 @@
   const { particles } = M; const D = 9; const el = (id) => document.getElementById(id);
   const dust = particles(el("dust"), 50, D, 11, { min: 1.2, max: 3.2 });
   const snow = X.snow(el("snow"), 140, D, 23, { min: 1.6, max: 5.0 });
-  const orns = X.ornaments(el("orns"), [[92, 440, 150, 70, "gold", 0], [176, 440, 64, 40, "red", 0], [44, 440, 250, 30, "green", 0], [860, 440, 40, 26, "red", 0]], D);
+  const orns = X.ornaments(el("orns"), [[92, 440, 70, 60, "gold", 0], [176, 440, 64, 40, "red", 0], [44, 440, 250, 30, "green", 0], [860, 440, 40, 26, "red", 0]], D);
   const gl = X.glints(el("glints"), [[250, 470, 44, 0.1], [770, 455, 36, 0.4], [520, 620, 30, 0.95], [130, 1080, 24, 0.55]], D);
   const fl = X.flakes(el("flakes"), [[90, 160, 44, .35], [910, 230, 36, .35]], D);
   bootTimeline((t) => { dust(t); snow(t); orns(t); gl(t, 1); fl(t, 1); }, D);

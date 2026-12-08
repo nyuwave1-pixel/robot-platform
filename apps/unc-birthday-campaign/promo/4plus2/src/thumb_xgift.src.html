@@ -6,6 +6,7 @@
 <title>UNI&amp;CORE Christmas Ampoule Gift Thumbnail 1000×1000</title>
 <link rel="stylesheet" href="../src/base.css">
 <link rel="stylesheet" href="../src/xmas.css">
+<link rel="stylesheet" href="../src/gift.css">
 <style>
   .stage { width: 1000px; height: 1000px; }
   .bg { left: -100px; top: 40px; width: 1200px; height: 1200px; background: url(../assets/c01_square.jpg) center / cover; }
@@ -24,26 +25,29 @@
   .logo { left: 50%; top: 62px; width: 168px; margin-left: -84px; color: var(--ivory); }
   .merry { top: 104px; font-size: 36px; color: var(--gold-hi); }
   .title { top: 156px; font-weight: 700; font-size: 66px; letter-spacing: -.035em; }
-  .glow { left: 50%; top: 560px; width: 760px; height: 460px; margin: -230px 0 0 -380px; border-radius: 50%; background: radial-gradient(closest-side, rgba(240,205,140,.42), rgba(233,196,128,.1) 55%, rgba(233,196,128,0)); mix-blend-mode: screen; }
-  .shadow { left: 110px; top: 740px; width: 780px; height: 40px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.8), rgba(0,0,0,0)); }
-  .jar { left: 120px; top: 420px; width: 370px; filter: drop-shadow(0 26px 26px rgba(0,0,0,.6)); }
-  .amp { left: 590px; top: 330px; height: 428px; filter: drop-shadow(0 26px 26px rgba(0,0,0,.6)); }
+  .glow { left: 50%; top: 470px; width: 760px; height: 460px; margin: -230px 0 0 -380px; border-radius: 50%; background: radial-gradient(closest-side, rgba(240,205,140,.42), rgba(233,196,128,.1) 55%, rgba(233,196,128,0)); mix-blend-mode: screen; }
+  .shadow { left: 170px; top: 584px; width: 660px; height: 40px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.8), rgba(0,0,0,0)); }
+  .jar { left: 168px; top: 318px; width: 300px; filter: drop-shadow(0 26px 26px rgba(0,0,0,.6)); }
+  .amp { left: 560px; top: 266px; height: 336px; filter: drop-shadow(0 26px 26px rgba(0,0,0,.6)); }
   .jar img, .amp img { display: block; } .jar img { width: 100%; } .amp img { height: 100%; }
-  .plus { left: 506px; top: 530px; font: 500 76px/1 "Cormorant", serif; color: var(--gold-hi); text-shadow: 0 0 22px rgba(233,200,140,.5); }
-  .seal { left: 432px; top: 276px; width: 136px; height: 136px; }
+  .plus { left: 494px; top: 418px; font: 500 64px/1 "Cormorant", serif; color: var(--gold-hi); text-shadow: 0 0 22px rgba(233,200,140,.5); }
+  .seal { left: 418px; top: 236px; width: 124px; height: 124px; }
   .seal .disc { position: absolute; inset: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #e86577 0%, #b2243b 30%, #7a0f22 66%, #3e0511 100%); box-shadow: 0 14px 28px rgba(0,0,0,.6), inset 0 0 0 2px rgba(240,212,160,.85), inset 0 0 0 6px rgba(62,5,17,.6), inset 0 0 0 7px rgba(240,212,160,.35); }
   .seal .txt { position: absolute; inset: 13px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--gold-hi); }
   .seal .g { font: 700 13px/1 "Inter", sans-serif; letter-spacing: .3em; margin: 0 0 6px 4px; }
   .seal .mx { font: 600 15px/1 "Pretendard", sans-serif; } .seal .mx b { font: 600 42px/.9 "Cormorant", serif; margin: 0 2px; }
   .seal svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   .seal text { font: 600 11px "Inter", sans-serif; letter-spacing: 3px; fill: var(--gold-hi); }
-  .offers { left: 70px; right: 70px; top: 800px; height: 118px; display: flex; border: 1px solid rgba(233,207,152,.6); border-radius: 14px; background: linear-gradient(90deg, rgba(11,36,26,.85), rgba(16,44,32,.9), rgba(11,36,26,.85)); box-shadow: 0 0 40px rgba(233,200,140,.12); }
-  .of { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .of .k { font-size: 20px; color: var(--mute); font-weight: 500; } .of .k b { color: var(--ivory); font-weight: 600; }
-  .of .v { display: flex; align-items: baseline; gap: 8px; font-weight: 700; font-size: 30px; letter-spacing: -.02em; margin-top: 2px; }
-  .of .v .n { font: 600 62px/1 "Cormorant", serif; } .of .v .n small { font: 700 24px/1 "Pretendard", sans-serif; margin-left: 2px; }
-  .div { width: 1px; margin: 22px 0; background: rgba(214,178,118,.45); }
-  .date { top: 934px; font-size: 19px; color: var(--mute); font-weight: 500; letter-spacing: -.01em; }
+  .offers { left: 60px; right: 60px; top: 628px; height: 280px; border: 1px solid rgba(233,207,152,.6); border-radius: 14px; background: linear-gradient(90deg, rgba(11,36,26,.85), rgba(16,44,32,.9), rgba(11,36,26,.85)); box-shadow: 0 0 40px rgba(233,200,140,.12); }
+  .of { position: absolute; top: 0; bottom: 0; }
+  .of .tag { position: absolute; left: 24px; top: 20px; font: 600 11px/1 "Inter", sans-serif; letter-spacing: .3em; color: var(--gold); }
+  .of .floor { position: absolute; left: 20px; right: 20px; top: 178px; height: 1px; background: linear-gradient(90deg, rgba(214,178,118,0), rgba(214,178,118,.55), rgba(214,178,118,0)); }
+  .of .lineup { left: 0; right: 0; top: 30px; height: 175px; --lbsize: 13px; --lbgap: 9px; }
+  .of .k { position: absolute; left: 0; right: 0; top: 212px; text-align: center; font-size: 17px; color: var(--mute); font-weight: 500; } .of .k b { color: var(--ivory); font-weight: 600; }
+  .of .v { position: absolute; left: 0; right: 0; top: 230px; display: flex; justify-content: center; align-items: baseline; gap: 6px; font-weight: 700; font-size: 24px; letter-spacing: -.02em; }
+  .of .v .n { font: 600 48px/1 "Cormorant", serif; } .of .v .n small { font: 700 20px/1 "Pretendard", sans-serif; margin-left: 2px; }
+  .div { position: absolute; left: 290px; top: 24px; bottom: 24px; width: 1px; background: rgba(214,178,118,.45); }
+  .date { top: 930px; font-size: 19px; color: var(--mute); font-weight: 500; letter-spacing: -.01em; }
   .date b { color: var(--gold-hi); font-weight: 700; }
 </style>
 </head>
@@ -64,9 +68,13 @@
     <div class="disc"></div><div class="txt"><div class="g">GIFT</div><div class="mx">최대<b>4</b>개</div></div>
   </div>
   <div class="abs offers">
-    <div class="of"><div class="k">버스데이 크림 <b>1개</b> 구매 시</div><div class="v">앰플<span class="n gold-text">1<small>개</small></span>증정</div></div>
+    <div class="of" style="left:0;width:290px"><span class="tag">OFFER 01</span><i class="floor"></i>
+      <div class="lineup"><div class="grp "><div class="imgs"><img src="../assets/jar.webp" alt="" style="width:104px"></div><span class="lb">구매 <b>1</b></span></div><span class="op" style="font-size:38px;margin:0 10px 44px">+</span><div class="grp g-amp"><div class="imgs"><img src="../assets/ampoule_bottle.png" alt="" style="height:124px"></div><span class="lb">앰플 <b>1</b></span></div></div>
+      <div class="k">벌스데이 크림 <b>1개</b> 구매 시</div><div class="v">앰플<span class="n gold-text">1<small>개</small></span>증정</div></div>
     <div class="div"></div>
-    <div class="of"><div class="k">버스데이 크림 <b>4+2</b> 구매 시</div><div class="v">앰플<span class="n gold-text">4<small>개</small></span>증정</div></div>
+    <div class="of" style="left:290px;right:0"><span class="tag">OFFER 02 · 4+2</span><i class="floor"></i>
+      <div class="lineup"><div class="grp "><div class="imgs"><img src="../assets/jar.webp" alt="" style="width:68px"><img src="../assets/jar.webp" alt="" style="width:68px;margin-left:-6px"><img src="../assets/jar.webp" alt="" style="width:68px;margin-left:-6px"><img src="../assets/jar.webp" alt="" style="width:68px;margin-left:-6px"></div><span class="lb">구매 <b>4</b></span></div><span class="op" style="font-size:26px;margin:0 6px 40px">+</span><div class="grp g-gift"><div class="imgs"><img src="../assets/jar.webp" alt="" style="width:68px"><img src="../assets/jar.webp" alt="" style="width:68px;margin-left:-6px"></div><span class="lb">증정 <b>2</b></span></div><span class="op" style="font-size:40px;margin:0 10px 38px">+</span><div class="grp g-amp"><div class="imgs"><img src="../assets/ampoule_bottle.png" alt="" style="height:100px"><img src="../assets/ampoule_bottle.png" alt="" style="height:100px;margin-left:5px"><img src="../assets/ampoule_bottle.png" alt="" style="height:100px;margin-left:5px"><img src="../assets/ampoule_bottle.png" alt="" style="height:100px;margin-left:5px"></div><span class="lb">앰플 <b>4</b></span></div></div>
+      <div class="k">벌스데이 크림 <b>4+2</b> 구매 시 · 총 6개 <b>1,100,000원</b></div><div class="v">앰플<span class="n gold-text">4<small>개</small></span>증정</div></div>
   </div>
   <div class="abs center-x date">비타 씨 글루타글로우 수퍼 브라이트닝 앰플 30g 증정 · <b>12월 31일(목)까지</b></div>
   <div class="abs" id="orns" style="inset:0"></div>
