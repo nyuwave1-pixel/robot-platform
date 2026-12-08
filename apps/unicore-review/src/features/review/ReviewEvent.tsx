@@ -10,7 +10,7 @@ import { ApiError, getConfig, lookupReview, photoUrl, reviseReview, type EventCo
 import ReviewForm from "./ReviewForm";
 import BgMusic from "./BgMusic";
 import HeroVideo from "./HeroVideo";
-import ProductVideo from "./ProductVideo";
+import ProductVideo, { CREAM_VIDEO, NECK_VIDEO } from "./ProductVideo";
 import { getLang, setLang, startTranslator, type Lang } from "./i18n";
 import PhotoField, { emptyPhoto, type PhotoState } from "./PhotoField";
 import s from "./review.module.css";
@@ -186,13 +186,16 @@ export default function ReviewEvent() {
 
         {/* ===== SECTION 04. PRODUCT ===== */}
         <section className={s.section} aria-labelledby="product-title">
-          <Reveal>
-            <p className={s.eyebrow}>{product.subtitle}</p>
-            <h2 id="product-title" className={s.titleEn}>1ST BIRTHDAY CREAM</h2>
-            <p className={s.titleKo}>{product.concept}</p>
-          </Reveal>
+          <div className={s.prodHead}>
+            <ProductVideo {...NECK_VIDEO} className={s.prodHeadBg} />
+            <div className={s.prodHeadText}>
+              <p className={s.eyebrow}>{product.subtitle}</p>
+              <h2 id="product-title" className={s.titleEn}>1ST BIRTHDAY CREAM</h2>
+              <p className={s.titleKo}>{product.concept}</p>
+            </div>
+          </div>
           <Reveal className={s.productShot}>
-            <ProductVideo />
+            <ProductVideo {...CREAM_VIDEO} />
             <p>{product.brandKo} {product.nameKo} · {product.volume.g}g</p>
           </Reveal>
           <p className={s.keyTitle}>기억할 건 딱 4가지</p>
