@@ -326,12 +326,14 @@ export const GUIDES: Guide[] = [
       // Search research 2026-11-28: "is vitamin C serum good for oily acne-prone skin".
       // Search research 2026-12-07: "vitamin C serum before or after hyaluronic acid".
       { q: "Do I apply vitamin C serum before or after hyaluronic acid?", a: "Most routines put vitamin C first on clean, dry skin, let it absorb for a minute or two, then add a hyaluronic acid serum before moisturizer. The UNI&CORE Vita C 13.5 ampoule already includes hyaluronic acid and panthenol in its formula, so many people go straight to cream." },
+      // Search research 2026-12-08: "how long does it take for vitamin C serum to show results".
+      { q: "How long does vitamin C serum take to work?", a: "It varies by formula and skin, and steady daily use matters most. Many people look for a brighter-looking complexion over several weeks. In UNI&CORE's 7-day human application test of the Vita C 13.5 ampoule, skin glow improved by 35.6% (21 adults; individual results may vary). Use sunscreen every morning." },
       { q: "Is vitamin C serum good for oily skin?", a: "It can be. Many people with oily skin use a lightweight vitamin C serum, let it absorb, then follow with a light moisturizer. If you also use salicylic acid or other exfoliating acids, try vitamin C in the morning and acids at night. Patch test first, and see a dermatologist for persistent breakouts." },
       { q: "Where can I buy the UNI&CORE vitamin C serum?", a: "On Amazon.com through the official UNI&CORE listing. Use the Shop on Amazon button in this guide." },
     ],
     products: ["ampoule"],
     published: "2026-11-10",
-    updated: "2026-12-07",
+    updated: "2026-12-08",
   },
   {
     slug: "vitamin-c-for-sensitive-skin",
