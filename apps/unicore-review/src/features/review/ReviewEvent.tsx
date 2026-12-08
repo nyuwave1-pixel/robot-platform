@@ -10,6 +10,7 @@ import { ApiError, getConfig, lookupReview, photoUrl, reviseReview, type EventCo
 import ReviewForm from "./ReviewForm";
 import BgMusic from "./BgMusic";
 import HeroVideo from "./HeroVideo";
+import ProductVideo from "./ProductVideo";
 import { getLang, setLang, startTranslator, type Lang } from "./i18n";
 import PhotoField, { emptyPhoto, type PhotoState } from "./PhotoField";
 import s from "./review.module.css";
@@ -191,8 +192,7 @@ export default function ReviewEvent() {
             <p className={s.titleKo}>{product.concept}</p>
           </Reveal>
           <Reveal className={s.productShot}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={product.images.closedBox} alt="UNI&CORE 1ST BIRTHDAY CREAM 패키지 — NET WT. 1.76 oz · 50 g" loading="lazy" width={1304} height={1206} />
+            <ProductVideo />
             <p>{product.brandKo} {product.nameKo} · {product.volume.g}g</p>
           </Reveal>
           <p className={s.keyTitle}>기억할 건 딱 4가지</p>
