@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1000">
+<title>UNI&amp;CORE Christmas Ampoule Gift Thumbnail 1000×1000</title>
+<link rel="stylesheet" href="../src/base.css">
+<link rel="stylesheet" href="../src/xmas.css">
+<style>
+  .stage { width: 1000px; height: 1000px; }
+  .bg { left: -100px; top: 40px; width: 1200px; height: 1200px; background: url(../assets/c01_square.jpg) center / cover; }
+  .vignette { inset: 0; background:
+      radial-gradient(120% 60% at 50% 0%, rgba(7,19,14,.92) 0%, rgba(7,19,14,.5) 50%, rgba(7,19,14,0) 75%),
+      linear-gradient(180deg, rgba(7,19,14,0) 62%, rgba(7,19,14,.85) 78%, #07130e 100%); }
+  .grade { inset: 0; background:
+      radial-gradient(55% 45% at 0% 100%, rgba(16,64,44,.6), rgba(16,64,44,0) 70%),
+      radial-gradient(55% 45% at 100% 100%, rgba(16,64,44,.6), rgba(16,64,44,0) 70%),
+      radial-gradient(45% 35% at 0% 30%, rgba(120,16,34,.34), rgba(120,16,34,0) 70%),
+      radial-gradient(45% 35% at 100% 30%, rgba(120,16,34,.34), rgba(120,16,34,0) 70%); }
+  .frame { inset: 20px; border: 1px solid var(--line); }
+  .frame::before, .frame::after { content: ""; position: absolute; width: 20px; height: 20px; border: 1px solid var(--gold); }
+  .frame::before { left: -5px; top: -5px; border-right: 0; border-bottom: 0; }
+  .frame::after { right: -5px; bottom: -5px; border-left: 0; border-top: 0; }
+  .logo { left: 50%; top: 62px; width: 168px; margin-left: -84px; color: var(--ivory); }
+  .merry { top: 104px; font-size: 36px; color: var(--gold-hi); }
+  .title { top: 156px; font-weight: 700; font-size: 66px; letter-spacing: -.035em; }
+  .glow { left: 50%; top: 560px; width: 760px; height: 460px; margin: -230px 0 0 -380px; border-radius: 50%; background: radial-gradient(closest-side, rgba(240,205,140,.42), rgba(233,196,128,.1) 55%, rgba(233,196,128,0)); mix-blend-mode: screen; }
+  .shadow { left: 110px; top: 740px; width: 780px; height: 40px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.8), rgba(0,0,0,0)); }
+  .jar { left: 120px; top: 420px; width: 370px; filter: drop-shadow(0 26px 26px rgba(0,0,0,.6)); }
+  .amp { left: 590px; top: 330px; height: 428px; filter: drop-shadow(0 26px 26px rgba(0,0,0,.6)); }
+  .jar img, .amp img { display: block; } .jar img { width: 100%; } .amp img { height: 100%; }
+  .plus { left: 506px; top: 530px; font: 500 76px/1 "Cormorant", serif; color: var(--gold-hi); text-shadow: 0 0 22px rgba(233,200,140,.5); }
+  .seal { left: 432px; top: 276px; width: 136px; height: 136px; }
+  .seal .disc { position: absolute; inset: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #e86577 0%, #b2243b 30%, #7a0f22 66%, #3e0511 100%); box-shadow: 0 14px 28px rgba(0,0,0,.6), inset 0 0 0 2px rgba(240,212,160,.85), inset 0 0 0 6px rgba(62,5,17,.6), inset 0 0 0 7px rgba(240,212,160,.35); }
+  .seal .txt { position: absolute; inset: 13px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--gold-hi); }
+  .seal .g { font: 700 13px/1 "Inter", sans-serif; letter-spacing: .3em; margin: 0 0 6px 4px; }
+  .seal .mx { font: 600 15px/1 "Pretendard", sans-serif; } .seal .mx b { font: 600 42px/.9 "Cormorant", serif; margin: 0 2px; }
+  .seal svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .seal text { font: 600 11px "Inter", sans-serif; letter-spacing: 3px; fill: var(--gold-hi); }
+  .offers { left: 70px; right: 70px; top: 800px; height: 118px; display: flex; border: 1px solid rgba(233,207,152,.6); border-radius: 14px; background: linear-gradient(90deg, rgba(11,36,26,.85), rgba(16,44,32,.9), rgba(11,36,26,.85)); box-shadow: 0 0 40px rgba(233,200,140,.12); }
+  .of { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .of .k { font-size: 20px; color: var(--mute); font-weight: 500; } .of .k b { color: var(--ivory); font-weight: 600; }
+  .of .v { display: flex; align-items: baseline; gap: 8px; font-weight: 700; font-size: 30px; letter-spacing: -.02em; margin-top: 2px; }
+  .of .v .n { font: 600 62px/1 "Cormorant", serif; } .of .v .n small { font: 700 24px/1 "Pretendard", sans-serif; margin-left: 2px; }
+  .div { width: 1px; margin: 22px 0; background: rgba(214,178,118,.45); }
+  .date { top: 934px; font-size: 19px; color: var(--mute); font-weight: 500; letter-spacing: -.01em; }
+  .date b { color: var(--gold-hi); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="abs bg"></div><div class="abs vignette"></div><div class="abs grade"></div>
+  <div class="abs" id="snow" style="inset:0"></div>
+  <div class="abs logo">{{LOGO}}</div>
+  <div class="abs center-x merry script">Merry Christmas &amp; Happy New Year</div>
+  <div class="abs center-x title">연말연시 <span class="gold-text">앰플 증정</span> 이벤트</div>
+  <div class="abs glow"></div><div class="abs shadow"></div>
+  <div class="abs jar"><img src="../assets/jar.webp" alt="1ST BIRTHDAY CREAM"></div>
+  <div class="abs plus">+</div>
+  <div class="abs amp"><img src="../assets/ampoule_set.png" alt="VITA C GLUTAGLOW SUPER BRIGHTENING AMPOULE 30g"></div>
+  <div class="abs seal">
+    <svg viewBox="0 0 172 172"><defs><path id="cp" d="M86,86 m-77,0 a77,77 0 1,1 154,0 a77,77 0 1,1 -154,0"/></defs>
+      <g transform="rotate(-20 86 86)"><text><textPath href="#cp">MERRY CHRISTMAS · AMPOULE GIFT · MERRY CHRISTMAS · AMPOULE GIFT ·</textPath></text></g></svg>
+    <div class="disc"></div><div class="txt"><div class="g">GIFT</div><div class="mx">최대<b>4</b>개</div></div>
+  </div>
+  <div class="abs offers">
+    <div class="of"><div class="k">버스데이 크림 <b>1개</b> 구매 시</div><div class="v">앰플<span class="n gold-text">1<small>개</small></span>증정</div></div>
+    <div class="div"></div>
+    <div class="of"><div class="k">버스데이 크림 <b>4+2</b> 구매 시</div><div class="v">앰플<span class="n gold-text">4<small>개</small></span>증정</div></div>
+  </div>
+  <div class="abs center-x date">비타 씨 글루타글로우 수퍼 브라이트닝 앰플 30g 증정 · <b>12월 31일(목)까지</b></div>
+  <div class="abs" id="orns" style="inset:0"></div>
+  <div class="abs" id="glints" style="inset:0"></div>
+  <div class="abs frame"></div>
+</div>
+<script src="../src/motion.js"></script>
+<script src="../src/xmas.js"></script>
+<script>
+(() => {
+  const D = 8; const el = (id) => document.getElementById(id);
+  const snow = X.snow(el("snow"), 110, D, 19, { min: 1.6, max: 5 });
+  const orns = X.ornaments(el("orns"), [[86, 0, 120, 60, "gold", 0], [160, 0, 60, 34, "red", 0], [44, 0, 200, 26, "green", 0], [914, 0, 140, 56, "red", 0], [846, 0, 66, 34, "gold", 0]], D);
+  const gl = X.glints(el("glints"), [[250, 300, 40, 0.1], [800, 280, 34, 0.4], [520, 470, 26, 0.95]], D);
+  bootTimeline((t) => { snow(t); orns(t); gl(t, 1); }, D);
+})();
+</script>
+</body>
+</html>
