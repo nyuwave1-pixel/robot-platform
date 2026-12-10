@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T03:34:21.983Z",
+  "generatedAt": "2026-12-10T06:02:11.584Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/relaxed-ramanujan-83okpi",
-    "commit": "450fb6d"
+    "commit": "7697619"
   },
   "section": {
     "id": "game-dev-lab",
@@ -758,6 +758,30 @@
   },
   "devlog": [
     {
+      "hash": "7697619",
+      "date": "2026-12-10",
+      "area": "unity-studio",
+      "subject": "docs(unity-studio): full run-batch on e22930e (EditMode 425/426, PlayMode 40/42); UDS shared-memory crash while another 6000.6.9f1 editor runs"
+    },
+    {
+      "hash": "410bae0",
+      "date": "2026-12-10",
+      "area": "general",
+      "subject": "Merge PR #70: main-menu EXIT no longer covered by the status footer (e2e 66/66)"
+    },
+    {
+      "hash": "97f1c97",
+      "date": "2026-12-10",
+      "area": "special-soldier",
+      "subject": "feat(special-soldier): HOLDOUT polish — recorded CC0 SFX, scaled supply prices, toasts clear of the banner"
+    },
+    {
+      "hash": "ba4bc40",
+      "date": "2026-12-10",
+      "area": "general",
+      "subject": "Merge remote-tracking branch 'origin/claude/relaxed-ramanujan-83okpi' into claude/exciting-allen-ii1ccw"
+    },
+    {
       "hash": "450fb6d",
       "date": "2026-12-10",
       "area": "portal",
@@ -774,6 +798,18 @@
       "date": "2026-12-07",
       "area": "game-lab",
       "subject": "feat(game-lab): NIGHTBLOOM — original survivor action (3 nights, 5 weapons, 5 charms, bosses, replay verify, PP items)"
+    },
+    {
+      "hash": "a0db0f1",
+      "date": "2026-12-06",
+      "area": "hub",
+      "subject": "docs(hub): main-menu fit merged with v0.24, e2e 66/66"
+    },
+    {
+      "hash": "5203bf2",
+      "date": "2026-12-06",
+      "area": "general",
+      "subject": "Merge claude/relaxed-ramanujan-83okpi; unify main-menu fit rules with v0.24"
     },
     {
       "hash": "5ffce63",
@@ -878,6 +914,12 @@
       "subject": "SPECIAL SOLDIER multiplayer: eight competitive modes on the Authority"
     },
     {
+      "hash": "0f7e0d5",
+      "date": "2026-12-04",
+      "area": "hub",
+      "subject": "docs(hub): main-menu layout fix done (e2e 66/66)"
+    },
+    {
       "hash": "006fce2",
       "date": "2026-12-04",
       "area": "unity-aaa",
@@ -890,10 +932,22 @@
       "subject": "feat(unity-studio): data-driven weapon system (Phase 3) — definitions, recoil, spread, handling"
     },
     {
+      "hash": "5459e03",
+      "date": "2026-12-04",
+      "area": "special-soldier",
+      "subject": "fix(special-soldier): main-menu EXIT hidden under status footer on <=860px-tall screens"
+    },
+    {
       "hash": "598e5c6",
       "date": "2026-12-04",
       "area": "unity-studio",
       "subject": "fix(unity-studio): shop catalog test runs under dotnet test again; claim AAA FPS files"
+    },
+    {
+      "hash": "7c5412a",
+      "date": "2026-12-04",
+      "area": "hub",
+      "subject": "docs(hub): claim special-soldier main-menu layout fix"
     },
     {
       "hash": "1af3179",
@@ -942,60 +996,6 @@
       "date": "2026-12-04",
       "area": "general",
       "subject": "Phone play: BEAT LAB lane taps + start-screen chips, TURBO LAP touch pad; ROGUE LEGENDS honours ?lang="
-    },
-    {
-      "hash": "f675e45",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "ARENA TACTICS campaign 2: missions 7-10 and an enemy Mender that heals hurt allies"
-    },
-    {
-      "hash": "b2d623d",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "Daily challenge for ROGUE LEGENDS and HEARTHVALE: one seed per day (Korea time) for every player"
-    },
-    {
-      "hash": "e6a0737",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "English for SURVIVAL WORLD, BEAT LAB and TURBO LAP shops; shared lang.js in the template"
-    },
-    {
-      "hash": "797ac6e",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "HEARTHVALE in English (L toggles, ?lang=, browser default)"
-    },
-    {
-      "hash": "a3de649",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "ARENA TACTICS in English (L toggles, ?lang=, browser default); shared PP shop speaks English too"
-    },
-    {
-      "hash": "a46a6dc",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "Sound for HEARTHVALE and ARENA TACTICS: shared synthesized SFX kit (sfx.js, no audio files), M mutes"
-    },
-    {
-      "hash": "f0a6c33",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "ARENA TACTICS: replay the enemy phase on screen one enemy at a time (moves, hits, damage pop)"
-    },
-    {
-      "hash": "427271f",
-      "date": "2026-12-04",
-      "area": "portal",
-      "subject": "docs(portal): regenerate BIT PARK feed"
-    },
-    {
-      "hash": "b003fb3",
-      "date": "2026-12-04",
-      "area": "special-soldier",
-      "subject": "fix(special-soldier): send BIT PARK SDK ready + levelStart from both editions (the portal player got no signal)"
     }
   ]
 }

@@ -562,3 +562,10 @@ Unity CLI(`unity`)는 아직 이 PC에 없음(설치 스크립트를 사용자�
   직접 16/17자리로 반올림하고, 읽을 때 Clinger 빠른 경로 + BigInteger 비교로 가장 가까운 double 을 고름. 테스트 1건은 Unity NUnit 3.5 의
   튜플 비교(`int?` 대 `int`) 문제 → `Alive ?? -1`. 결과 Unity EditMode 425/426(1 건너뜀: 실제 서버 필요), dotnet CoreTests~ 425/426.
 - 12-10 전체 run-batch -WebGL(e22930e 기준): packages 단계가 두 번 'Command buffer shared memory issue'(UDS)로 충돌 — 같은 6000.6.9f1 의 다른 프로젝트 에디터(ETERNAL MYTH)와 가져오기 작업자가 동시에 돌던 때. 남은 Temp\UnityLockfile 지우고 세 번째에 통과: EditMode 425/426, PlayMode 40/42(실패 0), WebGL 23.0 MB.
+
+## 2026-12-10 — HOLDOUT 규칙·가격 Core 이식 (허브 세션, 클라우드)
+
+- **새 `Core/Holdout.cs`**: 웹 HOLDOUT(웨이브 생존 모드)의 순수 규칙만 옮김. 내용은 진입로 4곳, 저격 위치 2곳, 휴식·첫 대기·정체 시간, 동시 생존 12명, 박격포 수치, 웨이브 규칙 4종(이름·안내문), `Wave(n)`(웨이브 계획), `Price(item, cleared)`(구급상자·박격포 값이 지나온 웨이브마다 오름), `SupplyLeft`, `CleanWaveIncome`.
+- **웹 대조**: `Tools~/gen-holdout-fixture.mjs` 가 웹 `src/config/holdout.js` 를 그대로 불러 웨이브 1–40 계획과 가격 0–40을 `HoldoutFixture.g.cs` 로 씀. `HoldoutRulesTests` 5개가 그 값과 맞는지, 그리고 웹 경제 테스트와 같은 균형 규칙을 확인. 웹 holdout.js 를 바꾸면 fixture 를 다시 만들 것.
+- dotnet `CoreTests~` **430/431**(1개 건너뜀은 기존). 웨이브 규칙 글자 하나를 바꾸면 `WavePlansMatchTheWebGame` 이 실패하는 것도 확인함.
+- **아직 없음**: 씬·스폰·보급 상자·박격포 연출 같은 Runtime 쪽(PC에서 Unity로 만들고 확인할 일). Unity 에서 컴파일·실행한 적 없음.

@@ -33,6 +33,7 @@ UE5 전용 항목(Lyra, GAS, Nanite, Lumen)은 `.uproject` 가 있는 프로젝�
 
 | 세션 | 대상 파일/폴더 | 시작일 |
 |---|---|---|
+| 허브(클라우드) | **HOLDOUT 배너 부제 대비 + Unity Core 이식(규칙·가격만)**: `apps/special-soldier/src/ui/style.css`(#banner p 한 줄), 새 `apps/unity-studio/Assets/Scripts/Core/Holdout.cs`·`Tools~/gen-holdout-fixture.mjs`·`Tests/EditMode/{HoldoutRulesTests.cs,HoldoutFixture.g.cs}` | 2026-12-10 (푸시 완료) |
 | 허브(클라우드) | **Unity×Blender 에셋 파이프라인(13단계 요청 1차)**: 새 `docs/game-dev/unity-aaa/pipeline/`, 새 `apps/unity-studio/BlenderPipeline~/`, 새 `apps/unity-studio/Assets/Scripts/Core/Pipeline/`, 새 `Assets/Editor/Pipeline/`, 새 `Tests/EditMode/Pipeline*Tests.cs`, 새 `Core/Audio/`·`Runtime/Audio/`·`Resources/Audio/Footsteps/`·`UnityCompileCheck~/`, 수정 `Runtime/SliceFx.cs`(Step 한 줄) | 2026-12-06 |
 | 허브(클라우드) | **메인 메뉴 EXIT 버튼이 하단 `.status` 줄에 가려짐(e2e 설정 후 멈춤)**: `apps/special-soldier/src/ui/style.css`(메인 메뉴 nav·status 배치, v0.24 10칸 메뉴 규칙과 합침). 1600×900·1280×600 도 확인, e2e 66/66 | 2026-12-06 (푸시 완료 5203bf2) |
 | PC Unity 세션 | **탈것 방향 180° 수정(VehicleFacingTests 결과)**: `apps/unity-studio/Assets/Scripts/Runtime/{GameDirector,DoorGunner,IntroDirector}.cs`(헬기·보트 회전 줄만), `Editor/Slice/SliceBuilder.cs`(BuildProps 회전 한 줄), `Tests/PlayMode/{VehicleFacingTests,SoldierAnimTests}.cs` | 2026-11-27 (푸시 완료) |
