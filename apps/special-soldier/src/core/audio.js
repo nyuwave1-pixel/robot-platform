@@ -71,7 +71,7 @@ export class AudioSys {
     const gn = c.createGain(); gn.gain.setValueAtTime(0, t0); gn.gain.linearRampToValueAtTime(g, t0 + a); gn.gain.exponentialRampToValueAtTime(0.0008, t0 + dur);
     o.connect(gn); gn.connect(dest); o.start(t0); o.stop(t0 + dur + 0.05);
   }
-  /** One-shot. name: shot:<cls> | explosion | impact:<surf> | step:<surf> | reload | click | glass | wood | thunder | whiz | radio | hit | hurt | ui | beep | heli... */
+  /** One-shot. name: rec:<sample> | shot:<cls> | explosion | impact:<surf> | step:<surf> | reload | click | glass | wood | thunder | whiz | radio | hit | hurt | ui | beep | heli... */
   play(name, pos, opt = {}) {
     if (!this.enabled || this.ctx.state !== 'running') return; const [k, v] = name.split(':'), d = this.out(pos, opt.ref || 6);
     switch (k) {
@@ -104,6 +104,7 @@ export class AudioSys {
       case 'splash': this.nz(0.5, { f: 1800, f2: 500, g: 0.5, a: 0.02, dest: d }); break;
       case 'heal': this.osc(0.3, { f: 500, f2: 900, g: 0.15, dest: this.sfx }); this.nz(0.5, { f: 3000, type: 'highpass', g: 0.08, dest: this.sfx }); break;
       case 'nvg': this.osc(0.5, { f: 3000, f2: 9000, g: 0.05, dest: this.sfx }); break;
+      case 'rec': { const ok = this.sample(v, d, { rate: (opt.rate || 1) * (0.97 + Math.random() * 0.06), g: opt.g || 1, t: opt.t || 0 }); if (G.test) (this.recLog ||= []).push(v + (ok ? '' : ':fallback')); if (!ok && opt.fb) this.play(opt.fb, pos); break; } // recorded one-shot (public/audio/<v>.mp3), synthetic fallback
       case 'alarm': for (let i = 0; i < 4; i++) this.osc(0.4, { f: 620, f2: 880, type: 'square', g: 0.14, dest: d, t: i * 0.5 }); break;
     }
   }

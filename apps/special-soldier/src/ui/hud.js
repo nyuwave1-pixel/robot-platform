@@ -48,7 +48,10 @@ export class Hud {
   show(on) { this.root.style.display = on ? 'block' : 'none'; }
   cinematic(on) { this.cine.classList.toggle('on', on); this.root.classList.toggle('cin', on); if (!on) this.sub.textContent = ''; }
   subtitle(t) { this.sub.textContent = t; }
-  banner(h, p) { const b = $('banner'); b.querySelector('h2').textContent = h; b.querySelector('p').textContent = p; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); }
+  banner(h, p) {
+    const b = $('banner'), t = $('toasts'); b.querySelector('h2').textContent = h; b.querySelector('p').textContent = p; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
+    t.classList.add('low'); b.onanimationend = () => t.classList.remove('low'); // toasts step below the headline while it shows (same clock as its fade)
+  }
   toast(msg, warn) { const box = $('toasts'), d = document.createElement('div'); d.textContent = msg; if (warn) d.className = 'warn'; box.appendChild(d); while (box.children.length > 4) box.firstChild.remove(); setTimeout(() => d.remove(), 3200); }
   radio(line) { const r = $('radio'); r.textContent = '◢ ' + line; r.classList.add('on'); clearTimeout(this.radioT); this.radioT = setTimeout(() => r.classList.remove('on'), 5200); G.audio.say(line); }
   objective(text, flash) { if (text === this.lastObj && !flash) return; this.lastObj = text; $('objCode').textContent = G.mission.def ? `${G.mission.def.code} · ${G.mission.def.name}` : ''; const el = $('objText'); el.textContent = '▸ ' + text; if (flash) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } }

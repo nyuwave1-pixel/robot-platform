@@ -9,7 +9,7 @@ import { fmtTime } from '../core/util.js';
 import { POI } from '../world/build.js';
 
 import { FIELD_MODS, COMBOS, computeMods, offerFor, modPrice, newCombos } from '../config/fieldmods.js';
-import { HOLD_SOURCES, HOLD_SNIPERS, HOLD_BREAK_S, HOLD_FIRST_S, HOLD_STALL_S, HOLD_SHOP, MORTAR, HOLD_MODS, holdoutWave, supplyLeft } from '../config/holdout.js';
+import { HOLD_SOURCES, HOLD_SNIPERS, HOLD_BREAK_S, HOLD_FIRST_S, HOLD_STALL_S, MORTAR, HOLD_MODS, holdoutWave, supplyLeft, holdPrice } from '../config/holdout.js';
 export * from '../config/holdout.js';
 
 const crateMat = new THREE.MeshStandardMaterial({ color: 0x4a5a34, roughness: 0.8 }), stripeMat = new THREE.MeshStandardMaterial({ color: 0xe8d060, emissive: 0x6a5a10, emissiveIntensity: 0.6 });
@@ -31,12 +31,12 @@ export const HOLDOUT = {
     const p = PAD(); M.hold = { wave: 0, cleared: 0, phase: 'break', t: HOLD_FIRST_S, spent: 0, mortar: false, strike: null, waveT: 0, plan: null, stallT: 0, mods: [] };
     G.mods = computeMods([]);
     if (M.holdCrate) G.scene.remove(M.holdCrate); const c = (M.holdCrate = supplyCrate()), cx = p.x - 7, cz = p.z + 6; c.position.set(cx, top(cx, cz), cz); G.scene.add(c);
-    const y = top(cx, cz) + 0.8, at = { x: cx, y, z: cz }, open = () => M.hold.phase === 'break';
+    const y = top(cx, cz) + 0.8, at = { x: cx, y, z: cz }, open = () => M.hold.phase === 'break', cost = (k) => holdPrice(k, M.hold.cleared);
     M.holdItems = [
-      { ...at, r: 2.4, label: 'RESUPPLY AMMO — FREE', hold: 0.6, repeat: 1.2, enabled: () => open() && !M.hold.ammo, act: () => { M.hold.ammo = true; G.weapons.resupply(); } },
-      { x: cx + 1.3, y, z: cz, r: 2.4, label: `BUY MED KIT — ${HOLD_SHOP.medkit} PTS`, hold: 0.6, repeat: 1.2, enabled: () => open() && supplyLeft(M.stats.score, M.hold.spent) >= HOLD_SHOP.medkit, act: () => { M.hold.spent += HOLD_SHOP.medkit; G.player.medkits++; G.hud.toast(`MED KIT +1 · ${G.player.medkits} CARRIED`); G.audio.play('heal'); } },
+      { ...at, r: 2.4, label: 'RESUPPLY AMMO — FREE', hold: 0.6, repeat: 1.2, enabled: () => open() && !M.hold.ammo, act: () => { M.hold.ammo = true; G.weapons.resupply(); G.audio.play('rec:ammo_pick', null, { g: 1.6, fb: 'reload' }); } },
+      { x: cx + 1.3, y, z: cz, r: 2.4, get label() { return `BUY MED KIT — ${cost('medkit')} PTS`; }, hold: 0.6, repeat: 1.2, enabled: () => open() && supplyLeft(M.stats.score, M.hold.spent) >= cost('medkit'), act: () => { M.hold.spent += cost('medkit'); G.player.medkits++; G.hud.toast(`MED KIT +1 · ${G.player.medkits} CARRIED`); G.audio.play('rec:crate_open', null, { g: 1.2, fb: 'wood' }); G.audio.play('heal'); } },
       ...[0, 1].map((slot) => modItem(M, slot, { x: cx + (slot ? 0.65 : -0.65), y, z: cz - 1.3 }, open)),
-      { x: cx - 1.3, y, z: cz, r: 2.4, label: `CALL MORTAR ON NEXT ENTRY — ${HOLD_SHOP.mortar} PTS`, hold: 0.9, repeat: 1.2, enabled: () => open() && !M.hold.mortar && supplyLeft(M.stats.score, M.hold.spent) >= HOLD_SHOP.mortar, act: () => { M.hold.spent += HOLD_SHOP.mortar; M.hold.mortar = true; G.hud.radio('FIRE BASE: Copy, mortar laid on the next entry. Shells out when they show.'); G.audio.play('radio'); } },
+      { x: cx - 1.3, y, z: cz, r: 2.4, get label() { return `CALL MORTAR ON NEXT ENTRY — ${cost('mortar')} PTS`; }, hold: 0.9, repeat: 1.2, enabled: () => open() && !M.hold.mortar && supplyLeft(M.stats.score, M.hold.spent) >= cost('mortar'), act: () => { M.hold.spent += cost('mortar'); M.hold.mortar = true; G.hud.radio('FIRE BASE: Copy, mortar laid on the next entry. Shells out when they show.'); G.audio.play('radio'); } },
     ];
   },
   objectives: [{ type: 'custom', text: 'Hold the landing zone', marker: () => { const h = G.mission.hold; return h && h.phase === 'break' ? { x: G.mission.holdCrate.position.x, z: G.mission.holdCrate.position.z } : null; }, check: () => false,
@@ -64,9 +64,10 @@ function startWave(M) {
     else { const S = HOLD_SOURCES[s], a = i * 2.39; x = S.x + Math.cos(a) * (1.5 + (i % 3)); z = S.z + Math.sin(a) * (1.5 + (i % 3)); }
     const e = G.enemies.spawn(k, x, z, o); if (o.alert) { e.lk.set(p.x, e.pos.y, p.z); e.goal = e.lk.clone(); e.atGoal = false; }
   });
-  G.hud.banner('WAVE ' + h.wave, `${md.name} — ${plan.src.map((s) => HOLD_SOURCES[s].id).join(' + ')}`); G.audio.play('alarm', { x: p.x, y: top(p.x, p.z), z: p.z });
+  G.hud.banner('WAVE ' + h.wave, `${md.name} — ${plan.src.map((s) => HOLD_SOURCES[s].id).join(' + ')}`); G.audio.play(plan.mod === 'armor' ? 'rec:hold_siren' : 'rec:hold_horn', null, { g: plan.mod === 'armor' ? 1.1 : 0.9, fb: 'alarm' }); // armour waves get the base siren; the rest the horn
   G.hud.radio(`REAPER: ${md.line}`);
-  if (h.mortar) { h.mortar = false; const S = HOLD_SOURCES[plan.src[0]]; h.strike = { x: S.x, z: S.z, t: -MORTAR.delay, n: 0 }; G.fx.smokes.push({ x: S.x, y: top(S.x, S.z), z: S.z, life: 12, color: 0xd03020 }); }
+  if (h.mortar) { h.mortar = false; const S = HOLD_SOURCES[plan.src[0]]; h.strike = { x: S.x, z: S.z, t: -MORTAR.delay, n: 0 }; G.fx.smokes.push({ x: S.x, y: top(S.x, S.z), z: S.z, life: 12, color: 0xd03020 });
+    for (let i = 0; i < MORTAR.shells; i++) G.audio.play('rec:mortar_fire', null, { g: 0.45, rate: 0.8, t: 0.4 + i * MORTAR.gap }); } // the fire base's tubes, far behind you: reports first, impacts ~2 s later
   G.hud.objective(M.objText(), true);
 }
 function endWave(M) {

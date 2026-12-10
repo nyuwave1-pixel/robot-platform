@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T01:41:56.673Z",
+  "generatedAt": "2026-12-10T04:56:36.207Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/sharp-heisenberg-bd7pxt",
-    "commit": "a1f6696"
+    "commit": "286b5c6"
   },
   "section": {
     "id": "game-dev-lab",
@@ -793,6 +793,24 @@
   },
   "devlog": [
     {
+      "hash": "286b5c6",
+      "date": "2026-12-10",
+      "area": "general",
+      "subject": "Merge base into PR branch; regenerate feed.json"
+    },
+    {
+      "hash": "450fb6d",
+      "date": "2026-12-10",
+      "area": "portal",
+      "subject": "docs(portal): regenerate BIT PARK feed"
+    },
+    {
+      "hash": "e22930e",
+      "date": "2026-12-10",
+      "area": "special-soldier",
+      "subject": "feat(special-soldier): BIT PARK shared FX overlay (hit / headshot / explosion) + portal FX settings in both editions; fix MiniJson numbers on Unity's Mono"
+    },
+    {
       "hash": "a1f6696",
       "date": "2026-12-07",
       "area": "general",
@@ -1013,24 +1031,6 @@
       "date": "2026-12-04",
       "area": "general",
       "subject": "ROGUE LEGENDS, ARENA TACTICS: shared FX (hits, deaths, boss defeat, heals, rewards, victory)"
-    },
-    {
-      "hash": "383d187",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "Shared FX engine for lab games: particles, screen effects, combat feedback, preview page, game-detail-bar skill"
-    },
-    {
-      "hash": "3f6fbd3",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "SPECIAL SOLDIER multiplayer: eight competitive modes on the Authority"
-    },
-    {
-      "hash": "006fce2",
-      "date": "2026-12-04",
-      "area": "unity-aaa",
-      "subject": "feat(unity-aaa): Phase 1 analysis, FPS specialist agents and skills, VFX rules core"
     }
   ]
 }

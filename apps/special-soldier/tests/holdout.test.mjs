@@ -1,7 +1,7 @@
 // HOLDOUT wave plan and prices (src/config/holdout.js): node --test, no browser.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { holdoutWave, supplyLeft, HOLD_SOURCES, HOLD_SNIPERS, HOLD_MAX_ALIVE, HOLD_SHOP, HOLD_MODS, MORTAR } from '../src/config/holdout.js';
+import { holdoutWave, supplyLeft, holdPrice, HOLD_SOURCES, HOLD_SNIPERS, HOLD_MAX_ALIVE, HOLD_SHOP, HOLD_MODS, MORTAR } from '../src/config/holdout.js';
 import { readFileSync } from 'node:fs';
 // enemies.js imports three.js, so read its ENEMY_TYPES keys from the source text
 const src = readFileSync(new URL('../src/game/enemies.js', import.meta.url), 'utf8'), body = src.slice(src.indexOf('export const ENEMY_TYPES'), src.indexOf('};', src.indexOf('export const ENEMY_TYPES')));
@@ -38,4 +38,17 @@ test('supply points: earned score minus spending, never negative; the mortar cos
   assert.equal(supplyLeft(1999.6, 500), 1499); assert.equal(supplyLeft(300, 500), 0);
   assert.ok(HOLD_SHOP.mortar > HOLD_SHOP.medkit && HOLD_SHOP.medkit > 0);
   assert.ok(MORTAR.shells * MORTAR.gap < MORTAR.delay + 3, 'the strike finishes within seconds of the wave arriving');
+});
+
+// Economy model: a perfect player (every hostile killed, no headshot bonus) earns each kind's score plus the clear
+// bonus 100×wave. Scores read from enemies.js source text (the same file the game uses).
+const SCORE = Object.fromEntries([...body.matchAll(/^\s+(\w+):\s+\{ name.*?score: (\d+)/gm)].map((m) => [m[1], +m[2]]));
+const income = (n) => holdoutWave(n).list.reduce((a, [k]) => a + SCORE[k], 0) + 100 * n;
+test('supply prices climb with the wave: early buys are a choice, late buys are never free', () => {
+  assert.equal(Object.keys(SCORE).length, ENEMY_KINDS.length, 'every enemy kind has a score');
+  assert.ok(holdPrice('medkit', 1) <= income(1), 'a clean wave 1 pays for the first med kit');
+  assert.ok(holdPrice('medkit', 1) + holdPrice('mortar', 3) <= income(1) + income(2) + income(3), 'med kit after wave 1 and a mortar by the wave 3 break');
+  for (let n = 1; n <= 15; n++) assert.ok(holdPrice('medkit', n) + holdPrice('mortar', n) >= income(n), `wave ${n}: med kit + mortar every break must cost at least a wave's income (${holdPrice('medkit', n) + holdPrice('mortar', n)} vs ${income(n)})`);
+  for (let n = 5; n <= 15; n++) assert.ok(holdPrice('mortar', n) <= income(n), `wave ${n}: one clean wave still pays for a mortar`);
+  for (let n = 1; n < 30; n++) assert.ok(holdPrice('medkit', n + 1) > holdPrice('medkit', n) && holdPrice('mortar', n + 1) > holdPrice('mortar', n));
 });
