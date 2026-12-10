@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T05:20:50.033Z",
+  "generatedAt": "2026-12-10T01:40:40.521Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/relaxed-ramanujan-83okpi",
-    "commit": "5ffce63"
+    "commit": "e22930e"
   },
   "section": {
     "id": "game-dev-lab",
@@ -45,8 +45,8 @@
       "status": "pilot",
       "tests": {
         "editMode": {
-          "passed": 351,
-          "total": 351
+          "passed": 425,
+          "total": 426
         },
         "playMode": {
           "passed": 40,
@@ -55,13 +55,14 @@
       },
       "playable": {
         "windows": "apps/unity-studio/Builds/Slice/IslandSlice.exe (local build, not committed)",
-        "webgl": null
+        "webgl": "apps/unity-studio/Builds/WebGL/index.html"
       },
       "screenshots": [
         "docs/game-dev/screenshots/editions-play-mode.jpg",
         "docs/game-dev/screenshots/game-lab-arena-tactics.png",
         "docs/game-dev/screenshots/game-lab-beat-lab.png",
         "docs/game-dev/screenshots/game-lab-hearthvale.png",
+        "docs/game-dev/screenshots/game-lab-nightbloom.png",
         "docs/game-dev/screenshots/game-lab-riftward.png",
         "docs/game-dev/screenshots/game-lab-rogue-legends-en.png",
         "docs/game-dev/screenshots/game-lab-rogue-legends-map.png",
@@ -74,6 +75,7 @@
         "docs/game-dev/screenshots/game-lab-turbo-lap.png",
         "docs/game-dev/screenshots/island-terrain-shared.png",
         "docs/game-dev/screenshots/rogue-legends-pp-cosmetics.png",
+        "docs/game-dev/screenshots/special-soldier-bitpark-fx.jpg",
         "docs/game-dev/screenshots/special-soldier-pp-shop-ko.jpg",
         "docs/game-dev/screenshots/special-soldier-pp-shop.jpg",
         "docs/game-dev/screenshots/unity-hud-webgl-dpr125-overflow.jpg",
@@ -750,11 +752,23 @@
         },
         "tests": 9,
         "path": "apps/game-lab/nightbloom",
-        "screenshot": null
+        "screenshot": "docs/game-dev/screenshots/game-lab-nightbloom.png"
       }
     ]
   },
   "devlog": [
+    {
+      "hash": "e22930e",
+      "date": "2026-12-10",
+      "area": "special-soldier",
+      "subject": "feat(special-soldier): BIT PARK shared FX overlay (hit / headshot / explosion) + portal FX settings in both editions; fix MiniJson numbers on Unity's Mono"
+    },
+    {
+      "hash": "2ba5b0c",
+      "date": "2026-12-07",
+      "area": "game-lab",
+      "subject": "feat(game-lab): NIGHTBLOOM — original survivor action (3 nights, 5 weapons, 5 charms, bosses, replay verify, PP items)"
+    },
     {
       "hash": "5ffce63",
       "date": "2026-12-06",
@@ -982,18 +996,6 @@
       "date": "2026-12-04",
       "area": "hub",
       "subject": "docs(hub): PC claims SPECIAL SOLDIER portal ready/levelStart signals"
-    },
-    {
-      "hash": "f5ed829",
-      "date": "2026-12-04",
-      "area": "hub",
-      "subject": "docs(hub): request ARENA TACTICS registration on BIT PARK"
-    },
-    {
-      "hash": "2f19203",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "ARENA TACTICS: original turn-based squad tactics (PvE), 6 missions, replay verifier, PP cosmetics"
     }
   ]
 }
