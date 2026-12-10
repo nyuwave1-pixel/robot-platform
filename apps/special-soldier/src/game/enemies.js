@@ -9,6 +9,7 @@ import { makeSoldier, makeAPC, poseSoldier, lodSoldier, HOT } from './models.js'
 import { raySphere } from './fx.js';
 import { TUNE } from '../ui/tune.js';
 import { steerTarget, replan } from './nav.js';
+import { fxHit } from '../ui/overlayfx.js';
 G.navStats = { ok: 0, fail: 0 }; // path requests after getting stuck (QA: tests read this)
 
 export const ST = { PATROL: 0, SUSPICIOUS: 1, SEARCH: 2, COMBAT: 3, RETREAT: 4 };
@@ -65,7 +66,7 @@ export class Enemies {
     if (zone === 'torso' && e.armor > 0 && !e.type.vehicle) { const a = Math.min(e.armor, dmg * 0.5); e.armor -= a; dmg -= a; }
     e.hp -= dmg; e.flinch = 0.25;
     const byPlayer = owner === 'player';
-    if (byPlayer) { G.mission.stats.hits++; G.hud.hitMarker(zone === 'head', e.hp <= 0); G.audio.play(e.hp <= 0 ? 'kill' : 'hit'); }
+    if (byPlayer) { G.mission.stats.hits++; G.hud.hitMarker(zone === 'head', e.hp <= 0); fxHit(e.pos.x, e.pos.y + (zone === 'head' ? 1.7 : 1.2), e.pos.z, zone === 'head'); G.audio.play(e.hp <= 0 ? 'kill' : 'hit'); }
     if (e.hp <= 0) return this.kill(e, zone, owner);
     if (e.state !== ST.COMBAT) { e.lk.copy(G.player.pos); this.engage(e, false); }
     if (e.type.boss && e.phase === 1 && e.hp < e.type.hp * 0.5) { e.phase = 2; G.mission.event('bossPhase2', e); }

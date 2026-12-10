@@ -27,13 +27,14 @@ namespace SpecialSoldier.PlayModeTests
             {
                 _calls.Add(call + " " + args);
                 if (call == "getWallet") return "{\"ok\":true,\"result\":{\"PP\":500,\"HEART\":2}}";
+                if (call == "getFxPrefs") return "{\"ok\":true,\"result\":{\"enabled\":true,\"quality\":\"auto\",\"shake\":true,\"flash\":false,\"reduced\":false}}";
                 if (call == "getGameItems") return "{\"ok\":true,\"result\":[{\"id\":\"special-soldier-gear-early\",\"owned\":true},{\"id\":\"special-soldier-revive\",\"count\":" + _revives + "}]}";
                 if (call == "useGameItem") { if (_refuse) return "{\"ok\":false,\"error\":\"unknown_call\"}"; _revives--; return "{\"ok\":true,\"result\":{\"ok\":true,\"left\":" + _revives + "}}"; }
                 return "{\"ok\":false,\"error\":\"unknown_call\"}";
             };
         }
 
-        [TearDown] public void TearDown() { PortalShop.FakePortal = null; PortalShop.ResetForTests(); }
+        [TearDown] public void TearDown() { PortalShop.FakePortal = null; PortalShop.ResetForTests(); PortalShop.ApplyFxPrefsForTests(""); }
 
         static IEnumerator Load()
         {
@@ -55,6 +56,9 @@ namespace SpecialSoldier.PlayModeTests
             CollectionAssert.Contains(PortalShop.SentEvents, "levelStart {\"level\":1}");
             var shop = PortalShop.I; shop.Refresh();
             Assert.AreEqual(500, shop.WalletPP); Assert.IsTrue(shop.Live);
+            Assert.IsFalse(PortalShop.FlashAllowed, "BIT PARK FX 'flash off' turns the lightning screen flash off");
+            PortalShop.ApplyFxPrefsForTests("{\"enabled\":true,\"flash\":true,\"reduced\":true}"); Assert.IsFalse(PortalShop.FlashAllowed, "reduced motion: no flash");
+            PortalShop.ApplyFxPrefsForTests("{\"enabled\":true,\"flash\":true,\"reduced\":false}"); Assert.IsTrue(PortalShop.FlashAllowed);
             var g = GearController.Instance; Assert.NotNull(g);
             Assert.AreEqual(0, ProgressStore.Current.Progress, "fresh campaign");
             Assert.IsTrue(g.Has("thermal"), "EARLY GEAR: thermal imager in mission 1");

@@ -183,7 +183,10 @@ namespace SpecialSoldier.Core.Net
                     Pos++; if (Peek() == '+' || Peek() == '-') Pos++;
                     if (!(Peek() >= '0' && Peek() <= '9')) throw Error("bad exponent"); while (Peek() >= '0' && Peek() <= '9') Pos++;
                 }
-                return double.Parse(s.Substring(start, Pos - start), NumberStyles.Float, CultureInfo.InvariantCulture);
+                string text = s.Substring(start, Pos - start);
+                // JSON.parse("1e400") is Infinity; Mono's double.Parse throws OverflowException instead (PC 2026-12-10)
+                try { return Nearest(text, double.Parse(text, NumberStyles.Float, CultureInfo.InvariantCulture)); }
+                catch (OverflowException) { return text[0] == '-' ? double.NegativeInfinity : double.PositiveInfinity; }
             }
         }
 
@@ -271,9 +274,11 @@ namespace SpecialSoldier.Core.Net
             for (int p = Math.Abs(v) < 2.2250738585072014e-308 ? 1 : 15; p <= 15 && s == null; p++)
             {
                 string e = v.ToString("E" + (p - 1), CultureInfo.InvariantCulture);
-                if (double.Parse(e, NumberStyles.Float, CultureInfo.InvariantCulture) == v) s = e;
+                if (ReadsBack(e, v)) s = e;   // Mono: "1.79769313486232E+308" overflows instead of ∞ → not this one
             }
-            s ??= v.ToString("R", CultureInfo.InvariantCulture);
+            // 16–17 digits: Unity's Mono "R" prints 17 digits where JS prints 16 (PC 2026-12-10: -0.46364760900080609 vs
+            // -0.4636476090008061). "G17" is exact on every runtime; round its digits to 16 by hand and keep that if it reads back.
+            s ??= Shortest16or17(v);
             Decompose(s, out bool neg, out string digits, out int n);
             int k = digits.Length;
             var sb = new StringBuilder(); if (neg) sb.Append('-');
@@ -286,6 +291,93 @@ namespace SpecialSoldier.Core.Net
                 sb.Append('e').Append(n - 1 >= 0 ? '+' : '-').Append(Math.Abs(n - 1).ToString(CultureInfo.InvariantCulture));
             }
             return sb.ToString();
+        }
+
+        /// <summary>The 16-digit form of v when it reads back as v, else the exact 17-digit "G17" form (decimal rounding done here,
+        /// not by the runtime's formatter, so .NET, Mono and IL2CPP agree).</summary>
+        static string Shortest16or17(double v)
+        {
+            // round the EXACT binary value, not a runtime's 17-digit string: dotnet's double rounding gave …647 for
+            // 0.9847028255462646, and Unity's Mono "G17" itself is off by one (…813 for -2654.6096801757812) (PC 2026-12-10)
+            ExactDigits(v, out bool neg, out string d, out int n);
+            string last = null;
+            for (int p = 16; p <= 17; p++)
+            {
+                if (d.Length <= p) return (neg ? "-" : "") + "0." + d + "E" + n.ToString(CultureInfo.InvariantCulture);
+                bool up = d[p] > '5' || (d[p] == '5' && (d.Length > p + 1 || (d[p - 1] - '0') % 2 == 1));   // exact ties: to even
+                var r = d.Substring(0, p).ToCharArray(); int carry = up ? 1 : 0;
+                for (int i = p - 1; i >= 0 && carry > 0; i--) { if (r[i] == '9') r[i] = '0'; else { r[i]++; carry = 0; } }
+                string dp = carry > 0 ? "1" + new string(r) : new string(r); int np = carry > 0 ? n + 1 : n;
+                last = (neg ? "-" : "") + "0." + dp + "E" + np.ToString(CultureInfo.InvariantCulture);
+                if (ReadsBack(last, v)) return last;
+            }
+            return last;   // 17 correctly rounded digits always identify the double
+        }
+
+        /// <summary>Does this decimal text read back as exactly v? (Mono-safe: overflow → no, parse corrected by <see cref="Nearest"/>.)</summary>
+        static bool ReadsBack(string text, double v)
+        {
+            try { return Nearest(text, double.Parse(text, NumberStyles.Float, CultureInfo.InvariantCulture)) == v; }
+            catch (OverflowException) { return false; }
+        }
+
+        /// <summary>The double nearest to the decimal text, as JSON.parse gives (ties to even). Unity's Mono double.Parse can be one
+        /// unit off ("-98.76" read back unequal, PC 2026-12-10), so the parsed value and its two neighbours are compared exactly.</summary>
+        public static double Nearest(string text, double approx)
+        {
+            if (approx == 0 || double.IsInfinity(approx) || double.IsNaN(approx)) return approx;
+            // text → D·10^k (D ≥ 0)
+            string t = text.TrimStart('-', '+'); int ei = t.IndexOfAny(new[] { 'e', 'E' });
+            int k = ei >= 0 ? int.Parse(t.Substring(ei + 1), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture) : 0;
+            string mant = ei >= 0 ? t.Substring(0, ei) : t; int dot = mant.IndexOf('.');
+            if (dot >= 0) { k -= mant.Length - dot - 1; mant = mant.Remove(dot, 1); }
+            // fast exact path (Clinger): ≤ 15 digits and |k| ≤ 22 → one IEEE multiply/divide of two exact doubles is correctly rounded
+            string sig = mant.TrimStart('0');
+            if (sig.Length <= 15 && k >= -22 && k <= 22)
+            {
+                double dd = sig.Length == 0 ? 0 : long.Parse(sig, CultureInfo.InvariantCulture), r = k >= 0 ? dd * Pow10[k] : dd / Pow10[-k];
+                return approx < 0 ? -r : r;
+            }
+            var D = System.Numerics.BigInteger.Parse(mant, CultureInfo.InvariantCulture);
+            double a = Math.Abs(approx); long bits = BitConverter.DoubleToInt64Bits(a);
+            var cands = new[] { a, BitConverter.Int64BitsToDouble(bits + 1), bits > 1 ? BitConverter.Int64BitsToDouble(bits - 1) : a };
+            // every candidate is m·2^e; scale everything by 2^s2·10^s10 so all values are integers
+            int s2 = 0; foreach (var c in cands) { Split(c, out _, out int e); s2 = Math.Max(s2, -e); }
+            int s10 = Math.Max(0, -k);
+            var T = D * System.Numerics.BigInteger.Pow(10, k + s10) * System.Numerics.BigInteger.Pow(2, s2);
+            double best = a; System.Numerics.BigInteger bestDist = default; bool first = true;
+            foreach (var c in cands)
+            {
+                if (double.IsInfinity(c)) continue;
+                Split(c, out var m, out int e);
+                var X = m * System.Numerics.BigInteger.Pow(2, e + s2) * System.Numerics.BigInteger.Pow(10, s10);
+                var dist = System.Numerics.BigInteger.Abs(X - T);
+                if (first || dist < bestDist || (dist == bestDist && (BitConverter.DoubleToInt64Bits(c) & 1) == 0)) { best = c; bestDist = dist; first = false; }
+            }
+            return approx < 0 ? -best : best;
+        }
+
+        static readonly double[] Pow10 = { 1e0, 1e1, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8, 1e9, 1e10, 1e11, 1e12, 1e13, 1e14, 1e15, 1e16, 1e17, 1e18, 1e19, 1e20, 1e21, 1e22 };
+
+        static void Split(double a, out System.Numerics.BigInteger m, out int e)
+        {
+            long bits = BitConverter.DoubleToInt64Bits(a); int be = (int)((bits >> 52) & 0x7FF); long frac = bits & ((1L << 52) - 1);
+            m = be == 0 ? frac : frac | (1L << 52); e = be == 0 ? -1074 : be - 1075;
+        }
+
+        /// <summary>All decimal digits of |v| exactly (a double is m·2^e, so its decimal expansion is finite): digits without
+        /// leading/trailing zeros and n with |v| = 0.digits × 10^n.</summary>
+        static void ExactDigits(double v, out bool neg, out string digits, out int n)
+        {
+            neg = v < 0; long bits = BitConverter.DoubleToInt64Bits(Math.Abs(v));
+            int be = (int)((bits >> 52) & 0x7FF); long frac = bits & ((1L << 52) - 1);
+            System.Numerics.BigInteger m = be == 0 ? frac : frac | (1L << 52); int e = be == 0 ? -1074 : be - 1075;
+            string all; int pointAfter;
+            if (e >= 0) { all = (m << e).ToString(CultureInfo.InvariantCulture); pointAfter = all.Length; }
+            else { all = (m * System.Numerics.BigInteger.Pow(5, -e)).ToString(CultureInfo.InvariantCulture); pointAfter = all.Length + e; }
+            int lead = 0; while (lead < all.Length - 1 && all[lead] == '0') lead++;
+            digits = all.Substring(lead).TrimEnd('0'); n = pointAfter - lead;
+            if (digits.Length == 0) { digits = "0"; n = 1; }
         }
 
         /// <summary>Any .NET number text ("1.25E-007", "0.30000000000000004", "1E+21", "123") → sign, significant digits d1…dk without

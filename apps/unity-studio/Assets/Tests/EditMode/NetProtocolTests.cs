@@ -60,7 +60,8 @@ namespace SpecialSoldier.Core.Tests
             };
             foreach (var (v, js) in cases) Assert.AreEqual(js, MiniJson.FormatNumber(v), v.ToString("R"));
             int n = 0;
-            foreach (var js in NetFixture.Numbers) { Assert.AreEqual(js, MiniJson.FormatNumber(double.Parse(js, System.Globalization.CultureInfo.InvariantCulture)), js); n++; }
+            // read with MiniJson (as the game does): Unity's Mono double.Parse can be one unit off (PC 2026-12-10)
+            foreach (var js in NetFixture.Numbers) { Assert.AreEqual(js, MiniJson.FormatNumber((double)MiniJson.Parse(js)), js); n++; }
             Assert.Greater(n, 900);
             // JS Math.round: halves go up, not to even
             Assert.AreEqual(3, MiniJson.JsRound(2.5)); Assert.AreEqual(-2, MiniJson.JsRound(-2.5)); Assert.AreEqual(1, MiniJson.JsRound(0.5));
@@ -118,7 +119,8 @@ namespace SpecialSoldier.Core.Tests
         { // live run: the st builder output went into mp-server.mjs and came back as a snap row
             var snap = NetFixture.LiveA.Select(NetEvents.Parse).OfType<SnapEvent>().First();
             var row = snap.Rows.Single(r => r.Id == "uA"); // z: JS Math.round(-9876.5) = -9876 (halves go up) → -98.76
-            Assert.AreEqual((12.35, 3.0, -98.76, 3.142, -0.123, 1, "ak", 1), (row.X, row.Y, row.Z, row.Yaw, row.Pitch, row.Stance, row.Weapon, row.Alive));
+            // row.Alive is int?: Unity's NUnit 3.5 compares tuples with Equals, so (…, 1) ≠ (…, (int?)1) there (PC 2026-12-10)
+            Assert.AreEqual((12.35, 3.0, -98.76, 3.142, -0.123, 1, "ak", 1), (row.X, row.Y, row.Z, row.Yaw, row.Pitch, row.Stance, row.Weapon, row.Alive ?? -1));
             Assert.AreEqual(2, row.Shots.Length); Assert.AreEqual(new[] { 0.13, -0.12, 0, 0.001, 0, -1 }, row.Shots[0]);
         }
 
