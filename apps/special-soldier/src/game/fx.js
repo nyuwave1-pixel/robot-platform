@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { G } from '../core/ctx.js';
 import { clamp } from '../core/util.js';
 import { damageAt, BODY_MULT } from '../config/weapons.js';
+import { fxExplosion } from '../ui/overlayfx.js';
 
 const NP = 170, ND = 260, NT = 70, NDEC = 220, GRAV = 9.81;
 const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _d = new THREE.Vector3(), _q = new THREE.Quaternion(), _m = new THREE.Matrix4(), _s = new THREE.Vector3(), _z = new THREE.Vector3(0, 0, 1), _c = new THREE.Color();
@@ -56,6 +57,7 @@ export class FX {
   }
   explode(x, y, z, radius, owner, dmg = 170) {
     if (G.mission && G.mission.onExplosion) G.mission.onExplosion(x, z);
+    fxExplosion(x, y, z);   // BIT PARK FX overlay burst (presentation only)
     this.flashLight(x, y + 1, z, 0xffa040, 900, 0.5); G.audio.play('explosion', { x, y, z });
     for (let i = 0; i < 9; i++) this.puff(x + (Math.random() - 0.5) * 2, y + 0.6 + Math.random() * 1.5, z + (Math.random() - 0.5) * 2, i < 4 ? 0xffb050 : 0xff6a20, 2.2 + Math.random() * 2, 0.35 + Math.random() * 0.3, 1, (Math.random() - 0.5) * 6, 2 + Math.random() * 4, (Math.random() - 0.5) * 6, true, 0, 2.2);
     for (let i = 0; i < 10; i++) this.puff(x + (Math.random() - 0.5) * 3, y + 1 + Math.random() * 2, z + (Math.random() - 0.5) * 3, 0x2a2a2a, 3 + Math.random() * 2, 2.5 + Math.random() * 2, 0.6, (Math.random() - 0.5) * 2, 1.2 + Math.random() * 2, (Math.random() - 0.5) * 2, false, 0, 2.4);

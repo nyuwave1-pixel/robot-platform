@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T05:22:15.063Z",
+  "generatedAt": "2026-12-10T01:41:56.673Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/sharp-heisenberg-bd7pxt",
-    "commit": "d22a4c0"
+    "commit": "a1f6696"
   },
   "section": {
     "id": "game-dev-lab",
@@ -45,8 +45,8 @@
       "status": "pilot",
       "tests": {
         "editMode": {
-          "passed": 351,
-          "total": 351
+          "passed": 425,
+          "total": 426
         },
         "playMode": {
           "passed": 40,
@@ -76,6 +76,7 @@
         "docs/game-dev/screenshots/game-lab-turbo-lap.png",
         "docs/game-dev/screenshots/island-terrain-shared.png",
         "docs/game-dev/screenshots/rogue-legends-pp-cosmetics.png",
+        "docs/game-dev/screenshots/special-soldier-bitpark-fx.jpg",
         "docs/game-dev/screenshots/special-soldier-pp-shop-ko.jpg",
         "docs/game-dev/screenshots/special-soldier-pp-shop.jpg",
         "docs/game-dev/screenshots/unity-hud-webgl-dpr125-overflow.jpg",
@@ -792,6 +793,18 @@
   },
   "devlog": [
     {
+      "hash": "a1f6696",
+      "date": "2026-12-07",
+      "area": "general",
+      "subject": "Merge remote-tracking branch 'origin/claude/relaxed-ramanujan-83okpi' into claude/sharp-heisenberg-bd7pxt"
+    },
+    {
+      "hash": "2ba5b0c",
+      "date": "2026-12-07",
+      "area": "game-lab",
+      "subject": "feat(game-lab): NIGHTBLOOM — original survivor action (3 nights, 5 weapons, 5 charms, bosses, replay verify, PP items)"
+    },
+    {
       "hash": "d22a4c0",
       "date": "2026-12-07",
       "area": "general",
@@ -1018,18 +1031,6 @@
       "date": "2026-12-04",
       "area": "unity-aaa",
       "subject": "feat(unity-aaa): Phase 1 analysis, FPS specialist agents and skills, VFX rules core"
-    },
-    {
-      "hash": "418c379",
-      "date": "2026-12-04",
-      "area": "unity-studio",
-      "subject": "feat(unity-studio): data-driven weapon system (Phase 3) — definitions, recoil, spread, handling"
-    },
-    {
-      "hash": "598e5c6",
-      "date": "2026-12-04",
-      "area": "unity-studio",
-      "subject": "fix(unity-studio): shop catalog test runs under dotnet test again; claim AAA FPS files"
     }
   ]
 }

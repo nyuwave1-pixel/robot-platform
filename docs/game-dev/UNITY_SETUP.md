@@ -546,3 +546,18 @@ Unity CLI(`unity`)는 아직 이 PC에 없음(설치 스크립트를 사용자�
 - 확인: 웹 npm test 44/44(이벤트 형식 테스트 추가), 프로덕션 빌드를 가짜 포털 페이지에 넣어 `EVENT ready` → getGameItems·getWallet 순서 확인.
   Unity 전체 run-batch -WebGL: EditMode 351/351, PlayMode 40/42(2 건너뜀, 실패 0 — ShopPlayTests 가 ready·levelStart 1 확인), WebGL 23.0 MB.
   inputsystem 1.20.1 → 1.20.2(packages 단계가 올림, 테스트 통과).
+
+## 2026-12-10 — BIT PARK 공용 FX 적용 + 허브 멀티 JSON(MiniJson) Unity 수정 — PC
+
+- 웹판: 포털 `public/sdk/bitpark-fx.js` 1.0.0 을 `src/vendor/` 로 복사, `src/ui/overlayfx.js` — 적 명중 `hit`(헤드샷 `hit.crit`), 폭발 `explosion`
+  (140 m 안·화면 안일 때만), 프리셋 = 포털 GAME_PRESETS['special-soldier'] 색(오버레이 흔들림 0 — 3D 카메라가 이미 흔들림).
+  `fx.connect(portal)` 로 포털 설정을 받고, "흔들림 끔"이면 게임 카메라 흔들림도 끔. 미션 시작·재시작·메뉴에서 `fx.clear()`.
+  BIT PARK `ready` 는 첫 프레임을 그린 뒤로 옮김(포털이 이 신호에 로딩 베일을 걷음). 점수·보상·검증 코드는 바뀌지 않음.
+  확인: npm test 71/71, 빌드, 브라우저 — 효과 3종 104 입자, 50회 명중+폭발 10회 동시 = 900 상한(18 버림), 3초 뒤 0, 평균 0.35 ms·최악 1.4 ms/프레임
+  (`screenshots/special-soldier-bitpark-fx.jpg`).
+- Unity 판: `PortalShop` 이 `getFxPrefs` 를 읽어 "번쩍임 끔·효과 끔·동작 줄이기"면 번개 전체 화면 번쩍임을 끔(HudToolkit·Hud). Unity 에는 카메라 흔들림이 없음.
+  PlayMode ShopPlayTests·HudTests 3/3.
+- 허브 멀티 코드 첫 Unity 실행에서 EditMode 3건 실패 → 수정: Unity Mono 는 ① `double.Parse` 가 한 단위 틀릴 수 있고(-98.76 등)
+  ② 최댓값 근처를 읽으면 Infinity 대신 OverflowException ③ "R"/"G17" 이 17자리·마지막 자리 오차. `MiniJson` 이 숫자를 정확한 이진 값에서
+  직접 16/17자리로 반올림하고, 읽을 때 Clinger 빠른 경로 + BigInteger 비교로 가장 가까운 double 을 고름. 테스트 1건은 Unity NUnit 3.5 의
+  튜플 비교(`int?` 대 `int`) 문제 → `Alive ?? -1`. 결과 Unity EditMode 425/426(1 건너뜀: 실제 서버 필요), dotnet CoreTests~ 425/426.
