@@ -102,6 +102,10 @@ code{background:#fff1;padding:1px 5px}
 #mini,#miniInfo,#objPanel,#wp,#ammo,#slots,#gearRow,#vitals,#aware,#squad{transition:opacity .35s}.hudOff{opacity:0!important}
 .opmap{display:block;width:100%;max-width:640px;aspect-ratio:64/30;margin:6px 0 12px;border:1px solid rgba(207,214,212,.2);background:#0b0d0c}ol.objs{list-style:none;padding-left:0}ol.objs em{display:inline-block;min-width:44px;color:var(--amber);font-style:normal;font-weight:700}ol.objs b{color:#ff9a3a}
 
-/* v0.24: ten main-menu entries — compact on short screens (laptops at 768 px, phones in landscape) */
-@media (max-height:860px){nav{gap:2px}nav button{padding:.22em .9em}nav button small{font-size:10px}}
-@media (max-height:560px){.title{top:4vh}.title h1{font-size:34px;margin:6px 0 2px}.title .kicker,.title .sub{font-size:10px;letter-spacing:.3em}nav{top:calc(4vh + 104px);display:grid;grid-template-columns:1fr 1fr;width:min(820px,92vw);gap:3px 10px}nav button small{display:none}nav button b{font-size:15px}.status{display:none}}
+/* v0.24: ten main-menu entries — compact on short screens (laptops at 768 px, phones in landscape).
+   The nav must end above the .status footer (later in the DOM, so it would cover EXIT GAME): compact up to 1000 px tall
+   (1600x900 needs it), drop the one-line descriptions at 780 px and below, and cap the height as a last guard. */
+nav{max-height:calc(100vh - 8vh - clamp(180px,29vh,320px) - 3vh - 44px);overflow-y:auto;overscroll-behavior:contain}
+@media (max-height:1000px){nav{gap:2px}nav button{padding:.22em .9em}nav button small{font-size:10px}}
+@media (max-height:780px){nav button small{display:none}nav button{padding:.3em .9em}}
+@media (max-height:560px){.title{top:4vh}.title h1{font-size:34px;margin:6px 0 2px}.title .kicker,.title .sub{font-size:10px;letter-spacing:.3em}nav{top:calc(4vh + 104px);max-height:calc(96vh - 104px - 8px);display:grid;grid-template-columns:1fr 1fr;width:min(820px,92vw);gap:3px 10px}nav button small{display:none}nav button b{font-size:15px}.status{display:none}}
