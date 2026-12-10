@@ -124,7 +124,7 @@ namespace SpecialSoldier
             PositionCompassLabels();
 
             var sky = SkyDirector.Instance;
-            _flash.style.display = sky != null && sky.Flash > 0.5f ? DisplayStyle.Flex : DisplayStyle.None;
+            _flash.style.display = sky != null && sky.Flash > 0.5f && PortalShop.FlashAllowed ? DisplayStyle.Flex : DisplayStyle.None;   // BIT PARK FX "flash off"
             bool playing = !_dir || _dir.State == GameDirector.Outcome.Playing;
             _click.style.display = playing && !GameDirector.CursorCaptured && !PauseMenu.IsOpen ? DisplayStyle.Flex : DisplayStyle.None;
 

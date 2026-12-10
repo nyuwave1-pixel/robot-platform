@@ -98,9 +98,25 @@ namespace SpecialSoldier
             if (_pending.TryGetValue(req, out var done)) { _pending.Remove(req); done(LastOk, LastResult, LastError); }
         }
 
+        /// <summary>BIT PARK FX settings (SDK getFxPrefs, portal docs/VFX_GAME_GUIDE.md): the player turned screen flashes off, effects
+        /// off, or asked for reduced motion → the full-screen lightning flash stays off. Default (outside a portal): allowed.</summary>
+        public static bool FlashAllowed { get; private set; } = true;
+
+        static void ReadFxPrefs(string prefs)
+        {
+            if (string.IsNullOrEmpty(prefs)) return;
+            bool off(string key) => System.Text.RegularExpressions.Regex.IsMatch(prefs, "\"" + key + "\"\\s*:\\s*false");
+            bool on(string key) => System.Text.RegularExpressions.Regex.IsMatch(prefs, "\"" + key + "\"\\s*:\\s*true");
+            FlashAllowed = !(off("flash") || off("enabled") || on("reduced"));
+        }
+
+        /// <summary>Tests: what a portal's getFxPrefs answer does (same parser).</summary>
+        public static void ApplyFxPrefsForTests(string prefs) { FlashAllowed = true; ReadFxPrefs(prefs); }
+
         public void Refresh()
         {
             if (!Embedded) return;
+            Call("getFxPrefs", "{}", 8000, (ok, res, err) => { if (ok) { ReadFxPrefs(res); Changed?.Invoke(); } });
             Call("getWallet", "{}", 8000, (ok, res, err) => { if (ok && int.TryParse(Num(res, "PP"), NumberStyles.Integer, CultureInfo.InvariantCulture, out int pp)) WalletPP = pp; Changed?.Invoke(); });
             Call("getGameItems", "{}", 8000, (ok, res, err) =>
             {

@@ -5,6 +5,7 @@ import { G } from '../core/ctx.js';
 import { clamp, damp, lerp } from '../core/util.js';
 import { DIFFICULTY } from '../core/save.js';
 import { TUNE } from '../ui/tune.js';
+import { shakeAllowed } from '../ui/overlayfx.js';
 
 const HEIGHTS = [1.78, 1.15, 0.5], SPEED = [4.5, 2.3, 0.95];
 const _f = new THREE.Vector3(), _r = new THREE.Vector3(), _t = new THREE.Vector3();
@@ -94,7 +95,7 @@ export class Player {
   }
   trigger(it) { if (it.once) it.done = true; if (it.repeat) it.cool = G.time + it.repeat; G.audio.play('ui:ok'); it.act(it); this.interact = null; }
   updateCamera(dt) {
-    const cam = G.camera, wp = G.weapons, sh = this.shake * this.shake;
+    const cam = G.camera, wp = G.weapons, sh = shakeAllowed() ? this.shake * this.shake : 0;   // portal FX setting "shake off" also stops the camera shake
     const peek = this.inCover && wp && wp.adsT > 0.5 ? 0.38 : 0;
     const bobY = this.grounded ? Math.sin(this.bob * 2) * 0.035 * Math.min(1, this.speedNow / 4) * (wp && wp.adsT > 0.5 ? 0.25 : 1) : 0;
     this.eye.set(this.pos.x, this.pos.y + this.height - 0.1 + peek + bobY - this.landed * 0.3, this.pos.z);
