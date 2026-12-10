@@ -10,6 +10,8 @@ import { GameError, tx } from "./db";
 import * as auth from "./auth";
 import * as game from "./game";
 import * as sales from "./sales";
+import * as guild from "./guild";
+import { bossView, ensureBoss } from "./boss";
 import { post, reverse } from "./ledger";
 import { SETTINGS, canEditSetting, loadSettings, validateSetting } from "./settings";
 import { attachPresence } from "./presence";
@@ -153,6 +155,37 @@ export async function buildApp(deps: AppDeps) {
     const b = body(req);
     return game.buy(db, (await requireAccount(req)).id, charId(req), b.shopId, b.qty, b.requestId, clock);
   });
+  app.post("/api/characters/:id/enhance", async (req) => game.enhance(db, (await requireAccount(req)).id, charId(req), body(req).itemUid, clock));
+
+  // ───────── 길드 ─────────
+  app.get("/api/guilds", async (req) => { await requireAccount(req); return guild.listGuilds(db, (req.query as { q?: string }).q); });
+  app.get("/api/characters/:id/guild", async (req) => {
+    const a = await requireAccount(req);
+    return tx(db, async (c) => {
+      if (!(await c.query("select 1 from characters where id = $1 and account_id = $2", [charId(req), a.id])).rowCount) throw new GameError("character_not_found", 404);
+      return guild.guildView(c, charId(req), clock());
+    });
+  });
+  app.post("/api/characters/:id/guild/create", async (req) => guild.createGuild(db, (await requireAccount(req)).id, charId(req), body(req).name, clock));
+  app.post("/api/characters/:id/guild/join", async (req) => guild.joinGuild(db, (await requireAccount(req)).id, charId(req), body(req).guildId, clock));
+  app.post("/api/characters/:id/guild/leave", async (req) => guild.leaveGuild(db, (await requireAccount(req)).id, charId(req), clock));
+  app.post("/api/characters/:id/guild/kick", async (req) => guild.kickMember(db, (await requireAccount(req)).id, charId(req), body(req).characterId, clock));
+  app.post("/api/characters/:id/guild/role", async (req) => guild.setRole(db, (await requireAccount(req)).id, charId(req), body(req).characterId, body(req).role, clock));
+  app.post("/api/characters/:id/guild/notice", async (req) => guild.setNotice(db, (await requireAccount(req)).id, charId(req), body(req).text, clock));
+  app.post("/api/characters/:id/guild/donate", async (req) => guild.donate(db, (await requireAccount(req)).id, charId(req), body(req).gold, clock));
+
+  // ───────── 월드 보스 ─────────
+  app.get("/api/boss", async (req) => {
+    const a = await requireAccount(req);
+    const cid = (req.query as { characterId?: string }).characterId;
+    return tx(db, async (c) => {
+      let own: string | null = null;
+      if (typeof cid === "string" && /^[0-9a-f-]{36}$/.test(cid) && (await c.query("select 1 from characters where id = $1 and account_id = $2", [cid, a.id])).rowCount) own = cid;
+      return bossView(c, clock(), await loadSettings(c), own);
+    });
+  });
+  app.post("/api/characters/:id/boss/claim", async (req) => game.claimBossRewards(db, (await requireAccount(req)).id, charId(req), clock));
+
   app.post("/api/characters/:id/quests/:quest/claim", async (req) => game.claimQuest(db, (await requireAccount(req)).id, charId(req), (req.params as { quest: string }).quest, clock));
 
   // ───────── 비트파크 주문 웹훅 ─────────
@@ -324,6 +357,17 @@ export async function buildApp(deps: AppDeps) {
     await audit(db, actor(req), "sales.confirm_due", null, { confirmed: n }, req.ip);
     return { confirmed: n };
   });
+  app.get("/api/admin/boss", { preHandler: requireAdmin("any") }, async () => tx(db, async (c) => bossView(c, clock(), await loadSettings(c), null)));
+  app.post("/api/admin/boss/spawn", { preHandler: requireAdmin(["game"]) }, async (req) => {
+    const r = await tx(db, async (c) => {
+      const before = (await c.query("select 1 from world_bosses where killed_at is null")).rowCount;
+      const { boss } = await ensureBoss(c, clock(), await loadSettings(c), true);
+      return { spawned: !before && !!boss, instance: boss ? Number(boss.id) : null };
+    });
+    await audit(db, actor(req), "boss.spawn", String(r.instance), r, req.ip);
+    return r;
+  });
+
   app.get("/api/admin/audit", { preHandler: requireAdmin([]) }, async () => ({ logs: (await db.query("select * from audit_logs order by id desc limit 200")).rows }));
 
   // ───────── 실시간 (같은 지역 플레이어 · 지역 채팅) ─────────

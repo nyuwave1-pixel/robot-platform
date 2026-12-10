@@ -31,14 +31,20 @@
 | POST | `/api/characters` | `{ name, classId }` 생성 |
 | GET | `/api/characters/:id` | 상세 |
 | POST | `/api/characters/:id/claim` | 서버 시각 기준 정산 → 보상 요약 (5초 미만이면 null) |
-| POST | `/api/characters/:id/activity` | `{ activity: {type:"hunt",zoneId,monsterId} \| {type:"gather",nodeId} \| null }` — 먼저 정산 후 변경 |
+| POST | `/api/characters/:id/activity` | `{ activity: {type:"hunt",zoneId,monsterId} \| {type:"gather",nodeId} \| {type:"boss"} \| null }` — 먼저 정산 후 변경 |
 | POST | `/api/characters/:id/stats` | `{ alloc: { str, dex, int, vit } }` 포인트 분배 |
 | POST | `.../equip` `{ itemUid }`, `.../unequip` `{ slot }`, `.../lock` `{ itemUid, locked }`, `.../sell` `{ itemUids?, materials? }` | 장비 관리 (잠긴 장비는 판매 불가) |
 | POST | `/api/characters/:id/craft` | `{ recipeId, times }` |
 | POST | `/api/characters/:id/shop` | `{ shopId, qty, requestId }` — GP 상품은 `requestId` 로 멱등 |
 | POST | `/api/characters/:id/quests/:quest/claim` | 일일 퀘스트 보상 수령 |
+| POST | `/api/characters/:id/enhance` | `{ itemUid }` 강화 1회. 결과 `{ success, level, rate, character }` (`level` = 시도 뒤 단계). 장착 중이면 먼저 정산 |
+| GET | `/api/guilds?q=` | 길드 목록 · 검색 |
+| GET | `/api/characters/:id/guild` | 내 길드 (없으면 `guild: null`, 재가입 대기 `cooldownUntil`) |
+| POST | `/api/characters/:id/guild/create` `{ name }`, `/join` `{ guildId }`, `/leave`, `/kick` `{ characterId }`, `/role` `{ characterId, role: member\|officer\|leader }`, `/notice` `{ text }`, `/donate` `{ gold }` | 길드 관리. 권한: 길드장 전부, 부길드장은 일반 길드원 추방 · 공지만 |
+| GET | `/api/boss?characterId=` | 현재 보스(공유 체력) · 다음 등장 시각 · 피해 순위 10 · 내 피해 · 미수령 보상 |
+| POST | `/api/characters/:id/boss/claim` | 처치 보상 수령 (보스 회차당 1회, 없으면 `no_boss_rewards`) |
 
-WebSocket `/ws?token=<세션>`: 클라이언트 → `{t:"join",characterId}`, `{t:"chat",text}` / 서버 → 같은 지역 `{t:"players"}`, `{t:"chat"}`.
+WebSocket `/ws?token=<세션>`: 클라이언트 → `{t:"join",characterId}`, `{t:"chat",text,channel:"zone"|"guild"}` / 서버 → 같은 지역 `{t:"players"}`, `{t:"chat",channel}`. 길드 채팅은 보낼 때마다 DB 의 길드 소속으로 받는 사람을 정한다.
 
 ## 비트파크 주문 웹훅 (포털 → 게임)
 
@@ -66,6 +72,8 @@ WebSocket `/ws?token=<세션>`: 클라이언트 → `{t:"join",characterId}`, `{
 | GET `/api/admin/ledger` | economy, sales, support |
 | GET `/api/admin/sales`, POST `/sales/:id/confirm`, `/sales/:id/refund`, `/sales/confirm-due` | sales |
 | POST `/api/admin/sales/test-order` | sales, `SALES_TEST_MODE=true` 일 때만 |
+| GET `/api/admin/boss` | 모든 역할 |
+| POST `/api/admin/boss/spawn` | game (보스가 없을 때 즉시 소환, 감사 로그 `boss.spawn`) |
 | GET `/api/admin/audit` | super |
 
 모든 관리자 변경은 `audit_logs` 에 기록된다.

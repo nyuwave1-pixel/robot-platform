@@ -5,6 +5,7 @@
 import {
   BASE_STATS, CLASSES, ClassId, EquipDef, GearStats, ITEMS, LifeSkill, MAX_LEVEL, MONSTERS, MonsterDef, NODES, NodeDef,
   RARITIES, RARITY_MAP, Rarity, STAT_POINTS_PER_LEVEL, StatKey, ZERO_STATS, ZONE_MAP, EQUIPMENT_BY_TIER, expToNext, skillExpToNext,
+  BOSS_MIN_LEVEL, ENHANCE_STAT_BONUS, MAX_ENHANCE,
 } from "./data";
 import { Rng, createRng, pickWeighted } from "./rng";
 
@@ -13,6 +14,15 @@ export interface Derived { maxHp: number; atk: number; def: number; crit: number
 
 export function sumGear(list: GearStats[]): GearStats {
   return list.reduce((a, g) => ({ atk: a.atk + g.atk, def: a.def + g.def, hp: a.hp + g.hp, crit: a.crit + g.crit }), { ...ZERO_STATS });
+}
+
+/** 강화 단계가 반영된 장비 능력치 */
+export function enhancedStats(s: GearStats, enhance: number): GearStats {
+  const e = Math.min(MAX_ENHANCE, Math.max(0, Math.floor(enhance || 0)));
+  if (!e) return s;
+  // 단계당 +8%, 단 낮은 등급 장비도 체감되도록 단계당 최소 +1
+  const up = (v: number) => (v ? v + Math.max(e, Math.round(v * e * ENHANCE_STAT_BONUS)) : 0);
+  return { atk: up(s.atk), def: up(s.def), hp: up(s.hp), crit: Math.round(s.crit * (1 + e * ENHANCE_STAT_BONUS) * 1000) / 1000 };
 }
 
 export function derive(classId: ClassId, level: number, stats: Record<StatKey, number>, gear: GearStats): Derived {
@@ -142,7 +152,8 @@ export function fight(rng: Rng, p: Derived, m: MonsterDef, potions: Potions): Fi
 // ───────────────────────── 방치 활동 ─────────────────────────
 export type Activity =
   | { type: "hunt"; zoneId: string; monsterId: string }
-  | { type: "gather"; nodeId: string };
+  | { type: "gather"; nodeId: string }
+  | { type: "boss" };
 
 export interface ActivityResult {
   seconds: number; // 실제로 쓴 시간 (남은 자투리 시간은 다음 정산으로 넘긴다)
@@ -239,10 +250,24 @@ export function settle(i: SettleInput): Settlement {
   const a = i.activity;
   let r: ActivityResult;
   if (a.type === "hunt") r = simulateHunt(rng, i.derived, a.monsterId, budgetSec, i.potions);
-  else r = simulateGather(rng, NODES[a.nodeId], i.skillLevel, budgetSec);
+  else if (a.type === "gather") r = simulateGather(rng, NODES[a.nodeId], i.skillLevel, budgetSec);
+  else r = emptyResult(); // 월드 보스는 서버에서 따로 계산 (bossDamage)
   // 쓴 시간만큼만 기준 시각을 옮긴다 → 자주 정산해도 손해 · 이득이 없다
   const newLastSettledAt = i.lastSettledAt + cappedMs + Math.floor(r.seconds * 1000);
   return { ...r, elapsedSec: elapsedMs / 1000, cappedSec: cappedMs / 1000, newLastSettledAt };
+}
+
+// ───────────────────────── 월드 보스 ─────────────────────────
+/** 초당 평균 피해 (결정론적: 같은 능력치면 같은 값) */
+export function bossDps(p: Derived, bossDef: number) {
+  return (Math.max(1, p.atk - bossDef * 0.5) * (1 + p.crit * 0.8)) / p.interval;
+}
+export function bossDamage(p: Derived, bossDef: number, seconds: number) {
+  return Math.max(0, Math.floor(bossDps(p, bossDef) * Math.max(0, seconds)));
+}
+/** 처치 보상 비율: 참여만 해도 20%, 피해 비중 1%당 +5%p, 최대 100% */
+export function bossRewardFactor(share: number) {
+  return Math.min(1, 0.2 + Math.max(0, share) * 5);
 }
 
 // ───────────────────────── 검증 ─────────────────────────
@@ -267,6 +292,10 @@ export function validateActivity(a: unknown, level: number, skills: Record<LifeS
     if (!ZONES_WITH_NODE(node.id).some((z) => zoneUnlocked(z, level))) return { ok: false, error: "zone_locked" };
     if (skills[node.skill].level < node.reqLevel) return { ok: false, error: "skill_too_low" };
     return { ok: true, activity: { type: "gather", nodeId: node.id } };
+  }
+  if (o.type === "boss") {
+    if (level < BOSS_MIN_LEVEL) return { ok: false, error: "level_too_low" };
+    return { ok: true, activity: { type: "boss" } };
   }
   return { ok: false, error: "bad_activity" };
 }

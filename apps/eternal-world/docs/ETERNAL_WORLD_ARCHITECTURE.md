@@ -9,10 +9,13 @@
    ▼
 게임 서버 (Fastify 5, Node 22, TypeScript/tsx)
    ├─ shared/engine.ts   결정적 전투·채집·정산 시뮬레이션 (서버만 결과를 확정)
-   ├─ server/game.ts     캐릭터·아이템·퀘스트·상점 (모든 변경은 트랜잭션 + 행 잠금)
+   ├─ server/game.ts     캐릭터·아이템·퀘스트·상점·강화 (모든 변경은 트랜잭션 + 행 잠금)
+   ├─ server/charcore.ts 캐릭터 잠금·재료·골드·능력치 공용 함수
+   ├─ server/guild.ts    길드 (창설·가입·권한·기부·길드 경험치)
+   ├─ server/boss.ts     월드 보스 (공유 체력·등장·처치 보상 계산)
    ├─ server/ledger.ts   GP/SP 원장 (append-only, 멱등 키)
    ├─ server/sales.ts    주문 → 보류 → 확정 → 환불 회수
-   ├─ server/presence.ts 지역별 접속자·채팅 (메모리)
+   ├─ server/presence.ts 지역별 접속자·지역/길드 채팅 (메모리)
    └─ server/app.ts      라우트, 속도 제한, 관리자 RBAC, 감사 로그
    ▼
 PostgreSQL (스키마 ew)          ◀ 비트파크 주문 웹훅 (HMAC-SHA256 서명)
@@ -25,6 +28,8 @@ PostgreSQL (스키마 ew)          ◀ 비트파크 주문 웹훅 (HMAC-SHA256 �
 3. **시간 정산**: `claim` 시 `characters` 행을 `FOR UPDATE` 로 잠그고, `last_settled_at` 부터 서버 시각까지(상한 `offline_cap_hours`) 계산. 실제 소비한 시간만큼만 `last_settled_at` 을 전진시키고 남은 몇 초는 다음 정산으로 이월, 상한 초과분은 버린다. `offline_rewards (character_id, seq)` 유니크로 이중 지급 차단.
 4. **원장 분리**: 골드는 캐릭터 컬럼(게임 내 재화), GP·SP는 `point_ledger` 에 각각 `currency` 로 분리된 불변 기록 + `point_wallets` 잔액 캐시.
 5. **독립 모듈**: 포털 코드·DB 를 건드리지 않는다. 연동은 (a) 서명 토큰 로그인 (b) 서명 웹훅 (c) iframe 메시지 세 가지뿐.
+
+6. **공유 자원 동시성**: 잠금 순서는 항상 캐릭터 → 길드, 캐릭터 → 보스. 살아 있는 보스는 부분 유니크 인덱스로 1마리, 새 보스 생성은 advisory lock 안에서 다시 확인. 보스 피해는 보스 행을 잠근 채 남은 체력까지만 반영하고, 처치한 트랜잭션이 순위 보상을 `boss_rewards` 에 미리 계산해 둔다 (수령은 1회).
 
 ## 클라이언트
 

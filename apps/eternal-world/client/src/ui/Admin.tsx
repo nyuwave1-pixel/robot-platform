@@ -67,7 +67,29 @@ function Dashboard({ call }: { call: Call }) {
         <div className="panel p-3"><div className="font-bold mb-2">세일즈 주문</div>{d.sales.map((s: Any) => <div key={s.status + s.test_mode} className="text-sm flex justify-between"><span>{s.status}{s.test_mode && " (테스트)"}</span><span>{s.n}건 · {fmt(s.amount)}원</span></div>)}{!d.sales.length && <div className="text-sm text-white/40">없음</div>}</div>
         <div className="panel p-3"><div className="font-bold mb-2">레벨 분포</div>{d.levels.map((l: Any) => <div key={l.band} className="text-sm flex justify-between"><span>Lv.{l.band}~{l.band + 9}</span><span>{l.n}</span></div>)}</div>
       </div>
+      <BossCard call={call} />
       <p className="text-xs text-white/40 mt-4">게임 매출 · 결제 지표는 비트파크 주문 서버 연동 후 표시됩니다 (지금은 세일즈 웹훅 / 테스트 주문만 집계).</p>
+    </div>
+  );
+}
+
+function BossCard({ call }: { call: Call }) {
+  const [b, setB] = useState<Any>(null);
+  const load = () => call("GET", "/boss").then((r) => r && setB(r));
+  useEffect(() => { load(); }, []);
+  if (!b) return null;
+  return (
+    <div className="panel p-3 mt-4" data-testid="admin-boss">
+      <div className="flex items-center justify-between">
+        <div className="font-bold">월드 보스</div>
+        <button className="btn btn-dark text-xs" onClick={async () => { if (confirm("지금 보스를 소환할까요? (살아 있는 보스가 있으면 아무 일도 없습니다)")) { await call("POST", "/boss/spawn"); load(); } }}>지금 소환</button>
+      </div>
+      {b.boss ? (
+        <div className="text-sm mt-1">{b.boss.name} · 체력 {fmt(b.boss.hp)} / {fmt(b.boss.maxHp)} ({((b.boss.hp / b.boss.maxHp) * 100).toFixed(1)}%) · 참여 {b.participants}명</div>
+      ) : (
+        <div className="text-sm mt-1 text-white/60">{b.enabled ? `대기 중${b.respawnAt ? ` — ${new Date(b.respawnAt).toLocaleString("ko-KR")} 등장` : ""}` : "꺼져 있음 (운영 설정)"}</div>
+      )}
+      {b.lastKill && <div className="text-xs text-white/40 mt-1">지난 처치: {b.lastKill.name} · {b.lastKill.killer ?? "-"} · {new Date(b.lastKill.killedAt).toLocaleString("ko-KR")}</div>}
     </div>
   );
 }

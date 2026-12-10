@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { applyExp, derive, fight, rollGear, settle, simulateGather, sumGear, defaultStats, validateActivity, createRng } from "../shared/engine";
-import { CLASS_IDS, EQUIPMENT_BY_TIER, MONSTERS, NODES, RECIPES, ITEMS, ZONES, expToNext, LIFE_SKILLS } from "../shared/data";
+import { applyExp, derive, fight, rollGear, settle, simulateGather, sumGear, defaultStats, validateActivity, createRng, enhancedStats, bossDamage, bossRewardFactor } from "../shared/engine";
+import { CLASS_IDS, EQUIPMENT_BY_TIER, MONSTERS, NODES, RECIPES, ITEMS, ZONES, expToNext, LIFE_SKILLS, MAX_ENHANCE, WORLD_BOSSES, enhanceCost, enhanceRate, guildBonus, guildExpToNext, guildMemberLimit } from "../shared/data";
 
 const lvl1 = derive("warrior", 1, defaultStats(), sumGear([]));
 const skills = Object.fromEntries(LIFE_SKILLS.map((s) => [s.id, { level: 1 }])) as Parameters<typeof validateActivity>[2];
@@ -114,5 +114,57 @@ describe("활동 검증", () => {
     expect(validateActivity({ type: "gather", nodeId: "elder" }, 12, skills)).toEqual({ ok: false, error: "skill_too_low" });
     expect(validateActivity({ type: "hack" }, 1, skills)).toEqual({ ok: false, error: "bad_activity" });
     expect(validateActivity({ type: "hunt", zoneId: "aether_plains", monsterId: "slime" }, 1, skills).ok).toBe(true);
+  });
+});
+
+describe("강화 · 월드 보스 · 길드 규칙", () => {
+  it("강화: 단계마다 능력치가 반드시 오르고, 0 인 능력치는 0 으로 남는다", () => {
+    const base = { atk: 6, def: 0, hp: 0, crit: 0 };
+    let prev = enhancedStats(base, 0).atk;
+    for (let e = 1; e <= MAX_ENHANCE; e++) {
+      const s = enhancedStats(base, e);
+      expect(s.atk).toBeGreaterThan(prev);
+      expect(s.def).toBe(0);
+      prev = s.atk;
+    }
+    expect(enhancedStats({ atk: 100, def: 0, hp: 0, crit: 0 }, 10).atk).toBe(180); // +8% × 10
+    expect(enhancedStats(base, 99)).toEqual(enhancedStats(base, MAX_ENHANCE)); // 최대치 고정
+  });
+
+  it("강화 성공률: 실패할수록 오르고 100% 를 넘지 않는다 · 비용은 단계와 등급에 따라 오른다", () => {
+    expect(enhanceRate(0, 0)).toBe(1);
+    expect(enhanceRate(9, 0)).toBeCloseTo(0.3);
+    expect(enhanceRate(9, 3)).toBeCloseTo(0.45);
+    expect(enhanceRate(9, 50)).toBe(1);
+    expect(enhanceCost(1, 5).gold).toBeGreaterThan(enhanceCost(1, 4).gold);
+    expect(enhanceCost(3, 0).gold).toBeGreaterThan(enhanceCost(1, 0).gold);
+    expect(enhanceCost(1, 5).cores).toBe(0);
+    expect(enhanceCost(1, 6).cores).toBe(1); // +7 부터 거신의 핵
+  });
+
+  it("보스 피해는 결정론적이고 시간 · 능력치에 비례한다", () => {
+    const p = derive("mage", 30, defaultStats(), sumGear([]));
+    const def = WORLD_BOSSES[0].def;
+    expect(bossDamage(p, def, 60)).toBe(bossDamage(p, def, 60));
+    expect(bossDamage(p, def, 120)).toBeGreaterThanOrEqual(bossDamage(p, def, 60) * 2 - 1);
+    expect(bossDamage(p, def, -5)).toBe(0);
+    expect(bossRewardFactor(0)).toBeCloseTo(0.2);
+    expect(bossRewardFactor(0.1)).toBeCloseTo(0.7);
+    expect(bossRewardFactor(1)).toBe(1);
+  });
+
+  it("보스 활동은 Lv.15 부터 · 정산 함수는 보스 활동에 보상을 만들지 않는다", () => {
+    expect(validateActivity({ type: "boss" }, 14, skills)).toEqual({ ok: false, error: "level_too_low" });
+    expect(validateActivity({ type: "boss" }, 15, skills)).toEqual({ ok: true, activity: { type: "boss" } });
+    const s = settle({ characterId: "x", seq: 1, activity: { type: "boss" }, lastSettledAt: 0, now: H, capHours: 8, derived: lvl1, potions: { potion_small: 0, potion_large: 0 }, skillLevel: 1 });
+    expect(s.exp + s.gold + s.kills).toBe(0);
+  });
+
+  it("길드: 레벨업 경험치 · 인원 · 보너스", () => {
+    expect(guildExpToNext(2)).toBeGreaterThan(guildExpToNext(1));
+    expect(guildMemberLimit(1)).toBe(15);
+    expect(guildMemberLimit(10)).toBe(42);
+    expect(guildBonus(1)).toBeCloseTo(0.01);
+    expect(guildBonus(99)).toBeCloseTo(0.1);
   });
 });

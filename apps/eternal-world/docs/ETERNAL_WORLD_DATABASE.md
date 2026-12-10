@@ -21,10 +21,24 @@ PostgreSQL, 스키마 `ew`. 마이그레이션: `server/migrations/*.sql`, 적�
 | `game_config` | 운영 설정 (오프라인 상한, GP 일일 상한, 보류 일수, SP 비율, 세일즈 on/off) |
 | `audit_logs` | 관리자·웹훅 행위자, 동작, 대상, 상세 JSON, IP |
 
+### 002 — 강화 · 길드 · 월드 보스
+
+| 테이블 / 컬럼 | 용도 / 핵심 제약 |
+|---|---|
+| `character_items.enhance`, `enhance_fails` | 강화 단계 `0..10` 체크, 연속 실패 수(성공 시 0) |
+| `enhance_logs` | 강화 시도 1회 = 1행 (단계, 성공 여부, 확률, 비용 JSON) |
+| `guilds` | 이름 `lower(name)` 유니크, 레벨 `1..10`, 경험치, 공지 |
+| `guild_members` | `character_id` 기본키 → **캐릭터당 길드 1개**. 역할 leader/officer/member, 기여도. 길드당 길드장 1명 부분 유니크 인덱스 |
+| `characters.guild_left_at` | 탈퇴 · 추방 시각 (재가입 대기 계산) |
+| `world_bosses` | 보스 회차. **살아 있는 보스 1마리만** (`killed_at is null` 부분 유니크 인덱스), 최대/현재 체력, 등장 · 처치 시각, 마지막 일격 |
+| `boss_damage` | 회차×캐릭터 누적 피해 |
+| `boss_rewards` | 처치 순간 계산해 둔 순위별 보상. `claimed_at` 으로 1회만 수령 |
+
 ## 정합성 규칙
 
 - 잔액 = 원장 합계. 원장 기록과 지갑 갱신은 같은 트랜잭션, 지갑 행 `FOR UPDATE`.
 - 회수는 원본을 고치지 않고 음수 반대 기록(`reverses_id`, 키 `reverse:<id>`)을 추가.
+- 잠금 순서: 캐릭터 행 → 길드 행, 캐릭터 행 → 보스 행. 보스 생성은 advisory lock 으로 한 번만. 길드 · 보스 잠금을 쥔 채 캐릭터를 잠그지 않는다 (교착 방지).
 - 테스트 데이터는 `test_mode = true` 로 표시되어 실데이터와 구분된다. 테스트 주문 id 는 `TEST-` 접두사.
 
 ## 테스트 DB

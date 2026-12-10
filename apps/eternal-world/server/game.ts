@@ -2,117 +2,30 @@
  * 캐릭터 · 방치 정산 · 아이템 · 제작 · 상점 · 퀘스트 (서버 권한).
  * 캐릭터를 바꾸는 요청은 모두 트랜잭션 안에서 캐릭터 행을 잠그고(for update) 처리한다 → 동시 요청이 줄을 선다.
  */
+import { randomInt } from "node:crypto";
 import type { Db, Tx } from "./db";
 import { GameError, tx } from "./db";
 import { balances, gpEarnedToday, kstDay, post } from "./ledger";
+import { applyBossDamage, ensureBoss } from "./boss";
+import { addGuildExp, lockMyGuild } from "./guild";
+import {
+  CharRow, addGold, addMaterial, bagCount, bumpQuest, checkLevelAchievements, derivedOf, grantGameGp, itemsOf, lockCharacter, materialsOf,
+  refreshPower, skillsOf, useMaterial,
+} from "./charcore";
 import { Settings, loadSettings } from "./settings";
 import {
-  ATTENDANCE_GP, BASE_STATS, CLASSES, ClassId, DAILY_QUESTS, EquipDef, GearStats, INVENTORY_LIMIT, ITEMS, LEVEL_ACHIEVEMENTS, LIFE_SKILLS,
-  LifeSkill, MAX_CHARACTERS_PER_ACCOUNT, NODES, QuestMetric, RECIPES, Rarity, SHOP, STAT_KEYS, StatKey, expToNext, skillExpToNext,
+  ATTENDANCE_GP, BASE_STATS, BOSS_GP, CLASSES, ClassId, DAILY_QUESTS, EQUIPMENT_BY_TIER, EquipDef, INVENTORY_LIMIT, ITEMS, LifeSkill,
+  MAX_CHARACTERS_PER_ACCOUNT, MAX_ENHANCE, NODES, RECIPES, Rarity, SHOP, STAT_KEYS, StatKey, WORLD_BOSS_MAP, enhanceCost, enhanceRate, expToNext,
+  guildBonus, skillExpToNext,
 } from "../shared/data";
 import {
-  Activity, Derived, Potions, Settlement, applyExp, applySkillExp, createRng, derive, gearSellPrice, rollGear, rollRarity, settle, sumGear,
+  Activity, Potions, Settlement, applyExp, applySkillExp, bossDamage, createRng, derive, gearSellPrice, rollGear, rollRarity, settle, sumGear,
   totalStatPoints, validateActivity,
 } from "../shared/engine";
 import { cleanName } from "./auth";
 
 export type Clock = () => Date;
 export const MIN_CLAIM_MS = 5000;
-
-interface CharRow {
-  id: string; account_id: string; name: string; class_id: ClassId; level: number; exp: string; gold: string; stats: Record<StatKey, number>;
-  activity: Activity | null; last_settled_at: Date; settle_seq: number; kills: string; deaths: string; power: number; created_at: Date;
-}
-interface ItemRow { id: string; item_id: string; rarity: Rarity; stats: GearStats; equipped_slot: string | null; locked: boolean; created_at: Date }
-
-// ───────── 불러오기 ─────────
-async function lockCharacter(c: Tx, accountId: string, charId: string): Promise<CharRow> {
-  if (!/^[0-9a-f-]{36}$/.test(charId)) throw new GameError("character_not_found", 404);
-  const r = await c.query("select * from characters where id = $1 and account_id = $2 for update", [charId, accountId]);
-  if (!r.rowCount) throw new GameError("character_not_found", 404);
-  return r.rows[0];
-}
-
-async function skillsOf(c: Tx, charId: string): Promise<Record<LifeSkill, { level: number; xp: number }>> {
-  const out = Object.fromEntries(LIFE_SKILLS.map((s) => [s.id, { level: 1, xp: 0 }])) as Record<LifeSkill, { level: number; xp: number }>;
-  const r = await c.query("select skill, level, xp from character_skills where character_id = $1", [charId]);
-  for (const row of r.rows) if (row.skill in out) out[row.skill as LifeSkill] = { level: row.level, xp: Number(row.xp) };
-  return out;
-}
-
-async function materialsOf(c: Tx, charId: string): Promise<Record<string, number>> {
-  const r = await c.query("select item_id, qty from character_materials where character_id = $1 and qty > 0", [charId]);
-  return Object.fromEntries(r.rows.map((x) => [x.item_id, x.qty]));
-}
-
-async function itemsOf(c: Tx, charId: string): Promise<ItemRow[]> {
-  return (await c.query("select id, item_id, rarity, stats, equipped_slot, locked, created_at from character_items where character_id = $1 order by created_at desc", [charId])).rows;
-}
-
-function derivedOf(ch: CharRow, items: ItemRow[]): Derived {
-  return derive(ch.class_id, ch.level, ch.stats, sumGear(items.filter((i) => i.equipped_slot).map((i) => i.stats)));
-}
-
-async function addMaterial(c: Tx, charId: string, itemId: string, qty: number) {
-  if (qty === 0) return;
-  const r = await c.query(
-    `insert into character_materials(character_id, item_id, qty) values ($1, $2, greatest($3, 0))
-     on conflict (character_id, item_id) do update set qty = character_materials.qty + $3 returning qty`,
-    [charId, itemId, qty],
-  );
-  if (r.rows[0].qty < 0 || (qty < 0 && r.rowCount === 0)) throw new GameError("not_enough_materials", 409);
-}
-
-/** 재료를 쓴다 (모자라면 오류 → 트랜잭션 전체가 되돌려진다) */
-async function useMaterial(c: Tx, charId: string, itemId: string, qty: number) {
-  const r = await c.query("update character_materials set qty = qty - $3 where character_id = $1 and item_id = $2 and qty >= $3", [charId, itemId, qty]);
-  if (!r.rowCount) throw new GameError("not_enough_materials", 409);
-}
-
-async function addGold(c: Tx, ch: CharRow, delta: number, kind: string, detail: object = {}) {
-  if (delta === 0) return;
-  const r = await c.query("update characters set gold = gold + $2, updated_at = now() where id = $1 and gold + $2 >= 0 returning gold", [ch.id, delta]);
-  if (!r.rowCount) throw new GameError("not_enough_gold", 409);
-  ch.gold = r.rows[0].gold;
-  await c.query("insert into game_transactions(character_id, kind, gold_delta, detail) values ($1, $2, $3, $4)", [ch.id, kind, delta, detail]);
-}
-
-async function bagCount(c: Tx, charId: string) {
-  return Number((await c.query("select count(*) n from character_items where character_id = $1 and equipped_slot is null", [charId])).rows[0].n);
-}
-
-async function bumpQuest(c: Tx, charId: string, metric: QuestMetric, n: number, now: Date) {
-  if (n <= 0) return;
-  const day = kstDay(now);
-  for (const q of DAILY_QUESTS.filter((x) => x.metric === metric)) {
-    await c.query(
-      `insert into quest_progress(character_id, quest_id, period, progress) values ($1, $2, $3, least($4::int, $5::int))
-       on conflict (character_id, quest_id, period) do update set progress = least(quest_progress.progress + $4::int, $5::int)`,
-      [charId, q.id, day, n, q.target],
-    );
-  }
-}
-
-/** 게임 활동 GP (계정당 하루 상한 적용). 실제로 준 GP 를 돌려준다 */
-async function grantGameGp(c: Tx, accountId: string, amount: number, reason: string, key: string, refType: string, refId: string, now: Date, settings: Settings) {
-  const left = Math.max(0, settings.gp_daily_cap - (await gpEarnedToday(c, accountId, now)));
-  const amt = Math.min(amount, left);
-  if (amt <= 0) return 0;
-  const r = await post(c, { accountId, currency: "GP", amount: amt, reason, idempotencyKey: key, refType, refId, actor: "system", at: now });
-  return r.duplicate ? 0 : amt;
-}
-
-async function checkLevelAchievements(c: Tx, ch: CharRow, now: Date, settings: Settings) {
-  const granted: { level: number; gp: number }[] = [];
-  for (const a of LEVEL_ACHIEVEMENTS) {
-    if (ch.level < a.level) continue;
-    const ins = await c.query("insert into achievements(character_id, achievement_id, achieved_at) values ($1, $2, $3) on conflict do nothing", [ch.id, `level_${a.level}`, now]);
-    if (!ins.rowCount) continue;
-    const gp = await grantGameGp(c, ch.account_id, a.gp, "achievement", `ach:${ch.id}:level_${a.level}`, "achievement", `level_${a.level}`, now, settings);
-    granted.push({ level: a.level, gp });
-  }
-  return granted;
-}
 
 // ───────── 화면용 상태 ─────────
 export async function characterView(c: Tx, accountId: string, charId: string, now: Date, settings: Settings) {
@@ -124,6 +37,8 @@ export async function characterView(c: Tx, accountId: string, charId: string, no
   const items = await itemsOf(c, ch.id);
   const quests = (await c.query("select quest_id, progress, claimed_at from quest_progress where character_id = $1 and period = $2", [ch.id, kstDay(now)])).rows;
   const ach = (await c.query("select achievement_id, achieved_at from achievements where character_id = $1", [ch.id])).rows;
+  const guild = (await c.query("select g.name, g.level from guild_members m join guilds g on g.id = m.guild_id where m.character_id = $1", [ch.id])).rows[0];
+  const bossPending = Number((await c.query("select count(*) n from boss_rewards where character_id = $1 and claimed_at is null", [ch.id])).rows[0].n);
   const spent = STAT_KEYS.reduce((s, k) => s + ch.stats[k] - BASE_STATS[k], 0);
   const capSec = settings.offline_cap_hours * 3600;
   const elapsed = Math.max(0, (now.getTime() - ch.last_settled_at.getTime()) / 1000);
@@ -133,12 +48,14 @@ export async function characterView(c: Tx, accountId: string, charId: string, no
     activity: ch.activity, lastSettledAt: ch.last_settled_at.toISOString(), pendingSec: ch.activity ? Math.min(elapsed, capSec) : 0, capSec,
     skills: Object.fromEntries(Object.entries(skills).map(([k, v]) => [k, { ...v, toNext: skillExpToNext(v.level) }])),
     materials,
-    items: items.map((i) => ({ uid: i.id, itemId: i.item_id, rarity: i.rarity, stats: i.stats, equippedSlot: i.equipped_slot, locked: i.locked })),
+    items: items.map((i) => ({ uid: i.id, itemId: i.item_id, rarity: i.rarity, stats: i.stats, equippedSlot: i.equipped_slot, locked: i.locked, enhance: i.enhance, enhanceFails: i.enhance_fails })),
     quests: DAILY_QUESTS.map((q) => {
       const p = quests.find((x) => x.quest_id === q.id);
       return { ...q, progress: p?.progress ?? 0, claimed: !!p?.claimed_at };
     }),
     achievements: ach.map((a) => a.achievement_id),
+    guild: guild ? { name: guild.name as string, level: guild.level as number, bonus: guildBonus(guild.level) } : null,
+    bossRewardsPending: bossPending,
     serverNow: now.toISOString(),
   };
 }
@@ -192,24 +109,19 @@ export async function createCharacter(db: Db, accountId: string, nameRaw: unknow
   });
 }
 
-async function refreshPower(c: Tx, charId: string) {
-  const ch: CharRow = (await c.query("select * from characters where id = $1", [charId])).rows[0];
-  const d = derivedOf(ch, await itemsOf(c, charId));
-  await c.query("update characters set power = $2 where id = $1", [charId, d.power]);
-  return d;
-}
-
 // ───────── 방치 정산 ─────────
 export interface ClaimSummary {
   seq: number; activity: Activity; elapsedSec: number; usedSec: number; cappedSec: number;
   kills: number; deaths: number; exp: number; gold: number; items: Record<string, number>; gear: { uid: string; itemId: string; rarity: Rarity }[];
   potionsUsed: Potions; gathers: number; skill: LifeSkill | null; skillXp: number; levelsGained: number; level: number;
   achievements: { level: number; gp: number }[]; soldOverflowGold: number;
+  guildBonusExp: number; guildBonusGold: number; guildExp: number; bossDamage: number; bossKilled: boolean;
 }
 
 async function settleLocked(c: Tx, ch: CharRow, now: Date, settings: Settings): Promise<ClaimSummary | null> {
   if (!ch.activity) return null;
   if (now.getTime() - ch.last_settled_at.getTime() < MIN_CLAIM_MS) return null;
+  if (ch.activity.type === "boss") return settleBossLocked(c, ch, now, settings);
   const items = await itemsOf(c, ch.id);
   const skills = await skillsOf(c, ch.id);
   const mats = await materialsOf(c, ch.id);
@@ -223,8 +135,14 @@ async function settleLocked(c: Tx, ch: CharRow, now: Date, settings: Settings): 
   const from = ch.last_settled_at;
   const to = new Date(s.newLastSettledAt);
 
+  // 길드 보너스 (길드 행 잠금: 캐릭터 → 길드 순서)
+  const guild = await lockMyGuild(c, ch.id);
+  const bonus = guild ? guildBonus(guild.level) : 0;
+  const guildBonusExp = Math.floor(s.exp * bonus);
+  const guildBonusGold = Math.floor(s.gold * bonus);
+  const guildExp = guild ? await addGuildExp(c, guild, ch.id, s.kills + s.gathers) : 0;
   // 성장
-  const lv = applyExp(ch.level, Number(ch.exp), s.exp);
+  const lv = applyExp(ch.level, Number(ch.exp), s.exp + guildBonusExp);
   // 장비: 가방 한도를 넘으면 자동 판매
   const room = Math.max(0, INVENTORY_LIMIT - (await bagCount(c, ch.id)));
   const keep = s.gear.slice(0, room);
@@ -251,11 +169,11 @@ async function settleLocked(c: Tx, ch: CharRow, now: Date, settings: Settings): 
     [ch.id, lv.level, lv.exp, s.kills, s.deaths, to, seq],
   );
   ch.level = lv.level;
-  await addGold(c, ch, s.gold + sold, "settle", { seq });
+  await addGold(c, ch, s.gold + guildBonusGold + sold, "settle", { seq });
   await c.query(
     `insert into offline_rewards(character_id, seq, activity, settled_from, settled_to, elapsed_sec, capped_sec, used_sec, result)
      values ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
-    [ch.id, seq, ch.activity, from, to, s.elapsedSec, s.cappedSec, s.seconds, { kills: s.kills, deaths: s.deaths, exp: s.exp, gold: s.gold, items: s.items, gear: gearOut.length, sold, potionsUsed: s.potionsUsed, gathers: s.gathers, skillXp: s.skillXp }],
+    [ch.id, seq, ch.activity, from, to, s.elapsedSec, s.cappedSec, s.seconds, { kills: s.kills, deaths: s.deaths, exp: s.exp, gold: s.gold, items: s.items, gear: gearOut.length, sold, potionsUsed: s.potionsUsed, gathers: s.gathers, skillXp: s.skillXp, guildBonusExp, guildBonusGold, guildExp }],
   );
   await bumpQuest(c, ch.id, "kills", s.kills, now);
   await bumpQuest(c, ch.id, "gathers", s.gathers, now);
@@ -264,9 +182,45 @@ async function settleLocked(c: Tx, ch: CharRow, now: Date, settings: Settings): 
   ch.settle_seq = seq;
   ch.last_settled_at = to;
   return {
-    seq, activity: ch.activity, elapsedSec: s.elapsedSec, usedSec: s.seconds, cappedSec: s.cappedSec, kills: s.kills, deaths: s.deaths, exp: s.exp, gold: s.gold,
+    seq, activity: ch.activity, elapsedSec: s.elapsedSec, usedSec: s.seconds, cappedSec: s.cappedSec, kills: s.kills, deaths: s.deaths, exp: s.exp + guildBonusExp, gold: s.gold + guildBonusGold,
     items: s.items, gear: gearOut, potionsUsed: s.potionsUsed, gathers: s.gathers, skill: s.skill, skillXp: s.skillXp, levelsGained: lv.levelsGained, level: lv.level,
-    achievements, soldOverflowGold: sold,
+    achievements, soldOverflowGold: sold, guildBonusExp, guildBonusGold, guildExp, bossDamage: 0, bossKilled: false,
+  };
+}
+
+/**
+ * 월드 보스 정산: 보스가 등장한 뒤(그리고 지난 정산 뒤)의 시간만큼만 피해. 상한 시간 적용.
+ * 결과(경험치 · 골드 · 아이템)는 처치 때 기여도로 따로 받는다 (claimBossRewards).
+ */
+async function settleBossLocked(c: Tx, ch: CharRow, now: Date, settings: Settings): Promise<ClaimSummary | null> {
+  const { boss } = await ensureBoss(c, now, settings);
+  if (!boss) return null;
+  const from = ch.last_settled_at;
+  const start = Math.max(from.getTime(), boss.spawned_at.getTime());
+  const capMs = settings.offline_cap_hours * 3600_000;
+  const windowMs = Math.max(0, Math.min(now.getTime() - start, capMs));
+  if (windowMs < MIN_CLAIM_MS) return null;
+  const def = WORLD_BOSS_MAP[boss.boss_id];
+  const items = await itemsOf(c, ch.id);
+  const dmg = bossDamage(derivedOf(ch, items), def.def, windowMs / 1000);
+  const r = await applyBossDamage(c, boss, ch.id, dmg, now);
+  const guild = await lockMyGuild(c, ch.id);
+  const guildExp = guild ? await addGuildExp(c, guild, ch.id, r.applied / 500) : 0;
+  const seq = ch.settle_seq + 1;
+  const elapsedSec = (now.getTime() - from.getTime()) / 1000;
+  await c.query("update characters set last_settled_at = $2, settle_seq = $3, updated_at = now() where id = $1", [ch.id, now, seq]);
+  await c.query(
+    `insert into offline_rewards(character_id, seq, activity, settled_from, settled_to, elapsed_sec, capped_sec, used_sec, result)
+     values ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
+    [ch.id, seq, ch.activity, from, now, elapsedSec, Math.max(0, elapsedSec - windowMs / 1000), windowMs / 1000,
+      { bossInstance: Number(boss.id), bossId: boss.boss_id, damage: dmg, applied: r.applied, killed: r.killed, guildExp }],
+  );
+  ch.settle_seq = seq;
+  ch.last_settled_at = now;
+  return {
+    seq, activity: ch.activity!, elapsedSec, usedSec: windowMs / 1000, cappedSec: Math.max(0, elapsedSec - windowMs / 1000), kills: 0, deaths: 0, exp: 0, gold: 0,
+    items: {}, gear: [], potionsUsed: { potion_small: 0, potion_large: 0 }, gathers: 0, skill: null, skillXp: 0, levelsGained: 0, level: ch.level,
+    achievements: [], soldOverflowGold: 0, guildBonusExp: 0, guildBonusGold: 0, guildExp, bossDamage: r.applied, bossKilled: r.killed,
   };
 }
 
@@ -447,6 +401,81 @@ export async function buy(db: Db, accountId: string, charId: string, shopId: unk
     }
     await addMaterial(c, ch.id, item.item, item.qty * n);
     return { duplicate: false, character: await characterView(c, accountId, charId, now, await loadSettings(c)) };
+  });
+}
+
+// ───────── 장비 강화 ─────────
+/** roll: 0 이상 1 미만 난수 (테스트에서만 바꿔 끼움). 실패해도 장비는 사라지거나 내려가지 않는다 */
+export async function enhance(db: Db, accountId: string, charId: string, itemUid: unknown, clock: Clock, roll: () => number = () => randomInt(1_000_000) / 1_000_000) {
+  if (typeof itemUid !== "string" || !/^[0-9a-f-]{36}$/.test(itemUid)) throw new GameError("item_not_found", 404);
+  return tx(db, async (c) => {
+    const now = clock();
+    const settings = await loadSettings(c);
+    const ch = await lockCharacter(c, accountId, charId);
+    const it = (await c.query("select * from character_items where id = $1 and character_id = $2 for update", [itemUid, ch.id])).rows[0];
+    if (!it) throw new GameError("item_not_found", 404);
+    const def = ITEMS[it.item_id] as EquipDef;
+    if (!def || def.kind !== "equipment") throw new GameError("not_equipment");
+    if (it.enhance >= MAX_ENHANCE) throw new GameError("max_enhance", 409);
+    // 착용 중인 장비가 강해지기 전까지의 전투는 이전 능력치로 정산
+    if (it.equipped_slot) await settleLocked(c, ch, now, settings);
+    const cost = enhanceCost(def.tier, it.enhance);
+    const rate = enhanceRate(it.enhance, it.enhance_fails);
+    await addGold(c, ch, -cost.gold, "enhance", { item: it.id, from: it.enhance });
+    await useMaterial(c, ch.id, cost.bar, cost.bars);
+    if (cost.cores) await useMaterial(c, ch.id, "boss_core", cost.cores);
+    const success = roll() < rate;
+    const level = success ? it.enhance + 1 : it.enhance;
+    await c.query("update character_items set enhance = $2, enhance_fails = $3 where id = $1", [it.id, level, success ? 0 : it.enhance_fails + 1]);
+    await c.query(
+      "insert into enhance_logs(character_id, item_uid, item_id, from_level, success, rate, cost, created_at) values ($1,$2,$3,$4,$5,$6,$7,$8)",
+      [ch.id, it.id, it.item_id, it.enhance, success, rate, cost, now],
+    );
+    if (it.equipped_slot) await refreshPower(c, ch.id);
+    return { success, level, rate, character: await characterView(c, accountId, charId, now, settings) };
+  });
+}
+
+// ───────── 월드 보스 보상 받기 ─────────
+export async function claimBossRewards(db: Db, accountId: string, charId: string, clock: Clock) {
+  return tx(db, async (c) => {
+    const now = clock();
+    const settings = await loadSettings(c);
+    const ch = await lockCharacter(c, accountId, charId);
+    const rows = (await c.query(
+      `select r.*, b.boss_id from boss_rewards r join world_bosses b on b.id = r.boss_instance
+       where r.character_id = $1 and r.claimed_at is null order by r.boss_instance for update of r`,
+      [ch.id],
+    )).rows;
+    if (!rows.length) throw new GameError("no_boss_rewards", 409);
+    let gold = 0, exp = 0, cores = 0, gp = 0, sold = 0;
+    const gear: { uid: string; itemId: string; rarity: Rarity }[] = [];
+    let room = Math.max(0, INVENTORY_LIMIT - (await bagCount(c, ch.id)));
+    for (const r of rows) {
+      await c.query("update boss_rewards set claimed_at = $3 where boss_instance = $1 and character_id = $2", [r.boss_instance, ch.id, now]);
+      gold += Number(r.gold);
+      exp += Number(r.exp);
+      cores += r.cores;
+      const rng = createRng(`boss:${r.boss_instance}:${ch.id}`);
+      if (rng.chance(Number(r.gear_chance))) {
+        const pool = EQUIPMENT_BY_TIER(WORLD_BOSS_MAP[r.boss_id]?.tier ?? 2).filter((e) => !e.classOnly || e.classOnly === ch.class_id);
+        const g = rollGear(rng, pool[rng.int(0, pool.length - 1)].id, rollRarity(rng, r.rank === 1 ? 0.6 : 0.3));
+        if (room > 0) {
+          const ins = await c.query("insert into character_items(character_id, item_id, rarity, stats, source) values ($1, $2, $3, $4, 'boss') returning id", [ch.id, g.itemId, g.rarity, g.stats]);
+          gear.push({ uid: ins.rows[0].id, itemId: g.itemId, rarity: g.rarity });
+          room--;
+        } else sold += gearSellPrice(g.itemId, g.rarity);
+      }
+      gp += await grantGameGp(c, accountId, BOSS_GP, "world_boss", `boss:${r.boss_instance}:${ch.id}`, "world_boss", String(r.boss_instance), now, settings);
+    }
+    const lv = applyExp(ch.level, Number(ch.exp), exp);
+    await c.query("update characters set level = $2, exp = $3, updated_at = now() where id = $1", [ch.id, lv.level, lv.exp]);
+    ch.level = lv.level;
+    await addGold(c, ch, gold + sold, "world_boss", { rewards: rows.length });
+    await addMaterial(c, ch.id, "boss_core", cores);
+    const achievements = lv.levelsGained ? await checkLevelAchievements(c, ch, now, settings) : [];
+    await refreshPower(c, ch.id);
+    return { rewards: rows.length, gold: gold + sold, exp, cores, gp, gear, levelsGained: lv.levelsGained, achievements, character: await characterView(c, accountId, charId, now, settings) };
   });
 }
 

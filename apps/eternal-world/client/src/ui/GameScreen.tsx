@@ -1,17 +1,20 @@
 import { useEffect, useMemo, useState } from "react";
-import { CLASSES, MONSTERS, NODES, ZONE_MAP, ZONES } from "../../../shared/data";
+import { BOSS_ARENA, CLASSES, WORLD_BOSS_MAP, ZONE_MAP, ZONES } from "../../../shared/data";
 import PhaserView from "../game/PhaserView";
-import { claimNow, loadMe, sendChat, useGame } from "../store";
+import { claimNow, loadBoss, loadMe, sendChat, useGame, type ChatChannel } from "../store";
 import { Bar, Panel, dur, fmt } from "./common";
-import { ActivityPanel, CharacterPanel, CraftPanel, InventoryPanel, QuestList, RankPanel, SalesPanel, ShopPanel, SummaryModal, WalletPanel } from "./panels";
+import { BossPanel, EnhanceDialog, GuildPanel } from "./features";
+import { ActivityPanel, CharacterPanel, CraftPanel, InventoryPanel, QuestList, RankPanel, SalesPanel, ShopPanel, SummaryModal, WalletPanel, activityLabel } from "./panels";
 
-type Tab = "activity" | "character" | "bag" | "craft" | "shop" | "wallet" | "sales" | "rank";
+type Tab = "activity" | "character" | "bag" | "craft" | "shop" | "boss" | "guild" | "wallet" | "sales" | "rank";
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: "activity", label: "사냥 · 생활", icon: "🗺️" },
   { id: "character", label: "캐릭터", icon: "🧝" },
   { id: "bag", label: "가방", icon: "🎒" },
   { id: "craft", label: "제작", icon: "🔨" },
   { id: "shop", label: "상점", icon: "🏪" },
+  { id: "boss", label: "월드 보스", icon: "🐉" },
+  { id: "guild", label: "길드", icon: "🛡️" },
   { id: "wallet", label: "지갑", icon: "💎" },
   { id: "sales", label: "세일즈 퀘스트", icon: "🤝" },
   { id: "rank", label: "랭킹", icon: "🏆" },
@@ -21,6 +24,8 @@ export default function GameScreen() {
   const ch = useGame((s) => s.ch);
   const me = useGame((s) => s.me)!;
   const players = useGame((s) => s.players);
+  const boss = useGame((s) => s.boss);
+  const fightingBoss = ch?.activity?.type === "boss";
   const [tab, setTab] = useState<Tab | null>(null);
   const [tick, setTick] = useState(0);
 
@@ -30,19 +35,28 @@ export default function GameScreen() {
     const b = setInterval(() => setTick((t) => t + 1), 1000);
     return () => { clearInterval(a); clearInterval(b); };
   }, []);
+  // 보스 전장에 있으면 공유 체력을 자주 갱신
+  useEffect(() => {
+    if (!fightingBoss) return;
+    loadBoss();
+    const t = setInterval(() => loadBoss(), 15_000);
+    return () => clearInterval(t);
+  }, [fightingBoss]);
 
   const sync = useMemo(() => ({
-    zoneId: ch?.activity ? (ch.activity.type === "hunt" ? ch.activity.zoneId : ZONES.find((z) => z.nodes.includes((ch.activity as { nodeId: string }).nodeId))?.id ?? ZONES[0].id) : ZONES[0].id,
+    zoneId: !ch?.activity ? ZONES[0].id : ch.activity.type === "hunt" ? ch.activity.zoneId : ch.activity.type === "boss" ? BOSS_ARENA.id
+      : ZONES.find((z) => z.nodes.includes((ch.activity as { nodeId: string }).nodeId))?.id ?? ZONES[0].id,
     activity: ch?.activity ?? null,
     self: ch ? { name: ch.name, classId: ch.classId, level: ch.level, atk: ch.derived.atk, interval: ch.derived.interval } : null,
     players,
-  }), [ch?.activity, ch?.name, ch?.classId, ch?.level, ch?.derived.atk, ch?.derived.interval, players]);
+    boss: fightingBoss && boss?.boss ? { id: boss.boss.instance, bossId: boss.boss.bossId, name: boss.boss.name, level: boss.boss.level, hp: boss.boss.hp, maxHp: boss.boss.maxHp, def: boss.boss.def } : null,
+  }), [ch?.activity, ch?.name, ch?.classId, ch?.level, ch?.derived.atk, ch?.derived.interval, players, fightingBoss, boss?.boss]);
 
   if (!ch) return <div className="h-full grid place-items-center text-white/50">불러오는 중…</div>;
-  const zone = ZONE_MAP[sync.zoneId];
+  const zone = ZONE_MAP[sync.zoneId] ?? BOSS_ARENA;
   const pending = ch.activity ? Math.min(ch.capSec, (Date.now() - Date.parse(ch.lastSettledAt)) / 1000) : 0;
   void tick;
-  const doing = !ch.activity ? "휴식 중" : ch.activity.type === "hunt" ? `${MONSTERS[ch.activity.monsterId].name} 사냥 중` : `${NODES[ch.activity.nodeId].name} 채집 중`;
+  const doing = !ch.activity ? "휴식 중" : fightingBoss && !boss?.boss ? "보스 등장 대기 중" : `${activityLabel(ch.activity)} 중`;
 
   return (
     <div className="h-full flex flex-col">
@@ -101,7 +115,16 @@ export default function GameScreen() {
             <b className="block truncate">{zone.name}</b><span className="text-aether-300 block truncate">{doing}</span>
           </div>
           {ch.activity && (
-            <button className="absolute top-2 right-2 btn btn-gold text-xs" onClick={() => claimNow(true)} data-testid="claim">보상 받기 ({dur(pending)})</button>
+            <button className="absolute top-2 right-2 btn btn-gold text-xs" onClick={() => claimNow(true)} data-testid="claim">{fightingBoss ? "피해 반영" : "보상 받기"} ({dur(pending)})</button>
+          )}
+          {fightingBoss && boss?.boss && (
+            <button className="absolute top-12 left-1/2 -translate-x-1/2 w-[min(420px,80%)] panel px-3 py-1.5 text-xs" onClick={() => setTab("boss")}>
+              <div className="flex justify-between"><b>{WORLD_BOSS_MAP[boss.boss.bossId]?.name}</b><span>{((boss.boss.hp / boss.boss.maxHp) * 100).toFixed(1)}%</span></div>
+              <Bar value={boss.boss.hp} max={boss.boss.maxHp} color="linear-gradient(90deg,#c0392b,#ff6b5a)" />
+            </button>
+          )}
+          {ch.bossRewardsPending > 0 && !tab && (
+            <button className="absolute top-12 right-2 btn btn-gold text-xs animate-pulse" onClick={() => setTab("boss")}>🐉 보스 보상 {ch.bossRewardsPending}</button>
           )}
           {!ch.activity && (
             <button className="absolute top-14 left-1/2 -translate-x-1/2 btn btn-gold animate-pulse" onClick={() => setTab("activity")} data-testid="choose-activity">사냥터를 골라 모험을 시작하세요</button>
@@ -131,6 +154,8 @@ export default function GameScreen() {
                 {tab === "bag" && <InventoryPanel />}
                 {tab === "craft" && <CraftPanel />}
                 {tab === "shop" && <ShopPanel />}
+                {tab === "boss" && <BossPanel />}
+                {tab === "guild" && <GuildPanel />}
                 {tab === "wallet" && <WalletPanel />}
                 {tab === "sales" && <SalesPanel />}
                 {tab === "rank" && <RankPanel />}
@@ -151,25 +176,30 @@ export default function GameScreen() {
         ))}
       </nav>
       <SummaryModal />
+      <EnhanceDialog />
     </div>
   );
 }
 
 function Chat() {
   const chat = useGame((s) => s.chat);
+  const inGuild = !!useGame((s) => s.ch?.guild);
   const [text, setText] = useState("");
   const [open, setOpen] = useState(false);
+  const [channel, setChannel] = useState<ChatChannel>("zone");
+  const ch = inGuild ? channel : "zone";
   return (
     <div className="absolute left-2 bottom-2 w-[min(360px,calc(100%-16px))]">
       {open && (
         <div className="panel p-2 mb-1 max-h-48 overflow-y-auto scroll-thin text-xs space-y-0.5">
-          {chat.length === 0 && <div className="text-white/40">같은 지역 모험가와 대화할 수 있습니다.</div>}
-          {chat.map((c, i) => <div key={i}><b className="text-aether-300">{c.from}</b> <span className="text-white/85">{c.text}</span></div>)}
+          {chat.length === 0 && <div className="text-white/40">같은 지역 모험가{inGuild ? " · 길드원" : ""}과 대화할 수 있습니다.</div>}
+          {chat.map((c, i) => <div key={i}>{c.channel === "guild" && <span className="text-green-300">[길드] </span>}<b className={c.channel === "guild" ? "text-green-200" : "text-aether-300"}>{c.from}</b> <span className="text-white/85">{c.text}</span></div>)}
         </div>
       )}
-      <form className="flex gap-1" onSubmit={(e) => { e.preventDefault(); if (text.trim()) { sendChat(text); setText(""); setOpen(true); } }}>
+      <form className="flex gap-1" onSubmit={(e) => { e.preventDefault(); if (text.trim()) { sendChat(text, ch); setText(""); setOpen(true); } }}>
         <button type="button" className="btn btn-dark text-xs" onClick={() => setOpen(!open)}>💬</button>
-        {open && <input className="flex-1 rounded-lg bg-ink-800/90 border border-white/10 px-2 text-sm" value={text} onChange={(e) => setText(e.target.value)} maxLength={120} placeholder="지역 채팅" />}
+        {open && inGuild && <button type="button" className={`btn text-xs ${ch === "guild" ? "btn-gold" : "btn-dark"}`} onClick={() => setChannel(ch === "guild" ? "zone" : "guild")}>{ch === "guild" ? "길드" : "지역"}</button>}
+        {open && <input className="flex-1 rounded-lg bg-ink-800/90 border border-white/10 px-2 text-sm" value={text} onChange={(e) => setText(e.target.value)} maxLength={120} placeholder={ch === "guild" ? "길드 채팅" : "지역 채팅"} />}
       </form>
     </div>
   );

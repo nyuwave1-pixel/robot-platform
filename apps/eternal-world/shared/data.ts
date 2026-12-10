@@ -103,6 +103,8 @@ const mats: MaterialDef[] = [
   { id: "frost_fang", kind: "material", name: "서리 송곳니", sell: 26, icon: "🦷" },
   { id: "troll_hide", kind: "material", name: "얼음 트롤 가죽", sell: 30, icon: "🧊" },
   { id: "wyrm_scale", kind: "material", name: "서리 비룡 비늘", sell: 40, icon: "🐉" },
+  // 월드 보스 전리품 (+7 이상 강화 재료)
+  { id: "boss_core", kind: "material", name: "거신의 핵", sell: 120, icon: "🔮" },
   // 소비 아이템
   { id: "potion_small", kind: "consumable", name: "작은 회복 물약", sell: 8, heal: 0.35, icon: "🧪" },
   { id: "potion_large", kind: "consumable", name: "큰 회복 물약", sell: 20, heal: 0.6, icon: "⚗️" },
@@ -278,3 +280,61 @@ export const SHOP: ShopItem[] = [
 export const DEFAULT_OFFLINE_CAP_HOURS = 8;
 export const MAX_CHARACTERS_PER_ACCOUNT = 3;
 export const INVENTORY_LIMIT = 120;
+
+// ───────────────────────── 장비 강화 ─────────────────────────
+export const MAX_ENHANCE = 10;
+/** 목표 단계(+1 ~ +10)별 기본 성공률. 실패해도 장비는 사라지거나 내려가지 않는다 */
+export const ENHANCE_RATES = [1, 0.95, 0.9, 0.8, 0.7, 0.6, 0.5, 0.42, 0.36, 0.3];
+/** 실패할 때마다 같은 장비의 다음 성공률 +5%p (성공하면 초기화) */
+export const ENHANCE_FAIL_BONUS = 0.05;
+/** 강화 1단계당 장비 능력치 +8% */
+export const ENHANCE_STAT_BONUS = 0.08;
+export const ENHANCE_BARS = BAR_BY_TIER;
+export interface EnhanceCost { gold: number; bar: string; bars: number; cores: number }
+export function enhanceCost(tier: number, current: number): EnhanceCost {
+  const next = current + 1;
+  return {
+    gold: Math.round(30 * tier * tier * Math.pow(next, 1.6)),
+    bar: BAR_BY_TIER[Math.min(3, Math.max(0, tier - 1))],
+    bars: 1 + Math.floor(current / 2),
+    cores: next >= 7 ? 1 : 0,
+  };
+}
+export function enhanceRate(current: number, fails: number) {
+  return Math.min(1, ENHANCE_RATES[Math.min(MAX_ENHANCE - 1, current)] + fails * ENHANCE_FAIL_BONUS);
+}
+
+// ───────────────────────── 길드 ─────────────────────────
+export const GUILD_CREATE_GOLD = 5000;
+export const GUILD_MIN_LEVEL = 10;
+export const GUILD_MAX_LEVEL = 10;
+/** 기부 골드 10 = 길드 경험치 1 */
+export const GUILD_GOLD_PER_EXP = 10;
+/** 탈퇴 · 추방 뒤 다른 길드 가입까지 대기 */
+export const GUILD_REJOIN_COOLDOWN_MIN = 60;
+export function guildExpToNext(level: number) {
+  return Math.floor(2000 * Math.pow(level, 1.8));
+}
+export function guildMemberLimit(level: number) {
+  return 15 + 3 * (level - 1);
+}
+/** 길드원이 방치 사냥 · 채집으로 얻는 경험치 · 골드 보너스 (길드 레벨 1당 1%) */
+export function guildBonus(level: number) {
+  return Math.min(GUILD_MAX_LEVEL, Math.max(0, level)) * 0.01;
+}
+
+// ───────────────────────── 월드 보스 ─────────────────────────
+export interface WorldBossDef { id: string; name: string; level: number; hp: number; def: number; color: number; tier: number; gold: number; exp: number }
+export const WORLD_BOSSES: WorldBossDef[] = [
+  { id: "ancient_colossus", name: "태고의 거신", level: 25, hp: 600_000, def: 30, color: 0x9a8a6a, tier: 2, gold: 6000, exp: 30000 },
+  { id: "frost_queen", name: "서리 여왕 세레나", level: 35, hp: 900_000, def: 45, color: 0x8fd3ff, tier: 3, gold: 9000, exp: 60000 },
+  { id: "abyss_wyrm", name: "심연의 고룡", level: 45, hp: 1_300_000, def: 60, color: 0x6a3a8a, tier: 4, gold: 14000, exp: 110000 },
+];
+export const WORLD_BOSS_MAP = Object.fromEntries(WORLD_BOSSES.map((b) => [b.id, b])) as Record<string, WorldBossDef>;
+export const BOSS_MIN_LEVEL = 15;
+/** 처치 참여 보상 GP (하루 상한 적용) */
+export const BOSS_GP = 5;
+/** 보스 전장 (사냥터 목록에는 없는 특수 지역) */
+export const BOSS_ARENA: ZoneDef = {
+  id: "world_boss", name: "월드 보스 전장", desc: "모든 모험가가 함께 싸우는 전장", levels: [BOSS_MIN_LEVEL, 100], monsters: [], nodes: [], ground: 0x4a3a5a, accent: 0x7a5a8a,
+};

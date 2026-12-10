@@ -13,6 +13,9 @@ export const SETTINGS = {
   sp_buyer_rate: { def: 0.005, min: 0, max: 0.1, roles: ["sales"], label: "구매자 SP 적립률 (결제 금액 대비)" },
   sp_referrer_rate: { def: 0.01, min: 0, max: 0.1, roles: ["sales"], label: "추천인 SP 적립률 (결제 금액 대비)" },
   sales_enabled: { def: true, roles: ["sales"], label: "세일즈 SP 적립 사용" },
+  boss_enabled: { def: true, roles: ["game"], label: "월드 보스 사용" },
+  boss_respawn_minutes: { def: 60, min: 1, max: 1440, roles: ["game"], label: "월드 보스 처치 후 재등장까지(분)" },
+  boss_hp_scale: { def: 1, min: 0.05, max: 20, roles: ["game"], label: "월드 보스 체력 배율" },
 } satisfies Record<string, SettingDef>;
 
 export type SettingKey = keyof typeof SETTINGS;

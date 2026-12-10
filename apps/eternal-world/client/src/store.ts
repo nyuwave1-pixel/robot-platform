@@ -1,14 +1,17 @@
 import { create } from "zustand";
 import { api, errText, session } from "./api";
 import type { accountView, characterView, ClaimSummary } from "../../server/game";
+import type { bossView } from "../../server/boss";
 import type { Activity } from "../../shared/engine";
 import { reportToBitpark } from "./platform";
 
 export type AccountView = Awaited<ReturnType<typeof accountView>>;
 export type CharacterView = Awaited<ReturnType<typeof characterView>>;
 export type { ClaimSummary };
+export type BossView = Awaited<ReturnType<typeof bossView>>;
+export type ChatChannel = "zone" | "guild";
 export interface NearbyPlayer { id: string; name: string; classId: string; level: number; doing: string }
-export interface ChatLine { from: string; classId: string; text: string; at: number }
+export interface ChatLine { from: string; classId: string; text: string; at: number; channel?: ChatChannel }
 export interface Meta { offlineCapHours: number; gpDailyCap: number; bitparkLogin: boolean; salesTestMode: boolean }
 
 interface State {
@@ -21,9 +24,11 @@ interface State {
   busy: boolean;
   players: NearbyPlayer[];
   chat: ChatLine[];
+  enhanceUid: string | null; // 강화 창에 띄운 장비
+  boss: BossView | null;
 }
 
-export const useGame = create<State>(() => ({ meta: null, me: null, charId: null, ch: null, summary: null, toast: null, busy: false, players: [], chat: [] }));
+export const useGame = create<State>(() => ({ meta: null, me: null, charId: null, ch: null, summary: null, toast: null, busy: false, players: [], chat: [], enhanceUid: null, boss: null }));
 
 let toastId = 0;
 export function toast(text: string, kind: "ok" | "err" = "ok") {
@@ -83,6 +88,8 @@ export async function claimNow(show = true) {
   try {
     const r = await api("POST", `/characters/${id}/claim`);
     applyCharacter(r, show && !!r.summary && (r.summary.levelsGained > 0 || r.summary.gear.length > 0 || r.summary.usedSec > 600));
+    // 보스 피해를 반영했으면 공유 체력 · 처치 여부를 바로 다시 받는다
+    if (r.summary?.bossDamage || r.summary?.bossKilled) loadBoss();
   } catch { /* 자동 정산 실패는 조용히 다음에 */ }
 }
 
@@ -106,7 +113,19 @@ export function logout() {
   session.clear();
   localStorage.removeItem("ew-char");
   ws?.close();
-  useGame.setState({ me: null, charId: null, ch: null, summary: null, players: [], chat: [] });
+  useGame.setState({ me: null, charId: null, ch: null, summary: null, players: [], chat: [], enhanceUid: null, boss: null });
+}
+
+/** 캐릭터 상태만 다시 받기 (정산 없이) */
+export async function refreshChar() {
+  const id = useGame.getState().charId;
+  if (!id) return;
+  try { useGame.setState({ ch: (await api("GET", `/characters/${id}`)).character }); } catch { /* 다음에 */ }
+}
+
+export async function loadBoss() {
+  const id = useGame.getState().charId;
+  try { useGame.setState({ boss: await api<BossView>("GET", `/boss${id ? `?characterId=${id}` : ""}`) }); } catch { /* 다음에 */ }
 }
 
 // ───────── 실시간 접속 (같은 지역 플레이어 · 채팅) ─────────
@@ -126,6 +145,6 @@ export function joinPresence(charId: string) {
   };
   ws.onclose = () => { ws = null; setTimeout(() => { if (useGame.getState().charId && session.token) joinPresence(useGame.getState().charId!); }, 5000); };
 }
-export function sendChat(text: string) {
-  if (ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ t: "chat", text }));
+export function sendChat(text: string, channel: ChatChannel = "zone") {
+  if (ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ t: "chat", text, channel }));
 }

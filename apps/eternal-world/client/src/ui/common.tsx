@@ -24,9 +24,9 @@ export function Panel({ title, children, onClose, className = "" }: { title: str
   );
 }
 
-export function RarityName({ itemId, rarity }: { itemId: string; rarity: Rarity }) {
+export function RarityName({ itemId, rarity, enhance = 0 }: { itemId: string; rarity: Rarity; enhance?: number }) {
   const r = RARITY_MAP[rarity];
-  return <span style={{ color: r.color }} className="font-bold">{ITEMS[itemId]?.name ?? itemId}</span>;
+  return <span style={{ color: r.color }} className="font-bold">{enhance > 0 && <span className="text-gold-300">+{enhance} </span>}{ITEMS[itemId]?.name ?? itemId}</span>;
 }
 
 export function statLine(s: GearStats) {

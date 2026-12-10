@@ -74,7 +74,7 @@ export async function reverse(c: Tx, entryId: number, reason: string, actor: str
 export async function gpEarnedToday(c: Tx, accountId: string, now: Date): Promise<number> {
   const dayStart = kstDayStart(now);
   const r = await c.query(
-    "select coalesce(sum(amount), 0) s from point_ledger where account_id = $1 and currency = 'GP' and amount > 0 and reason in ('attendance','quest','achievement') and created_at >= $2",
+    "select coalesce(sum(amount), 0) s from point_ledger where account_id = $1 and currency = 'GP' and amount > 0 and reason in ('attendance','quest','achievement','world_boss') and created_at >= $2",
     [accountId, dayStart],
   );
   return Number(r.rows[0].s);

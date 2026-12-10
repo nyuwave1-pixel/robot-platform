@@ -3,8 +3,8 @@
  * 화면의 전투 · 채집 연출은 보여 주기용이고, 실제 결과는 서버 정산만 인정한다.
  */
 import Phaser from "phaser";
-import { CLASSES, MONSTERS, NODES, ZONE_MAP, ZONES, type ZoneDef } from "../../../shared/data";
-import type { Activity } from "../../../shared/engine";
+import { BOSS_ARENA, CLASSES, MONSTERS, NODES, WORLD_BOSSES, WORLD_BOSS_MAP, ZONE_MAP, ZONES, type ZoneDef } from "../../../shared/data";
+import { bossDps, type Activity } from "../../../shared/engine";
 
 const TW = 72, TH = 36, N = 12;
 const DPR = Math.min(3, Math.max(1, window.devicePixelRatio || 1));
@@ -13,6 +13,8 @@ export interface WorldSync {
   activity: Activity | null;
   self: { name: string; classId: string; level: number; atk: number; interval: number } | null;
   players: { id: string; name: string; classId: string; level: number; doing: string }[];
+  /** 월드 보스 전장일 때 서버가 알려 준 공유 체력 */
+  boss?: { id: number; bossId: string; name: string; level: number; hp: number; maxHp: number; def: number } | null;
 }
 
 const iso = (i: number, j: number) => ({ x: (i - j) * (TW / 2), y: (i + j) * (TH / 2) });
@@ -22,6 +24,9 @@ const shade = (c: number, f: number) => {
   const b = Math.min(255, Math.max(0, Math.round((c & 255) * f)));
   return (r << 16) | (g << 8) | b;
 };
+
+/** 보스 전장에서 다른 플레이어가 서는 자리 (π 배수). 0.75~1.2 는 내 캐릭터 자리라 뺐다 */
+const ARENA_SLOTS = [0.3, 0.55, 1.6, 1.85, 0.05, 1.4, 0.42, 1.72, 0.18, 1.97, 0.65, 1.3, 1.5, 0.12];
 
 export class WorldScene extends Phaser.Scene {
   private world!: Phaser.GameObjects.Container;
@@ -38,6 +43,8 @@ export class WorldScene extends Phaser.Scene {
   private loopTimer?: Phaser.Time.TimerEvent;
   private state: WorldSync = { zoneId: ZONES[0].id, activity: null, self: null, players: [] };
   private ready = false;
+  private bossHp?: Phaser.GameObjects.Graphics;
+  private bossRatio = 1;
 
   constructor() { super("world"); }
 
@@ -65,9 +72,10 @@ export class WorldScene extends Phaser.Scene {
   sync(s: WorldSync) {
     this.state = s;
     if (!this.ready) return;
-    if (s.zoneId !== this.zoneId) this.buildZone(ZONE_MAP[s.zoneId] ?? ZONES[0]);
-    const key = JSON.stringify([s.activity, s.self?.classId, s.self?.name, s.self?.level]);
+    if (s.zoneId !== this.zoneId) this.buildZone(ZONE_MAP[s.zoneId] ?? (s.zoneId === BOSS_ARENA.id ? BOSS_ARENA : ZONES[0]));
+    const key = JSON.stringify([s.activity, s.self?.classId, s.self?.name, s.self?.level, s.boss?.id ?? null]);
     if (key !== this.actKey) { this.actKey = key; this.buildActivity(); }
+    if (s.boss) { this.bossRatio = Math.max(0, s.boss.hp / s.boss.maxHp); this.drawBossHp(); }
     this.syncOthers();
   }
 
@@ -105,6 +113,25 @@ export class WorldScene extends Phaser.Scene {
       if (m.level >= 10) { g.fillStyle(0xf5f0e0).fillTriangle(16, 18, 20, 6, 24, 18).fillTriangle(36, 18, 40, 6, 44, 18); }
       g.generateTexture(`mon_${m.id}`, 60, 56);
     }
+    // 월드 보스 (크고 위압적인 덩어리 + 뿔 + 빛나는 눈)
+    for (const b of WORLD_BOSSES) {
+      g.clear();
+      g.fillStyle(0x000000, 0.3).fillEllipse(80, 150, 130, 26);
+      g.fillStyle(shade(b.color, 0.55)).fillEllipse(80, 100, 140, 104);
+      g.fillStyle(b.color).fillEllipse(80, 92, 128, 92);
+      g.fillStyle(shade(b.color, 1.25), 0.6).fillEllipse(58, 70, 40, 20);
+      g.fillStyle(0xf5ecd0).fillTriangle(34, 62, 22, 8, 52, 54).fillTriangle(126, 62, 138, 8, 108, 54);
+      g.fillStyle(0x1a0d1f).fillEllipse(62, 92, 26, 18).fillEllipse(98, 92, 26, 18);
+      g.fillStyle(b.id === "frost_queen" ? 0x9ff3ff : b.id === "abyss_wyrm" ? 0xd06bff : 0xffc04a).fillCircle(64, 92, 6).fillCircle(100, 92, 6);
+      g.fillStyle(0x1a0d1f).fillRoundedRect(58, 118, 44, 10, 4);
+      g.fillStyle(0xf5ecd0).fillTriangle(62, 118, 66, 128, 70, 118).fillTriangle(90, 118, 94, 128, 98, 118);
+      if (b.id === "frost_queen") g.fillStyle(0xdff6ff).fillTriangle(60, 44, 80, 4, 100, 44).fillTriangle(48, 50, 58, 22, 70, 46).fillTriangle(112, 50, 102, 22, 90, 46);
+      g.generateTexture(`boss_${b.id}`, 160, 160);
+    }
+    g.clear();
+    g.lineStyle(3, 0xb48aff, 0.8).strokeEllipse(70, 35, 136, 64).strokeEllipse(70, 35, 100, 46);
+    g.fillStyle(0xb48aff, 0.15).fillEllipse(70, 35, 136, 64);
+    g.generateTexture("rune", 140, 70);
     // 소품
     const prop = (key: string, w: number, h: number, draw: () => void) => { g.clear(); draw(); g.generateTexture(key, w, h); };
     prop("tree", 60, 90, () => { g.fillStyle(0x000000, 0.2).fillEllipse(30, 84, 36, 10); g.fillStyle(0x6b4423).fillRect(26, 50, 8, 34); g.fillStyle(0x2f7a3a).fillCircle(30, 38, 24); g.fillStyle(0x4fa04f).fillCircle(22, 30, 14).fillCircle(38, 32, 13); g.fillStyle(0x7cc46a, 0.6).fillCircle(24, 24, 7); });
@@ -147,6 +174,7 @@ export class WorldScene extends Phaser.Scene {
       ancient_forest: ["oldtree", "oldtree", "tree", "herb", "rock"],
       deep_mine: ["rock", "ore", "crystal", "torch", "rock"],
       frost_canyon: ["pine", "pine", "ice", "rock", "crystal"],
+      world_boss: ["crystal", "torch", "rock", "torch", "crystal"],
     };
     const list = kinds[z.id] ?? kinds.aether_plains;
     for (let k = 0; k < 26; k++) {
@@ -167,20 +195,20 @@ export class WorldScene extends Phaser.Scene {
     // 날씨
     this.particles.forEach((p) => p.o.destroy());
     this.particles = [];
-    const weather = z.id === "frost_canyon" ? { c: 0xffffff, n: 70, vy: 0.5, vx: 0.15, r: 2 } : z.id === "ancient_forest" ? { c: 0xc8e06a, n: 24, vy: 0.35, vx: 0.3, r: 2.5 } : z.id === "deep_mine" ? { c: 0xffd28a, n: 30, vy: -0.15, vx: 0.05, r: 1.5 } : { c: 0xfffbe0, n: 18, vy: -0.08, vx: 0.12, r: 1.5 };
+    const weather = z.id === "world_boss" ? { c: 0xd8a0ff, n: 40, vy: -0.2, vx: 0.04, r: 2 } : z.id === "frost_canyon" ? { c: 0xffffff, n: 70, vy: 0.5, vx: 0.15, r: 2 } : z.id === "ancient_forest" ? { c: 0xc8e06a, n: 24, vy: 0.35, vx: 0.3, r: 2.5 } : z.id === "deep_mine" ? { c: 0xffd28a, n: 30, vy: -0.15, vx: 0.05, r: 1.5 } : { c: 0xfffbe0, n: 18, vy: -0.08, vx: 0.12, r: 1.5 };
     for (let k = 0; k < weather.n; k++) {
       const o = this.add.circle(rnd.between(-N * TW / 2, N * TW / 2), rnd.between(-120, N * TH + 40), weather.r, weather.c, 0.7).setDepth(8000);
       this.particles.push({ o, vx: weather.vx * (0.5 + rnd.frac()), vy: weather.vy * (0.5 + rnd.frac()) });
     }
-    this.cameras.main.setBackgroundColor(z.id === "deep_mine" ? "#120f0d" : z.id === "frost_canyon" ? "#1b2a3a" : "#13202a");
+    this.cameras.main.setBackgroundColor(z.id === "world_boss" ? "#160d1f" : z.id === "deep_mine" ? "#120f0d" : z.id === "frost_canyon" ? "#1b2a3a" : "#13202a");
     this.actKey = "";
   }
 
   // ───────── 내 캐릭터의 활동 연출 ─────────
   private buildActivity() {
     this.loopTimer?.remove();
-    this.hero?.destroy(); this.target?.destroy(); this.targetHp?.destroy();
-    this.hero = this.target = undefined; this.targetHp = undefined;
+    this.hero?.destroy(); this.target?.destroy(); this.targetHp?.destroy(); this.bossHp?.destroy();
+    this.hero = this.target = undefined; this.targetHp = undefined; this.bossHp = undefined;
     const self = this.state.self;
     if (!self) return;
     const center = iso(N / 2, N / 2);
@@ -196,7 +224,9 @@ export class WorldScene extends Phaser.Scene {
       this.bob(this.hero);
       return;
     }
-    if (a.type === "hunt") {
+    if (a.type === "boss") {
+      this.buildBoss(center);
+    } else if (a.type === "hunt") {
       const m = MONSTERS[a.monsterId];
       this.target = this.unit(`mon_${m.id}`, m.name, `Lv.${m.level}`, "#ffb4b4");
       this.target.setPosition(center.x + 46, center.y - 4).setDepth(center.y);
@@ -226,7 +256,7 @@ export class WorldScene extends Phaser.Scene {
           drawHp();
         },
       });
-    } else {
+    } else if (a.type === "gather") {
       const node = NODES[a.nodeId];
       const key = node.skill === "woodcutting" ? (a.nodeId === "frost_pine" ? "pine" : a.nodeId === "elder" ? "oldtree" : "tree") : node.skill === "mining" ? (a.nodeId === "mithril" ? "crystal" : "ore") : node.skill === "fishing" ? "pond" : "herb";
       const img = this.add.image(0, 0, key).setOrigin(0.5, 0.9);
@@ -244,6 +274,54 @@ export class WorldScene extends Phaser.Scene {
       });
     }
     this.world.sort("depth");
+  }
+
+  /** 월드 보스: 화면의 피해 숫자는 연출, 체력 막대는 서버 값 */
+  private buildBoss(center: { x: number; y: number }) {
+    const self = this.state.self!;
+    const b = this.state.boss;
+    this.hero!.setPosition(center.x - 70, center.y + 34).setDepth(center.y + 34);
+    if (!b) {
+      const rune = this.add.image(center.x + 30, center.y + 6, "rune").setDepth(center.y - 20);
+      const t = this.add.text(center.x + 30, center.y - 40, "보스 등장 대기 중", { fontFamily: "Noto Sans KR", fontSize: "15px", color: "#e3ccff", stroke: "#000", strokeThickness: 4 }).setResolution(DPR).setOrigin(0.5);
+      this.target = this.add.container(0, 0, [rune, t]);
+      this.world.add(this.target);
+      this.tweens.add({ targets: rune, alpha: 0.35, duration: 900, yoyo: true, repeat: -1 });
+      this.bob(this.hero!);
+      return;
+    }
+    const def = WORLD_BOSS_MAP[b.bossId];
+    const img = this.add.image(0, 0, `boss_${b.bossId}`).setOrigin(0.5, 0.92);
+    const name = this.add.text(0, -170, `${b.name}  Lv.${b.level}`, { fontFamily: "Noto Sans KR", fontStyle: "800", fontSize: "16px", color: "#ffd0d0", stroke: "#000", strokeThickness: 5 }).setResolution(DPR).setOrigin(0.5);
+    this.bossHp = this.add.graphics();
+    this.target = this.add.container(center.x + 50, center.y + 10, [img, this.bossHp, name]).setDepth(center.y + 10);
+    this.world.add(this.target);
+    this.drawBossHp();
+    this.tweens.add({ targets: img, scaleY: 1.03, scaleX: 0.99, duration: 1400, yoyo: true, repeat: -1, ease: "Sine.easeInOut" });
+    const per = Math.max(1, Math.round(bossDps({ atk: self.atk, interval: self.interval, crit: 0.1, def: 0, maxHp: 1, power: 0 }, def?.def ?? 0) * self.interval));
+    this.loopTimer = this.time.addEvent({
+      delay: Math.max(450, self.interval * 1000), loop: true, callback: () => {
+        if (!this.hero || !this.target) return;
+        this.lunge(this.hero, 1.3);
+        const crit = Math.random() < 0.15;
+        this.floatText(this.target.x + Phaser.Math.Between(-30, 30), this.target.y - 110, crit ? `${Math.round(per * 1.8)}!` : `${per}`, crit ? "#ffd75e" : "#ffffff", crit ? 24 : 18);
+        this.slash(this.target.x - 20, this.target.y - 60);
+        this.tweens.add({ targets: img, alpha: 0.7, duration: 60, yoyo: true });
+        // 가끔 보스의 광역 공격 연출
+        if (Math.random() < 0.12) {
+          this.cameras.main.shake(220, 0.006);
+          const ring = this.add.circle(this.target.x, this.target.y - 10, 30, 0xff4a4a, 0.25).setDepth(9400);
+          this.world.add(ring);
+          this.tweens.add({ targets: ring, scale: 6, alpha: 0, duration: 600, onComplete: () => ring.destroy() });
+        }
+      },
+    });
+  }
+
+  private drawBossHp() {
+    if (!this.bossHp) return;
+    const w = 150;
+    this.bossHp.clear().fillStyle(0x000000, 0.7).fillRect(-w / 2 - 2, -152, w + 4, 10).fillStyle(0xc0392b).fillRect(-w / 2, -150, w * this.bossRatio, 6);
   }
 
   private unit(tex: string, name: string, sub: string, color: string) {
@@ -291,12 +369,24 @@ export class WorldScene extends Phaser.Scene {
     for (const [id, p] of want) {
       if (this.others.has(id)) continue;
       const u = this.unit(`hero_${p.classId in CLASSES ? p.classId : "warrior"}`, p.name, `Lv.${p.level} · ${p.doing}`, "#bfe6ff");
-      const i = Phaser.Math.Between(2, N - 3), j = Phaser.Math.Between(2, N - 3);
-      const pos = iso(i, j);
-      u.setPosition(pos.x, pos.y + TH / 2).setDepth(pos.y).setAlpha(0.92).setScale(0.9);
       this.world.add(u);
       this.others.set(id, u);
-      this.wander(u);
+      if (this.zoneId === BOSS_ARENA.id) {
+        // 보스를 둘러싸고 함께 공격
+        // 내 캐릭터가 서는 왼쪽 아래(각도 π 부근)는 비워 두고 정해진 자리에 세운다
+        const c = iso(N / 2, N / 2);
+        const used = new Set([...this.others.values()].map((o) => o.getData("slot")));
+        const slot = ARENA_SLOTS.findIndex((_, k) => !used.has(k));
+        u.setData("slot", slot);
+        const ang = Math.PI * ARENA_SLOTS[Math.max(0, slot)];
+        u.setPosition(c.x + 50 + Math.cos(ang) * 150, c.y + 10 + Math.sin(ang) * 80).setDepth(c.y + Math.sin(ang) * 60).setAlpha(0.92).setScale(0.85);
+        this.time.addEvent({ delay: 1200 + Math.random() * 900, loop: true, callback: () => { if (u.active) this.tweens.add({ targets: u, x: u.x + 10, duration: 90, yoyo: true }); } });
+      } else {
+        const i = Phaser.Math.Between(2, N - 3), j = Phaser.Math.Between(2, N - 3);
+        const pos = iso(i, j);
+        u.setPosition(pos.x, pos.y + TH / 2).setDepth(pos.y).setAlpha(0.92).setScale(0.9);
+        this.wander(u);
+      }
     }
     this.world.sort("depth");
   }
@@ -321,6 +411,6 @@ export class WorldScene extends Phaser.Scene {
     // 낮과 밤 (한국 시간)
     const h = (new Date().getUTCHours() + 9) % 24 + new Date().getUTCMinutes() / 60;
     const dark = h >= 20 || h < 5 ? 0.38 : h >= 18 ? (h - 18) / 2 * 0.38 : h < 7 ? (7 - h) / 2 * 0.38 : 0;
-    this.night.setFillStyle(0x0a0f2e, this.zoneId === "deep_mine" ? 0.3 : dark);
+    this.night.setFillStyle(0x0a0f2e, this.zoneId === "deep_mine" || this.zoneId === BOSS_ARENA.id ? 0.3 : dark);
   }
 }

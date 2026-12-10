@@ -3,10 +3,15 @@ import {
   CLASSES, ITEMS, LIFE_SKILLS, MONSTERS, NODES, RARITIES, RECIPES, SHOP, SKILL_NAMES, SLOTS, SLOT_NAMES, STAT_KEYS, STAT_NAMES, ZONES,
   type EquipDef, type LifeSkill, type Rarity, type StatKey,
 } from "../../../shared/data";
-import { createRng, fight } from "../../../shared/engine";
+import { createRng, enhancedStats, fight, type Activity } from "../../../shared/engine";
 import { api } from "../api";
 import { act, charAction, loadMe, setActivity, toast, useGame, type CharacterView } from "../store";
 import { Bar, ItemIcon, RarityName, dur, fmt, statLine } from "./common";
+
+const openEnhance = (uid: string) => useGame.setState({ enhanceUid: uid });
+export function activityLabel(a: Activity) {
+  return a.type === "hunt" ? `${MONSTERS[a.monsterId].name} 사냥` : a.type === "gather" ? `${NODES[a.nodeId].name} 채집` : "월드 보스 공격";
+}
 
 // ───────── 사냥터 · 생활 ─────────
 /** 화면 안내용 승률 추정 (실제 결과는 서버 정산) */
@@ -118,8 +123,9 @@ export function CharacterPanel() {
                 {it ? <ItemIcon itemId={it.itemId} rarity={it.rarity as Rarity} /> : <div className="w-10 h-10 rounded-lg border border-dashed border-white/15" />}
                 <div className="flex-1 min-w-0">
                   <div className="text-[11px] text-white/40">{SLOT_NAMES[slot]}</div>
-                  {it ? <><RarityName itemId={it.itemId} rarity={it.rarity as Rarity} /><div className="text-[11px] text-white/55">{statLine(it.stats)}</div></> : <div className="text-sm text-white/30">비어 있음</div>}
+                  {it ? <><RarityName itemId={it.itemId} rarity={it.rarity as Rarity} enhance={it.enhance} /><div className="text-[11px] text-white/55">{statLine(enhancedStats(it.stats, it.enhance))}</div></> : <div className="text-sm text-white/30">비어 있음</div>}
                 </div>
+                {it && <button className="btn btn-dark text-xs" onClick={() => openEnhance(it.uid)} data-testid={`enhance-${slot}`}>강화</button>}
                 {it && <button className="btn btn-dark text-xs" onClick={() => charAction("/unequip", { slot })}>해제</button>}
               </div>
             );
@@ -166,18 +172,20 @@ export function InventoryPanel() {
         {bag.map((i) => {
           const def = ITEMS[i.itemId] as EquipDef;
           const cur = ch.items.find((x) => x.equippedSlot === def.slot);
-          const better = !cur || (i.stats.atk + i.stats.def + i.stats.hp / 8 + i.stats.crit * 300) > (cur.stats.atk + cur.stats.def + cur.stats.hp / 8 + cur.stats.crit * 300);
+          const score = (x: { stats: typeof i.stats; enhance: number }) => { const t = enhancedStats(x.stats, x.enhance); return t.atk + t.def + t.hp / 8 + t.crit * 300; };
+          const better = !cur || score(i) > score(cur);
           const usable = (!def.classOnly || def.classOnly === ch.classId) && ch.level >= def.reqLevel;
           return (
             <div key={i.uid} className={`flex items-center gap-2 rounded-lg p-2 border ${sel.includes(i.uid) ? "border-gold-400" : "border-white/5"} bg-ink-800`}>
               <input type="checkbox" checked={sel.includes(i.uid)} disabled={i.locked} onChange={(e) => setSel(e.target.checked ? [...sel, i.uid] : sel.filter((x) => x !== i.uid))} />
               <ItemIcon itemId={i.itemId} rarity={i.rarity as Rarity} />
               <div className="flex-1 min-w-0">
-                <div className="text-sm truncate"><RarityName itemId={i.itemId} rarity={i.rarity as Rarity} /> {usable && better && <span className="tag bg-green-600/40 text-green-200">▲</span>}</div>
-                <div className="text-[11px] text-white/55">{SLOT_NAMES[def.slot]} · {statLine(i.stats)}</div>
+                <div className="text-sm truncate"><RarityName itemId={i.itemId} rarity={i.rarity as Rarity} enhance={i.enhance} /> {usable && better && <span className="tag bg-green-600/40 text-green-200">▲</span>}</div>
+                <div className="text-[11px] text-white/55">{SLOT_NAMES[def.slot]} · {statLine(enhancedStats(i.stats, i.enhance))}</div>
                 {!usable && <div className="text-[11px] text-red-300">{def.classOnly && def.classOnly !== ch.classId ? `${CLASSES[def.classOnly].name} 전용` : `Lv.${def.reqLevel} 필요`}</div>}
               </div>
               <button className="text-xs" title={i.locked ? "잠금 해제" : "잠그기"} onClick={() => charAction("/lock", { itemUid: i.uid, locked: !i.locked })}>{i.locked ? "🔒" : "🔓"}</button>
+              <button className="btn btn-dark text-xs px-2" title="강화" onClick={() => openEnhance(i.uid)}>⚒</button>
               <button className="btn btn-blue text-xs" disabled={!usable} onClick={() => charAction("/equip", { itemUid: i.uid }, "장착했습니다")}>장착</button>
             </div>
           );
@@ -411,17 +419,21 @@ export function SummaryModal() {
       <div className="panel pop w-full max-w-md p-5" onClick={(e) => e.stopPropagation()} data-testid="summary">
         <div className="panel-title text-lg text-center">모험 보고서</div>
         <div className="text-center text-xs text-white/50 mt-1">
-          {dur(s.usedSec)} 동안 {s.activity.type === "hunt" ? `${MONSTERS[s.activity.monsterId].name} 사냥` : `${NODES[s.activity.nodeId].name} 채집`}
+          {dur(s.usedSec)} 동안 {activityLabel(s.activity)}
           {s.cappedSec > 0 && <span className="text-red-300"> · 최대 보관 시간을 넘어 {dur(s.cappedSec)}은 쌓이지 않았습니다</span>}
         </div>
         {s.levelsGained > 0 && <div className="mt-3 text-center text-2xl font-extrabold text-gold-300">LEVEL UP! Lv.{s.level}</div>}
         <div className="grid grid-cols-3 gap-2 mt-4 text-center">
-          {s.activity.type === "hunt" ? (
+          {s.activity.type === "boss" ? (
+            <><Stat k="보스 피해" v={fmt(s.bossDamage)} /><Stat k="처치" v={s.bossKilled ? "마지막 일격!" : "-"} /><Stat k="길드 경험치" v={`+${fmt(s.guildExp)}`} /></>
+          ) : s.activity.type === "hunt" ? (
             <><Stat k="처치" v={fmt(s.kills)} /><Stat k="경험치" v={`+${fmt(s.exp)}`} /><Stat k="골드" v={`+${fmt(s.gold + s.soldOverflowGold)}`} /></>
           ) : (
             <><Stat k="채집" v={fmt(s.gathers)} /><Stat k={`${s.skill ? SKILL_NAMES[s.skill] : ""} 경험치`} v={`+${fmt(s.skillXp)}`} /><Stat k="골드" v="0" /></>
           )}
         </div>
+        {(s.guildBonusExp > 0 || s.guildBonusGold > 0) && <div className="text-xs text-green-300 text-center mt-2">길드 보너스 경험치 +{fmt(s.guildBonusExp)} · 골드 +{fmt(s.guildBonusGold)} (포함)</div>}
+        {s.activity.type === "boss" && <div className="text-xs text-white/50 text-center mt-2">보스가 쓰러지면 피해 순위에 따라 보상을 받습니다 (월드 보스 메뉴)</div>}
         {s.deaths > 0 && <div className="text-xs text-red-300 text-center mt-2">{s.deaths}번 쓰러졌습니다. 더 쉬운 몬스터나 물약을 준비하세요.</div>}
         {(s.potionsUsed.potion_small + s.potionsUsed.potion_large) > 0 && <div className="text-xs text-white/50 text-center mt-1">물약 {s.potionsUsed.potion_small + s.potionsUsed.potion_large}개 사용</div>}
         <div className="flex flex-wrap gap-2 mt-4 justify-center">

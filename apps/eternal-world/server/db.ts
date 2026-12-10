@@ -4,10 +4,8 @@ export type Db = pg.Pool;
 export type Tx = pg.PoolClient;
 
 export function createPool(url: string): Db {
-  const pool = new pg.Pool({ connectionString: url, max: 10 });
-  // 모든 연결은 게임 스키마를 먼저 본다
-  pool.on("connect", (c) => { void c.query("set search_path = ew, public"); });
-  return pool;
+  // 모든 연결은 게임 스키마를 먼저 본다 (연결 시작 옵션으로 지정 → 별도 쿼리 없음)
+  return new pg.Pool({ connectionString: url, max: 10, options: "-c search_path=ew,public" });
 }
 
 /** 트랜잭션 안에서 실행 (오류면 되돌린다) */
