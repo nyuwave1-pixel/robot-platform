@@ -561,3 +561,4 @@ Unity CLI(`unity`)는 아직 이 PC에 없음(설치 스크립트를 사용자�
   ② 최댓값 근처를 읽으면 Infinity 대신 OverflowException ③ "R"/"G17" 이 17자리·마지막 자리 오차. `MiniJson` 이 숫자를 정확한 이진 값에서
   직접 16/17자리로 반올림하고, 읽을 때 Clinger 빠른 경로 + BigInteger 비교로 가장 가까운 double 을 고름. 테스트 1건은 Unity NUnit 3.5 의
   튜플 비교(`int?` 대 `int`) 문제 → `Alive ?? -1`. 결과 Unity EditMode 425/426(1 건너뜀: 실제 서버 필요), dotnet CoreTests~ 425/426.
+- 12-10 전체 run-batch -WebGL(e22930e 기준): packages 단계가 두 번 'Command buffer shared memory issue'(UDS)로 충돌 — 같은 6000.6.9f1 의 다른 프로젝트 에디터(ETERNAL MYTH)와 가져오기 작업자가 동시에 돌던 때. 남은 Temp\UnityLockfile 지우고 세 번째에 통과: EditMode 425/426, PlayMode 40/42(실패 0), WebGL 23.0 MB.
