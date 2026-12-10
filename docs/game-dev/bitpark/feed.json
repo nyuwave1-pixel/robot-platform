@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T01:40:40.521Z",
+  "generatedAt": "2026-12-10T03:34:21.983Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/relaxed-ramanujan-83okpi",
-    "commit": "e22930e"
+    "commit": "450fb6d"
   },
   "section": {
     "id": "game-dev-lab",
@@ -55,7 +55,7 @@
       },
       "playable": {
         "windows": "apps/unity-studio/Builds/Slice/IslandSlice.exe (local build, not committed)",
-        "webgl": "apps/unity-studio/Builds/WebGL/index.html"
+        "webgl": null
       },
       "screenshots": [
         "docs/game-dev/screenshots/editions-play-mode.jpg",
@@ -758,6 +758,12 @@
   },
   "devlog": [
     {
+      "hash": "450fb6d",
+      "date": "2026-12-10",
+      "area": "portal",
+      "subject": "docs(portal): regenerate BIT PARK feed"
+    },
+    {
       "hash": "e22930e",
       "date": "2026-12-10",
       "area": "special-soldier",
@@ -990,12 +996,6 @@
       "date": "2026-12-04",
       "area": "special-soldier",
       "subject": "fix(special-soldier): send BIT PARK SDK ready + levelStart from both editions (the portal player got no signal)"
-    },
-    {
-      "hash": "4342642",
-      "date": "2026-12-04",
-      "area": "hub",
-      "subject": "docs(hub): PC claims SPECIAL SOLDIER portal ready/levelStart signals"
     }
   ]
 }

@@ -3,7 +3,10 @@
 export const HOLD_SOURCES = [{ id: 'RUNWAY', x: 120, z: -300 }, { id: 'PORT ROAD', x: 150, z: -338 }, { id: 'EAST HANGARS', x: 238, z: -262 }, { id: 'TAXIWAY', x: 160, z: -270 }];
 export const HOLD_SNIPERS = [[232, -300], [160, -270]];
 export const HOLD_BREAK_S = 15, HOLD_FIRST_S = 6, HOLD_MAX_ALIVE = 12, HOLD_STALL_S = 75;
-export const HOLD_SHOP = { medkit: 500, mortar: 1500 };
+/** Prices at the first break; each cleared wave adds the step (income per wave climbs ~6× by wave 10, flat prices made late buys free). */
+export const HOLD_SHOP = { medkit: 400, mortar: 1200 }, HOLD_SHOP_STEP = { medkit: 50, mortar: 150 };
+/** What an item costs in the break after `cleared` waves. */
+export const holdPrice = (item, cleared) => HOLD_SHOP[item] + HOLD_SHOP_STEP[item] * Math.max(0, cleared);
 /** Mortar strike: red smoke marks the next wave's entry; shells follow the group that comes in there, a moment after it arrives. */
 export const MORTAR = { shells: 5, delay: 2.5, gap: 0.45, radius: 9, dmg: 230 };
 export const HOLD_MODS = {

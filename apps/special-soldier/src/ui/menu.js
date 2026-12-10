@@ -5,7 +5,7 @@ import { fmtTime } from '../core/util.js';
 import { storeSave, resetSave, loadSave, DIFFICULTY } from '../core/save.js';
 import { WEAPONS, burstDps, effectiveDps, hitChance, timeToKill, cycleTime } from '../config/weapons.js';
 import { MISSIONS, unlockedWeapons } from '../game/missions.js';
-import { HOLDOUT, holdoutWave, HOLD_MODS, HOLD_SHOP, HOLD_BREAK_S, MORTAR } from '../game/holdout.js';
+import { HOLDOUT, holdoutWave, HOLD_MODS, HOLD_BREAK_S, MORTAR, holdPrice } from '../game/holdout.js';
 import { GEAR } from '../game/gear.js';
 import { ENEMY_TYPES } from '../game/enemies.js';
 import { CREDITS } from '../config/credits.js';
@@ -186,7 +186,7 @@ export class Menu {
     const H = G.save.holdout || { best: 0, bestScore: 0, runs: 0 };
     this.open(this.frame('HOLDOUT — LANDING ZONE', `<div class="brief"><div><h3>SURVIVAL · AIRFIELD HELIPAD · DUSK</h3>${HOLDOUT.brief.map((b) => `<p>${b}</p>`).join('')}
       <h3>WAVE RULES</h3><table class="tbl">${[1, 3, 4, 5].map((n) => { const w = holdoutWave(n); return `<tr><td><b>${HOLD_MODS[w.mod].name}</b></td><td>${n === 1 ? 'most waves' : 'waves ' + n + ', ' + (n + 5) + ', ' + (n + 10) + '…'}</td><td>${HOLD_MODS[w.mod].line}</td></tr>`; }).join('')}</table>
-      <h3>SUPPLY BREAK (${HOLD_BREAK_S} s)</h3><ul class="objs"><li><em>AMMO</em> — free, once per break</li><li><em>MED KIT</em> — ${HOLD_SHOP.medkit} pts</li><li><em>MORTAR</em> — ${HOLD_SHOP.mortar} pts: red smoke marks the next entry, ${MORTAR.shells} shells follow that group</li></ul></div>
+      <h3>SUPPLY BREAK (${HOLD_BREAK_S} s)</h3><ul class="objs"><li><em>AMMO</em> — free, once per break</li><li><em>MED KIT</em> — ${holdPrice('medkit', 1)} pts after wave 1, +${holdPrice('medkit', 2) - holdPrice('medkit', 1)} each wave</li><li><em>MORTAR</em> — ${holdPrice('mortar', 1)} pts after wave 1, +${holdPrice('mortar', 2) - holdPrice('mortar', 1)} each wave: red smoke marks the next entry, ${MORTAR.shells} shells follow that group</li></ul></div>
       <aside><h3>RECORDS</h3><ul><li>Best wave: <b>${H.best}</b></li><li>Best score: <b>${H.bestScore}</b></li><li>Runs: ${H.runs}</li></ul><h3>LOADOUT</h3><ul>${['primary', 'secondary', 'sidearm'].map((s, k) => `<li><em>${k + 1}</em> ${WEAPONS[G.save.loadout[s]].name}</li>`).join('')}</ul><button data-a="weapons">CHANGE LOADOUT</button><h3>DIFFICULTY</h3><p>${DIFFICULTY[G.settings.difficulty].label}</p></aside></div>
       <div class="actions"><button class="primary" data-a="holdGo">▶ HOLD THE LZ</button></div>`));
   }

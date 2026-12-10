@@ -10,6 +10,9 @@ SPECIAL SOLDIER includes the following third-party material.
   florianreichelt, "Footsteps Dirt Gravel" by PotatokingXII.
 - Music loops from **Freesound**, CC0 1.0: "Action music loop with dark ambient drones" by burning-mir,
   "Loop. An intense cinematic track…" by Lumamorph, "Suspense Music Loop" by Ncone.
+- HOLDOUT sound effects from **OpenGameArt** (opengameart.org), CC0 1.0: "Their Coming (generic horn sound)" by lfa,
+  "Sirens and Alarm Noise" by looneybits, "Battle at sea" (cannon_fire_1) by Bobjt, "Equipment Clicks II" (anonymous
+  upload), "100 CC0 SFX" (wooded_box_open) by rubberduck.
 
 There are currently no CC-BY assets. If one is added, its required credit line goes here **and** in an in-game credits screen.
 

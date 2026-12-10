@@ -7,11 +7,13 @@ import { mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { preview } from 'vite';
 import { HELPERS } from './plans.mjs';
+import { holdPrice } from '../src/config/holdout.js';
+const MED = holdPrice('medkit', 1), MOR = holdPrice('mortar', 1); // prices in the break after wave 1
 const { chromium } = createRequire(import.meta.url)('playwright');
 const OUT = fileURLToPath(new URL('./out/', import.meta.url)); mkdirSync(OUT, { recursive: true });
 const results = []; const check = (name, ok, info = '') => { results.push(!!ok); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${info ? '  — ' + info : ''}`); };
 const server = await preview({ preview: { port: 5194, strictPort: true }, logLevel: 'silent' });
-const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 const errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text().slice(0, 200)); });
 const ev = (fn, a) => page.evaluate(fn, a), run = (s) => ev((x) => QA.run(x), s), shot = (n) => page.screenshot({ path: `${OUT}holdout-${n}.png`, timeout: 120000 });
@@ -28,11 +30,15 @@ await shot('brief');
 await page.click('[data-a="holdGo"]'); await page.waitForFunction(() => SS.state === 'playing', null, { timeout: 20000 });
 const start = await ev(() => ({ code: SS.mission.def.code, hold: !!SS.mission.hold, phase: SS.mission.hold.phase, enemies: SS.enemies.count(), obj: SS.mission.objText() }));
 check('run starts on the helipad in a supply break with no hostiles', start.code === 'HOLDOUT' && start.phase === 'break' && start.enemies === 0, JSON.stringify(start));
+await ev(() => SS.audio.init()); const REC = ['hold_horn', 'hold_siren', 'mortar_fire', 'crate_open', 'ammo_pick'];
+const dec = await page.waitForFunction((r) => r.every((n) => SS.audio.buf[n]), REC, { timeout: 60000 }).then(() => ev((r) => ({ st: SS.audio.ctx.state, d: r.map((n) => SS.audio.buf[n].duration.toFixed(2)) }), REC)).catch((e) => ({ err: e.message.slice(0, 80) }));
+check('HOLDOUT recordings decode in the game (horn, siren, mortar report, crate, ammo)', dec.st === 'running' && dec.d && dec.d.every((x) => x > 0.2), JSON.stringify(dec));
 
 // ---------- wave 1 ----------
 await run(6.5);
 const w1 = await ev(() => ({ wave: SS.mission.hold.wave, mod: SS.mission.hold.plan.mod, n: SS.enemies.count('hold'), banner: document.querySelector('#banner h2').textContent, obj: SS.mission.objText() }));
 check('wave 1 arrives after the opening break: banner + hostiles + HUD line', w1.wave === 1 && w1.n === 3 && /WAVE 1/.test(w1.banner) && /WAVE 1 .* 3 hostiles/.test(w1.obj), JSON.stringify(w1));
+check('wave start plays the recorded horn (not the synthetic alarm)', await ev(() => (SS.audio.recLog || []).includes('hold_horn')), await ev(() => (SS.audio.recLog || []).join(',')));
 await run(4); await ev(() => { SS.skipRender = false; }); await shot('wave1');
 const kinds = await ev(() => Object.keys(SS.dev && SS.enemies.list.length ? Object.fromEntries(SS.enemies.list.map((e) => [e.kind, 1])) : {}));
 check('wave 1 is infantry only', kinds.every((k) => k === 'guard' || k === 'assault'), kinds.join(','));
@@ -48,12 +54,18 @@ await ev(() => { SS.weapons.slots.forEach((s) => { s.reserve = 0; }); });
 await use(0, 0.9); const ammo = await ev(() => SS.weapons.slots.every((s) => s.reserve === s.w.reserve));
 check('free ammo at the crate refills every reserve', ammo);
 await ev(() => { SS.mission.stats.score = 2600; }); const med0 = await ev(() => SS.player.medkits);
+const lab = await ev(([c]) => { QA.tp(c.x + 1.3, c.z + 1.6); SS.player.yaw = 0; }, [crate]).then(() => run(0.2)).then(() => ev(() => document.querySelector('#promptText').textContent));
+check('crate prompt shows the scaled price', lab.includes(`${MED} PTS`), lab);
 await use(1.3, 0.9); const med = await ev(() => ({ n: SS.player.medkits, spent: SS.mission.hold.spent }));
-check('med kit bought for 500 pts', med.n === med0 + 1 && med.spent === 500, JSON.stringify(med));
+check(`med kit bought for ${MED} pts (wave-1 price)`, med.n === med0 + 1 && med.spent === MED, JSON.stringify(med));
+await page.waitForTimeout(450); // the toast column slides down over 0.25 s of real time (QA.run fast-forwards game time only)
+const ov = await ev(() => { const b = document.querySelector('#banner'), t = document.querySelector('#toasts'), bh = b.querySelector('h2').getBoundingClientRect(), bp = b.querySelector('p').getBoundingClientRect(), r = [...t.children].map((c) => c.getBoundingClientRect()); return { on: b.classList.contains('on') && getComputedStyle(b).opacity > 0.05, toasts: r.length, bannerBottom: Math.round(bp.bottom), toastTop: r.length ? Math.round(Math.min(...r.map((x) => x.top))) : null, hit: r.some((x) => x.bottom > bh.top && x.top < bp.bottom) }; });
+check('toasts step below the WAVE CLEARED headline instead of overlapping it', ov.on && ov.toasts > 0 && !ov.hit, JSON.stringify(ov));
+await ev(() => { SS.skipRender = false; }); await shot('toast-under-banner');
 await ev(() => { SS.skipRender = false; }); await ev(([c]) => { QA.tp(c.x - 1.3, c.z + 2.2); SS.player.yaw = 0; SS.player.pitch = -0.35; }, [crate]); await run(0.2); await shot('supply');
 await use(-1.3, 1.2); const mort = await ev(() => ({ on: SS.mission.hold.mortar, spent: SS.mission.hold.spent, line: SS.mission.objText() }));
-check('mortar bought for 1500 pts; HUD shows the points left', mort.on && mort.spent === 2000 && /600 PTS/.test(mort.line), JSON.stringify(mort));
-await use(-1.3, 1.2); check('mortar cannot be bought twice for one wave', await ev(() => SS.mission.hold.spent === 2000));
+check(`mortar bought for ${MOR} pts; HUD shows the points left`, mort.on && mort.spent === MED + MOR && mort.line.includes(`${2600 - MED - MOR} PTS`), JSON.stringify(mort));
+await use(-1.3, 1.2); check('mortar cannot be bought twice for one wave', await ev((n) => SS.mission.hold.spent === n, MED + MOR));
 
 // ---------- wave 2 + the strike ----------
 const t2 = await ev(() => SS.mission.hold.t); await run(t2 + 0.2);
@@ -64,6 +76,8 @@ await run(4.5); const after = await ev(() => ({ hp: SS.enemies.list.filter((e) =
 check('the strike follows the group from the marked entry: at least a quarter of the wave\'s health gone', after.strike === null && after.hp <= hp0 * 0.75, `hp ${hp0} → ${after.hp}, alive ${after.n}`);
 await ev(() => QA.fight('hold', 90)); await run(0.5);
 check('wave 2 cleared', await ev(() => SS.mission.hold.cleared === 2));
+const log = await ev(() => SS.audio.recLog || []), cnt = (n) => log.filter((x) => x === n).length;
+check('supply + strike sounds: ammo clicks, crate, 5 fire-base reports, no fallbacks', cnt('ammo_pick') === 1 && cnt('crate_open') === 1 && cnt('mortar_fire') === 5 && cnt('hold_horn') === 2 && !log.some((x) => x.includes(':fallback')), log.join(','));
 
 // ---------- wave 3 rule change, then the run ends on death ----------
 const t3 = await ev(() => SS.mission.hold.t); await run(t3 + 0.2);

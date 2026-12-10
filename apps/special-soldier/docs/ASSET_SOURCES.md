@@ -17,6 +17,19 @@
 | m_combat | https://freesound.org/people/Lumamorph/sounds/716157/ | Lumamorph | 17.5 s | 전체 루프 |
 | m_stealth | https://freesound.org/people/Ncone/sounds/730224/ | Ncone | 20.9 s | 전체 루프 |
 
+## 오디오 — OpenGameArt (CC0 1.0, HOLDOUT v0.31)
+
+2026-12-10 각 에셋 페이지에서 CC0 를 직접 확인했다(클라우드 세션에서 Freesound 페이지는 막혀 라이선스 확인이 안 돼서 OpenGameArt 를 썼다).
+`python tools/assets/build_audio.py hold` 는 이 다섯 개만 다시 만들고 다른 파일은 그대로 둔다.
+
+| 키 (build_audio.py) | 페이지 | 제작자 | 원본 길이 | 사용 구간 → 게임 파일 | 쓰는 곳 |
+|---|---|---|---|---|---|
+| horn | https://opengameart.org/content/their-coming-generic-horn-sound | lfa | 14.0 s | 0–3.3 s → `hold_horn.mp3` | 웨이브 시작 |
+| siren | https://opengameart.org/content/sirens-and-alarm-noise | looneybits | 41.3 s | 3.5–7.5 s → `hold_siren.mp3` | 장갑 웨이브(5의 배수) 시작 |
+| cannon | https://opengameart.org/content/battle-at-sea (`cannon_fire_1.ogg`) | Bobjt | 3.6 s | 0–2.6 s → `mortar_fire.mp3` | 박격포 발사음 5발(탄착 약 2초 전) |
+| box | https://opengameart.org/content/100-cc0-sfx (zip 안 `wooded_box_open.ogg`) | rubberduck | 0.37 s | 전체 → `crate_open.mp3` | 보급 상자에서 구급킷 구매 |
+| clicks | https://opengameart.org/content/equipment-clicks-ii | 익명 업로드 | 5.7 s | 1.95–2.75 s → `ammo_pick.mp3` | 무료 탄약 보급 |
+
 라이선스 원문: https://creativecommons.org/publicdomain/zero/1.0/
 
 ## 텍스처 — Poly Haven (CC0 1.0)
