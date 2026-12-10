@@ -160,12 +160,12 @@ function monster(id: string, name: string, level: number, part: string, tier: nu
     def: Math.round(level * 1.6 * mod),
     interval: 2.0,
     exp: Math.round((6 + Math.pow(level, 1.45) * 5) * mod),
-    gold: [2 + level * 2, 4 + level * 3],
+    gold: [1 + level, 2 + Math.round(level * 1.6)],
     drops: [
       { item: part, chance: 0.4, min: 1, max: 2 },
       { item: level >= 20 ? "potion_large" : "potion_small", chance: 0.03, min: 1, max: 1 },
     ],
-    gearTier: tier, gearChance: 0.05, color,
+    gearTier: tier, gearChance: 0.015, color,
   };
 }
 

@@ -1,0 +1,326 @@
+/**
+ * 아이소메트릭 월드 (Phaser 3). 모든 그래픽은 코드로 그린다 (외부 에셋 없음 → 라이선스 문제 없음).
+ * 화면의 전투 · 채집 연출은 보여 주기용이고, 실제 결과는 서버 정산만 인정한다.
+ */
+import Phaser from "phaser";
+import { CLASSES, MONSTERS, NODES, ZONE_MAP, ZONES, type ZoneDef } from "../../../shared/data";
+import type { Activity } from "../../../shared/engine";
+
+const TW = 72, TH = 36, N = 12;
+const DPR = Math.min(3, Math.max(1, window.devicePixelRatio || 1));
+export interface WorldSync {
+  zoneId: string;
+  activity: Activity | null;
+  self: { name: string; classId: string; level: number; atk: number; interval: number } | null;
+  players: { id: string; name: string; classId: string; level: number; doing: string }[];
+}
+
+const iso = (i: number, j: number) => ({ x: (i - j) * (TW / 2), y: (i + j) * (TH / 2) });
+const shade = (c: number, f: number) => {
+  const r = Math.min(255, Math.max(0, Math.round(((c >> 16) & 255) * f)));
+  const g = Math.min(255, Math.max(0, Math.round(((c >> 8) & 255) * f)));
+  const b = Math.min(255, Math.max(0, Math.round((c & 255) * f)));
+  return (r << 16) | (g << 8) | b;
+};
+
+export class WorldScene extends Phaser.Scene {
+  private world!: Phaser.GameObjects.Container;
+  private ground!: Phaser.GameObjects.Graphics;
+  private props: Phaser.GameObjects.GameObject[] = [];
+  private hero?: Phaser.GameObjects.Container;
+  private target?: Phaser.GameObjects.Container;
+  private targetHp?: Phaser.GameObjects.Graphics;
+  private others = new Map<string, Phaser.GameObjects.Container>();
+  private particles: { o: Phaser.GameObjects.Arc | Phaser.GameObjects.Rectangle; vx: number; vy: number }[] = [];
+  private night!: Phaser.GameObjects.Rectangle;
+  private zoneId = "";
+  private actKey = "";
+  private loopTimer?: Phaser.Time.TimerEvent;
+  private state: WorldSync = { zoneId: ZONES[0].id, activity: null, self: null, players: [] };
+  private ready = false;
+
+  constructor() { super("world"); }
+
+  create() {
+    this.makeTextures();
+    this.world = this.add.container(0, 0);
+    this.ground = this.add.graphics();
+    this.world.add(this.ground);
+    this.night = this.add.rectangle(0, 200, 6000, 4000, 0x0a0f2e, 0).setDepth(9000);
+    this.scale.on("resize", () => this.layout());
+    this.ready = true;
+    this.layout();
+    this.sync(this.state);
+  }
+
+  private layout() {
+    const w = this.scale.width, h = this.scale.height;
+    const mapH = N * TH;
+    const zoom = Math.min(1.25, Math.max(0.55, Math.min(w / (N * TW * 1.05), h / (mapH * 1.25))));
+    this.cameras.main.setZoom(zoom);
+    this.cameras.main.centerOn(0, mapH / 2 - 10);
+  }
+
+  /** React 쪽 상태를 반영 */
+  sync(s: WorldSync) {
+    this.state = s;
+    if (!this.ready) return;
+    if (s.zoneId !== this.zoneId) this.buildZone(ZONE_MAP[s.zoneId] ?? ZONES[0]);
+    const key = JSON.stringify([s.activity, s.self?.classId, s.self?.name, s.self?.level]);
+    if (key !== this.actKey) { this.actKey = key; this.buildActivity(); }
+    this.syncOthers();
+  }
+
+  // ───────── 텍스처 (코드로 그림) ─────────
+  private makeTextures() {
+    const g = this.make.graphics({}, false);
+    for (const c of Object.values(CLASSES)) {
+      g.clear();
+      g.fillStyle(0x000000, 0.25).fillEllipse(24, 60, 30, 9);
+      g.fillStyle(0x2b2b3a).fillRoundedRect(15, 42, 7, 16, 3).fillRoundedRect(26, 42, 7, 16, 3); // 다리
+      g.fillStyle(shade(c.color, 0.6)).fillTriangle(10, 26, 38, 26, 24, 56); // 망토
+      g.fillStyle(c.color).fillRoundedRect(12, 24, 24, 22, 7); // 몸
+      g.fillStyle(shade(c.color, 1.3)).fillRect(12, 34, 24, 3);
+      g.fillStyle(0xf2cfa9).fillCircle(24, 16, 10); // 머리
+      g.fillStyle(c.id === "mage" ? 0x3a2c6e : c.id === "assassin" ? 0x1b1b24 : c.id === "ranger" ? 0x2f5d2a : 0x6b3b1d);
+      if (c.id === "mage") g.fillTriangle(10, 12, 38, 12, 26, -6); else g.fillEllipse(24, 9, 22, 11);
+      if (c.id === "assassin") g.fillStyle(0x1b1b24).fillRect(14, 17, 20, 5);
+      g.fillStyle(0x1a1a1a).fillCircle(20, 17, 1.6).fillCircle(28, 17, 1.6);
+      // 무기
+      if (c.id === "warrior") { g.fillStyle(0xd9dde6).fillRect(38, 8, 4, 30); g.fillStyle(0xb08a2e).fillRect(34, 36, 12, 3); }
+      if (c.id === "mage") { g.fillStyle(0x7a5230).fillRect(40, 6, 3, 44); g.fillStyle(0x9fd8ff).fillCircle(41.5, 6, 5); }
+      if (c.id === "ranger") { g.lineStyle(3, 0x8a5a2b).beginPath().arc(40, 30, 15, -1.3, 1.3).strokePath(); g.lineStyle(1, 0xe8e8e8).lineBetween(44, 15, 44, 45); }
+      if (c.id === "assassin") { g.fillStyle(0xd9dde6).fillTriangle(38, 30, 46, 22, 41, 34).fillTriangle(6, 30, 2, 22, 9, 34); }
+      g.generateTexture(`hero_${c.id}`, 50, 66);
+    }
+    // 몬스터 (부드러운 덩어리 + 눈)
+    for (const m of Object.values(MONSTERS)) {
+      g.clear();
+      g.fillStyle(0x000000, 0.25).fillEllipse(30, 50, 40, 10);
+      g.fillStyle(shade(m.color, 0.75)).fillEllipse(30, 34, 46, 34);
+      g.fillStyle(m.color).fillEllipse(30, 30, 42, 30);
+      g.fillStyle(0xffffff, 0.35).fillEllipse(22, 22, 12, 7);
+      g.fillStyle(0xffffff).fillCircle(23, 30, 5).fillCircle(37, 30, 5);
+      g.fillStyle(0x111111).fillCircle(24, 31, 2.4).fillCircle(36, 31, 2.4);
+      if (m.level >= 10) { g.fillStyle(0xf5f0e0).fillTriangle(16, 18, 20, 6, 24, 18).fillTriangle(36, 18, 40, 6, 44, 18); }
+      g.generateTexture(`mon_${m.id}`, 60, 56);
+    }
+    // 소품
+    const prop = (key: string, w: number, h: number, draw: () => void) => { g.clear(); draw(); g.generateTexture(key, w, h); };
+    prop("tree", 60, 90, () => { g.fillStyle(0x000000, 0.2).fillEllipse(30, 84, 36, 10); g.fillStyle(0x6b4423).fillRect(26, 50, 8, 34); g.fillStyle(0x2f7a3a).fillCircle(30, 38, 24); g.fillStyle(0x4fa04f).fillCircle(22, 30, 14).fillCircle(38, 32, 13); g.fillStyle(0x7cc46a, 0.6).fillCircle(24, 24, 7); });
+    prop("oldtree", 70, 110, () => { g.fillStyle(0x000000, 0.25).fillEllipse(35, 104, 44, 11); g.fillStyle(0x4a2f1a).fillRect(29, 55, 12, 50); g.fillStyle(0x1f4f2b).fillCircle(35, 42, 30); g.fillStyle(0x2f6b38).fillCircle(24, 34, 16).fillCircle(46, 36, 15); });
+    prop("pine", 50, 96, () => { g.fillStyle(0x000000, 0.2).fillEllipse(25, 90, 30, 9); g.fillStyle(0x5a3a22).fillRect(22, 70, 6, 20); g.fillStyle(0x3d6e64).fillTriangle(25, 4, 4, 50, 46, 50).fillTriangle(25, 28, 2, 76, 48, 76); g.fillStyle(0xf4fbff).fillTriangle(25, 4, 16, 22, 34, 22).fillTriangle(25, 30, 14, 50, 36, 50); });
+    prop("rock", 44, 34, () => { g.fillStyle(0x000000, 0.2).fillEllipse(22, 30, 36, 8); g.fillStyle(0x7d7f88).fillEllipse(22, 20, 38, 24); g.fillStyle(0x9a9ca6).fillEllipse(17, 15, 18, 10); });
+    prop("ore", 48, 40, () => { g.fillStyle(0x000000, 0.2).fillEllipse(24, 36, 40, 8); g.fillStyle(0x5f5a52).fillEllipse(24, 24, 42, 28); g.fillStyle(0xd9a441).fillCircle(16, 20, 4).fillCircle(30, 26, 3).fillCircle(28, 15, 3); });
+    prop("crystal", 34, 52, () => { g.fillStyle(0x7fd6ff, 0.9).fillTriangle(17, 0, 6, 40, 28, 40); g.fillStyle(0xbfeaff).fillTriangle(17, 0, 12, 40, 17, 40); g.fillStyle(0x000000, 0.2).fillEllipse(17, 46, 26, 7); });
+    prop("flower", 20, 16, () => { g.fillStyle(0xff8fb1).fillCircle(5, 8, 3); g.fillStyle(0xffe27a).fillCircle(14, 6, 3); g.fillStyle(0xb7a1ff).fillCircle(10, 12, 2.5); });
+    prop("herb", 36, 30, () => { g.fillStyle(0x2f8a3a).fillEllipse(10, 18, 10, 22).fillEllipse(26, 18, 10, 22).fillEllipse(18, 12, 10, 24); g.fillStyle(0xe7f59a).fillCircle(18, 4, 3); });
+    prop("pond", 90, 46, () => { g.fillStyle(0x2c6fa8).fillEllipse(45, 23, 88, 42); g.fillStyle(0x5fb3e6).fillEllipse(40, 19, 60, 22); g.fillStyle(0xffffff, 0.5).fillEllipse(30, 14, 16, 4); });
+    prop("torch", 20, 50, () => { g.fillStyle(0x5a3a22).fillRect(8, 16, 4, 34); g.fillStyle(0xffb347).fillCircle(10, 12, 7); g.fillStyle(0xfff0a0).fillCircle(10, 13, 3.5); });
+    prop("ice", 40, 44, () => { g.fillStyle(0xd8f1ff).fillTriangle(10, 4, 2, 40, 20, 40).fillTriangle(28, 12, 18, 40, 38, 40); g.fillStyle(0xffffff, 0.7).fillTriangle(10, 4, 8, 40, 11, 40); });
+    prop("camp", 40, 30, () => { g.fillStyle(0x5a3a22).fillRect(6, 20, 28, 5); g.fillStyle(0xff8a2a).fillTriangle(20, 2, 10, 22, 30, 22); g.fillStyle(0xffe07a).fillTriangle(20, 10, 15, 22, 25, 22); });
+    g.destroy();
+  }
+
+  // ───────── 지역 ─────────
+  private buildZone(z: ZoneDef) {
+    this.zoneId = z.id;
+    this.props.forEach((p) => p.destroy());
+    this.props = [];
+    const g = this.ground.clear();
+    const rnd = new Phaser.Math.RandomDataGenerator([z.id]);
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+      const { x, y } = iso(i, j);
+      const edge = i === 0 || j === 0 || i === N - 1 || j === N - 1;
+      const base = shade(z.ground, 0.92 + rnd.frac() * 0.16 - (edge ? 0.12 : 0));
+      g.fillStyle(base).fillPoints([{ x, y }, { x: x + TW / 2, y: y + TH / 2 }, { x, y: y + TH }, { x: x - TW / 2, y: y + TH / 2 }], true);
+      g.lineStyle(1, shade(z.ground, 0.8), 0.35).strokePoints([{ x, y }, { x: x + TW / 2, y: y + TH / 2 }, { x, y: y + TH }, { x: x - TW / 2, y: y + TH / 2 }], true);
+    }
+    // 바닥 두께 (앞쪽 두 변)
+    const L = iso(0, N - 1), B = iso(N - 1, N - 1), R = iso(N - 1, 0);
+    g.fillStyle(shade(z.ground, 0.45)).fillPoints([{ x: L.x - TW / 2, y: L.y + TH / 2 }, { x: B.x, y: B.y + TH }, { x: B.x, y: B.y + TH + 22 }, { x: L.x - TW / 2, y: L.y + TH / 2 + 22 }], true);
+    g.fillStyle(shade(z.ground, 0.35)).fillPoints([{ x: B.x, y: B.y + TH }, { x: R.x + TW / 2, y: R.y + TH / 2 }, { x: R.x + TW / 2, y: R.y + TH / 2 + 22 }, { x: B.x, y: B.y + TH + 22 }], true);
+
+    // 소품: 가장자리 위주 (가운데는 전투 공간)
+    const kinds: Record<string, string[]> = {
+      aether_plains: ["tree", "tree", "rock", "flower", "flower"],
+      ancient_forest: ["oldtree", "oldtree", "tree", "herb", "rock"],
+      deep_mine: ["rock", "ore", "crystal", "torch", "rock"],
+      frost_canyon: ["pine", "pine", "ice", "rock", "crystal"],
+    };
+    const list = kinds[z.id] ?? kinds.aether_plains;
+    for (let k = 0; k < 26; k++) {
+      const i = rnd.between(0, N - 1), j = rnd.between(0, N - 1);
+      if (Math.abs(i - N / 2) < 3.2 && Math.abs(j - N / 2) < 3.2) continue;
+      const { x, y } = iso(i, j);
+      const key = rnd.pick(list);
+      const s = this.add.image(x + rnd.between(-8, 8), y + TH / 2, key).setOrigin(0.5, 0.92);
+      s.setDepth(y);
+      if (key === "torch") this.props.push(this.add.circle(s.x, s.y - 38, 46, 0xffb347, 0.12).setDepth(y - 1));
+      this.world.add(s);
+      this.props.push(s);
+    }
+    this.world.sort("depth");
+    // 지역 이름
+    const title = this.add.text(0, -40, z.name, { fontFamily: "Noto Sans KR", fontSize: "26px", color: "#fff6d8", stroke: "#2a1b00", strokeThickness: 6 }).setResolution(DPR).setOrigin(0.5).setAlpha(0);
+    this.tweens.add({ targets: title, alpha: 1, y: -20, duration: 600, yoyo: true, hold: 1600, onComplete: () => title.destroy() });
+    // 날씨
+    this.particles.forEach((p) => p.o.destroy());
+    this.particles = [];
+    const weather = z.id === "frost_canyon" ? { c: 0xffffff, n: 70, vy: 0.5, vx: 0.15, r: 2 } : z.id === "ancient_forest" ? { c: 0xc8e06a, n: 24, vy: 0.35, vx: 0.3, r: 2.5 } : z.id === "deep_mine" ? { c: 0xffd28a, n: 30, vy: -0.15, vx: 0.05, r: 1.5 } : { c: 0xfffbe0, n: 18, vy: -0.08, vx: 0.12, r: 1.5 };
+    for (let k = 0; k < weather.n; k++) {
+      const o = this.add.circle(rnd.between(-N * TW / 2, N * TW / 2), rnd.between(-120, N * TH + 40), weather.r, weather.c, 0.7).setDepth(8000);
+      this.particles.push({ o, vx: weather.vx * (0.5 + rnd.frac()), vy: weather.vy * (0.5 + rnd.frac()) });
+    }
+    this.cameras.main.setBackgroundColor(z.id === "deep_mine" ? "#120f0d" : z.id === "frost_canyon" ? "#1b2a3a" : "#13202a");
+    this.actKey = "";
+  }
+
+  // ───────── 내 캐릭터의 활동 연출 ─────────
+  private buildActivity() {
+    this.loopTimer?.remove();
+    this.hero?.destroy(); this.target?.destroy(); this.targetHp?.destroy();
+    this.hero = this.target = undefined; this.targetHp = undefined;
+    const self = this.state.self;
+    if (!self) return;
+    const center = iso(N / 2, N / 2);
+    this.hero = this.unit(`hero_${self.classId}`, self.name, `Lv.${self.level}`, "#ffe29a");
+    this.hero.setPosition(center.x - 50, center.y + 10).setDepth(center.y + 10);
+    this.world.add(this.hero);
+    const a = this.state.activity;
+    if (!a) {
+      const camp = this.add.image(center.x + 30, center.y + 20, "camp").setDepth(center.y + 20);
+      this.world.add(camp);
+      this.target = this.add.container(0, 0, [camp]);
+      this.tweens.add({ targets: camp, scaleY: 1.08, duration: 300, yoyo: true, repeat: -1 });
+      this.bob(this.hero);
+      return;
+    }
+    if (a.type === "hunt") {
+      const m = MONSTERS[a.monsterId];
+      this.target = this.unit(`mon_${m.id}`, m.name, `Lv.${m.level}`, "#ffb4b4");
+      this.target.setPosition(center.x + 46, center.y - 4).setDepth(center.y);
+      this.world.add(this.target);
+      this.targetHp = this.add.graphics().setDepth(9);
+      this.target.add(this.targetHp);
+      this.bob(this.target);
+      // 연출용 대략적인 타수 (실제 결과는 서버)
+      const hits = Phaser.Math.Clamp(Math.ceil(m.hp / Math.max(1, self.atk - m.def * 0.5)), 2, 12);
+      let left = hits;
+      const drawHp = () => { this.targetHp!.clear().fillStyle(0x000000, 0.6).fillRect(-22, -58, 44, 6).fillStyle(0xe74c3c).fillRect(-21, -57, 42 * (left / hits), 4); };
+      drawHp();
+      this.loopTimer = this.time.addEvent({
+        delay: Math.max(450, self.interval * 1000), loop: true, callback: () => {
+          if (!this.hero || !this.target) return;
+          this.lunge(this.hero, 1);
+          const crit = Math.random() < 0.15;
+          this.floatText(this.target.x, this.target.y - 50, crit ? `${Math.round(self.atk * 1.8)}!` : `${self.atk}`, crit ? "#ffd75e" : "#ffffff", crit ? 22 : 17);
+          this.slash(this.target.x, this.target.y - 22);
+          this.tweens.add({ targets: this.target, alpha: 0.5, duration: 70, yoyo: true });
+          left--;
+          if (left <= 0) {
+            this.floatText(this.target.x, this.target.y - 70, `+${m.exp} EXP`, "#8fe3ff", 16);
+            this.sparkle(this.target.x, this.target.y - 10);
+            this.tweens.add({ targets: this.target, alpha: 0, scale: 0.6, duration: 220, onComplete: () => { this.target?.setAlpha(1).setScale(1); left = hits; drawHp(); } });
+          }
+          drawHp();
+        },
+      });
+    } else {
+      const node = NODES[a.nodeId];
+      const key = node.skill === "woodcutting" ? (a.nodeId === "frost_pine" ? "pine" : a.nodeId === "elder" ? "oldtree" : "tree") : node.skill === "mining" ? (a.nodeId === "mithril" ? "crystal" : "ore") : node.skill === "fishing" ? "pond" : "herb";
+      const img = this.add.image(0, 0, key).setOrigin(0.5, 0.9);
+      this.target = this.add.container(center.x + 50, center.y + (key === "pond" ? 16 : 4), [img]).setDepth(center.y);
+      const label = this.add.text(0, -img.height * 0.9 - 6, node.name, { fontFamily: "Noto Sans KR", fontSize: "12px", color: "#dff7d0", stroke: "#000", strokeThickness: 3 }).setResolution(DPR).setOrigin(0.5);
+      this.target.add(label);
+      this.world.add(this.target);
+      this.loopTimer = this.time.addEvent({
+        delay: Math.max(1200, node.actionSec * 330), loop: true, callback: () => {
+          if (!this.hero || !this.target) return;
+          this.lunge(this.hero, 0.5);
+          this.tweens.add({ targets: img, angle: { from: -3, to: 3 }, duration: 90, yoyo: true, repeat: 1 });
+          this.floatText(this.target.x, this.target.y - 40, `+1 ${node.name.includes("광맥") ? "광석" : ""}`.trim(), "#c8ffb0", 15);
+        },
+      });
+    }
+    this.world.sort("depth");
+  }
+
+  private unit(tex: string, name: string, sub: string, color: string) {
+    const img = this.add.image(0, 0, tex).setOrigin(0.5, 0.92);
+    const label = this.add.text(0, -img.height * 0.92 - 10, name, { fontFamily: "Noto Sans KR", fontSize: "13px", color, stroke: "#000", strokeThickness: 4 }).setResolution(DPR).setOrigin(0.5);
+    const lv = this.add.text(0, -img.height * 0.92 + 4, sub, { fontFamily: "Noto Sans KR", fontSize: "10px", color: "#cfd6ff", stroke: "#000", strokeThickness: 3 }).setResolution(DPR).setOrigin(0.5);
+    return this.add.container(0, 0, [img, label, lv]);
+  }
+
+  private bob(o: Phaser.GameObjects.Container) {
+    const img = o.list[0] as Phaser.GameObjects.Image;
+    this.tweens.add({ targets: img, scaleY: 1.04, y: -1, duration: 700 + Math.random() * 300, yoyo: true, repeat: -1, ease: "Sine.easeInOut" });
+  }
+
+  private lunge(o: Phaser.GameObjects.Container, f: number) {
+    this.tweens.add({ targets: o, x: o.x + 16 * f, y: o.y - 6 * f, duration: 90, yoyo: true, ease: "Quad.easeOut" });
+  }
+
+  private slash(x: number, y: number) {
+    const g = this.add.graphics().setDepth(9500);
+    g.lineStyle(4, 0xffffff, 0.9).beginPath().arc(x, y, 22, -2.2, -0.6).strokePath();
+    this.world.add(g);
+    this.tweens.add({ targets: g, alpha: 0, duration: 220, onComplete: () => g.destroy() });
+  }
+
+  private sparkle(x: number, y: number) {
+    for (let k = 0; k < 8; k++) {
+      const s = this.add.star(x, y, 4, 2, 5, 0xffe27a).setDepth(9500);
+      this.world.add(s);
+      const ang = (k / 8) * Math.PI * 2;
+      this.tweens.add({ targets: s, x: x + Math.cos(ang) * 34, y: y + Math.sin(ang) * 20 - 10, alpha: 0, angle: 180, duration: 520, onComplete: () => s.destroy() });
+    }
+  }
+
+  private floatText(x: number, y: number, text: string, color: string, size: number) {
+    const t = this.add.text(x + Phaser.Math.Between(-10, 10), y, text, { fontFamily: "Noto Sans KR", fontStyle: "800", fontSize: `${size}px`, color, stroke: "#000", strokeThickness: 4 }).setResolution(DPR).setOrigin(0.5).setDepth(9600);
+    this.world.add(t);
+    this.tweens.add({ targets: t, y: y - 34, alpha: 0, duration: 900, ease: "Cubic.easeOut", onComplete: () => t.destroy() });
+  }
+
+  // ───────── 같은 지역의 다른 플레이어 ─────────
+  private syncOthers() {
+    const want = new Map(this.state.players.filter((p) => p.name !== this.state.self?.name).slice(0, 14).map((p) => [p.id, p]));
+    for (const [id, o] of this.others) if (!want.has(id)) { o.destroy(); this.others.delete(id); }
+    for (const [id, p] of want) {
+      if (this.others.has(id)) continue;
+      const u = this.unit(`hero_${p.classId in CLASSES ? p.classId : "warrior"}`, p.name, `Lv.${p.level} · ${p.doing}`, "#bfe6ff");
+      const i = Phaser.Math.Between(2, N - 3), j = Phaser.Math.Between(2, N - 3);
+      const pos = iso(i, j);
+      u.setPosition(pos.x, pos.y + TH / 2).setDepth(pos.y).setAlpha(0.92).setScale(0.9);
+      this.world.add(u);
+      this.others.set(id, u);
+      this.wander(u);
+    }
+    this.world.sort("depth");
+  }
+
+  private wander(u: Phaser.GameObjects.Container) {
+    const i = Phaser.Math.Between(1, N - 2), j = Phaser.Math.Between(1, N - 2);
+    const p = iso(i, j);
+    this.tweens.add({
+      targets: u, x: p.x, y: p.y + TH / 2, duration: Phaser.Math.Between(2500, 5000), delay: Phaser.Math.Between(500, 3000), ease: "Sine.easeInOut",
+      onUpdate: () => u.setDepth(u.y), onComplete: () => { if (u.active) this.wander(u); },
+    });
+  }
+
+  update(_t: number, dt: number) {
+    const w = (N * TW) / 2;
+    for (const p of this.particles) {
+      p.o.x += p.vx * dt * 0.06; p.o.y += p.vy * dt * 0.06;
+      if (p.o.y > N * TH + 60) p.o.y = -120;
+      if (p.o.y < -130) p.o.y = N * TH + 50;
+      if (p.o.x > w) p.o.x = -w;
+    }
+    // 낮과 밤 (한국 시간)
+    const h = (new Date().getUTCHours() + 9) % 24 + new Date().getUTCMinutes() / 60;
+    const dark = h >= 20 || h < 5 ? 0.38 : h >= 18 ? (h - 18) / 2 * 0.38 : h < 7 ? (7 - h) / 2 * 0.38 : 0;
+    this.night.setFillStyle(0x0a0f2e, this.zoneId === "deep_mine" ? 0.3 : dark);
+  }
+}

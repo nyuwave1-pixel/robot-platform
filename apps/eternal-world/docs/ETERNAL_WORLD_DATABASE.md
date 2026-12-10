@@ -1,0 +1,36 @@
+# ETERNAL WORLD — 데이터베이스
+
+PostgreSQL, 스키마 `ew`. 마이그레이션: `server/migrations/*.sql`, 적용 이력은 `public.ew_schema_migrations`. `npm run migrate` 또는 서버 시작 시 자동 적용.
+
+| 테이블 | 용도 / 핵심 제약 |
+|---|---|
+| `accounts` | 게스트(6자 코드 + 비밀 해시) 또는 비트파크 사용자. `referral_code` 유니크, `referred_by <> id` 체크(자기추천 차단), `bitpark_user_id` 유니크, `status`(active/suspended) |
+| `sessions` | 세션 토큰 **해시**만 저장, 만료 시각 |
+| `characters` | 레벨·경험치·스탯·골드·활동(`activity_kind`, `activity_target`)·`last_settled_at`·`settle_seq`. 계정당 최대 3명 (서버 검증) |
+| `character_skills` | 생활 스킬 레벨/경험치 |
+| `character_materials` | 재료·소모품 수량 (`qty >= 0`) |
+| `character_items` | 장비 인스턴스 (기본 id, 등급, 강화 수치, 잠금, 장착 슬롯). 슬롯당 장착 1개 부분 유니크 인덱스 |
+| `offline_rewards` | 정산 1회 = 1행. **`(character_id, seq)` 유니크** → 중복 지급 차단. 사용 시간·처치·획득 내역 JSON |
+| `game_transactions` | 판매·제작·구매·퀘스트 등 게임 내 변경 기록 |
+| `point_wallets` | 계정×통화(GP/SP) 잔액 캐시 |
+| `point_ledger` | GP/SP 원장. `idempotency_key` 유니크, `reverses_id`(회수 대상), `test_mode`, 사유·참조. **UPDATE/DELETE 차단 트리거** (append-only) |
+| `quest_progress` | 계정×퀘스트×KST 날짜 진행도와 수령 여부 |
+| `achievements` | 1회성 업적 (레벨 달성) |
+| `attendance` | 계정×KST 날짜 유니크 |
+| `sales_events` | 주문. `order_id` 유니크(중복 주문 차단), 상태 pending/confirmed/refunded/rejected, `hold_until`, 구매자/추천인 SP, `test_mode` |
+| `game_config` | 운영 설정 (오프라인 상한, GP 일일 상한, 보류 일수, SP 비율, 세일즈 on/off) |
+| `audit_logs` | 관리자·웹훅 행위자, 동작, 대상, 상세 JSON, IP |
+
+## 정합성 규칙
+
+- 잔액 = 원장 합계. 원장 기록과 지갑 갱신은 같은 트랜잭션, 지갑 행 `FOR UPDATE`.
+- 회수는 원본을 고치지 않고 음수 반대 기록(`reverses_id`, 키 `reverse:<id>`)을 추가.
+- 테스트 데이터는 `test_mode = true` 로 표시되어 실데이터와 구분된다. 테스트 주문 id 는 `TEST-` 접두사.
+
+## 테스트 DB
+
+```bash
+createdb eternal_test
+TEST_DATABASE_URL=postgres://postgres@127.0.0.1:5432/eternal_test npm test
+```
+테스트는 매번 `ew` 스키마를 지우고 다시 만든다. **운영 DB 를 TEST_DATABASE_URL 로 지정하지 말 것.**
