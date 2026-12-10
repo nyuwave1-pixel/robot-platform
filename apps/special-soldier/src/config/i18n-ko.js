@@ -208,10 +208,42 @@ export const KO = {
   'Sign in to BIT PARK first.': 'BIT PARK 에 먼저 로그인하세요.', 'Not enough PP.': 'PP 가 부족합니다.', 'You already own this.': '이미 가지고 있습니다.', 'Purchase cancelled.': '구매를 취소했습니다.',
   'This item is not on sale right now.': '지금은 팔지 않는 아이템입니다.', 'Open the game on BIT PARK to buy items.': 'BIT PARK 에서 게임을 열어야 살 수 있습니다.', 'The portal did not answer — try again.': '포털이 응답하지 않습니다 — 다시 시도하세요.',
   'BIT PARK has not switched this on yet.': 'BIT PARK 에서 아직 켜지 않은 기능입니다.', 'None left.': '남은 것이 없습니다.',
+  // ---- HOLDOUT (wave survival) — mode name, mission name and entry names (RUNWAY, PORT ROAD…) stay English ----
+  'Wave survival at the airfield LZ · one life': '비행장 착륙장 웨이브 생존 · 목숨 하나',
+  'SURVIVAL · AIRFIELD HELIPAD · DUSK': '생존 · 비행장 헬기 착륙장 · 해질녘', 'SURVIVAL · AIRFIELD HELIPAD': '생존 · 비행장 헬기 착륙장',
+  'Hold the airfield helipad against endless BLACK COBRA waves. One life — the run ends when you fall.': '끝없이 몰려오는 BLACK COBRA 웨이브에 맞서 비행장 헬기 착륙장을 지킵니다. 목숨은 하나 — 쓰러지면 그 판은 끝납니다.',
+  'Every fifth wave changes the rules: armour, sniper overwatch, an elite strike from two sides.': '다섯 웨이브마다 규칙이 바뀝니다: 장갑차, 저격 엄호, 양쪽에서 들어오는 정예 강습.',
+  'Between waves: free ammo at the supply crate; spend your score on a med kit or a mortar strike on the next entry.': '웨이브 사이: 보급 상자에서 탄약은 무료, 점수로 구급 키트나 다음 진입로 박격포 사격을 삽니다.',
+  'WAVE RULES': '웨이브 규칙', 'most waves': '대부분의 웨이브', 'RECORDS': '기록', 'Best wave:': '최고 웨이브:', 'Best score:': '최고 점수:',
+  'ASSAULT WAVE': '돌격 웨이브', 'ARMOUR COLUMN': '기갑 종대', 'SNIPER OVERWATCH': '저격 엄호', 'ELITE STRIKE': '정예 강습',
+  'Infantry from one entry — hold the pad.': '한 진입로로 보병이 온다 — 착륙장을 지켜라.',
+  'An APC parks on the taxiway with heavy escorts. Grenades and launchers crack it.': '장갑차가 중화기 호위와 함께 유도로에 선다. 수류탄과 발사기로 부숴라.',
+  'Two snipers take the high ground while a small team pushes. Stay off their lines.': '저격수 둘이 고지를 잡고 소규모 팀이 밀고 온다. 조준선 밖에 있어라.',
+  'COBRA ELITES from two entries at once. They throw grenades — keep moving.': 'COBRA 정예가 두 진입로에서 동시에 온다. 수류탄을 던진다 — 계속 움직여라.',
+  'AMMO': '탄약', 'MORTAR': '박격포', '— free, once per break': '— 무료, 휴식마다 한 번', '▶ HOLD THE LZ': '▶ 착륙장 사수',
+  'RESUPPLY AMMO — FREE': '탄약 보급 — 무료', 'FIRE BASE: Copy, mortar laid on the next entry. Shells out when they show.': 'FIRE BASE: 알았다, 다음 진입로에 박격포 조준. 놈들이 보이면 쏜다.',
+  'Tango down.': '적 제거.', 'Target neutralised.': '목표 제압.', 'One less.': '하나 줄었다.', 'Clear on my side.': '내 쪽 이상 없음.', "I'm hit! Going down!": '맞았다! 쓰러진다!', 'Back in the fight.': '다시 싸운다.',
+  'END RUN — SEE RESULTS': '도전 끝내기 — 결과 보기', 'RESTART RUN': '처음부터 다시', 'ABORT TO MAIN MENU (NO RECORD)': '메인 메뉴로 (기록 안 남김)',
+  'WAVES': '웨이브', 'Waves cleared': '막아낸 웨이브', 'Fell on wave': '쓰러진 웨이브', 'Time held': '버틴 시간', 'NEW BEST': '신기록', '▶ RUN IT AGAIN': '▶ 다시 도전',
 };
 
 // Text built from parts at run time: [regex, replacement]. Applied when no exact entry matches.
 export const KO_RULES = [
+  // HOLDOUT
+  [/^(WAVE (\d+) CLEARED — )?SUPPLY BREAK (\d+:\d\d) · (\d+) PTS · crate: ammo \/ med kit \/ mortar$/, (m, c, w, t, p) => `${c ? `웨이브 ${w} 클리어 — ` : ''}보급 휴식 ${t} · ${p} PTS · 상자: 탄약 / 구급 키트 / 박격포`],
+  [/^WAVE (\d+) · (.+) — (\d+) hostiles · (\d+) PTS$/, (m, w, md, n, p) => `웨이브 ${w} · ${KO[md] || md} — 적 ${n}명 · ${p} PTS`],
+  [/^WAVE (\d+)$/, '웨이브 $1'], [/^WAVE (\d+) CLEARED$/, '웨이브 $1 클리어'], [/^\+(\d+) PTS · SUPPLY BREAK (\d+)s$/, '+$1 PTS · 보급 휴식 $2초'],
+  [/^(ASSAULT WAVE|ARMOUR COLUMN|SNIPER OVERWATCH|ELITE STRIKE) — (.+)$/, (m, md, src) => `${KO[md]} — ${src}`],
+  [/^waves (\d+), (\d+), (\d+)…$/, '웨이브 $1, $2, $3…'], [/^SUPPLY BREAK \((\d+) s\)$/, '보급 휴식 ($1초)'],
+  [/^— (\d+) pts after wave 1, \+(\d+) each wave$/, '— 웨이브 1 뒤 $1점, 웨이브마다 +$2'],
+  [/^— (\d+) pts after wave 1, \+(\d+) each wave: red smoke marks the next entry, (\d+) shells follow that group$/, '— 웨이브 1 뒤 $1점, 웨이브마다 +$2: 붉은 연막이 다음 진입로를 표시하고 포탄 $3발이 그 무리를 쫓습니다'],
+  [/^BUY MED KIT — (\d+) PTS$/, '구급 키트 구매 — $1 PTS'], [/^CALL MORTAR ON NEXT ENTRY — (\d+) PTS$/, '다음 진입로에 박격포 요청 — $1 PTS'],
+  [/^MED KIT \+1 · (\d+) CARRIED$/, '구급 키트 +1 · $1개 보유'], [/^(REAPER|NOMAD|ATLAS): (.+)$/, (m, w, t) => (KO[t] ? `${w}: ${KO[t]}` : null)], [/^Runs: (\d+)$/, '도전 횟수: $1'],
+  [/^HOLDOUT — (RUN ENDED|OPERATOR DOWN)$/, (m, k) => `HOLDOUT — ${k === 'RUN ENDED' ? '도전 종료' : KO['OPERATOR DOWN']}`], [/^(\d+) \(best (\d+)\)$/, '$1 (최고 $2)'],
+  // HUD lines built from parts (all modes)
+  [/^HOLD — (.+)$/, (m, t) => { const x = tr0(t); return x !== t ? `길게 누르기 — ${x}` : null; }],
+  [/^COMBAT · (\d+) ENGAGING$/, '교전 · $1명 교전 중'], [/^G FRAG ×(\d+)$/, 'G 수류탄 ×$1'], [/^H MED ×(\d+)$/, 'H 구급 ×$1'], [/^B DRONE (\d+)%$/, 'B 드론 $1%'],
+  [/^F (.+)$/, (m, t) => (KO[t] ? `F ${KO[t]}` : null)],
   [/^(\d+) LEFT$/, '$1개 남음'], [/^BUY · (\d+) PP$/, '구매 · $1 PP'], [/^FIELD REVIVE — GET UP HERE \((\d+) LEFT\)$/, '현장 부활 — 여기서 일어나기 ($1개 남음)'],
   [/^(.+) — purchased\.$/, '$1 — 구매 완료'], [/^(\d+) left · \+(\d+) med kits, \+(\d+) grenades$/, '$1개 남음 · 구급상자 +$2, 수류탄 +$3'],
   [/^SUPPLY DROP: \+(\d+) MED KITS · \+(\d+) GRENADES$/, '보급 상자: 구급상자 +$1 · 수류탄 +$2'],
