@@ -26,6 +26,8 @@ $Proj = Join-Path $App "unity\EternalWorld"
 $Builds = Join-Path $App "unity\Builds"
 $Logs = Join-Path $Builds "logs"
 
+# -File 로 실행하면 "a,b" 가 한 문자열로 들어오므로 쉼표로 나눈다
+$Steps = @($Steps | ForEach-Object { $_ -split "," } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
 function Step($name) { return $Steps -contains $name }
 function Say($msg) { Write-Host "[EW] $msg" -ForegroundColor Cyan }
 
