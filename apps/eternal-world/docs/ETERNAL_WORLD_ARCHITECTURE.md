@@ -41,6 +41,7 @@ PostgreSQL (스키마 ew)          ◀ 비트파크 주문 웹훅 (HMAC-SHA256 �
 
 - `client/src/game/WorldScene.ts`: 아이소메트릭 맵, 지역별 소품·날씨, 사냥/채집 애니메이션, 다른 플레이어, 낮/밤. 화면 연출일 뿐 결과는 서버 정산값을 표시.
 - `client/src/game/vfx.ts`: 특수 효과 (직업별 타격 · 스킬 · 처치 · 레벨 업 · 오라). Unity VFXManager 개념(maxDeltaTime · fixedTimeStep · 묶음 재사용과 정리 · 상태 보고)을 따른 관리자. 품질 높음/낮음, 동작 줄이기 설정 존중.
+- `unity/`: Unity 3D 클라이언트 (같은 API 사용). `tools/export-unity-data.ts` 가 `shared/data.ts` 를 `ew_data.json` 으로 내보냄. 서버는 `UNITY_WEBGL_DIR` 가 있으면 `/3d/` 에서 WebGL 빌드를 제공
 - 60초마다 자동 정산, 접속 시 오프라인 보상 요약 모달.
 - `client/src/platform.ts`: 비트파크 iframe 어댑터 (game id `eternal-world`).
 - `#admin`: 같은 번들 안의 운영 화면 (관리자 키 입력).

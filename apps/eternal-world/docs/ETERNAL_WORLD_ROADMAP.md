@@ -60,6 +60,17 @@
   - 카메라 밖 효과 생략 (`ProcessCamera` 대응), 동시 입자 상한 (높음 1200 / 낮음 300)
 - 브라우저 점검: 4직업 평타 · 강타, 레벨 업, 품질 전환, 기존 시나리오(기능 · 던전 · 스킬 · 아레나) 콘솔 오류 0. 4직업 각 약 2초 사냥에서 입자 178~264개를 이미터 4~5개로 처리
 
+## 7차 — Unity 3D 클라이언트 (진행 중)
+
+`apps/eternal-world/unity/` — 자세한 내용은 [unity/README.md](../unity/README.md)
+
+- 같은 서버 · API · 계정을 쓰는 Unity 6 클라이언트 (Built-in RP, WebGL · Windows 빌드). 서버 규칙은 그대로, 화면 숫자는 연출
+- 게임 데이터 내보내기 `npm run export:unity` (웹과 같은 원본) — **완료 · 확인**
+- Blender 5.x 캐릭터 · 몬스터 자동 생성 스크립트 (기본 도형, 외부 에셋 없음) — **작성 완료, 작업 PC 실행 전**
+- C# 코드: API 클라이언트, 쿼터뷰 3D 월드, 툰 셰이더, 이펙트 관리자(VFXManager fixedTimeStep · maxDeltaTime · 배치 재사용 · FlushEmptyBatches · 예산), 코드로 만든 UI, 빌드 스크립트, EditMode 테스트 — **작성 완료, Unity 컴파일 · 테스트 전**
+- 서버에 선택 옵션 `UNITY_WEBGL_DIR` → `/3d/` 에서 WebGL 빌드 제공 — **완료 · 테스트 통과**
+- 남은 일: 작업 PC 에서 모델 생성 · 컴파일 · 테스트 · 빌드 · 화면 확인, 가방 · 스킬 · 던전 · 아레나 화면(지금은 웹 버전에서), VFX Graph 에셋(PC 실행판 전용)
+
 ## 다음 단계 — 출시 전 필수
 
 1. **비트파크 포털 연동**: 포털이 HS256 토큰 발급 + iframe 에 `portal_session` 전달, 주문 발생 시 웹훅 전송 (계약은 API 문서 참고)
@@ -76,4 +87,4 @@
 - 펫 진화 · 펫 전용 스킬
 - 거래소 (경제 영향 검토 필수), 아레나 시즌 보상 (보상 재화 · 법률 검토 후)
 - 다국어(i18n), 사운드, 더 풍부한 그래픽(라이선스 확인된 에셋) 또는 3D
-- Blender 캐릭터 · Unity VFX Graph 연동: 지금은 없음. 방법은 (1) Blender 로 만든 캐릭터를 스프라이트 시트로 렌더해 지금 Phaser 에 넣기, (2) glTF 로 내보내 웹 3D(three.js 등)로 바꾸기, (3) Unity WebGL 클라이언트로 새로 만들기(서버 API 는 그대로 재사용). (3)은 Unity 에디터가 있는 사용자 PC 와 라이선스가 필요
+- Unity 3D 클라이언트: 7차에서 시작 (아래 참고). VFX Graph 에셋 제작은 이후 (WebGL 에서는 VFX Graph 가 동작하지 않아 웹 배포는 Shuriken 사용)

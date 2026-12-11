@@ -12,7 +12,8 @@
     "start": "tsx server/main.ts",
     "migrate": "tsx server/migrate.ts",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "export:unity": "tsx tools/export-unity-data.ts"
   },
   "engines": {
     "node": ">=20"

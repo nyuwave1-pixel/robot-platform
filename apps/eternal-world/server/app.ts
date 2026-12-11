@@ -2,7 +2,7 @@
 import Fastify, { FastifyReply, FastifyRequest } from "fastify";
 import fastifyStatic from "@fastify/static";
 import { existsSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { AdminRole, ServerConfig } from "./config";
 import type { Db } from "./db";
@@ -391,6 +391,13 @@ export async function buildApp(deps: AppDeps) {
 
   // ───────── 실시간 (같은 지역 플레이어 · 지역 채팅) ─────────
   attachPresence(app, db);
+
+  // ───────── Unity WebGL 클라이언트 (선택) ─────────
+  // 같은 서버 · 같은 API 를 쓰므로 CORS 가 필요 없다. gzip + decompressionFallback 빌드라 별도 헤더도 필요 없다.
+  const unityDir = deps.config.unityWebglDir;
+  if (unityDir && existsSync(join(unityDir, "index.html"))) {
+    await app.register(fastifyStatic, { root: resolve(unityDir), prefix: "/3d/", decorateReply: false, redirect: true });
+  }
 
   // ───────── 빌드된 클라이언트 ─────────
   const dist = join(dirname(fileURLToPath(import.meta.url)), "..", "dist");

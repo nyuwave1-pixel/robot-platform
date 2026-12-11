@@ -11,6 +11,8 @@ export interface ServerConfig {
   salesWebhookSecret: string;
   salesTestMode: boolean;
   trustProxy: boolean;
+  /** Unity WebGL 빌드 폴더 (있으면 /3d/ 에서 제공). 비우면 끔 */
+  unityWebglDir?: string;
 }
 
 export function parseAdminKeys(raw: string | undefined): Map<string, AdminRole> {
@@ -33,5 +35,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): ServerConfig {
     salesWebhookSecret: env.SALES_WEBHOOK_SECRET ?? "",
     salesTestMode: (env.SALES_TEST_MODE ?? "false") === "true",
     trustProxy: env.TRUST_PROXY === "true",
+    unityWebglDir: env.UNITY_WEBGL_DIR ?? "",
   };
 }
