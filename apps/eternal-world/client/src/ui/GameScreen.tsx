@@ -1,16 +1,18 @@
 import { useEffect, useMemo, useState } from "react";
-import { BOSS_ARENA, CLASSES, WORLD_BOSS_MAP, ZONE_MAP, ZONES } from "../../../shared/data";
+import { BOSS_ARENA, CLASSES, COMBAT_SKILL_MAP, WORLD_BOSS_MAP, ZONE_MAP, ZONES } from "../../../shared/data";
 import PhaserView from "../game/PhaserView";
 import { claimNow, loadBoss, loadMe, sendChat, useGame, type ChatChannel } from "../store";
 import { Bar, Panel, dur, fmt } from "./common";
 import { BossPanel, EnhanceDialog, GuildPanel } from "./features";
 import { DungeonPanel, PetPanel } from "./dungeon";
+import { SkillPanel } from "./skills";
 import { ActivityPanel, CharacterPanel, CraftPanel, InventoryPanel, QuestList, RankPanel, SalesPanel, ShopPanel, SummaryModal, WalletPanel, activityLabel } from "./panels";
 
-type Tab = "activity" | "character" | "bag" | "craft" | "shop" | "dungeon" | "pet" | "boss" | "guild" | "wallet" | "sales" | "rank";
+type Tab = "activity" | "character" | "skill" | "bag" | "craft" | "shop" | "dungeon" | "pet" | "boss" | "guild" | "wallet" | "sales" | "rank";
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: "activity", label: "사냥 · 생활", icon: "🗺️" },
   { id: "character", label: "캐릭터", icon: "🧝" },
+  { id: "skill", label: "스킬", icon: "📘" },
   { id: "bag", label: "가방", icon: "🎒" },
   { id: "craft", label: "제작", icon: "🔨" },
   { id: "shop", label: "상점", icon: "🏪" },
@@ -47,14 +49,17 @@ export default function GameScreen() {
   }, [fightingBoss]);
 
   const petSpecies = ch?.pets.find((p) => p.active)?.species ?? null;
+  const st = ch?.derived.skills?.strike;
+  const strikeKey = st ? `${st.id}:${st.mult}` : "";
+  const strikeInfo = useMemo(() => (st ? { name: COMBAT_SKILL_MAP[st.id]?.name ?? "", icon: COMBAT_SKILL_MAP[st.id]?.icon ?? "", mult: st.mult, cd: st.cd } : null), [strikeKey]); // eslint-disable-line react-hooks/exhaustive-deps
   const sync = useMemo(() => ({
     zoneId: !ch?.activity ? ZONES[0].id : ch.activity.type === "hunt" ? ch.activity.zoneId : ch.activity.type === "boss" ? BOSS_ARENA.id
       : ZONES.find((z) => z.nodes.includes((ch.activity as { nodeId: string }).nodeId))?.id ?? ZONES[0].id,
     activity: ch?.activity ?? null,
-    self: ch ? { name: ch.name, classId: ch.classId, level: ch.level, atk: ch.derived.atk, interval: ch.derived.interval, pet: petSpecies } : null,
+    self: ch ? { name: ch.name, classId: ch.classId, level: ch.level, atk: ch.derived.atk, interval: ch.derived.interval, pet: petSpecies, strike: strikeInfo } : null,
     players,
     boss: fightingBoss && boss?.boss ? { id: boss.boss.instance, bossId: boss.boss.bossId, name: boss.boss.name, level: boss.boss.level, hp: boss.boss.hp, maxHp: boss.boss.maxHp, def: boss.boss.def } : null,
-  }), [ch?.activity, ch?.name, ch?.classId, ch?.level, ch?.derived.atk, ch?.derived.interval, petSpecies, players, fightingBoss, boss?.boss]);
+  }), [ch?.activity, ch?.name, ch?.classId, ch?.level, ch?.derived.atk, ch?.derived.interval, petSpecies, strikeInfo, players, fightingBoss, boss?.boss]);
 
   if (!ch) return <div className="h-full grid place-items-center text-white/50">불러오는 중…</div>;
   const zone = ZONE_MAP[sync.zoneId] ?? BOSS_ARENA;
@@ -155,6 +160,7 @@ export default function GameScreen() {
               <Panel title={TABS.find((t) => t.id === tab)!.label} onClose={() => setTab(null)} className="w-full">
                 {tab === "activity" && <ActivityPanel />}
                 {tab === "character" && <CharacterPanel />}
+                {tab === "skill" && <SkillPanel />}
                 {tab === "bag" && <InventoryPanel />}
                 {tab === "craft" && <CraftPanel />}
                 {tab === "shop" && <ShopPanel />}
@@ -176,8 +182,9 @@ export default function GameScreen() {
       <nav className="flex overflow-x-auto scroll-thin bg-ink-900/95 border-t border-gold-500/20 z-10" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
         {TABS.map((t) => (
           <button key={t.id} onClick={() => setTab(tab === t.id ? null : t.id)} data-testid={`tab-${t.id}`}
-            className={`flex-1 min-w-[68px] py-2 flex flex-col items-center gap-0.5 text-[11px] ${tab === t.id ? "text-gold-300" : "text-white/60 hover:text-white"}`}>
+            className={`relative flex-1 min-w-[68px] py-2 flex flex-col items-center gap-0.5 text-[11px] ${tab === t.id ? "text-gold-300" : "text-white/60 hover:text-white"}`}>
             <span className="text-lg leading-none">{t.icon}</span>{t.label}
+            {t.id === "skill" && (ch?.combatSkills.free ?? 0) > 0 && <span className="absolute top-1 right-3 w-2 h-2 rounded-full bg-red-500" data-testid="skill-dot" />}
           </button>
         ))}
       </nav>

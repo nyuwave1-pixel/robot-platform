@@ -17,6 +17,7 @@ import {
   ATTENDANCE_GP, BASE_STATS, BOSS_GP, CLASSES, ClassId, DAILY_QUESTS, EQUIPMENT_BY_TIER, EquipDef, INVENTORY_LIMIT, ITEMS, LifeSkill,
   MAX_CHARACTERS_PER_ACCOUNT, MAX_ENHANCE, NODES, RECIPES, Rarity, SHOP, STAT_KEYS, StatKey, WORLD_BOSS_MAP, enhanceCost, enhanceRate, expToNext,
   PET_MAP, guildBonus, petBonusValue, petExpToNext, skillExpToNext,
+  COMBAT_SKILLS, combatSkillPoints, combatSkillResetCost,
 } from "../shared/data";
 import {
   Activity, Potions, Settlement, applyExp, applySkillExp, bossDamage, createRng, derive, gearSellPrice, rollGear, rollRarity, settle, sumGear,
@@ -58,6 +59,12 @@ export async function characterView(c: Tx, accountId: string, charId: string, no
     achievements: ach.map((a) => a.achievement_id),
     guild: guild ? { name: guild.name as string, level: guild.level as number, bonus: guildBonus(guild.level) } : null,
     bossRewardsPending: bossPending,
+    combatSkills: (() => {
+      const mine = COMBAT_SKILLS.filter((x) => x.classId === ch.class_id);
+      const levels = Object.fromEntries(mine.map((x) => [x.id, Number(ch.combat_skills?.[x.id] ?? 0)]));
+      const used = Object.values(levels).reduce((a, b) => a + b, 0);
+      return { levels, points: combatSkillPoints(ch.level), used, free: combatSkillPoints(ch.level) - used, resetCost: combatSkillResetCost(ch.level) };
+    })(),
     pets: pets.map((p) => ({ id: p.id, species: p.species, level: p.level, exp: Number(p.exp), toNext: petExpToNext(p.level), active: p.active, bonus: petBonusValue(PET_MAP[p.species]?.bonus ?? "atk", p.level) })),
     serverNow: now.toISOString(),
   };

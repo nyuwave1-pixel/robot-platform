@@ -399,3 +399,48 @@ export function petFoodValue(itemId: string): number {
   if (!d || d.kind !== "material" || itemId === "pet_egg" || itemId === "boss_core") return 0;
   return d.sell;
 }
+
+// ───────────────────────── 전투 스킬 ─────────────────────────
+// 방치형이라 스킬은 전투 중 자동 발동한다. 레벨 업으로 얻는 스킬 포인트로만 배운다 (구매 불가).
+export type CombatSkillKind = "strike" | "heal" | "atk" | "def" | "hp" | "crit" | "speed";
+export interface CombatSkillDef {
+  id: string; classId: ClassId; name: string; icon: string; kind: CombatSkillKind; reqLevel: number;
+  /** strike: 피해 배율 base + per·(L-1) / heal: 최대 체력 비율 / 패시브: 증가율(crit 은 더하는 값) */
+  base: number; per: number;
+  /** 액티브 재사용 대기(초) */
+  cooldown?: number;
+  desc: string;
+}
+export const COMBAT_SKILL_MAX = 10;
+export const HEAL_THRESHOLD = 0.5;
+export const COMBAT_SKILLS: CombatSkillDef[] = [
+  { id: "w_smash", classId: "warrior", name: "강타", icon: "🔨", kind: "strike", reqLevel: 1, base: 1.6, per: 0.08, cooldown: 6, desc: "6초마다 다음 공격이 큰 피해" },
+  { id: "w_wall", classId: "warrior", name: "철벽", icon: "🛡️", kind: "def", reqLevel: 10, base: 0.02, per: 0.02, desc: "방어력 증가" },
+  { id: "w_endure", classId: "warrior", name: "불굴", icon: "💪", kind: "heal", reqLevel: 20, base: 0.25, per: 0.02, cooldown: 15, desc: "체력이 절반 아래면 체력 회복 (15초 대기)" },
+  { id: "w_rage", classId: "warrior", name: "광전사", icon: "🔥", kind: "atk", reqLevel: 30, base: 0.02, per: 0.02, desc: "공격력 증가" },
+  { id: "m_fireball", classId: "mage", name: "화염구", icon: "☄️", kind: "strike", reqLevel: 1, base: 1.6, per: 0.08, cooldown: 6, desc: "6초마다 다음 공격이 큰 피해" },
+  { id: "m_shield", classId: "mage", name: "마나 실드", icon: "🔮", kind: "hp", reqLevel: 10, base: 0.02, per: 0.02, desc: "최대 체력 증가" },
+  { id: "m_meditate", classId: "mage", name: "명상", icon: "🧘", kind: "heal", reqLevel: 20, base: 0.2, per: 0.02, cooldown: 18, desc: "체력이 절반 아래면 체력 회복 (18초 대기)" },
+  { id: "m_focus", classId: "mage", name: "비전 집중", icon: "✨", kind: "crit", reqLevel: 30, base: 0.008, per: 0.008, desc: "치명타 확률 증가" },
+  { id: "r_pierce", classId: "ranger", name: "관통 사격", icon: "🏹", kind: "strike", reqLevel: 1, base: 1.5, per: 0.07, cooldown: 5, desc: "5초마다 다음 공격이 큰 피해" },
+  { id: "r_rapid", classId: "ranger", name: "속사", icon: "💨", kind: "speed", reqLevel: 10, base: 0.015, per: 0.015, desc: "공격 속도 증가" },
+  { id: "r_firstaid", classId: "ranger", name: "응급 처치", icon: "🩹", kind: "heal", reqLevel: 20, base: 0.2, per: 0.02, cooldown: 16, desc: "체력이 절반 아래면 체력 회복 (16초 대기)" },
+  { id: "r_hawkeye", classId: "ranger", name: "매의 눈", icon: "🦅", kind: "crit", reqLevel: 30, base: 0.008, per: 0.008, desc: "치명타 확률 증가" },
+  { id: "a_assassinate", classId: "assassin", name: "암살", icon: "🗡️", kind: "strike", reqLevel: 1, base: 2.0, per: 0.12, cooldown: 6, desc: "6초마다 다음 공격이 큰 피해" },
+  { id: "a_shadow", classId: "assassin", name: "그림자 걸음", icon: "🌑", kind: "hp", reqLevel: 10, base: 0.02, per: 0.02, desc: "최대 체력 증가" },
+  { id: "a_leech", classId: "assassin", name: "흡혈", icon: "🩸", kind: "heal", reqLevel: 20, base: 0.18, per: 0.02, cooldown: 14, desc: "체력이 절반 아래면 체력 회복 (14초 대기)" },
+  { id: "a_venom", classId: "assassin", name: "맹독", icon: "🧪", kind: "atk", reqLevel: 30, base: 0.02, per: 0.02, desc: "공격력 증가" },
+];
+export const COMBAT_SKILL_MAP: Record<string, CombatSkillDef> = Object.fromEntries(COMBAT_SKILLS.map((s) => [s.id, s]));
+/** 레벨 L 까지 받은 스킬 포인트 (Lv.1 = 1, 2레벨마다 1) */
+export function combatSkillPoints(level: number) {
+  return Math.floor((level + 1) / 2);
+}
+export function combatSkillValue(s: CombatSkillDef, level: number) {
+  const L = Math.max(1, Math.min(COMBAT_SKILL_MAX, Math.floor(level)));
+  return Math.round((s.base + s.per * (L - 1)) * 10000) / 10000;
+}
+/** 초기화 비용 (골드) */
+export function combatSkillResetCost(level: number) {
+  return level * 100;
+}

@@ -225,3 +225,77 @@ describe("던전 · 펫 규칙", () => {
     expect(PETS.reduce((s, x) => s + x.weight, 0)).toBe(100);
   });
 });
+
+describe("전투 스킬 규칙", () => {
+  it("직업마다 스킬 4개 (강타 · 회복 · 패시브 2), 모든 직업 Lv.1 강타", async () => {
+    const { COMBAT_SKILLS } = await import("../shared/data");
+    for (const c of CLASS_IDS) {
+      const mine = COMBAT_SKILLS.filter((s) => s.classId === c);
+      expect(mine).toHaveLength(4);
+      expect(mine.filter((s) => s.kind === "strike")).toHaveLength(1);
+      expect(mine.filter((s) => s.kind === "heal")).toHaveLength(1);
+      expect(mine.find((s) => s.kind === "strike")!.reqLevel).toBe(1);
+    }
+  });
+
+  it("스킬이 없으면 능력치 · 전투 결과가 예전과 같다", async () => {
+    const { applyCombatSkills } = await import("../shared/engine");
+    const p = derive("mage", 20, defaultStats(), sumGear([]));
+    const q = applyCombatSkills(p, "mage", {});
+    expect(q).toEqual(p);
+    // 다른 직업 스킬 · 0 레벨 · 모르는 id 는 무시
+    expect(applyCombatSkills(p, "mage", { w_smash: 5, m_fireball: 0, nope: 3 })).toEqual(p);
+    const m = MONSTERS[ZONES[1].monsters[0]];
+    expect(fight(createRng("s"), q, m, { potion_small: 0, potion_large: 0 })).toEqual(fight(createRng("s"), p, m, { potion_small: 0, potion_large: 0 }));
+  });
+
+  it("강타 · 패시브는 능력치 · 전투력 · 보스 피해를 올린다", async () => {
+    const { applyCombatSkills, bossDps } = await import("../shared/engine");
+    const { combatSkillValue, COMBAT_SKILL_MAP } = await import("../shared/data");
+    const p = derive("warrior", 40, defaultStats(), sumGear([]));
+    const q = applyCombatSkills(p, "warrior", { w_smash: 10, w_wall: 10, w_rage: 10 });
+    expect(q.skills?.strike).toEqual({ id: "w_smash", mult: combatSkillValue(COMBAT_SKILL_MAP.w_smash, 10), cd: 6 });
+    expect(q.def).toBe(Math.round(p.def * 1.2));
+    expect(q.atk).toBe(Math.round(p.atk * 1.2));
+    expect(q.power).toBeGreaterThan(p.power);
+    expect(bossDps(q, 50)).toBeGreaterThan(bossDps(p, 50) * 1.4);
+    const r = applyCombatSkills(derive("ranger", 40, defaultStats(), sumGear([])), "ranger", { r_rapid: 10 });
+    expect(r.interval).toBeCloseTo(1.0 * 0.85, 3);
+    const c = applyCombatSkills(derive("mage", 40, defaultStats(), sumGear([])), "mage", { m_focus: 10 });
+    expect(c.crit).toBeCloseTo(derive("mage", 40, defaultStats(), sumGear([])).crit + 0.08, 4);
+  });
+
+  it("강타는 같은 몬스터를 더 빨리 잡고, 회복은 버티는 시간을 늘린다", async () => {
+    const { applyCombatSkills } = await import("../shared/engine");
+    const p = derive("warrior", 30, defaultStats(), sumGear([]));
+    const strong = applyCombatSkills(p, "warrior", { w_smash: 10 });
+    const m = { ...MONSTERS[ZONES[2].monsters[2]], hp: 5000, atk: 1, def: 0 };
+    let a = 0, b = 0;
+    for (let i = 0; i < 20; i++) {
+      a += fight(createRng(`k${i}`), p, m, { potion_small: 0, potion_large: 0 }).seconds;
+      b += fight(createRng(`k${i}`), strong, m, { potion_small: 0, potion_large: 0 }).seconds;
+    }
+    expect(b).toBeLessThan(a * 0.85);
+    // 이길 수 없는 상대: 회복 스킬이 있으면 더 오래 버틴다
+    const killer = { ...m, hp: 1e9, atk: p.def + p.maxHp / 8 };
+    const healer = applyCombatSkills(p, "warrior", { w_endure: 10 });
+    const f1 = fight(createRng("h"), p, killer, { potion_small: 0, potion_large: 0 });
+    const f2 = fight(createRng("h"), healer, killer, { potion_small: 0, potion_large: 0 });
+    expect(f1.win).toBe(false);
+    expect(f2.seconds).toBeGreaterThan(f1.seconds);
+  });
+
+  it("스킬 배우기 조건: 직업 · 요구 레벨 · 최대 레벨 · 남은 포인트", async () => {
+    const { canLearnSkill } = await import("../shared/engine");
+    const { combatSkillPoints } = await import("../shared/data");
+    expect(combatSkillPoints(1)).toBe(1);
+    expect(combatSkillPoints(2)).toBe(1);
+    expect(combatSkillPoints(3)).toBe(2);
+    expect(canLearnSkill("warrior", 1, {}, "w_smash")).toBeNull();
+    expect(canLearnSkill("warrior", 1, { w_smash: 1 }, "w_smash")).toBe("no_skill_points");
+    expect(canLearnSkill("warrior", 50, {}, "m_fireball")).toBe("bad_skill");
+    expect(canLearnSkill("warrior", 50, {}, 123)).toBe("bad_skill");
+    expect(canLearnSkill("warrior", 9, {}, "w_wall")).toBe("level_too_low");
+    expect(canLearnSkill("warrior", 99, { w_smash: 10 }, "w_smash")).toBe("skill_max_level");
+  });
+});

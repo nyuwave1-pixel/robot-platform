@@ -29,7 +29,7 @@
 | GET | `/api/wallet/ledger` | 내 원장 내역 |
 | GET | `/api/sales` | 추천 코드, 세일즈 미션, 내 실적 |
 | POST | `/api/characters` | `{ name, classId }` 생성 |
-| GET | `/api/characters/:id` | 상세 (`pets[]`: 종류 · 레벨 · 경험치 · 동행 여부 · 보너스 포함) |
+| GET | `/api/characters/:id` | 상세 (`combatSkills`: 레벨 · 받은/쓴/남은 포인트 · 초기화 비용, `derived.skills`: 발동 스킬, `pets[]`: 종류 · 레벨 · 경험치 · 동행 여부 · 보너스 포함) |
 | POST | `/api/characters/:id/claim` | 서버 시각 기준 정산 → 보상 요약 (5초 미만이면 null). 요약에 길드 보너스와 함께 `petBonusExp` · `petBonusGold` |
 | POST | `/api/characters/:id/activity` | `{ activity: {type:"hunt",zoneId,monsterId} \| {type:"gather",nodeId} \| {type:"boss"} \| null }` — 먼저 정산 후 변경 |
 | POST | `/api/characters/:id/stats` | `{ alloc: { str, dex, int, vit } }` 포인트 분배 |
@@ -41,6 +41,8 @@
 | GET | `/api/guilds?q=` | 길드 목록 · 검색 |
 | GET | `/api/characters/:id/guild` | 내 길드 (없으면 `guild: null`, 재가입 대기 `cooldownUntil`) |
 | POST | `/api/characters/:id/guild/create` `{ name }`, `/join` `{ guildId }`, `/leave`, `/kick` `{ characterId }`, `/role` `{ characterId, role: member\|officer\|leader }`, `/notice` `{ text }`, `/donate` `{ gold }` | 길드 관리. 권한: 길드장 전부, 부길드장은 일반 길드원 추방 · 공지만 |
+| POST | `/api/characters/:id/skills/learn` | `{ skillId }` 전투 스킬 1레벨 올리기 (먼저 정산). 오류 `bad_skill`, `level_too_low`, `skill_max_level`, `no_skill_points` |
+| POST | `/api/characters/:id/skills/reset` | 전투 스킬 초기화 → `{ cost }` (골드 = 레벨 × 100). 오류 `no_skills`, `not_enough_gold` |
 | GET | `/api/characters/:id/dungeons` | 하루 입장 횟수 `entriesPerDay` · 사용 `used` · 남은 `left`, 던전별 완주 수 `clears`, 최근 기록 10개 |
 | POST | `/api/characters/:id/dungeons/:dungeon/enter` | 입장 1회 소모 후 즉시 판정 → `{ runId, stages[], stagesCleared, cleared, exp, gold, items, potionsUsed, gear, egg, firstClear, levelsGained, entriesLeft, character }`. 오류 `bad_dungeon`, `level_too_low`, `no_dungeon_entries`(409). 먼저 정산 |
 | POST | `/api/characters/:id/pets/hatch` | 신비한 알 1개로 부화 (첫 펫은 자동 동행). 오류 `not_enough_materials`, `pet_limit`(20마리) |

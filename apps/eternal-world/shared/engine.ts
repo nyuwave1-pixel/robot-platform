@@ -6,11 +6,16 @@ import {
   BASE_STATS, CLASSES, ClassId, EquipDef, GearStats, ITEMS, LifeSkill, MAX_LEVEL, MONSTERS, MonsterDef, NODES, NodeDef,
   RARITIES, RARITY_MAP, Rarity, STAT_POINTS_PER_LEVEL, StatKey, ZERO_STATS, ZONE_MAP, EQUIPMENT_BY_TIER, expToNext, skillExpToNext,
   BOSS_MIN_LEVEL, ENHANCE_STAT_BONUS, MAX_ENHANCE, DungeonDef, DUNGEON_STAGE_HEAL, DUNGEON_EGG_CHANCE, PET_MAP, dungeonMonster, petBonusValue,
+  COMBAT_SKILLS, COMBAT_SKILL_MAP, COMBAT_SKILL_MAX, HEAL_THRESHOLD, combatSkillPoints, combatSkillValue,
 } from "./data";
 import { Rng, createRng, pickWeighted } from "./rng";
 
 // ───────────────────────── 능력치 ─────────────────────────
-export interface Derived { maxHp: number; atk: number; def: number; crit: number; interval: number; power: number }
+export interface CombatSkills {
+  strike?: { id: string; mult: number; cd: number };
+  heal?: { id: string; pct: number; cd: number };
+}
+export interface Derived { maxHp: number; atk: number; def: number; crit: number; interval: number; power: number; skills?: CombatSkills }
 
 export function sumGear(list: GearStats[]): GearStats {
   return list.reduce((a, g) => ({ atk: a.atk + g.atk, def: a.def + g.def, hp: a.hp + g.hp, crit: a.crit + g.crit }), { ...ZERO_STATS });
@@ -52,8 +57,51 @@ export function applyPet(d: Derived, pet: { species: string; level: number } | n
   if (def.bonus === "def") out.def = Math.round(d.def * (1 + v));
   if (def.bonus === "hp") out.maxHp = Math.round(d.maxHp * (1 + v));
   if (def.bonus === "crit") out.crit = Math.min(0.6, Math.round((d.crit + v) * 10000) / 10000);
-  out.power = powerOf(out.atk, out.def, out.maxHp, out.crit, out.interval);
+  out.power = powerOfDerived(out);
   return out;
+}
+
+// ───────────────────────── 전투 스킬 ─────────────────────────
+/** 강타류 스킬이 평균 초당 피해를 몇 배로 올리는지 (cd 초마다 공격 1회가 mult 배) */
+export function strikeFactor(d: Derived) {
+  const s = d.skills?.strike;
+  return s ? 1 + (s.mult - 1) * Math.min(1, d.interval / s.cd) : 1;
+}
+/** 전투력: 기본 식 + 강타(공격 항) · 회복(체력 항) 보정. 스킬이 없으면 powerOf 와 같다 */
+export function powerOfDerived(d: Derived) {
+  if (!d.skills?.strike && !d.skills?.heal) return powerOf(d.atk, d.def, d.maxHp, d.crit, d.interval);
+  const hf = d.skills?.heal ? 1 + d.skills.heal.pct * 0.5 : 1;
+  return Math.round((d.atk / d.interval) * (1 + d.crit * 0.8) * 4 * strikeFactor(d) + d.maxHp * 0.6 * hf + d.def * 6);
+}
+/** 배운 전투 스킬(직업이 다르거나 0레벨인 것은 무시)을 능력치에 반영 */
+export function applyCombatSkills(d: Derived, classId: ClassId, levels: Record<string, number> | null | undefined): Derived {
+  const out: Derived = { ...d };
+  const skills: CombatSkills = {};
+  for (const [id, lv] of Object.entries(levels ?? {})) {
+    const def = COMBAT_SKILL_MAP[id];
+    if (!def || def.classId !== classId || !(lv >= 1)) continue;
+    const v = combatSkillValue(def, lv);
+    if (def.kind === "strike") skills.strike = { id, mult: v, cd: def.cooldown! };
+    else if (def.kind === "heal") skills.heal = { id, pct: v, cd: def.cooldown! };
+    else if (def.kind === "atk") out.atk = Math.round(out.atk * (1 + v));
+    else if (def.kind === "def") out.def = Math.round(out.def * (1 + v));
+    else if (def.kind === "hp") out.maxHp = Math.round(out.maxHp * (1 + v));
+    else if (def.kind === "crit") out.crit = Math.min(0.6, Math.round((out.crit + v) * 10000) / 10000);
+    else if (def.kind === "speed") out.interval = Math.round(out.interval * (1 - v) * 1000) / 1000;
+  }
+  if (skills.strike || skills.heal) out.skills = skills;
+  out.power = powerOfDerived(out);
+  return out;
+}
+/** 스킬 1레벨 올리기가 가능한지 (가능하면 null, 아니면 오류 코드) */
+export function canLearnSkill(classId: ClassId, charLevel: number, levels: Record<string, number>, skillId: unknown): string | null {
+  const def = typeof skillId === "string" ? COMBAT_SKILL_MAP[skillId] : undefined;
+  if (!def || def.classId !== classId) return "bad_skill";
+  if (charLevel < def.reqLevel) return "level_too_low";
+  if ((levels[def.id] ?? 0) >= COMBAT_SKILL_MAX) return "skill_max_level";
+  const used = COMBAT_SKILLS.filter((s) => s.classId === classId).reduce((n, s) => n + (levels[s.id] ?? 0), 0);
+  if (used >= combatSkillPoints(charLevel)) return "no_skill_points";
+  return null;
 }
 
 export function defaultStats(): Record<StatKey, number> {
@@ -141,17 +189,32 @@ export function fight(rng: Rng, p: Derived, m: MonsterDef, potions: Potions, sta
   let tp = p.interval * 0.5; // 선제 공격
   let tm = m.interval;
   const used: Potions = { potion_small: 0, potion_large: 0 };
+  // 전투 스킬 (자동 발동). 스킬이 없으면 난수 소비 순서까지 예전과 같다
+  const strike = p.skills?.strike;
+  const heal = p.skills?.heal;
+  let strikeAt = strike ? strike.cd : Infinity;
+  let healAt = 0;
   let t = 0;
   while (t < FIGHT_LIMIT_SEC) {
     if (tp <= tm) {
       t = tp;
-      mhp -= damage(rng, p.atk, m.def, p.crit);
+      let dmg = damage(rng, p.atk, m.def, p.crit);
+      if (strike && t >= strikeAt) {
+        dmg = Math.round(dmg * strike.mult);
+        strikeAt = t + strike.cd;
+      }
+      mhp -= dmg;
       if (mhp <= 0) return { win: true, seconds: t, potionsUsed: used, hpLeft: php };
       tp += p.interval;
     } else {
       t = tm;
       php -= damage(rng, m.atk, p.def, 0.05);
       if (php <= 0) return { win: false, seconds: t, potionsUsed: used, hpLeft: 0 };
+      // 회복 스킬: 체력 절반 아래, 재사용 대기 끝남
+      if (heal && php < p.maxHp * HEAL_THRESHOLD && t >= healAt) {
+        php = Math.min(p.maxHp, php + Math.round(p.maxHp * heal.pct));
+        healAt = t + heal.cd;
+      }
       // 자동 물약: 체력 30% 이하
       if (php < p.maxHp * 0.3) {
         const kind: keyof Potions | null = potions.potion_large - used.potion_large > 0 ? "potion_large" : potions.potion_small - used.potion_small > 0 ? "potion_small" : null;
@@ -278,7 +341,7 @@ export function settle(i: SettleInput): Settlement {
 // ───────────────────────── 월드 보스 ─────────────────────────
 /** 초당 평균 피해 (결정론적: 같은 능력치면 같은 값) */
 export function bossDps(p: Derived, bossDef: number) {
-  return (Math.max(1, p.atk - bossDef * 0.5) * (1 + p.crit * 0.8)) / p.interval;
+  return ((Math.max(1, p.atk - bossDef * 0.5) * (1 + p.crit * 0.8)) / p.interval) * strikeFactor(p);
 }
 export function bossDamage(p: Derived, bossDef: number, seconds: number) {
   return Math.max(0, Math.floor(bossDps(p, bossDef) * Math.max(0, seconds)));

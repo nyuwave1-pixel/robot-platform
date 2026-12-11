@@ -11,7 +11,7 @@ const DPR = Math.min(3, Math.max(1, window.devicePixelRatio || 1));
 export interface WorldSync {
   zoneId: string;
   activity: Activity | null;
-  self: { name: string; classId: string; level: number; atk: number; interval: number; pet?: string | null } | null;
+  self: { name: string; classId: string; level: number; atk: number; interval: number; pet?: string | null; strike?: { name: string; icon: string; mult: number; cd: number } | null } | null;
   players: { id: string; name: string; classId: string; level: number; doing: string }[];
   /** 월드 보스 전장일 때 서버가 알려 준 공유 체력 */
   boss?: { id: number; bossId: string; name: string; level: number; hp: number; maxHp: number; def: number } | null;
@@ -73,7 +73,7 @@ export class WorldScene extends Phaser.Scene {
     this.state = s;
     if (!this.ready) return;
     if (s.zoneId !== this.zoneId) this.buildZone(ZONE_MAP[s.zoneId] ?? (s.zoneId === BOSS_ARENA.id ? BOSS_ARENA : ZONES[0]));
-    const key = JSON.stringify([s.activity, s.self?.classId, s.self?.name, s.self?.level, s.self?.pet ?? null, s.boss?.id ?? null]);
+    const key = JSON.stringify([s.activity, s.self?.classId, s.self?.name, s.self?.level, s.self?.pet ?? null, s.self?.strike?.mult ?? null, s.boss?.id ?? null]);
     if (key !== this.actKey) { this.actKey = key; this.buildActivity(); }
     if (s.boss) { this.bossRatio = Math.max(0, s.boss.hp / s.boss.maxHp); this.drawBossHp(); }
     this.syncOthers();
@@ -262,8 +262,10 @@ export class WorldScene extends Phaser.Scene {
         delay: Math.max(450, self.interval * 1000), loop: true, callback: () => {
           if (!this.hero || !this.target) return;
           this.lunge(this.hero, 1);
-          const crit = Math.random() < 0.15;
-          this.floatText(this.target.x, this.target.y - 50, crit ? `${Math.round(self.atk * 1.8)}!` : `${self.atk}`, crit ? "#ffd75e" : "#ffffff", crit ? 22 : 17);
+          if (this.strikeNow(self, this.target.x, this.target.y - 50, self.atk)) { /* 스킬 연출 */ } else {
+            const crit = Math.random() < 0.15;
+            this.floatText(this.target.x, this.target.y - 50, crit ? `${Math.round(self.atk * 1.8)}!` : `${self.atk}`, crit ? "#ffd75e" : "#ffffff", crit ? 22 : 17);
+          }
           this.slash(this.target.x, this.target.y - 22);
           this.tweens.add({ targets: this.target, alpha: 0.5, duration: 70, yoyo: true });
           left--;
@@ -322,8 +324,10 @@ export class WorldScene extends Phaser.Scene {
       delay: Math.max(450, self.interval * 1000), loop: true, callback: () => {
         if (!this.hero || !this.target) return;
         this.lunge(this.hero, 1.3);
-        const crit = Math.random() < 0.15;
-        this.floatText(this.target.x + Phaser.Math.Between(-30, 30), this.target.y - 110, crit ? `${Math.round(per * 1.8)}!` : `${per}`, crit ? "#ffd75e" : "#ffffff", crit ? 24 : 18);
+        if (!this.strikeNow(self, this.target.x, this.target.y - 110, per)) {
+          const crit = Math.random() < 0.15;
+          this.floatText(this.target.x + Phaser.Math.Between(-30, 30), this.target.y - 110, crit ? `${Math.round(per * 1.8)}!` : `${per}`, crit ? "#ffd75e" : "#ffffff", crit ? 24 : 18);
+        }
         this.slash(this.target.x - 20, this.target.y - 60);
         this.tweens.add({ targets: img, alpha: 0.7, duration: 60, yoyo: true });
         // 가끔 보스의 광역 공격 연출
@@ -373,6 +377,21 @@ export class WorldScene extends Phaser.Scene {
       const ang = (k / 8) * Math.PI * 2;
       this.tweens.add({ targets: s, x: x + Math.cos(ang) * 34, y: y + Math.sin(ang) * 20 - 10, alpha: 0, angle: 180, duration: 520, onComplete: () => s.destroy() });
     }
+  }
+
+  /** 강타 스킬 연출: 재사용 대기마다 한 번 (실제 피해는 서버 정산) */
+  private hitNo = 0;
+  private strikeNow(self: NonNullable<WorldSync["self"]>, x: number, y: number, base: number) {
+    const s = self.strike;
+    if (!s || !this.hero) return false;
+    const every = Math.max(1, Math.round(s.cd / Math.max(0.45, self.interval)));
+    if (++this.hitNo % every !== 0) return false;
+    this.floatText(x, y - 26, `${s.icon} ${s.name}`, "#ff9e5e", 15);
+    this.floatText(x, y, `${Math.round(base * s.mult)}!!`, "#ff6b3d", 26);
+    const ring = this.add.circle(x, y + 30, 16, 0xff7a3d, 0.45).setDepth(9400);
+    this.world.add(ring);
+    this.tweens.add({ targets: ring, scale: 3.2, alpha: 0, duration: 380, onComplete: () => ring.destroy() });
+    return true;
   }
 
   private floatText(x: number, y: number, text: string, color: string, size: number) {

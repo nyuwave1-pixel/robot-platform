@@ -35,6 +35,7 @@ PostgreSQL, 스키마 `ew`. 마이그레이션: `server/migrations/*.sql`, 적�
 | `boss_rewards` | 처치 순간 계산해 둔 순위별 보상. `claimed_at` 으로 1회만 수령 |
 | `dungeon_runs` | 던전 입장 1회 = 1행. KST 날짜 `day`, 판정 시드 `seed`, 입장 전투력, 통과 단계 `0..5`, 결과 JSON. `(character_id, day)` 인덱스로 하루 횟수 계산 |
 | `dungeon_clears` | 캐릭터×던전 첫 완주 시각 · 완주 수 (첫 완주 알 확정 판단) |
+| `characters.combat_skills` | 전투 스킬 레벨 `{ 스킬 id: 레벨 }` (jsonb 객체 체크). 서버가 직업 · 요구 레벨 · 포인트를 검사한 뒤에만 바꿈, 변경은 `game_transactions` 의 `skill_learn` · `skill_reset` 으로 기록 |
 | `character_pets` | 펫. 레벨 `1..30`, 경험치, 출처. **동행 펫 1마리만** (`active` 부분 유니크 인덱스) |
 
 ## 정합성 규칙

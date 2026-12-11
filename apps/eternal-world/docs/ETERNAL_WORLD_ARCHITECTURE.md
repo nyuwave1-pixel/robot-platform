@@ -15,6 +15,7 @@
    ├─ server/boss.ts     월드 보스 (공유 체력·등장·처치 보상 계산)
    ├─ server/dungeon.ts  던전 (하루 입장 횟수, 즉시 판정, 시드 기록)
    ├─ server/pets.ts     펫 (부화·동행·먹이)
+   ├─ server/skills.ts   전투 스킬 (배우기·초기화)
    ├─ server/ledger.ts   GP/SP 원장 (append-only, 멱등 키)
    ├─ server/sales.ts    주문 → 보류 → 확정 → 환불 회수
    ├─ server/presence.ts 지역별 접속자·지역/길드 채팅 (메모리)
