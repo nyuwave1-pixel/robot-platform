@@ -52,3 +52,18 @@ test('supply prices climb with the wave: early buys are a choice, late buys are 
   for (let n = 5; n <= 15; n++) assert.ok(holdPrice('mortar', n) <= income(n), `wave ${n}: one clean wave still pays for a mortar`);
   for (let n = 1; n < 30; n++) assert.ok(holdPrice('medkit', n + 1) > holdPrice('medkit', n) && holdPrice('mortar', n + 1) > holdPrice('mortar', n));
 });
+
+test('records are kept per difficulty; an old single record moves to REGULAR', async () => {
+  const { holdRecord, holdRecordAfter, holdRecords } = await import('../src/config/holdout.js');
+  assert.deepEqual(holdRecord(undefined, 'veteran'), { best: 0, bestScore: 0, runs: 0 }, 'nothing saved yet');
+  const legacy = { best: 7, bestScore: 9100, runs: 4, last: { cleared: 5, score: 6000, at: 1 } };
+  assert.deepEqual(holdRecords(legacy), { regular: legacy }, 'pre-split save is filed under REGULAR');
+  assert.equal(holdRecord(legacy, 'recruit').best, 0, 'other difficulties start empty');
+  const a = holdRecordAfter(legacy, 'veteran', { cleared: 3, score: 2500 }, 2);
+  assert.deepEqual(a.old, { best: 0, bestScore: 0, runs: 0 }, 'a first VETERAN run is compared with nothing, not the REGULAR record');
+  assert.deepEqual(a.rec, { best: 3, bestScore: 2500, runs: 1, last: { cleared: 3, score: 2500, at: 2 } });
+  assert.deepEqual(a.saved.byDiff.regular, legacy, 'the REGULAR record is untouched');
+  const b = holdRecordAfter(a.saved, 'regular', { cleared: 2, score: 9500 }, 3);
+  assert.deepEqual([b.rec.best, b.rec.bestScore, b.rec.runs], [7, 9500, 5], 'best wave kept, best score raised, run counted');
+  assert.equal(b.saved.byDiff.veteran.best, 3, 'VETERAN kept');
+});

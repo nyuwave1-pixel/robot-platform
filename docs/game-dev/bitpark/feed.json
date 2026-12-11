@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T07:31:44.576Z",
+  "generatedAt": "2026-12-11T02:36:47.321Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/relaxed-ramanujan-83okpi",
-    "commit": "2109434"
+    "commit": "23f1132"
   },
   "section": {
     "id": "game-dev-lab",
@@ -758,6 +758,12 @@
   },
   "devlog": [
     {
+      "hash": "23f1132",
+      "date": "2026-12-10",
+      "area": "special-soldier",
+      "subject": "feat(special-soldier): HOLDOUT in Korean; PC request for the Unity HOLDOUT play layer"
+    },
+    {
       "hash": "2109434",
       "date": "2026-12-10",
       "area": "holdout",
@@ -990,12 +996,6 @@
       "date": "2026-12-04",
       "area": "general",
       "subject": "ARENA TACTICS: first-mission walkthrough tips (select → move → attack → end turn → enemy range → terrain)"
-    },
-    {
-      "hash": "78f00b5",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "SURVIVAL WORLD on phones: left-thumb stick (edge = sprint), drag-to-look, tap to act, action buttons"
     }
   ]
 }

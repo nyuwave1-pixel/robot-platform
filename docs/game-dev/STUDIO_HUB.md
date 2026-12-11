@@ -33,6 +33,7 @@ UE5 전용 항목(Lyra, GAS, Nanite, Lumen)은 `.uproject` 가 있는 프로젝�
 
 | 세션 | 대상 파일/폴더 | 시작일 |
 |---|---|---|
+| 허브(클라우드) | **HOLDOUT 난이도별 기록**(난이도마다 최고 기록 따로, 이전 기록은 정규로 이전, 브리핑에서 난이도 전환, 결과 화면에 난이도): `apps/special-soldier/src/config/{holdout.js,i18n-ko.js}`, `src/game/holdout.js`, `src/main.js`, `src/ui/menu.js`, `tests/{holdout.test.mjs,holdout.mjs}` | 2026-12-11 (푸시 완료) |
 | 허브(클라우드) | **HOLDOUT 한국어**: `apps/special-soldier/src/config/i18n-ko.js`(HOLDOUT 문구·HUD 조합 규칙 추가), 새 `apps/special-soldier/tests/holdout-ko.mjs` | 2026-12-10 (푸시 완료) |
 | 허브(클라우드) | **HOLDOUT 배너 부제 대비 + Unity Core 이식(규칙·가격만)**: `apps/special-soldier/src/ui/style.css`(#banner p 한 줄), 새 `apps/unity-studio/Assets/Scripts/Core/Holdout.cs`·`Tools~/gen-holdout-fixture.mjs`·`Tests/EditMode/{HoldoutRulesTests.cs,HoldoutFixture.g.cs}` | 2026-12-10 (푸시 완료) |
 | 허브(클라우드) | **Unity×Blender 에셋 파이프라인(13단계 요청 1차)**: 새 `docs/game-dev/unity-aaa/pipeline/`, 새 `apps/unity-studio/BlenderPipeline~/`, 새 `apps/unity-studio/Assets/Scripts/Core/Pipeline/`, 새 `Assets/Editor/Pipeline/`, 새 `Tests/EditMode/Pipeline*Tests.cs`, 새 `Core/Audio/`·`Runtime/Audio/`·`Resources/Audio/Footsteps/`·`UnityCompileCheck~/`, 수정 `Runtime/SliceFx.cs`(Step 한 줄) | 2026-12-06 |
