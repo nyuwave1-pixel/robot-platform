@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T08:16:25.312Z",
+  "generatedAt": "2026-12-11T09:57:00.011Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/relaxed-ramanujan-83okpi",
-    "commit": "ecc4dd6"
+    "commit": "e3679d6"
   },
   "section": {
     "id": "game-dev-lab",
@@ -66,6 +66,7 @@
         "docs/game-dev/screenshots/game-lab-lumen.png",
         "docs/game-dev/screenshots/game-lab-nightbloom.png",
         "docs/game-dev/screenshots/game-lab-orbit-golf.png",
+        "docs/game-dev/screenshots/game-lab-prismine.png",
         "docs/game-dev/screenshots/game-lab-riftward.png",
         "docs/game-dev/screenshots/game-lab-rogue-legends-en.png",
         "docs/game-dev/screenshots/game-lab-rogue-legends-map.png",
@@ -858,6 +859,39 @@
         "screenshot": "docs/game-dev/screenshots/game-lab-orbit-golf.png"
       },
       {
+        "slug": "prismine",
+        "name": "PRISMINE",
+        "genre": "match3",
+        "status": "playable",
+        "engine": "web (ES modules, Canvas 2D, Web Audio, shared FX engine)",
+        "summary": "오리지널 매치-3 퍼즐 — 광부 로봇과 결정을 바꿔 3개 이상을 맞춥니다. 광선·폭탄·프리즘 특수 결정과 특수끼리 조합, 얼음·바위 장애물, 점수·색 모으기·얼음·바위 목표의 단계 12개(봇 40판으로 난이도 보정). 색과 모양을 함께 구분, 시드 결정론, 교환 기록 리플레이 검증, 끌기·두 번 누르기·키보드, 한국어/영어.",
+        "created": "2026-12-11",
+        "learnedFrom": [],
+        "portal": {
+          "airobotphysical": {
+            "message": "game_result",
+            "rpByGrade": {
+              "S": 30,
+              "A": 22,
+              "B": 15,
+              "C": 8
+            },
+            "rpReward": 30
+          },
+          "bitpark": {
+            "sdk": "1.0.0",
+            "verify": "src/verify.js",
+            "levels": "src/levels.js",
+            "status": "verify-ready (not registered)",
+            "metric": "score (higher is better)",
+            "proof": "{ moves: two base-36 chars per swap (cell*2 + 0 right / 1 down) }"
+          }
+        },
+        "tests": 8,
+        "path": "apps/game-lab/prismine",
+        "screenshot": "docs/game-dev/screenshots/game-lab-prismine.png"
+      },
+      {
         "slug": "volthop",
         "name": "VOLTHOP",
         "genre": "platformer",
@@ -893,6 +927,18 @@
     ]
   },
   "devlog": [
+    {
+      "hash": "e3679d6",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "STUDIO_HUB: VOLTHOP live on airobotphysical.com (PR #19)"
+    },
+    {
+      "hash": "e70fda9",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Unity world dressing: Blender pipeline props placed on the island (roadmap phase 7)"
+    },
     {
       "hash": "ecc4dd6",
       "date": "2026-12-11",
@@ -1120,18 +1166,6 @@
       "date": "2026-12-10",
       "area": "unity-studio",
       "subject": "docs(unity-studio): full run-batch on e22930e (EditMode 425/426, PlayMode 40/42); UDS shared-memory crash while another 6000.6.9f1 editor runs"
-    },
-    {
-      "hash": "410bae0",
-      "date": "2026-12-10",
-      "area": "general",
-      "subject": "Merge PR #70: main-menu EXIT no longer covered by the status footer (e2e 66/66)"
-    },
-    {
-      "hash": "97f1c97",
-      "date": "2026-12-10",
-      "area": "special-soldier",
-      "subject": "feat(special-soldier): HOLDOUT polish — recorded CC0 SFX, scaled supply prices, toasts clear of the banner"
     }
   ]
 }
