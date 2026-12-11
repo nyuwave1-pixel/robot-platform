@@ -21,10 +21,10 @@ export const ATTEND_REWARDS: AttendReward[] = [
 export const COORD_SLOTS = 3;
 export const COORD_KEYS: Slot[] = ["hair", "outfit", "accessory", "earring", "necklace", "bag", "shoes", "makeup", "nail", "base", "shadow", "lip"];
 export interface Coord { items: Partial<Record<Slot, string | null>>; t: number }
-export const DESIGNED_BODIES = ["signature", "guest_mint", "guest_lavender", "guest_coral", "guest_gentle"] as const;
+export const DESIGNED_BODIES = ["signature", "guest_mint", "guest_lavender", "guest_coral", "guest_gentle", "guest_resort", "guest_street", "guest_office", "guest_casual", "guest_elder"] as const;
 export type DesignedBody = (typeof DESIGNED_BODIES)[number];
 /** 손님·광장 NPC 로 쓰는 디자인 캐릭터 */
-export const GUEST_BODIES: DesignedBody[] = ["guest_mint", "guest_lavender", "guest_coral", "guest_gentle"];
+export const GUEST_BODIES: DesignedBody[] = ["guest_mint", "guest_lavender", "guest_coral", "guest_gentle", "guest_resort", "guest_street", "guest_office", "guest_casual", "guest_elder"];
 
 export interface Look {
   skin: string; hairColor: string; eyeColor: string; lipColor: string;
@@ -99,6 +99,12 @@ export interface GameState {
   followers: number;
   /** 뷰티 자랑에서 마지막으로 확인한 받은 좋아요 합계 (새 좋아요 알림용) */
   bragLikesSeen?: number;
+  /** "내 팔로잉" 피드에서 마지막으로 본 가장 새 자랑 시각 (새 자랑 알림용) */
+  followSeenAt?: string;
+  /** BIT PARK 포인트로 산 한 번짜리 아이템 중 이 저장에 이미 넣은 것 (포털 인벤토리 동기화용) */
+  ppGranted?: string[];
+  /** 쓰기 요청을 보냈지만 결과를 아직 못 받은 젬 팩 (ref → 상품 id). 같은 ref 로 다시 물으면 서버가 한 번만 차감한다 */
+  ppPending?: Record<string, string>;
   following: string[];
   settings: { lang: Lang; quality: "auto" | "low" | "high"; tutorial: boolean; sound?: boolean; music?: number; charStyle?: "real" | "chibi" };
 

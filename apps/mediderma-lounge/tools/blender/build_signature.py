@@ -21,7 +21,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 import sys
 CLIPS = {"base": "Idle", "walk": "Walk", "sit": "Sit", "wave": "Wave", "dance": "Dance"}
 # 이름 → 키(m)
-CHARACTERS = {"signature": 1.65, "guest_mint": 1.65, "guest_lavender": 1.63, "guest_coral": 1.62, "guest_gentle": 1.76}
+CHARACTERS = {"signature": 1.65, "guest_mint": 1.65, "guest_lavender": 1.63, "guest_coral": 1.62, "guest_gentle": 1.76,
+              "guest_resort": 1.78, "guest_street": 1.80, "guest_office": 1.63, "guest_casual": 1.68, "guest_elder": 1.70}
 
 
 def imported(path):
