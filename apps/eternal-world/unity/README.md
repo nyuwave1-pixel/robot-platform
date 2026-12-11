@@ -9,13 +9,20 @@
 | 항목 | 상태 |
 |---|---|
 | 게임 데이터 내보내기 (`npm run export:unity` → `Resources/ew_data.json`) | 완료 · 확인됨 |
-| Blender 캐릭터 · 몬스터 생성 스크립트 (`Tools/blender/make_models.py`) | 작성 완료 · **작업 PC 에서 아직 실행 안 함** |
-| C# 코드 (서버 연결 · 3D 월드 · 이펙트 · UI · 빌드 · 테스트) | 작성 완료 · **Unity 에서 아직 컴파일 안 함** |
+| Blender 캐릭터 · 몬스터 생성 스크립트 (`Tools/blender/make_models.py`) | 작업 PC(Blender 5.3)에서 실행 확인 — 영웅 4 · 몬스터 12 FBX + 미리보기 |
+| C# 코드 (서버 연결 · 3D 월드 · 이펙트 · UI · 빌드 · 테스트) | Unity 6000.6.12f1 에서 컴파일 오류 0 · 프로젝트 설정(`EwBuild.Setup`) 통과 |
+| EditMode 테스트 | 작업 PC 에서 **13/13 통과** |
+| Windows 빌드 · 데모 화면 캡처 | 진행 중 |
+| WebGL 빌드 | **아직 못 함** — 작업 PC Unity 에 WebGL Build Support 모듈이 없음 (Unity Hub → 설치 → 모듈 추가) |
 | 서버 `/3d/` 정적 제공 (`UNITY_WEBGL_DIR`) | 완료 · 테스트 통과 |
 | VFX Graph 에셋 | 없음 — 코드는 `Resources/VFX/<이름>` 에셋이 있고 컴퓨트 셰이더를 지원할 때만 사용. 지금은 Shuriken 파티클로 재생 |
 | WebGL 에서 VFX Graph | **불가** (WebGL2 는 컴퓨트 셰이더 없음) → 웹에서는 항상 Shuriken |
 
-작업 PC(Unity 6000.6.12f1 · Blender 5.3)가 연결되면 `Tools/setup-pc.ps1` 로 생성 · 컴파일 · 테스트 · 빌드 · 화면 캡처를 확인합니다.
+작업 PC(Unity 6000.6.12f1 · Blender 5.3)에서 `Tools/setup-pc.ps1` 로 생성 · 컴파일 · 테스트 · 빌드 · 화면 캡처를 확인합니다.
+
+> **경로 주의**: 한글 경로(`C:\개발\…`)에서는 Unity 의 IL Post Processor 연결이 10분 넘게 재시도만 하다 멈췄고,
+> 같은 폴더를 영문 경로 정션으로 열자 컴파일이 진행됐습니다 (원인을 확정하진 못함 — PC 부하도 높았음). 영문 경로를 권장합니다: `mklink /J C:\ewu C:\개발\eternal-world-unity` 후
+> `setup-pc.ps1 -Root C:\ewu -Steps setup,test`.
 
 ## 구성
 
