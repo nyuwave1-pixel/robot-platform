@@ -7,7 +7,7 @@ using UnityEngine.UIElements;
 namespace SpecialSoldier
 {
     /// <summary>Esc opens a pause menu (UI Toolkit) that stops the game (timeScale 0, audio paused) and edits the saved options:
-    /// field of view, mouse sensitivity, invert Y, master volume, music, difficulty (applies on restart) and weather (immediate).
+    /// field of view, mouse sensitivity, invert Y, master volume, music, difficulty (applies on restart), weather and graphics (both immediate).
     /// Same options and ranges as the web game's settings screen (Core.GameSettings); stored by SettingsStore.</summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class PauseMenu : MonoBehaviour
@@ -24,6 +24,9 @@ namespace SpecialSoldier
         readonly System.Collections.Generic.List<(Button b, string id)> _diffButtons = new System.Collections.Generic.List<(Button, string)>();
         readonly System.Collections.Generic.List<(Button b, string id)> _skyButtons = new System.Collections.Generic.List<(Button, string)>();
         readonly System.Collections.Generic.List<(Button b, string id)> _fxButtons = new System.Collections.Generic.List<(Button, string)>();
+        readonly System.Collections.Generic.List<(Button b, string id)> _gfxButtons = new System.Collections.Generic.List<(Button, string)>();
+        Button _dynRes;
+        Label _gfxNote;
         string _diffAtStart;
 
         void Awake() { Instance = this; _diffAtStart = GameDirector.CurrentDifficulty.Id; }
@@ -79,6 +82,17 @@ namespace SpecialSoldier
                 var id = q.ToString().ToLowerInvariant(); var b = new Button(() => { SettingsStore.Edit(s => s.EffectsId = id); Refresh(); }) { text = id.ToUpper() };
                 b.AddToClassList("pause-choice"); fxRow.Add(b); _fxButtons.Add((b, id));
             }
+            // graphics tier + dynamic resolution (roadmap 9, Core.Rendering.GraphicsQuality, applied at once by GraphicsDirector)
+            Text(right, "GRAPHICS", "pause-head");
+            var gfxRow = new VisualElement(); gfxRow.AddToClassList("pause-buttons"); right.Add(gfxRow);
+            foreach (var gid in Core.Rendering.GraphicsQuality.Ids)
+            {
+                var id = gid; var b = new Button(() => { SettingsStore.Edit(s => s.GraphicsId = id); Refresh(); }) { text = id.ToUpper() };
+                b.AddToClassList("pause-choice"); gfxRow.Add(b); _gfxButtons.Add((b, id));
+            }
+            _dynRes = new Button(() => { SettingsStore.Edit(s => s.DynamicResolution = !s.DynamicResolution); Refresh(); });
+            _dynRes.AddToClassList("pause-choice"); gfxRow.Add(_dynRes);
+            _gfxNote = Text(right, "", "pause-note");
 
             var actions = new VisualElement(); actions.AddToClassList("pause-actions"); card.Add(actions);
             var resume = new Button(() => Close()) { text = "RESUME  [Esc]" }; resume.AddToClassList("pause-primary"); actions.Add(resume);
@@ -223,6 +237,11 @@ namespace SpecialSoldier
             var sky = SkyDirector.Instance;
             foreach (var (b, id) in _skyButtons) b.EnableInClassList("pause-on", sky != null ? id == sky.Target.Id : id == s.SkyId);
             foreach (var (b, id) in _fxButtons) b.EnableInClassList("pause-on", id == s.EffectsId);
+            foreach (var (b, id) in _gfxButtons) b.EnableInClassList("pause-on", id == s.GraphicsId);
+            _dynRes.text = s.DynamicResolution ? "DYNAMIC RES ON" : "DYNAMIC RES OFF";
+            _dynRes.EnableInClassList("pause-on", s.DynamicResolution);
+            var gd = Rendering.GraphicsDirector.I;
+            _gfxNote.text = gd && gd.Governor != null ? $"Running {gd.Preset.Id.ToUpper()} · render scale {gd.Governor.Scale * 100:0}%" : "";
             _diffNote.text = s.DifficultyId != _diffAtStart ? $"{Difficulty.FromId(s.DifficultyId).Label} applies when you restart the mission" : $"Playing on {GameDirector.CurrentDifficulty.Label}";
             var m = GameDirector.Instance ? GameDirector.Instance.Mission : null;
             _mission.text = m != null ? $"{m.Code} · {m.Name} · {HudMath.Clock(m.Stats.Time)}" : "";
