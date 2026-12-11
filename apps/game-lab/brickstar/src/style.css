@@ -1,0 +1,17 @@
+:root { --bg: #05060d; --panel: #12162c; --line: #2a3260; --ink: #eef0fa; --dim: #8f96b8; --gold: #ffd35a; }
+* { box-sizing: border-box; } [hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; background: radial-gradient(900px 600px at 50% -10%, #1a2260, var(--bg) 65%); color: var(--ink); font: 15px/1.45 system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; overscroll-behavior: none; }
+button { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+button:disabled { opacity: .4; cursor: default; } .dim { color: var(--dim); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; justify-content: center; }
+.title { max-width: 780px; margin: 0 auto; padding: 32px 16px; text-align: center; }
+.title h1 { font-size: 44px; letter-spacing: .22em; margin: 0; background: linear-gradient(90deg, #4ab4ff, #8a6aff, #ff5ab4, #ff8a2a); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 14px #4ab4ff50); }
+.big { font-size: 56px; color: var(--gold); margin: 6px 0 0; }
+.levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 22px 0 10px; }
+.levels button { text-align: left; } .levels button.done { border-color: #4a6aa0; } .levels span { display: block; font-size: 12px; color: var(--dim); }
+.play { position: fixed; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; }
+#game { display: block; }
+.hud { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; gap: 10px; padding: 8px max(12px, env(safe-area-inset-right)) 4px max(12px, env(safe-area-inset-left)); font: 600 14px ui-monospace, monospace; pointer-events: none; z-index: 2; white-space: nowrap; overflow: hidden; }
+.hud span:first-child { overflow: hidden; text-overflow: ellipsis; }
+.tip { position: absolute; left: 0; right: 0; top: 52%; text-align: center; font-size: 13px; color: var(--dim); pointer-events: none; padding: 0 12px; }
+#flash { position: fixed; left: 50%; top: 56px; transform: translateX(-50%); background: #000c; padding: 8px 14px; border-radius: 10px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 60; } #flash.on { opacity: 1; }
