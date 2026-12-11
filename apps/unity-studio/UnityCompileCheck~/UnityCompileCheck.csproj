@@ -13,12 +13,13 @@
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <NoWarn>$(NoWarn);CS1701;CS1702</NoWarn>
-    <DefineConstants>$(DefineConstants);UNITY_EDITOR;UNITY_5_3_OR_NEWER;UNITY_2021_3_OR_NEWER;UNITY_6000_0_OR_NEWER;SS_HAS_INPUT;SS_HAS_NAV;SS_HAS_URP</DefineConstants>
+    <DefineConstants>$(DefineConstants);UNITY_EDITOR;UNITY_5_3_OR_NEWER;UNITY_2021_3_OR_NEWER;UNITY_6000_0_OR_NEWER;SS_HAS_INPUT;SS_HAS_NAV;SS_HAS_URP;SS_HAS_VFXGRAPH</DefineConstants>
     <UnityManaged Condition="'$(UnityManaged)' == ''">/opt/unity-ref/Editor/Data/Managed</UnityManaged>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../Assets/Scripts/Core/**/*.cs" />
     <Compile Include="../Assets/Scripts/Runtime/Audio/**/*.cs" />
+    <Compile Include="../Assets/Scripts/Runtime/Vfx/**/*.cs" />
     <Compile Include="../Assets/Editor/Pipeline/**/*.cs" />
   </ItemGroup>
   <ItemGroup>

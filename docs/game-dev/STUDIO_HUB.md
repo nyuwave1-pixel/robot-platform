@@ -33,6 +33,7 @@ UE5 전용 항목(Lyra, GAS, Nanite, Lumen)은 `.uproject` 가 있는 프로젝�
 
 | 세션 | 대상 파일/폴더 | 시작일 |
 |---|---|---|
+| 허브(클라우드) | **Unity VFX Manager 연결(VFXManager 시계·배치 비우기·배치 통계)**: 새 `apps/unity-studio/Assets/Scripts/Core/Vfx/VfxManagerRules.cs`·`Runtime/Vfx/VfxManagerDriver.cs`·`Tests/EditMode/VfxManagerRulesTests.cs`, 수정 `Packages/manifest.json`(VFX Graph 17.6.0)·`Runtime/SpecialSoldier.Runtime.asmdef`(SS_HAS_VFXGRAPH)·`UnityCompileCheck~/UnityCompileCheck.csproj`, 문서 `docs/game-dev/unity-aaa/PHASE1_ANALYSIS.md`. 브랜치 `claude/loving-keller-3s6key` → 작업 브랜치로 초안 PR | 2026-12-11 |
 | 허브(클라우드) | **HOLDOUT 메달(동 5·은 10·금 15 웨이브, 난이도별)**: `apps/special-soldier/src/config/{holdout.js,i18n-ko.js}`, `src/game/holdout.js`, `src/main.js`, `src/ui/{menu.js,style.css}`, `tests/{holdout.test.mjs,holdout.mjs}`, `tools/assets/{build_audio.py,audio_sha256.json}`, `public/audio/{hold_medal.mp3,manifest.json}`, `docs/{ASSET_LICENSES,ASSET_SOURCES,THIRD_PARTY_NOTICES,GAME_DESIGN}.md` | 2026-12-11 (푸시 완료) |
 | 허브(클라우드) | **HOLDOUT 난이도별 기록**(난이도마다 최고 기록 따로, 이전 기록은 정규로 이전, 브리핑에서 난이도 전환, 결과 화면에 난이도): `apps/special-soldier/src/config/{holdout.js,i18n-ko.js}`, `src/game/holdout.js`, `src/main.js`, `src/ui/menu.js`, `tests/{holdout.test.mjs,holdout.mjs}` | 2026-12-11 (푸시 완료) |
 | 허브(클라우드) | **HOLDOUT 한국어**: `apps/special-soldier/src/config/i18n-ko.js`(HOLDOUT 문구·HUD 조합 규칙 추가), 새 `apps/special-soldier/tests/holdout-ko.mjs` | 2026-12-10 (푸시 완료) |
