@@ -416,7 +416,7 @@ namespace SpecialSoldier.EditorTools
             var root = new GameObject("Props"); root.transform.SetParent(level.transform);
             var cols = new GameObject("PropColliders"); cols.transform.SetParent(root.transform);
             Transform Node(string n) => glb ? glb.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == n) : null;
-            int drawn = 0, colliders = 0, missing = 0;
+            int drawn = 0, colliders = 0, missing = 0, dressed = 0;
             foreach (var pm in set.Models)
             {
                 var w = IslandTerrain.ToWorld(pm.X, pm.Y, pm.Z);
@@ -449,6 +449,9 @@ namespace SpecialSoldier.EditorTools
                     colliders++;
                 }
                 if (!c.Drawn) continue;
+                // roadmap 7: Blender pipeline props (sandbags, crates, drums, barriers) draw these when imported; the collider above stays
+                int pieces = SpecialSoldier.PipelineEditor.PipelineDressing.Place(c, root.transform);
+                if (pieces > 0) { dressed += pieces; drawn++; continue; }
                 Vector3 pos = c.Origin ? b : b + Vector3.up * (float)(c.Sy / 2);
                 bool turn = c.Rot90 || System.Math.Abs(c.RotY) > 1e-9;
                 float yaw = c.Rot90 ? -90f : (float)(-c.RotY * Mathf.Rad2Deg);   // the island's z is mirrored: yaw changes sign
@@ -563,7 +566,7 @@ namespace SpecialSoldier.EditorTools
                 named["BioSample"] = s.transform;
             }
             Physics.SyncTransforms();
-            Debug.Log($"[Slice] props: {drawn} drawn, {colliders} colliders, {set.Lights.Count} lamp lights, {set.Radars.Count} radar{(missing > 0 ? $", {missing} GLB models MISSING (boxes instead)" : "")}");
+            Debug.Log($"[Slice] props: {drawn} drawn, {colliders} colliders, {set.Lights.Count} lamp lights, {set.Radars.Count} radar, {dressed} pipeline pieces{(missing > 0 ? $", {missing} GLB models MISSING (boxes instead)" : "")}");
             return named;
         }
 
@@ -819,7 +822,10 @@ namespace SpecialSoldier.EditorTools
             var mats = new System.Collections.Generic.Dictionary<Material, Material>();
             Plant(glb, "Tree", layout.Trunks, models, cells, mats);
             Plant(glb, "Palm", layout.Palms, models, cells, mats);
-            Plant(glb, "Rock", layout.Rocks, models, cells, mats);
+            // roadmap 7: SM_BasaltRock (Blender pipeline) at the web rocks' places when imported, else the GLB rock
+            var (basalt, basaltMesh) = SpecialSoldier.PipelineEditor.PipelineDressing.RockSource();
+            if (basalt) PlantFrom(basalt, "SM_BasaltRock", layout.Rocks.Select(SpecialSoldier.Core.World.WorldDressing.Rock).ToList(), models, cells, mats, basaltMesh);
+            else Plant(glb, "Rock", layout.Rocks, models, cells, mats);
             veg.models = models.ToArray(); veg.cells = cells.ToArray();
             AssetDatabase.SaveAssets();
             int parts = models.Sum(m => m.parts.Length);
@@ -832,9 +838,16 @@ namespace SpecialSoldier.EditorTools
         {
             var src = glb.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == node);
             if (!src) { Debug.LogWarning($"[Slice] vegetation: GLB has no '{node}' node"); return; }
+            PlantFrom(src, node, items, models, cells, mats);
+        }
+
+        static void PlantFrom(Transform src, string node, System.Collections.Generic.List<IslandVegetation.Item> items,
+            System.Collections.Generic.List<InstancedVegetation.Model> models, System.Collections.Generic.List<InstancedVegetation.Cell> cells,
+            System.Collections.Generic.Dictionary<Material, Material> mats, string onlyMesh = null)
+        {
             // every mesh (and sub-mesh) under the model, with its transform relative to the model's root (the GLB lays models out in a row)
             var parts = new System.Collections.Generic.List<InstancedVegetation.Part>();
-            foreach (var f in src.GetComponentsInChildren<MeshFilter>(true).Where(f => f.sharedMesh))
+            foreach (var f in src.GetComponentsInChildren<MeshFilter>(true).Where(f => f.sharedMesh && (onlyMesh == null || f.name == onlyMesh)))
             {
                 var srcMats = f.GetComponent<MeshRenderer>().sharedMaterials;
                 for (int sub = 0; sub < f.sharedMesh.subMeshCount && sub < srcMats.Length; sub++)

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T08:05:52.333Z",
+  "generatedAt": "2026-12-11T08:16:25.312Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/relaxed-ramanujan-83okpi",
-    "commit": "510c16f"
+    "commit": "ecc4dd6"
   },
   "section": {
     "id": "game-dev-lab",
@@ -894,10 +894,58 @@
   },
   "devlog": [
     {
+      "hash": "ecc4dd6",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "STUDIO_HUB: claim world dressing (roadmap phase 7)"
+    },
+    {
+      "hash": "0ac7c4b",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge pull request #74 from nyuwave1-pixel/claude/loving-keller-3s6key"
+    },
+    {
+      "hash": "aa921c1",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "STUDIO_HUB: VOLTHOP registration requested, airobotverse PR #19"
+    },
+    {
+      "hash": "1fa4e85",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Unity VFX: VfxDirector.SetQuality frees empty VFX Graph batches when the preset drops"
+    },
+    {
+      "hash": "163f44b",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge remote branch; regenerate lab index and BIT PARK feed"
+    },
+    {
       "hash": "510c16f",
       "date": "2026-12-11",
       "area": "general",
       "subject": "VOLTHOP: original precision platformer lab game (10 rooms, replay proofs, PP items)"
+    },
+    {
+      "hash": "4228ccf",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge pull request #73 from nyuwave1-pixel/claude/loving-keller-3s6key"
+    },
+    {
+      "hash": "51b0b5a",
+      "date": "2026-12-11",
+      "area": "audio",
+      "subject": "feat(audio): mix buses, snapshots, distance-layered gunshots and voice budget for the Unity edition"
+    },
+    {
+      "hash": "a8f44c7",
+      "date": "2026-12-11",
+      "area": "hub",
+      "subject": "docs(hub): claim audio mix work (roadmap phase 5)"
     },
     {
       "hash": "d98faa7",
@@ -912,6 +960,12 @@
       "subject": "feat(vfx): rendered Blender flipbooks and FX meshes, with content tests"
     },
     {
+      "hash": "0acd3c5",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge the work branch; keep only the VFX batch-memory part (clock is VfxDirector's)"
+    },
+    {
       "hash": "67550b4",
       "date": "2026-12-11",
       "area": "general",
@@ -922,6 +976,12 @@
       "date": "2026-12-11",
       "area": "general",
       "subject": "Merge VFX runtime from the parallel session; keep VfxDirector, add batch stats and per-weapon muzzles"
+    },
+    {
+      "hash": "c8a2699",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "unity-studio: connect Unity's VFX Manager (clock per quality, empty-batch flush, batch report)"
     },
     {
       "hash": "15947e3",
@@ -1072,66 +1132,6 @@
       "date": "2026-12-10",
       "area": "special-soldier",
       "subject": "feat(special-soldier): HOLDOUT polish — recorded CC0 SFX, scaled supply prices, toasts clear of the banner"
-    },
-    {
-      "hash": "ba4bc40",
-      "date": "2026-12-10",
-      "area": "general",
-      "subject": "Merge remote-tracking branch 'origin/claude/relaxed-ramanujan-83okpi' into claude/exciting-allen-ii1ccw"
-    },
-    {
-      "hash": "450fb6d",
-      "date": "2026-12-10",
-      "area": "portal",
-      "subject": "docs(portal): regenerate BIT PARK feed"
-    },
-    {
-      "hash": "e22930e",
-      "date": "2026-12-10",
-      "area": "special-soldier",
-      "subject": "feat(special-soldier): BIT PARK shared FX overlay (hit / headshot / explosion) + portal FX settings in both editions; fix MiniJson numbers on Unity's Mono"
-    },
-    {
-      "hash": "2ba5b0c",
-      "date": "2026-12-07",
-      "area": "game-lab",
-      "subject": "feat(game-lab): NIGHTBLOOM — original survivor action (3 nights, 5 weapons, 5 charms, bosses, replay verify, PP items)"
-    },
-    {
-      "hash": "a0db0f1",
-      "date": "2026-12-06",
-      "area": "hub",
-      "subject": "docs(hub): main-menu fit merged with v0.24, e2e 66/66"
-    },
-    {
-      "hash": "5203bf2",
-      "date": "2026-12-06",
-      "area": "general",
-      "subject": "Merge claude/relaxed-ramanujan-83okpi; unify main-menu fit rules with v0.24"
-    },
-    {
-      "hash": "5ffce63",
-      "date": "2026-12-06",
-      "area": "general",
-      "subject": "Unity x Blender asset pipeline (phases 1-3), surface footsteps, Control Center"
-    },
-    {
-      "hash": "c27a5d7",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "merge: remote branch (game-lab), feed.json regenerated"
-    },
-    {
-      "hash": "c475180",
-      "date": "2026-12-04",
-      "area": "special-soldier",
-      "subject": "feat(special-soldier): HOLDOUT wave survival mode on the airfield LZ"
-    },
-    {
-      "hash": "e20ef45",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "Merge branch 'claude/relaxed-ramanujan-83okpi' of https://github.com/nyuwave1-pixel/robot-platform into claude/relaxed-ramanujan-83okpi"
     }
   ]
 }

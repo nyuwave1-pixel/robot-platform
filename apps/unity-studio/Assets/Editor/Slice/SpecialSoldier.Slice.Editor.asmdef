@@ -4,6 +4,7 @@
     "references": [
         "SpecialSoldier.Core",
         "SpecialSoldier.Runtime",
+        "SpecialSoldier.Pipeline.Editor",
         "Unity.AI.Navigation",
         "Unity.RenderPipelines.Core.Runtime",
         "Unity.RenderPipelines.Universal.Runtime"
