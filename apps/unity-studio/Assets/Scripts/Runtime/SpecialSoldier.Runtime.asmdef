@@ -34,6 +34,11 @@
             "name": "com.unity.render-pipelines.universal",
             "expression": "1.0.0",
             "define": "SS_HAS_URP"
+        },
+        {
+            "name": "com.unity.modules.vfx",
+            "expression": "1.0.0",
+            "define": "SS_HAS_VFX"
         }
     ],
     "noEngineReferences": false
