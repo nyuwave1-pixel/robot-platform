@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T08:05:35.772Z",
+  "generatedAt": "2026-12-11T08:05:52.333Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/relaxed-ramanujan-83okpi",
-    "commit": "d98faa7"
+    "commit": "510c16f"
   },
   "section": {
     "id": "game-dev-lab",
@@ -894,6 +894,12 @@
   },
   "devlog": [
     {
+      "hash": "510c16f",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "VOLTHOP: original precision platformer lab game (10 rooms, replay proofs, PP items)"
+    },
+    {
       "hash": "d98faa7",
       "date": "2026-12-11",
       "area": "general",
@@ -1126,12 +1132,6 @@
       "date": "2026-12-04",
       "area": "general",
       "subject": "Merge branch 'claude/relaxed-ramanujan-83okpi' of https://github.com/nyuwave1-pixel/robot-platform into claude/relaxed-ramanujan-83okpi"
-    },
-    {
-      "hash": "6d0f46c",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "STARFALL: original vertical shooter (3 stages, multi-phase bosses, graze/bombs), replay-verified tick inputs, touch, PP items, shared FX"
     }
   ]
 }

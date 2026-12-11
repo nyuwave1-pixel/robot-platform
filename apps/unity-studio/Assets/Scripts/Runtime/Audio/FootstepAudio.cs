@@ -23,7 +23,6 @@ namespace SpecialSoldier.Audio
         public float crouchHeight = 1.4f;       // CharacterController height below this = crouched
 
         CharacterController _cc;
-        AudioSource _src;
         Footsteps _rules;
         bool _wasGrounded = true;
         float _fallSpeed;
@@ -52,9 +51,6 @@ namespace SpecialSoldier.Audio
         {
             _cc = GetComponent<CharacterController>();
             _rules = new Footsteps(Random.Range(1, int.MaxValue));
-            _src = gameObject.AddComponent<AudioSource>();
-            _src.playOnAwake = false;
-            _src.spatialBlend = 0f;   // the player's own feet: 2D
             _lastPos = transform.position;
         }
 
@@ -96,8 +92,8 @@ namespace SpecialSoldier.Audio
         {
             var clip = Resources.Load<AudioClip>(e.ResourcePath);
             if (!clip) return;
-            _src.pitch = e.Pitch;
-            _src.PlayOneShot(clip, e.Volume * volume);
+            // through the mix (Footsteps bus: quieter in combat and intro shots, muffled under the pause menu and after a blast)
+            if (!AudioMixDirector.I.Play(clip, transform.position, false, e.Volume * volume, e.Pitch, Bus.Footsteps, "step", 0)) return;
             Played++;
             LastClip = e.ResourcePath;
         }
