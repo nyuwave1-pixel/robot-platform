@@ -1,8 +1,206 @@
 {
   "schema": "ss-asset-manifest/1",
   "generator": "apps/unity-studio/BlenderPipeline~/pipeline.py",
-  "blender": "5.3.0",
+  "blender": "5.3.1",
   "assets": [
+    {
+      "name": "FX_DebrisMetal",
+      "category": "vfx",
+      "source": "vfx.py:DebrisMetal",
+      "sourceSha256": "procedural",
+      "fbx": "FX_DebrisMetal/FX_DebrisMetal.fbx",
+      "fbxSha256": "d87bb979901668a5bf89b81a24607f8d405b7281d44441fa31a991bc6c6cad1e",
+      "lods": [
+        {
+          "level": 0,
+          "tris": 16
+        }
+      ],
+      "lodScreenHeights": [
+        0.5
+      ],
+      "collision": "none",
+      "materials": [
+        "M_DebrisMetal"
+      ],
+      "size": [
+        0.16,
+        0.028,
+        0.11
+      ],
+      "scale": 1.0,
+      "pivot": "bottom-center",
+      "lightmapUV": true,
+      "warnings": [
+        "generated UVs: UV0+UV1"
+      ],
+      "recipeSha256": "6581ccd2c817581ac1fc6bb7bf0937dbb222ab6664c4e7d2b1d3babc03b533a4"
+    },
+    {
+      "name": "FX_DebrisRock",
+      "category": "vfx",
+      "source": "vfx.py:DebrisRock",
+      "sourceSha256": "procedural",
+      "fbx": "FX_DebrisRock/FX_DebrisRock.fbx",
+      "fbxSha256": "f17c193c3c0a1e0a8ed8ac83ab0492dadc3d56b773346e81ac09fd6f7ddae594",
+      "lods": [
+        {
+          "level": 0,
+          "tris": 20
+        }
+      ],
+      "lodScreenHeights": [
+        0.5
+      ],
+      "collision": "none",
+      "materials": [
+        "M_DebrisRock"
+      ],
+      "size": [
+        0.0984,
+        0.0768,
+        0.1085
+      ],
+      "scale": 1.0,
+      "pivot": "bottom-center",
+      "lightmapUV": true,
+      "warnings": [
+        "generated UVs: UV0+UV1"
+      ],
+      "recipeSha256": "8cb8243ca3345f6308faae5155de13c923a66c51c6b43c2eebeb10e238978c13"
+    },
+    {
+      "name": "FX_DebrisWood",
+      "category": "vfx",
+      "source": "vfx.py:DebrisWood",
+      "sourceSha256": "procedural",
+      "fbx": "FX_DebrisWood/FX_DebrisWood.fbx",
+      "fbxSha256": "2a7d8e261f3f71112e44b6f73b34b595935a7f097ba8bb549586d0feba97bb21",
+      "lods": [
+        {
+          "level": 0,
+          "tris": 12
+        }
+      ],
+      "lodScreenHeights": [
+        0.5
+      ],
+      "collision": "none",
+      "materials": [
+        "M_DebrisWood"
+      ],
+      "size": [
+        0.18,
+        0.012,
+        0.022
+      ],
+      "scale": 1.0,
+      "pivot": "bottom-center",
+      "lightmapUV": true,
+      "warnings": [
+        "generated UVs: UV0+UV1"
+      ],
+      "recipeSha256": "45ce220d150ea221e3507fe249d36a9540aae36d5842170b25b2e6f8d8ed3371"
+    },
+    {
+      "name": "FX_MuzzleCone",
+      "category": "vfx",
+      "source": "vfx.py:MuzzleCone",
+      "sourceSha256": "procedural",
+      "fbx": "FX_MuzzleCone/FX_MuzzleCone.fbx",
+      "fbxSha256": "7c9ca1465c3282e6aa44c384985e43fb2db377a9eadc80ed0d847b48f7f421b4",
+      "lods": [
+        {
+          "level": 0,
+          "tris": 6
+        }
+      ],
+      "lodScreenHeights": [
+        0.5
+      ],
+      "collision": "none",
+      "materials": [
+        "M_MuzzleCone"
+      ],
+      "size": [
+        0.18,
+        0.35,
+        0.1559
+      ],
+      "scale": 1.0,
+      "pivot": "bottom-center",
+      "lightmapUV": true,
+      "warnings": [
+        "generated UVs: UV1"
+      ],
+      "recipeSha256": "8ccce92b98ad90a52bd5548faeabbe5f55b17860bc96a1ac8bb194f3e881a590"
+    },
+    {
+      "name": "FX_ShellCasing",
+      "category": "vfx",
+      "source": "vfx.py:ShellCasing",
+      "sourceSha256": "procedural",
+      "fbx": "FX_ShellCasing/FX_ShellCasing.fbx",
+      "fbxSha256": "56efb939aaef52acda73f496fc77372691fc0d32eaefa359fc98694cfb7d66cd",
+      "lods": [
+        {
+          "level": 0,
+          "tris": 36
+        }
+      ],
+      "lodScreenHeights": [
+        0.5
+      ],
+      "collision": "none",
+      "materials": [
+        "M_ShellCasing"
+      ],
+      "size": [
+        0.0091,
+        0.045,
+        0.0096
+      ],
+      "scale": 1.0,
+      "pivot": "bottom-center",
+      "lightmapUV": true,
+      "warnings": [
+        "generated UVs: UV0+UV1"
+      ],
+      "recipeSha256": "0e142f6e5ad71dce155d7eb9776adc99e41df499c78d89f50f2863393092909f"
+    },
+    {
+      "name": "FX_ShockwaveRing",
+      "category": "vfx",
+      "source": "vfx.py:ShockwaveRing",
+      "sourceSha256": "procedural",
+      "fbx": "FX_ShockwaveRing/FX_ShockwaveRing.fbx",
+      "fbxSha256": "6e5a3c9ddd9f472a2609f909c1d0dc91bf5c3e8d3fa97bacfdfc55667d1dd3f3",
+      "lods": [
+        {
+          "level": 0,
+          "tris": 96
+        }
+      ],
+      "lodScreenHeights": [
+        0.5
+      ],
+      "collision": "none",
+      "materials": [
+        "M_ShockwaveRing"
+      ],
+      "size": [
+        2.0,
+        0.02,
+        2.0
+      ],
+      "scale": 1.0,
+      "pivot": "bottom-center",
+      "lightmapUV": true,
+      "warnings": [
+        "generated UVs: UV1"
+      ],
+      "recipeSha256": "8b887b9f9ea1a6e3f06d2299cc1c145884a1137ed789f95b85dc45ea533764fa"
+    },
     {
       "name": "SM_BasaltRock",
       "category": "environment",

@@ -101,7 +101,10 @@ def build_flipbooks(force, log):
         prev = old.get(name)
         if (not force and prev and prev.get("recipeSha256") == rh and os.path.exists(png)
                 and _file_hash(png) == prev.get("sha256")):
-            entries.append(prev)
+            e = vfx.manifest_entry(name, spec, png, prev["sha256"])   # refresh metadata such as "uses"
+            e["recipeSha256"] = rh
+            e["coverage"] = prev.get("coverage", [])
+            entries.append(e)
             log.append(f"SKIP  T_FX_{name} (recipe unchanged)")
             continue
         t0 = time.time()
