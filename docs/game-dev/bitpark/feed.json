@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T06:20:16.822Z",
+  "generatedAt": "2026-12-11T07:38:33.337Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/sharp-heisenberg-bd7pxt",
-    "commit": "9fd909a"
+    "commit": "dfa7fbf"
   },
   "section": {
     "id": "game-dev-lab",
@@ -895,6 +895,108 @@
   },
   "devlog": [
     {
+      "hash": "dfa7fbf",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge base into PR branch: Blender VFX/characters next to the audio mix work"
+    },
+    {
+      "hash": "67550b4",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge branch 'claude/relaxed-ramanujan-83okpi' of https://github.com/nyuwave1-pixel/robot-platform into claude/relaxed-ramanujan-83okpi"
+    },
+    {
+      "hash": "953d187",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge VFX runtime from the parallel session; keep VfxDirector, add batch stats and per-weapon muzzles"
+    },
+    {
+      "hash": "15947e3",
+      "date": "2026-12-11",
+      "area": "hub",
+      "subject": "docs(hub): request PC check of Blender VFX sources"
+    },
+    {
+      "hash": "1302c08",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Unity: Blender→Unity rigged character pipeline + VFXManager/Shuriken VFX library"
+    },
+    {
+      "hash": "3496b6f",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge branch 'claude/relaxed-ramanujan-83okpi' of https://github.com/nyuwave1-pixel/robot-platform into claude/relaxed-ramanujan-83okpi"
+    },
+    {
+      "hash": "dd60c89",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Blender VFX sources: flipbook renderer, FX meshes, recipes and prefab builder"
+    },
+    {
+      "hash": "2666b19",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "UnityCompileCheck: keep the XML comment valid (no double dash)"
+    },
+    {
+      "hash": "d02546c",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge claude/relaxed-ramanujan-83okpi into PR branch"
+    },
+    {
+      "hash": "10371eb",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "UnityCompileCheck: tar needs --wildcards to extract the managed DLLs"
+    },
+    {
+      "hash": "8c08174",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Unity VFX runtime: VFXManager timing per quality, VfxDirector, starter particle prefab builder"
+    },
+    {
+      "hash": "8a54a28",
+      "date": "2026-12-11",
+      "area": "hub",
+      "subject": "docs(hub): BRICKSTAR deployed to airobotphysical.com"
+    },
+    {
+      "hash": "0259c66",
+      "date": "2026-12-11",
+      "area": "hub",
+      "subject": "docs(hub): BRICKSTAR registration requested, airobotverse PR #18"
+    },
+    {
+      "hash": "57e8da7",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge claude/relaxed-ramanujan-83okpi into PR branch (feed.json regenerated)"
+    },
+    {
+      "hash": "2577cee",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "BRICKSTAR: original brick breaker in the game lab, portal points and PP items"
+    },
+    {
+      "hash": "bf3bb41",
+      "date": "2026-12-11",
+      "area": "hub",
+      "subject": "docs(hub): LUMEN deployed to airobotphysical.com"
+    },
+    {
+      "hash": "77ff9ce",
+      "date": "2026-12-11",
+      "area": "hub",
+      "subject": "docs(hub): LUMEN BIT PARK request sent, airobotverse PR open"
+    },
+    {
       "hash": "9fd909a",
       "date": "2026-12-11",
       "area": "general",
@@ -1031,108 +1133,6 @@
       "date": "2026-12-10",
       "area": "portal",
       "subject": "docs(portal): regenerate BIT PARK feed"
-    },
-    {
-      "hash": "e22930e",
-      "date": "2026-12-10",
-      "area": "special-soldier",
-      "subject": "feat(special-soldier): BIT PARK shared FX overlay (hit / headshot / explosion) + portal FX settings in both editions; fix MiniJson numbers on Unity's Mono"
-    },
-    {
-      "hash": "a1f6696",
-      "date": "2026-12-07",
-      "area": "general",
-      "subject": "Merge remote-tracking branch 'origin/claude/relaxed-ramanujan-83okpi' into claude/sharp-heisenberg-bd7pxt"
-    },
-    {
-      "hash": "2ba5b0c",
-      "date": "2026-12-07",
-      "area": "game-lab",
-      "subject": "feat(game-lab): NIGHTBLOOM — original survivor action (3 nights, 5 weapons, 5 charms, bosses, replay verify, PP items)"
-    },
-    {
-      "hash": "d22a4c0",
-      "date": "2026-12-07",
-      "area": "general",
-      "subject": "HOLDOUT: e2e check that buying a combo partner switches the combo on"
-    },
-    {
-      "hash": "89ed852",
-      "date": "2026-12-06",
-      "area": "general",
-      "subject": "HOLDOUT field mods and combos (work in progress)"
-    },
-    {
-      "hash": "a0db0f1",
-      "date": "2026-12-06",
-      "area": "hub",
-      "subject": "docs(hub): main-menu fit merged with v0.24, e2e 66/66"
-    },
-    {
-      "hash": "fc1ca83",
-      "date": "2026-12-06",
-      "area": "general",
-      "subject": "Unity: effects quality setting in the pause menu, sound occlusion"
-    },
-    {
-      "hash": "395ab26",
-      "date": "2026-12-06",
-      "area": "general",
-      "subject": "Unity: shot distance layers + ducking, per-surface impact bursts, backlog"
-    },
-    {
-      "hash": "8c91d39",
-      "date": "2026-12-06",
-      "area": "general",
-      "subject": "Unity study-group lessons: doc + opt-in IL2CPP release build"
-    },
-    {
-      "hash": "e516d15",
-      "date": "2026-12-06",
-      "area": "general",
-      "subject": "Merge base AAA pipeline (5ffce63); keep only audio voice/music rules from this branch"
-    },
-    {
-      "hash": "5203bf2",
-      "date": "2026-12-06",
-      "area": "general",
-      "subject": "Merge claude/relaxed-ramanujan-83okpi; unify main-menu fit rules with v0.24"
-    },
-    {
-      "hash": "06d8a35",
-      "date": "2026-12-06",
-      "area": "general",
-      "subject": "Unity AAA pipeline: Blender→Unity automation, CC0 footsteps, audio rules, Control Center"
-    },
-    {
-      "hash": "5ffce63",
-      "date": "2026-12-06",
-      "area": "general",
-      "subject": "Unity x Blender asset pipeline (phases 1-3), surface footsteps, Control Center"
-    },
-    {
-      "hash": "91bac7a",
-      "date": "2026-12-06",
-      "area": "general",
-      "subject": "STUDIO_HUB: GEARHOP status as of 12-06 (scheduled deploys did not run; roadmap link)"
-    },
-    {
-      "hash": "84c8342",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "STUDIO_HUB: GEARHOP row — portal registration prepared, production deploy pending (PC), handoff doc link"
-    },
-    {
-      "hash": "213494f",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "GEARHOP: new original 2D action platformer in the game lab"
-    },
-    {
-      "hash": "924adda",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "FX: safeFx wrapper — an error inside a game's effect code can no longer skip finishing the run, the proof or saving"
     }
   ]
 }

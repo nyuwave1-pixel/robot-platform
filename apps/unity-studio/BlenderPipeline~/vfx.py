@@ -46,15 +46,16 @@ FLIPBOOKS = {
                   "uses": ["explosion.grenade", "explosion.barrel", "explosion.vehicle"]},
     "Smoke": {"cols": 8, "rows": 8, "framePx": 128, "fps": 16, "loop": False, "blend": "alpha", "samples": 24,
               "uses": ["smoke.grenade", "smoke.column", "explosion.grenade", "explosion.barrel", "explosion.vehicle",
-                       "impact.concrete", "impact.dirt", "impact.sand", "impact.wood", "dust.land"]},
+                       "impact.concrete", "impact.dirt", "impact.sand", "impact.wood", "impact.flesh", "impact.water", "dust.land", "fire.small",
+                       "muzzle.rifle", "muzzle.smg", "muzzle.pistol", "muzzle.shotgun", "muzzle.sniper", "muzzle.launcher"]},
     "Fire": {"cols": 8, "rows": 8, "framePx": 128, "fps": 24, "loop": True, "blend": "additive", "samples": 24,
              "uses": ["fire.small", "explosion.vehicle"]},
     "MuzzleFlash": {"cols": 2, "rows": 2, "framePx": 256, "fps": 0, "loop": False, "blend": "additive", "samples": 16,
                     "uses": ["muzzle.rifle", "muzzle.smg", "muzzle.pistol", "muzzle.shotgun", "muzzle.sniper", "muzzle.launcher"]},
     "Glow": {"cols": 1, "rows": 1, "framePx": 128, "fps": 0, "loop": False, "blend": "additive", "samples": 16,
              "uses": ["impact.metal", "impact.glass", "explosion.grenade", "explosion.barrel", "explosion.vehicle",
-                      "tracer.rifle", "tracer.smg", "tracer.pistol", "tracer.shotgun", "tracer.sniper", "tracer.launcher",
-                      "fire.small"]},
+                      "tracer.rifle", "tracer.smg", "tracer.pistol", "tracer.shotgun", "tracer.sniper",
+                      "fire.small", "glass.shatter"]},
 }
 
 
@@ -288,14 +289,15 @@ def _fire():
     n = g.math("ADD", g.math("MULTIPLY", na, g.math("SUBTRACT", 1.0, t)), g.math("MULTIPLY", nb, t))
     width = g.math("MULTIPLY", g.math("SUBTRACT", 1.0, g.math("DIVIDE", up, 1.9), clamp=True), 0.62)
     r = g.length(g.combine(x, y, 0.0))
-    shape = g.math("SUBTRACT", g.math("ADD", width, g.math("MULTIPLY", g.math("SUBTRACT", n, 0.5), 0.55)), r)
-    body = g.smooth(0.0, 0.1, shape)
-    density = g.math("MULTIPLY", body, 5.0)
+    shape = g.math("SUBTRACT", g.math("ADD", width, g.math("MULTIPLY", g.math("SUBTRACT", n, 0.5), 0.9)), r)
+    base = g.smooth(0.0, 0.35, up)                                # soft rounded base instead of a cut at the frame edge
+    body = g.math("MULTIPLY", g.smooth(0.0, 0.12, shape), base)
+    density = g.math("MULTIPLY", body, 2.5)
     heat = g.math("MULTIPLY", g.math("ADD", g.math("SUBTRACT", 1.0, g.math("DIVIDE", up, 1.7)), g.math("MULTIPLY", n, 0.5)),
                   1.0, clamp=True)
     col = g.ramp(heat, [(0.0, (0.25, 0.02, 0.0, 1)), (0.35, (0.9, 0.22, 0.02, 1)), (0.7, (1.0, 0.62, 0.12, 1)),
-                        (1.0, (1.0, 0.93, 0.7, 1))])
-    strength = g.math("MULTIPLY", g.math("POWER", heat, 1.2), 18.0)
+                        (1.0, (1.0, 0.82, 0.4, 1))])
+    strength = g.math("MULTIPLY", g.math("POWER", heat, 1.6), 0.9)
     g.volume_out(density, (0.05, 0.03, 0.02, 1.0), strength, col)
 
 
@@ -533,11 +535,13 @@ VFX_MESHES = {
 
 def recipe_hash(name, spec):
     """What decides the pixels of one sheet: its shader builder, the shared render code and its spec. Docstrings and the
-    other effects' shaders do not count, so editing one effect re-renders only that sheet."""
+    other effects' shaders do not count, so editing one effect re-renders only that sheet. "uses" (which effects read the
+    sheet) does not change pixels either, so it is left out."""
     h = hashlib.sha256()
     for fn in (SHADERS[name], _scene, _G, _domain, _flat_quad, _emissive_mask, frame_times, render_flipbook):
         h.update(inspect.getsource(fn).encode())
-    h.update(json.dumps({"name": name, **spec}, sort_keys=True).encode())
+    pixels = {k: v for k, v in spec.items() if k != "uses"}
+    h.update(json.dumps({"name": name, **pixels}, sort_keys=True).encode())
     return h.hexdigest()
 
 

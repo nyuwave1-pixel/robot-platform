@@ -28,3 +28,28 @@ Made by `BlenderPipeline~/samples.py` (procedural, no outside assets), processed
 
 Exact numbers are in `Assets/_Project/Art/Pipeline/pipeline-manifest.json` (checked by `PipelineRulesTests.CommittedManifestPassesEveryRule`).
 These props are **not placed in any scene yet** (Control Center ▸ Asset Pipeline ▸ Place, on the PC).
+
+## Blender VFX sources (2026-12-11)
+
+Made by `BlenderPipeline~/vfx.py` (procedural Cycles volumes and meshes, no outside assets) with `python run.py --vfx`.
+Sheets: frame 0 top-left, row-major, straight alpha. Checked by `VfxContentTests` (manifest rules, every recipe's sheet and mesh exists, `uses` lists match the recipes both ways).
+Prefabs come from `Tools ▸ Special Soldier ▸ VFX ▸ Build Blender VFX Prefabs` on the PC (not built yet, PC 확인 전).
+
+| Flipbook | Sheet | Frames · fps | Blend | PNG |
+|---|---|---|---|---|
+| T_FX_Explosion | 1024² (8×8 of 128) | 64 · 32 | alpha | 1.7 MB |
+| T_FX_Smoke | 1024² (8×8 of 128) | 64 · 16 | alpha | 1.4 MB |
+| T_FX_Fire | 1024² (8×8 of 128) | 64 · 24, seamless loop | additive | 1.6 MB |
+| T_FX_MuzzleFlash | 512² (2×2 of 256) | 4 random variants | additive | 0.2 MB |
+| T_FX_Glow | 128² | 1 | additive | 20 KB |
+
+| FX mesh | Tris | Size x·y·z (m) | Use |
+|---|---|---|---|
+| FX_ShockwaveRing | 96 | 2.00 · 0.02 · 2.00 | ground ring, scaled by explosion radius |
+| FX_DebrisRock | 20 | 0.10 · 0.08 · 0.11 | concrete/dirt debris |
+| FX_DebrisMetal | 16 | 0.16 · 0.03 · 0.11 | metal shards |
+| FX_DebrisWood | 12 | 0.18 · 0.01 · 0.02 | splinters |
+| FX_ShellCasing | 36 | 0.009 · 0.045 · 0.010 | ejected casing |
+| FX_MuzzleCone | 6 | 0.18 · 0.35 · 0.16 | 3 crossed quads along the barrel |
+
+Exact numbers: `Assets/_Project/Art/VFX/vfx-manifest.json` and `Assets/_Project/Art/Pipeline/pipeline-manifest.json`.
