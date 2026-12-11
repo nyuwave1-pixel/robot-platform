@@ -140,7 +140,7 @@ namespace SpecialSoldier.Core.Vfx
             var r = new VfxRegistry();
             foreach (var f in new[] { "rifle", "smg", "pistol", "shotgun", "sniper", "launcher" })
             {
-                r.Register(new EffectDefinition { Id = "muzzle." + f, Category = VfxCategory.MuzzleFlash, PoolSize = 6, Lifetime = 0.08f, Priority = 2, HasLight = true });
+                r.Register(new EffectDefinition { Id = "muzzle." + f, Category = VfxCategory.MuzzleFlash, PoolSize = 10, Lifetime = 0.75f, Priority = 2, HasLight = true });   // flash 0.05 s + smoke puff
                 r.Register(new EffectDefinition { Id = "tracer." + f, Category = VfxCategory.BulletTrail, PoolSize = 24, Lifetime = 0.12f, Priority = 1 });
                 r.Register(new EffectDefinition { Id = "shell." + f, Category = VfxCategory.WeaponEffect, PoolSize = 24, Lifetime = 2.5f, Priority = 0 });
             }

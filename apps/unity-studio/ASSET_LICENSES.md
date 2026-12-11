@@ -10,6 +10,7 @@
 | Poly Haven HDRI 하늘 (Unity 슬라이스, 2026-11-25) | 5 | CC0 1.0 | 없음 | `apps/unity-studio/Assets/Resources/Sky/sky_*.hdr` (1K) | `apps/unity-studio/Tools~/fetch-hdris.mjs` (MD5 검증) |
 | Kenney Impact Sounds 1.0 — 발소리 (2026-12-06) | 20 파일(concrete·grass·snow·wood 각 5) | CC0 1.0 | 없음(작가 표기 권장: Kenney) | `apps/unity-studio/Assets/Resources/Audio/Footsteps/footstep_*.ogg` + `License-Kenney.txt` | `apps/unity-studio/Tools~/fetch-kenney-footsteps.mjs` (SHA-256 검증, 레지스트리 id `kenney-impact-sounds`) |
 | Blender 파이프라인 샘플 소품 5종 SM_SupplyCrate·SM_SteelDrum·SM_BasaltRock·SM_SandbagWall·SM_JerseyBarrier (2026-12-06) | 5 FBX | 자체 제작(코드로 생성, 외부 에셋 없음) | 없음 | `apps/unity-studio/Assets/_Project/Art/Pipeline/` | `BlenderPipeline~/run.py --samples` (`samples.py`) |
+| Blender VFX 소스: 플립북 5장 T_FX_Explosion·Smoke·Fire·MuzzleFlash·Glow, 메시 6종 FX_ShockwaveRing·DebrisRock·DebrisMetal·DebrisWood·ShellCasing·MuzzleCone (2026-12-11) | 5 PNG + 6 FBX | 자체 제작(코드로 생성한 셰이더·메시, 외부 에셋 없음) | 없음 | `apps/unity-studio/Assets/_Project/Art/{VFX/Flipbooks,Pipeline/FX_*}/` | `BlenderPipeline~/run.py --vfx` (`vfx.py`) |
 
 | 에셋 | 출처 | 작성자 | 라이선스 | 받은 날 | 검증 | 쓰임 |
 |---|---|---|---|---|---|---|

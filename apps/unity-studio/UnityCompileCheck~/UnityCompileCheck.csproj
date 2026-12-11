@@ -1,7 +1,8 @@
 <!-- Compiles Unity-side scripts (Runtime/Editor, not only Core) against the real Unity managed DLLs, without a Unity licence.
      Unity ignores folders ending in "~". Get the DLLs once (no install, no activation):
        mkdir -p /opt/unity-ref && curl -sSL https://download.unity3d.com/download_unity/8c45277fb9c5/LinuxEditorInstaller/Unity.tar.xz \
-         | tar -xJ --wildcards -C /opt/unity-ref 'Editor/Data/Managed/*'
+         | tar -xJ -C /opt/unity-ref WILDCARDS 'Editor/Data/Managed/*'
+     (WILDCARDS = GNU tar's double-hyphen "wildcards" option; written out because XML comments cannot hold two hyphens)
        dotnet build "apps/unity-studio/UnityCompileCheck~" -p:UnityManaged=/opt/unity-ref/Editor/Data/Managed
      Only files that need nothing beyond UnityEngine/UnityEditor modules are listed (Input System, URP, AI Navigation
      packages are not in the editor archive). This proves the code compiles; it does not run it. -->
