@@ -327,7 +327,7 @@ namespace SpecialSoldier
                     if (along > 0f && along < hit.distance && (toEye - dir * along).magnitude < 1.6f) SliceFx.I.Whiz();
                 }
             }
-            SliceFx.I.Shot(eye, false); SliceFx.I.MuzzleFlash(eye + dir * 0.6f);
+            SliceFx.I.Shot(eye, false); SliceFx.I.MuzzleFlash(eye + dir * 0.6f, dir, "ASSAULT RIFLE");
             if (GameDirector.Instance) GameDirector.Instance.ReportNoise(eye, 110f);
         }
 

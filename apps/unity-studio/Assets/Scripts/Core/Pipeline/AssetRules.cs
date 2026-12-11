@@ -91,6 +91,7 @@ namespace SpecialSoldier.Core.Pipeline
             if (!a.LightmapUV && a.Category == "environment") Add(Severity.Warning, "no lightmap UV (UV1) for baked lighting");
             if (a.Size.Length == 3 && (a.Size[1] <= 0 || a.Size[1] > 100)) Add(Severity.Error, $"height {a.Size[1]} m is not plausible (scale error?)");
             if (string.IsNullOrEmpty(a.FbxSha256) || a.FbxSha256.Length != 64) Add(Severity.Error, "missing FBX sha256");
+            if (a.Category == "character" || a.IsCharacter) CharacterRules.Check(a, list);
             foreach (var w in a.Warnings) Add(Severity.Info, w);
             return list;
         }

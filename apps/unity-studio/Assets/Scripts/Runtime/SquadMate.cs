@@ -138,7 +138,7 @@ namespace SpecialSoldier
                 }
                 SliceFx.I.Impact(hit.point, hit.normal, target, SliceFx.SurfaceOf(hit.collider));
             }
-            SliceFx.I.Shot(muzzle, false, 0.8f, "ASSAULT RIFLE"); SliceFx.I.MuzzleFlash(muzzle);
+            SliceFx.I.Shot(muzzle, false, 0.8f, "ASSAULT RIFLE"); SliceFx.I.MuzzleFlash(muzzle, dir, "ASSAULT RIFLE");
             if (GameDirector.Instance) GameDirector.Instance.ReportNoise(muzzle, 110f);
         }
 
