@@ -178,6 +178,7 @@ namespace SpecialSoldier
             if (_synth.TryGetValue("explosion-body", out var b)) { Sounds++; Play(b, pos, true, 0.9f, 1f, SoundPriority.Critical, "explosion-body", delay, cut); }
             // a near blast pushes music and ambience down so it reads; a far one barely touches them
             if (dist < 60f) _duck.Duck(Mathf.Lerp(0.3f, 0.85f, dist / 60f), 0.6f);
+            Vfx.VfxDirector.I.Play("explosion.grenade", pos, Quaternion.identity);   // layered on Grenade.Flash when a prefab exists
         }
 
         public void Reload(float reloadSeconds) { Sounds++; Play(ReloadClip(reloadSeconds), Vector3.zero, false, 1f, 1f); }
@@ -235,6 +236,8 @@ namespace SpecialSoldier
 
         public void MuzzleFlash(Vector3 pos)
         {
+            // an authored muzzle prefab (Resources/Vfx/{Graph,Particles}/muzzle.rifle) replaces the plain point light
+            if (Vfx.VfxDirector.I.Play("muzzle.rifle", pos, Quaternion.identity)) return;
             _flash.transform.position = pos; _flash.intensity = 6f; _flashT = 0.05f;
         }
 
@@ -246,6 +249,9 @@ namespace SpecialSoldier
             Impacts++;
             var s = character ? Surface.Flesh : Surfaces.FromName(surface ?? "concrete");
             Synth(ImpactLook.Sound(s), point, true, 0.8f);
+            // authored impact prefab per surface (Core.Vfx.Surfaces) when one exists; otherwise the built-in dust / sparks below
+            string vfxId = Core.Vfx.Surfaces.Get(character ? Core.Vfx.Surface.Flesh : Core.Vfx.Surfaces.FromName(surface ?? "concrete")).ImpactVfx;
+            if (Vfx.VfxDirector.I.Play(vfxId, point + normal * 0.03f, Quaternion.LookRotation(normal.sqrMagnitude > 0 ? normal : Vector3.up))) return;
             var (dust, sparks) = ImpactLook.Burst(s, Budget);
             var rot = Quaternion.LookRotation(normal.sqrMagnitude > 0 ? normal : Vector3.up);
             if (dust > 0)
