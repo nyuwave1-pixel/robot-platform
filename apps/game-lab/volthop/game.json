@@ -1,0 +1,57 @@
+{
+  "id": "volthop",
+  "name": "VOLTHOP",
+  "genre": "platformer",
+  "status": "playable",
+  "engine": "web (ES modules, Canvas 2D, Web Audio, shared FX engine)",
+  "created": "2026-12-11",
+  "summary": "오리지널 정밀 플랫포머 — 번개 로봇이 달리기·높이 조절 점프·벽 점프·대시·스프링·무너지는 다리로 가시와 구덩이를 넘어 에너지 코어를 모으고 문에 들어갑니다. 방 10개(모두 탐색기로 코어 전부 풀이 확인), 코요테 타임·점프 버퍼, 고정 틱 결정론, 입력 기록 리플레이 검증, 키보드·화면 버튼, 한국어/영어.",
+  "learnedFrom": [],
+  "portal": {
+    "airobotphysical": {
+      "message": "game_result",
+      "rpByGrade": {
+        "S": 30,
+        "A": 22,
+        "B": 15,
+        "C": 8
+      },
+      "rpReward": 30
+    },
+    "bitpark": {
+      "sdk": "1.0.0",
+      "verify": "src/verify.js",
+      "levels": "src/levels.js",
+      "status": "verify-ready (not registered)",
+      "metric": "score (higher is better)",
+      "proof": "{ inputs: run-length input bit masks per 1/120 s tick }"
+    }
+  },
+  "items": [
+    {
+      "id": "volthop-skin-gold",
+      "name": "황금 볼트",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 150,
+      "effect": "cosmetic"
+    },
+    {
+      "id": "volthop-trail-rainbow",
+      "name": "무지개 대시",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 120,
+      "effect": "cosmetic"
+    },
+    {
+      "id": "volthop-shield",
+      "name": "실드",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 40,
+      "effect": "unranked",
+      "consumable": true
+    }
+  ]
+}

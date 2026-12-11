@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T08:02:29.278Z",
+  "generatedAt": "2026-12-11T08:07:19.867Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/sharp-heisenberg-bd7pxt",
-    "commit": "d825e73"
+    "commit": "ab56353"
   },
   "section": {
     "id": "game-dev-lab",
@@ -77,6 +77,7 @@
         "docs/game-dev/screenshots/game-lab-survival-world-night.png",
         "docs/game-dev/screenshots/game-lab-survival-world.png",
         "docs/game-dev/screenshots/game-lab-turbo-lap.png",
+        "docs/game-dev/screenshots/game-lab-volthop.png",
         "docs/game-dev/screenshots/island-terrain-shared.png",
         "docs/game-dev/screenshots/rogue-legends-pp-cosmetics.png",
         "docs/game-dev/screenshots/special-soldier-bitpark-fx.jpg",
@@ -890,10 +891,61 @@
         "tests": 10,
         "path": "apps/game-lab/orbit-golf",
         "screenshot": "docs/game-dev/screenshots/game-lab-orbit-golf.png"
+      },
+      {
+        "slug": "volthop",
+        "name": "VOLTHOP",
+        "genre": "platformer",
+        "status": "playable",
+        "engine": "web (ES modules, Canvas 2D, Web Audio, shared FX engine)",
+        "summary": "오리지널 정밀 플랫포머 — 번개 로봇이 달리기·높이 조절 점프·벽 점프·대시·스프링·무너지는 다리로 가시와 구덩이를 넘어 에너지 코어를 모으고 문에 들어갑니다. 방 10개(모두 탐색기로 코어 전부 풀이 확인), 코요테 타임·점프 버퍼, 고정 틱 결정론, 입력 기록 리플레이 검증, 키보드·화면 버튼, 한국어/영어.",
+        "created": "2026-12-11",
+        "learnedFrom": [],
+        "portal": {
+          "airobotphysical": {
+            "message": "game_result",
+            "rpByGrade": {
+              "S": 30,
+              "A": 22,
+              "B": 15,
+              "C": 8
+            },
+            "rpReward": 30
+          },
+          "bitpark": {
+            "sdk": "1.0.0",
+            "verify": "src/verify.js",
+            "levels": "src/levels.js",
+            "status": "verify-ready (not registered)",
+            "metric": "score (higher is better)",
+            "proof": "{ inputs: run-length input bit masks per 1/120 s tick }"
+          }
+        },
+        "tests": 8,
+        "path": "apps/game-lab/volthop",
+        "screenshot": "docs/game-dev/screenshots/game-lab-volthop.png"
       }
     ]
   },
   "devlog": [
+    {
+      "hash": "ab56353",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge base: route SliceFx audio through AudioMixDirector, keep step variation and combat-music hold"
+    },
+    {
+      "hash": "51b0b5a",
+      "date": "2026-12-11",
+      "area": "audio",
+      "subject": "feat(audio): mix buses, snapshots, distance-layered gunshots and voice budget for the Unity edition"
+    },
+    {
+      "hash": "a8f44c7",
+      "date": "2026-12-11",
+      "area": "hub",
+      "subject": "docs(hub): claim audio mix work (roadmap phase 5)"
+    },
     {
       "hash": "d825e73",
       "date": "2026-12-11",
@@ -1115,24 +1167,6 @@
       "date": "2026-12-10",
       "area": "unity-studio",
       "subject": "docs(unity-studio): full run-batch on e22930e (EditMode 425/426, PlayMode 40/42); UDS shared-memory crash while another 6000.6.9f1 editor runs"
-    },
-    {
-      "hash": "9deb24a",
-      "date": "2026-12-10",
-      "area": "general",
-      "subject": "Merge base (HOLDOUT polish) into PR branch: field mods on scaled supply prices"
-    },
-    {
-      "hash": "410bae0",
-      "date": "2026-12-10",
-      "area": "general",
-      "subject": "Merge PR #70: main-menu EXIT no longer covered by the status footer (e2e 66/66)"
-    },
-    {
-      "hash": "97f1c97",
-      "date": "2026-12-10",
-      "area": "special-soldier",
-      "subject": "feat(special-soldier): HOLDOUT polish — recorded CC0 SFX, scaled supply prices, toasts clear of the banner"
     }
   ]
 }
