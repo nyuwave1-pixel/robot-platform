@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T05:57:57.091Z",
+  "generatedAt": "2026-12-11T06:16:45.921Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/relaxed-ramanujan-83okpi",
-    "commit": "9bdb87a"
+    "commit": "bf3bb41"
   },
   "section": {
     "id": "game-dev-lab",
@@ -61,6 +61,7 @@
         "docs/game-dev/screenshots/editions-play-mode.jpg",
         "docs/game-dev/screenshots/game-lab-arena-tactics.png",
         "docs/game-dev/screenshots/game-lab-beat-lab.png",
+        "docs/game-dev/screenshots/game-lab-brickstar.png",
         "docs/game-dev/screenshots/game-lab-hearthvale.png",
         "docs/game-dev/screenshots/game-lab-lumen.png",
         "docs/game-dev/screenshots/game-lab-nightbloom.png",
@@ -757,6 +758,39 @@
         "screenshot": "docs/game-dev/screenshots/game-lab-nightbloom.png"
       },
       {
+        "slug": "brickstar",
+        "name": "BRICKSTAR",
+        "genre": "breakout",
+        "status": "playable",
+        "engine": "web (ES modules, Canvas 2D, Web Audio, shared FX engine)",
+        "summary": "오리지널 벽돌깨기 — 패들로 공을 튕겨 우주 정거장의 블록을 부숩니다. 단단한 블록·금속·폭발 블록, 캡슐 6종(넓은 패들·멀티볼·느린 공·레이저·붙잡기·생명), 스테이지 10개. 고정 틱 결정론, 입력 기록 리플레이 검증, 키보드·끌기·탭, 한국어/영어.",
+        "created": "2026-12-11",
+        "learnedFrom": [],
+        "portal": {
+          "airobotphysical": {
+            "message": "game_result",
+            "rpByGrade": {
+              "S": 30,
+              "A": 22,
+              "B": 15,
+              "C": 8
+            },
+            "rpReward": 30
+          },
+          "bitpark": {
+            "sdk": "1.0.0",
+            "verify": "src/verify.js",
+            "levels": "src/levels.js",
+            "status": "verify-ready (not registered)",
+            "metric": "score (higher is better)",
+            "proof": "{ inputs: run-length input codes per 1/120 s tick }"
+          }
+        },
+        "tests": 8,
+        "path": "apps/game-lab/brickstar",
+        "screenshot": "docs/game-dev/screenshots/game-lab-brickstar.png"
+      },
+      {
         "slug": "lumen",
         "name": "LUMEN",
         "genre": "puzzle",
@@ -825,6 +859,24 @@
     ]
   },
   "devlog": [
+    {
+      "hash": "bf3bb41",
+      "date": "2026-12-11",
+      "area": "hub",
+      "subject": "docs(hub): LUMEN deployed to airobotphysical.com"
+    },
+    {
+      "hash": "77ff9ce",
+      "date": "2026-12-11",
+      "area": "hub",
+      "subject": "docs(hub): LUMEN BIT PARK request sent, airobotverse PR open"
+    },
+    {
+      "hash": "3ae2390",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "LUMEN: original laser puzzle (12 generated puzzles, colour mixing, splitters, gates) with portal RP, replay verify and PP shop"
+    },
     {
       "hash": "9bdb87a",
       "date": "2026-12-11",
@@ -1046,24 +1098,6 @@
       "date": "2026-12-04",
       "area": "unity-aaa",
       "subject": "feat(unity-aaa): Phase 1 analysis, FPS specialist agents and skills, VFX rules core"
-    },
-    {
-      "hash": "418c379",
-      "date": "2026-12-04",
-      "area": "unity-studio",
-      "subject": "feat(unity-studio): data-driven weapon system (Phase 3) — definitions, recoil, spread, handling"
-    },
-    {
-      "hash": "5459e03",
-      "date": "2026-12-04",
-      "area": "special-soldier",
-      "subject": "fix(special-soldier): main-menu EXIT hidden under status footer on <=860px-tall screens"
-    },
-    {
-      "hash": "598e5c6",
-      "date": "2026-12-04",
-      "area": "unity-studio",
-      "subject": "fix(unity-studio): shop catalog test runs under dotnet test again; claim AAA FPS files"
     }
   ]
 }
