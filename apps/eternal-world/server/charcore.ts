@@ -18,9 +18,11 @@ export interface PetRow { id: string; species: string; level: number; exp: strin
 export interface ItemRow { id: string; item_id: string; rarity: Rarity; stats: GearStats; equipped_slot: string | null; locked: boolean; enhance: number; enhance_fails: number; created_at: Date }
 
 // ───────── 불러오기 ─────────
+// FOR NO KEY UPDATE: 같은 캐릭터를 바꾸는 다른 트랜잭션과는 배타적이지만, 다른 테이블이 이 캐릭터를
+// 외래키로 참조할 때 거는 KEY SHARE 잠금은 막지 않는다 (아레나에서 서로 동시에 도전할 때의 교착 방지).
 export async function lockCharacter(c: Tx, accountId: string, charId: string): Promise<CharRow> {
   if (!/^[0-9a-f-]{36}$/.test(charId)) throw new GameError("character_not_found", 404);
-  const r = await c.query("select * from characters where id = $1 and account_id = $2 for update", [charId, accountId]);
+  const r = await c.query("select * from characters where id = $1 and account_id = $2 for no key update", [charId, accountId]);
   if (!r.rowCount) throw new GameError("character_not_found", 404);
   return r.rows[0];
 }

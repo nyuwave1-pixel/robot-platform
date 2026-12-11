@@ -14,6 +14,7 @@ import * as guild from "./guild";
 import * as dungeon from "./dungeon";
 import * as pets from "./pets";
 import * as skills from "./skills";
+import * as arena from "./arena";
 import { bossView, ensureBoss } from "./boss";
 import { post, reverse } from "./ledger";
 import { SETTINGS, canEditSetting, loadSettings, validateSetting } from "./settings";
@@ -164,6 +165,9 @@ export async function buildApp(deps: AppDeps) {
   app.get("/api/characters/:id/dungeons", async (req) => dungeon.dungeonInfo(db, (await requireAccount(req)).id, charId(req), clock));
   app.post("/api/characters/:id/dungeons/:dungeon/enter", async (req) =>
     dungeon.enterDungeon(db, (await requireAccount(req)).id, charId(req), (req.params as { dungeon: string }).dungeon, clock));
+  app.get("/api/arena/ranking", async () => arena.arenaRanking(db));
+  app.get("/api/characters/:id/arena", async (req) => arena.arenaInfo(db, (await requireAccount(req)).id, charId(req), clock));
+  app.post("/api/characters/:id/arena/challenge", async (req) => arena.challenge(db, (await requireAccount(req)).id, charId(req), body(req).targetId, clock));
   app.post("/api/characters/:id/skills/learn", async (req) => skills.learnSkill(db, (await requireAccount(req)).id, charId(req), body(req).skillId, clock));
   app.post("/api/characters/:id/skills/reset", async (req) => skills.resetSkills(db, (await requireAccount(req)).id, charId(req), clock));
   app.post("/api/characters/:id/pets/hatch", async (req) => pets.hatchEgg(db, (await requireAccount(req)).id, charId(req), clock));

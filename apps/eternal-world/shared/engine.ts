@@ -7,6 +7,7 @@ import {
   RARITIES, RARITY_MAP, Rarity, STAT_POINTS_PER_LEVEL, StatKey, ZERO_STATS, ZONE_MAP, EQUIPMENT_BY_TIER, expToNext, skillExpToNext,
   BOSS_MIN_LEVEL, ENHANCE_STAT_BONUS, MAX_ENHANCE, DungeonDef, DUNGEON_STAGE_HEAL, DUNGEON_EGG_CHANCE, PET_MAP, dungeonMonster, petBonusValue,
   COMBAT_SKILLS, COMBAT_SKILL_MAP, COMBAT_SKILL_MAX, HEAL_THRESHOLD, combatSkillPoints, combatSkillValue,
+  ARENA_DAMAGE, ARENA_TIME_LIMIT, ARENA_DEF_FACTOR, ARENA_CRIT_MULT, ARENA_CLASS_DAMAGE,
 } from "./data";
 import { Rng, createRng, pickWeighted } from "./rng";
 
@@ -433,4 +434,56 @@ export function runDungeon(rng: Rng, p: Derived, d: DungeonDef, potions: Potions
     if (egg) items.pet_egg = 1;
   }
   return { stages, stagesCleared, cleared, exp, gold, items, potionsUsed: used, gear, egg, seconds: Math.round(seconds) };
+}
+
+// ───────────────────────── 아레나 ─────────────────────────
+/** PvP 피해: 몬스터 전투보다 방어 효과가 크고 치명 배율이 낮다 (빠른 연타 · 고치명 직업 쏠림 완화) */
+export function pvpDamage(rng: Rng, atk: number, def: number, crit: number) {
+  const base = Math.max(1, atk * ARENA_DAMAGE * (0.7 + rng.next() * 0.6) - def * ARENA_DEF_FACTOR);
+  return Math.round(rng.chance(crit) ? base * ARENA_CRIT_MULT : base);
+}
+export interface DuelEvent { t: number; side: 0 | 1; kind: "hit" | "strike" | "heal"; value: number; hp: [number, number] }
+export interface DuelResult { winner: 0 | 1; seconds: number; timeout: boolean; hp: [number, number]; maxHp: [number, number]; events: DuelEvent[]; hits: [number, number] }
+/**
+ * 두 캐릭터 대결 (0 = 도전자, 1 = 방어자). 스킬 자동 발동, 물약 없음.
+ * 제한 시간이 지나면 남은 체력 비율이 높은 쪽이 이기고, 같으면 방어자 승.
+ * events 는 화면 연출용으로 앞에서부터 최대 80개만 남긴다.
+ */
+export function duel(rng: Rng, a: Derived, b: Derived, classes?: [ClassId, ClassId]): DuelResult {
+  const p = [a, b] as const;
+  const mult = classes ? [ARENA_CLASS_DAMAGE[classes[0]] ?? 1, ARENA_CLASS_DAMAGE[classes[1]] ?? 1] : [1, 1];
+  const hp: [number, number] = [a.maxHp, b.maxHp];
+  // 선공 이점이 없도록 첫 공격 시각을 무작위로 (같은 시각이면 방어자 먼저)
+  const next = [a.interval * (0.3 + rng.next() * 0.7), b.interval * (0.3 + rng.next() * 0.7)];
+  const strikeAt = [a.skills?.strike?.cd ?? Infinity, b.skills?.strike?.cd ?? Infinity];
+  const healAt = [0, 0];
+  const hits: [number, number] = [0, 0];
+  const events: DuelEvent[] = [];
+  const log = (e: DuelEvent) => { if (events.length < 80) events.push(e); };
+  let t = 0;
+  while (true) {
+    const s: 0 | 1 = next[0] < next[1] ? 0 : 1;
+    const o: 0 | 1 = s === 0 ? 1 : 0;
+    t = next[s];
+    if (t > ARENA_TIME_LIMIT) break;
+    const me = p[s];
+    let dmg = pvpDamage(rng, me.atk * mult[s], p[o].def, me.crit);
+    let kind: DuelEvent["kind"] = "hit";
+    const st = me.skills?.strike;
+    if (st && t >= strikeAt[s]) { dmg = Math.round(dmg * st.mult); strikeAt[s] = t + st.cd; kind = "strike"; }
+    hp[o] = Math.max(0, hp[o] - dmg);
+    hits[s]++;
+    log({ t: Math.round(t * 100) / 100, side: s, kind, value: dmg, hp: [hp[0], hp[1]] });
+    if (hp[o] <= 0) return { winner: s, seconds: t, timeout: false, hp, maxHp: [a.maxHp, b.maxHp], events, hits };
+    const hl = p[o].skills?.heal;
+    if (hl && hp[o] < p[o].maxHp * HEAL_THRESHOLD && t >= healAt[o]) {
+      const v = Math.min(p[o].maxHp - hp[o], Math.round(p[o].maxHp * hl.pct));
+      hp[o] += v;
+      healAt[o] = t + hl.cd;
+      log({ t: Math.round(t * 100) / 100, side: o, kind: "heal", value: v, hp: [hp[0], hp[1]] });
+    }
+    next[s] += me.interval;
+  }
+  const ra = hp[0] / a.maxHp, rb = hp[1] / b.maxHp;
+  return { winner: ra > rb ? 0 : 1, seconds: ARENA_TIME_LIMIT, timeout: true, hp, maxHp: [a.maxHp, b.maxHp], events, hits };
 }

@@ -299,3 +299,43 @@ describe("전투 스킬 규칙", () => {
     expect(canLearnSkill("warrior", 99, { w_smash: 10 }, "w_smash")).toBe("skill_max_level");
   });
 });
+
+describe("아레나 규칙", () => {
+  it("같은 시드면 같은 결과, 이벤트는 80개까지, 체력 기록이 맞다", async () => {
+    const { duel } = await import("../shared/engine");
+    const a = derive("warrior", 30, defaultStats(), sumGear([]));
+    const b = derive("mage", 30, defaultStats(), sumGear([]));
+    const x = duel(createRng("d1"), a, b, ["warrior", "mage"]);
+    expect(duel(createRng("d1"), a, b, ["warrior", "mage"])).toEqual(x);
+    expect(x.events.length).toBeLessThanOrEqual(80);
+    expect(x.maxHp).toEqual([a.maxHp, b.maxHp]);
+    if (!x.timeout) expect(x.hp[x.winner === 0 ? 1 : 0]).toBe(0);
+    const tank = { ...a, maxHp: 1e7, atk: 1, def: 1e6 };
+    const t = duel(createRng("d2"), tank, tank, ["warrior", "warrior"]);
+    expect(t.timeout).toBe(true);
+    expect(t.events.length).toBe(80);
+  });
+
+  it("레벨이 많이 높으면 거의 이기고, 같은 캐릭터끼리는 한쪽으로 쏠리지 않는다", async () => {
+    const { duel } = await import("../shared/engine");
+    const strong = derive("ranger", 40, defaultStats(), sumGear([]));
+    const weak = derive("ranger", 30, defaultStats(), sumGear([]));
+    let w = 0, m = 0;
+    for (let i = 0; i < 200; i++) {
+      if (duel(createRng(`s${i}`), strong, weak, ["ranger", "ranger"]).winner === 0) w++;
+      if (duel(createRng(`m${i}`), weak, weak, ["ranger", "ranger"]).winner === 0) m++;
+    }
+    expect(w).toBeGreaterThan(190);
+    expect(m).toBeGreaterThan(70);
+    expect(m).toBeLessThan(130);
+  });
+
+  it("레이팅 변동: 이기면 +, 지면 -, 강한 상대를 이길수록 크게", async () => {
+    const { arenaDelta, ARENA_K } = await import("../shared/data");
+    expect(arenaDelta(1000, 1000, true)).toBe(ARENA_K / 2);
+    expect(arenaDelta(1000, 1000, false)).toBe(-ARENA_K / 2);
+    expect(arenaDelta(1000, 1400, true)).toBeGreaterThan(arenaDelta(1000, 1000, true));
+    expect(arenaDelta(1400, 1000, true)).toBeLessThan(5);
+    expect(arenaDelta(1400, 1000, false)).toBeLessThan(-25);
+  });
+});

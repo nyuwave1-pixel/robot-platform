@@ -9,6 +9,7 @@
 | GET | `/api/health` | 상태 확인 |
 | GET | `/api/meta` | 운영 설정 요약 (오프라인 상한, GP 일일 상한, 비트파크 로그인 여부, 테스트 모드). 게임 데이터 자체는 `shared/data.ts` 를 클라이언트가 번들로 포함 |
 | GET | `/api/rankings` | 레벨/전투력 랭킹 |
+| GET | `/api/arena/ranking` | 아레나 레이팅 순위 20 |
 
 ## 인증
 
@@ -43,6 +44,8 @@
 | POST | `/api/characters/:id/guild/create` `{ name }`, `/join` `{ guildId }`, `/leave`, `/kick` `{ characterId }`, `/role` `{ characterId, role: member\|officer\|leader }`, `/notice` `{ text }`, `/donate` `{ gold }` | 길드 관리. 권한: 길드장 전부, 부길드장은 일반 길드원 추방 · 공지만 |
 | POST | `/api/characters/:id/skills/learn` | `{ skillId }` 전투 스킬 1레벨 올리기 (먼저 정산). 오류 `bad_skill`, `level_too_low`, `skill_max_level`, `no_skill_points` |
 | POST | `/api/characters/:id/skills/reset` | 전투 스킬 초기화 → `{ cost }` (골드 = 레벨 × 100). 오류 `no_skills`, `not_enough_gold` |
+| GET | `/api/characters/:id/arena` | 내 레이팅 · 등급 · 승패, 오늘 남은 도전, 추천 상대 3명, 최근 대결 10개 (방어 포함) |
+| POST | `/api/characters/:id/arena/challenge` | `{ targetId }` 대결 → `{ battleId, win, delta, rating, gold, duel: { winner, seconds, timeout, hp, maxHp, events[] }, me, opponent, entriesLeft, character }`. 오류 `level_too_low`, `arena_bad_target`(404), `arena_self`, `no_arena_entries`, `arena_same_target` |
 | GET | `/api/characters/:id/dungeons` | 하루 입장 횟수 `entriesPerDay` · 사용 `used` · 남은 `left`, 던전별 완주 수 `clears`, 최근 기록 10개 |
 | POST | `/api/characters/:id/dungeons/:dungeon/enter` | 입장 1회 소모 후 즉시 판정 → `{ runId, stages[], stagesCleared, cleared, exp, gold, items, potionsUsed, gear, egg, firstClear, levelsGained, entriesLeft, character }`. 오류 `bad_dungeon`, `level_too_low`, `no_dungeon_entries`(409). 먼저 정산 |
 | POST | `/api/characters/:id/pets/hatch` | 신비한 알 1개로 부화 (첫 펫은 자동 동행). 오류 `not_enough_materials`, `pet_limit`(20마리) |

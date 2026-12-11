@@ -6,9 +6,10 @@ import { Bar, Panel, dur, fmt } from "./common";
 import { BossPanel, EnhanceDialog, GuildPanel } from "./features";
 import { DungeonPanel, PetPanel } from "./dungeon";
 import { SkillPanel } from "./skills";
+import { ArenaPanel } from "./arena";
 import { ActivityPanel, CharacterPanel, CraftPanel, InventoryPanel, QuestList, RankPanel, SalesPanel, ShopPanel, SummaryModal, WalletPanel, activityLabel } from "./panels";
 
-type Tab = "activity" | "character" | "skill" | "bag" | "craft" | "shop" | "dungeon" | "pet" | "boss" | "guild" | "wallet" | "sales" | "rank";
+type Tab = "activity" | "character" | "skill" | "bag" | "craft" | "shop" | "dungeon" | "arena" | "pet" | "boss" | "guild" | "wallet" | "sales" | "rank";
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: "activity", label: "사냥 · 생활", icon: "🗺️" },
   { id: "character", label: "캐릭터", icon: "🧝" },
@@ -17,6 +18,7 @@ const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: "craft", label: "제작", icon: "🔨" },
   { id: "shop", label: "상점", icon: "🏪" },
   { id: "dungeon", label: "던전", icon: "🏰" },
+  { id: "arena", label: "아레나", icon: "⚔️" },
   { id: "pet", label: "펫", icon: "🐾" },
   { id: "boss", label: "월드 보스", icon: "🐉" },
   { id: "guild", label: "길드", icon: "🛡️" },
@@ -165,6 +167,7 @@ export default function GameScreen() {
                 {tab === "craft" && <CraftPanel />}
                 {tab === "shop" && <ShopPanel />}
                 {tab === "dungeon" && <DungeonPanel />}
+                {tab === "arena" && <ArenaPanel />}
                 {tab === "pet" && <PetPanel />}
                 {tab === "boss" && <BossPanel />}
                 {tab === "guild" && <GuildPanel />}

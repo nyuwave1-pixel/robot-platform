@@ -444,3 +444,38 @@ export function combatSkillValue(s: CombatSkillDef, level: number) {
 export function combatSkillResetCost(level: number) {
   return level * 100;
 }
+
+// ───────────────────────── 아레나 (비동기 PvP) ─────────────────────────
+// 상대 캐릭터의 현재 능력치로 서버가 대결을 계산한다. 보상은 골드뿐 (GP · SP 없음).
+export const ARENA_MIN_LEVEL = 10;
+export const DEFAULT_ARENA_DAILY_ENTRIES = 5;
+export const ARENA_START_RATING = 1000;
+export const ARENA_K = 32;
+/** 같은 상대에게 하루 도전 가능 횟수 (약한 상대 반복 공략 방지) */
+export const ARENA_SAME_TARGET_PER_DAY = 2;
+/** PvP 피해 배율 (몬스터 전투보다 길게) */
+export const ARENA_DAMAGE = 0.6;
+export const ARENA_TIME_LIMIT = 60;
+export let ARENA_DEF_FACTOR = 0.65;
+export let ARENA_CRIT_MULT = 1.6;
+/** 직업별 PvP 피해 보정 (시뮬레이션으로 맞춘 값, 사냥 · 던전에는 영향 없음) */
+export const ARENA_CLASS_DAMAGE: Record<ClassId, number> = { warrior: 0.945, mage: 1.035, ranger: 1.074, assassin: 0.952 };
+/** 밸런스 시뮬레이션용 */
+export function __setArenaTuning(defFactor: number, critMult: number, cls?: Partial<Record<ClassId, number>>) {
+  ARENA_DEF_FACTOR = defFactor; ARENA_CRIT_MULT = critMult; Object.assign(ARENA_CLASS_DAMAGE, cls ?? {});
+}
+export function arenaGold(level: number, win: boolean) {
+  return win ? 50 + level * 10 : 10 + level * 2;
+}
+/** Elo: 공격자 기준 변동 (패자 · 승자 대칭) */
+export function arenaDelta(attacker: number, defender: number, attackerWon: boolean) {
+  const expect = 1 / (1 + Math.pow(10, (defender - attacker) / 400));
+  return Math.round(ARENA_K * ((attackerWon ? 1 : 0) - expect));
+}
+export function arenaTier(rating: number) {
+  if (rating >= 1600) return { name: "그랜드마스터", icon: "👑" };
+  if (rating >= 1400) return { name: "다이아몬드", icon: "💎" };
+  if (rating >= 1250) return { name: "골드", icon: "🥇" };
+  if (rating >= 1100) return { name: "실버", icon: "🥈" };
+  return { name: "브론즈", icon: "🥉" };
+}

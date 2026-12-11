@@ -16,6 +16,7 @@
    ├─ server/dungeon.ts  던전 (하루 입장 횟수, 즉시 판정, 시드 기록)
    ├─ server/pets.ts     펫 (부화·동행·먹이)
    ├─ server/skills.ts   전투 스킬 (배우기·초기화)
+   ├─ server/arena.ts    아레나 (비동기 PvP, 레이팅)
    ├─ server/ledger.ts   GP/SP 원장 (append-only, 멱등 키)
    ├─ server/sales.ts    주문 → 보류 → 확정 → 환불 회수
    ├─ server/presence.ts 지역별 접속자·지역/길드 채팅 (메모리)
