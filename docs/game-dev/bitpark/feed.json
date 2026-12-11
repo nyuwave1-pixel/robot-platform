@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T02:38:10.561Z",
+  "generatedAt": "2026-12-11T05:27:53.457Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/sharp-heisenberg-bd7pxt",
-    "commit": "3fc85b1"
+    "commit": "83f39c2"
   },
   "section": {
     "id": "game-dev-lab",
@@ -64,6 +64,7 @@
         "docs/game-dev/screenshots/game-lab-gearhop.png",
         "docs/game-dev/screenshots/game-lab-hearthvale.png",
         "docs/game-dev/screenshots/game-lab-nightbloom.png",
+        "docs/game-dev/screenshots/game-lab-orbit-golf.png",
         "docs/game-dev/screenshots/game-lab-riftward.png",
         "docs/game-dev/screenshots/game-lab-rogue-legends-en.png",
         "docs/game-dev/screenshots/game-lab-rogue-legends-map.png",
@@ -788,10 +789,67 @@
         "tests": 9,
         "path": "apps/game-lab/nightbloom",
         "screenshot": "docs/game-dev/screenshots/game-lab-nightbloom.png"
+      },
+      {
+        "slug": "orbit-golf",
+        "name": "ORBIT GOLF",
+        "genre": "golf",
+        "status": "playable",
+        "engine": "web (ES modules, Canvas 2D, Web Audio, shared FX engine)",
+        "summary": "오리지널 우주 미니골프 — 떠 있는 코스 9홀에서 퍼팅. 행성 중력이 공을 휘고, 범퍼·모래·블랙홀(1타 벌점)·웜홀·움직이는 소행성. 끌어서 조준(궤적 미리보기 없음), 결정적 물리(240Hz, 자체 sin/cos), 샷 기록 리플레이 검증, 터치·키보드, 가로 화면 자동 회전, 한국어/영어.",
+        "created": "2026-12-11",
+        "learnedFrom": [],
+        "portal": {
+          "airobotphysical": {
+            "message": "game_result",
+            "rpByGrade": {
+              "S": 30,
+              "A": 22,
+              "B": 15,
+              "C": 8
+            },
+            "rpReward": 30
+          },
+          "bitpark": {
+            "sdk": "1.0.0",
+            "verify": "src/verify.js",
+            "levels": "src/levels.js",
+            "status": "verify-ready (not registered)",
+            "metric": "strokes (lower is better)",
+            "proof": "{ shots: [[angle 0..719, power 1..100], ...] }"
+          }
+        },
+        "tests": 10,
+        "path": "apps/game-lab/orbit-golf",
+        "screenshot": "docs/game-dev/screenshots/game-lab-orbit-golf.png"
       }
     ]
   },
   "devlog": [
+    {
+      "hash": "83f39c2",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge base (claude/relaxed-ramanujan-83okpi) into PR head: HOLDOUT difficulty + field mods"
+    },
+    {
+      "hash": "148e8e3",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge branch 'claude/relaxed-ramanujan-83okpi' of https://github.com/nyuwave1-pixel/robot-platform into claude/relaxed-ramanujan-83okpi"
+    },
+    {
+      "hash": "9b7fa6a",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "SPECIAL SOLDIER HOLDOUT: records per difficulty"
+    },
+    {
+      "hash": "95257b2",
+      "date": "2026-12-11",
+      "area": "hub",
+      "subject": "docs(hub): STARFALL/NIGHTBLOOM sent to BIT PARK; lab games pushed to airobotphysical main"
+    },
     {
       "hash": "3fc85b1",
       "date": "2026-12-10",
@@ -1007,30 +1065,6 @@
       "date": "2026-12-04",
       "area": "general",
       "subject": "Merge base into VFX branch: keep the src/fx/ engine (user decision), drop the parallel flat fx*.js engine"
-    },
-    {
-      "hash": "56b7c66",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "hub: claim HOLDOUT wave survival mode files"
-    },
-    {
-      "hash": "0bdd7d0",
-      "date": "2026-12-04",
-      "area": "vfx",
-      "subject": "docs(vfx): engine test count 18"
-    },
-    {
-      "hash": "dc7006a",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "Unity multiplayer: session, WebSocket transport, island<->Unity coords (Core)"
-    },
-    {
-      "hash": "5010b22",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "MP roster: a living player never shows 0 hp; reset clears the clock"
     }
   ]
 }

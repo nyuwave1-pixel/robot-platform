@@ -1,0 +1,19 @@
+{
+  "id": "orbit-golf",
+  "name": "ORBIT GOLF",
+  "genre": "golf",
+  "status": "playable",
+  "engine": "web (ES modules, Canvas 2D, Web Audio, shared FX engine)",
+  "created": "2026-12-11",
+  "summary": "오리지널 우주 미니골프 — 떠 있는 코스 9홀에서 퍼팅. 행성 중력이 공을 휘고, 범퍼·모래·블랙홀(1타 벌점)·웜홀·움직이는 소행성. 끌어서 조준(궤적 미리보기 없음), 결정적 물리(240Hz, 자체 sin/cos), 샷 기록 리플레이 검증, 터치·키보드, 가로 화면 자동 회전, 한국어/영어.",
+  "learnedFrom": [],
+  "portal": {
+    "airobotphysical": { "message": "game_result", "rpByGrade": { "S": 30, "A": 22, "B": 15, "C": 8 }, "rpReward": 30 },
+    "bitpark": { "sdk": "1.0.0", "verify": "src/verify.js", "levels": "src/levels.js", "status": "verify-ready (not registered)", "metric": "strokes (lower is better)", "proof": "{ shots: [[angle 0..719, power 1..100], ...] }" }
+  },
+  "items": [
+    { "id": "orbit-golf-ball-comet", "name": "혜성 공", "kind": "game_item", "currency": "PP", "price": 150, "effect": "cosmetic" },
+    { "id": "orbit-golf-trail-aurora", "name": "오로라 꼬리", "kind": "game_item", "currency": "PP", "price": 120, "effect": "cosmetic" },
+    { "id": "orbit-golf-mulligan", "name": "멀리건", "kind": "game_item", "currency": "PP", "price": 40, "effect": "unranked", "consumable": true }
+  ]
+}
