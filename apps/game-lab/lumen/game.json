@@ -1,0 +1,19 @@
+{
+  "id": "lumen",
+  "name": "LUMEN",
+  "genre": "puzzle",
+  "status": "playable",
+  "engine": "web (ES modules, Canvas 2D, Web Audio, shared FX engine)",
+  "created": "2026-12-11",
+  "summary": "오리지널 레이저 퍼즐 — 거울·반거울·발사기를 눌러 돌려 빨강·초록·파랑 빛을 과녁에 보내고, 두 빛을 섞어 노랑·자홍·청록을 만듭니다. 색 문, 벽, 퍼즐 12개(풀이기가 잰 최소 횟수 = 파). 되돌리기, 탭 기록 리플레이 검증, 터치·키보드, 한국어/영어.",
+  "learnedFrom": [],
+  "portal": {
+    "airobotphysical": { "message": "game_result", "rpByGrade": { "S": 30, "A": 22, "B": 15, "C": 8 }, "rpReward": 30 },
+    "bitpark": { "sdk": "1.0.0", "verify": "src/verify.js", "levels": "src/levels.js", "status": "verify-ready (not registered)", "metric": "taps (lower is better)", "proof": "{ taps: [cell index, ...] }" }
+  },
+  "items": [
+    { "id": "lumen-beam-prism", "name": "프리즘 빛줄기", "kind": "game_item", "currency": "PP", "price": 150, "effect": "cosmetic" },
+    { "id": "lumen-board-gold", "name": "황금 테", "kind": "game_item", "currency": "PP", "price": 120, "effect": "cosmetic" },
+    { "id": "lumen-hint", "name": "힌트", "kind": "game_item", "currency": "PP", "price": 30, "effect": "unranked", "consumable": true }
+  ]
+}
