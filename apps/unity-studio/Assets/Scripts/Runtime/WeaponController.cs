@@ -142,7 +142,7 @@ namespace SpecialSoldier
             if (motor) motor.AddRecoil(kick.CameraPitch, kick.CameraYaw, _defs[_slot].Recoil.Recovery);
             _tracer.SetPosition(0, eye.position + eye.forward * 0.6f - eye.up * 0.12f + eye.right * 0.12f);
             _tracer.SetPosition(1, end); _tracer.enabled = true; _tracerT = 0.04f;
-            SliceFx.I.Shot(eye.position, true, 1f, w.Class); SliceFx.I.MuzzleFlash(eye.position + eye.forward * 0.7f - eye.up * 0.1f, eye.forward, w.Class, 0.6f * Core.Vfx.MuzzleRules.FirstPersonScale(Aiming, false));   // first-person: smaller, and smaller still when aiming, so the flash never hides the target
+            SliceFx.I.Shot(eye.position, true, 1f, w.Class); SliceFx.I.MuzzleFlash(eye.position + eye.forward * 0.7f - eye.up * 0.1f, eye.forward, w.Class, Core.Vfx.MuzzleRules.FirstPersonScale(Aiming, Definition != null && Definition.Ads.Scope));
             if (GameDirector.Instance) GameDirector.Instance.ReportNoise(eye.position, w.Loud);
         }
     }

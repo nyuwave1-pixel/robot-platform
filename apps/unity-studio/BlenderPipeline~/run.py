@@ -12,6 +12,8 @@ Options
   --out DIR                 default: apps/unity-studio/Assets/_Project/Art/Pipeline
   --force                   rebuild even when the recipe hash is unchanged
   --glb                     also write a GLB of LOD0 next to each FBX
+  --vfx                     VFX sources (vfx.py): FX_ meshes through the same pipeline, flipbook sprite sheets
+                            (Cycles CPU) into Assets/_Project/Art/VFX/Flipbooks + vfx-manifest.json
 
 Incremental: an asset is rebuilt only when its recipe hash (source sha256 + pipeline.py + samples.py + budgets.json + spec)
 changes or its FBX is missing / was edited (sha256 differs). The FBX writer stamps a creation time, so the export hash alone
@@ -30,6 +32,7 @@ sys.path.insert(0, HERE)
 
 import pipeline      # noqa: E402
 import samples       # noqa: E402
+import vfx           # noqa: E402
 import characters    # noqa: E402
 import rig_pipeline  # noqa: E402
 
@@ -50,6 +53,7 @@ def _args():
     p.add_argument("--force", action="store_true")
     p.add_argument("--glb", action="store_true")
     p.add_argument("--previews", help="folder for 3/4 view PNGs (Cycles CPU)")
+    p.add_argument("--vfx", action="store_true")
     return p.parse_args(argv)
 
 
@@ -59,9 +63,11 @@ def _file_hash(path):
 
 def recipe_hash(spec, source_hash):
     h = hashlib.sha256()
-    files = ("pipeline.py", "samples.py", "budgets.json")
+    files = ["pipeline.py", "samples.py", "budgets.json"]
+    if spec.get("category") == "vfx":
+        files.append("vfx.py")                            # only FX_ meshes, so editing it never rebuilds the props
     if spec.get("category") == "character":
-        files += ("rig_pipeline.py", "characters.py")
+        files += ["rig_pipeline.py", "characters.py"]
     for f in files:
         h.update(_file_hash(os.path.join(HERE, f)).encode())
     clean = {k: v for k, v in spec.items() if k not in ("build",)}
@@ -75,6 +81,10 @@ def collect(a):
     if a.samples:
         for name, (build, cat, height) in samples.SAMPLES.items():
             specs.append({"name": name, "category": cat, "height": height, "source": f"samples.py:{name}",
+                          "build": build, "glb": a.glb})
+    if a.vfx:
+        for name, (build, cat, height) in vfx.VFX_MESHES.items():
+            specs.append({"name": name, "category": cat, "height": height, "source": f"vfx.py:{name}",
                           "build": build, "glb": a.glb})
     if a.characters:
         for name, (build, cat, height) in characters.CHARACTERS.items():
@@ -93,6 +103,38 @@ def collect(a):
     return specs
 
 
+def build_flipbooks(force, log):
+    """Renders each flipbook whose recipe (vfx.py + its spec) changed or whose PNG is missing/edited."""
+    old = vfx.load_manifest()
+    entries, built, failed = [], 0, 0
+    for name, spec in vfx.FLIPBOOKS.items():
+        png = os.path.join(vfx.FLIPBOOK_DIR, f"T_FX_{name}.png")
+        rh = vfx.recipe_hash(name, spec)
+        prev = old.get(name)
+        if (not force and prev and prev.get("recipeSha256") == rh and os.path.exists(png)
+                and _file_hash(png) == prev.get("sha256")):
+            entries.append(prev)
+            log.append(f"SKIP  T_FX_{name} (recipe unchanged)")
+            continue
+        t0 = time.time()
+        try:
+            cov = vfx.render_flipbook(name, spec, png)
+            e = vfx.manifest_entry(name, spec, png, _file_hash(png))
+            e["recipeSha256"] = rh
+            e["coverage"] = [round(c, 3) for c in cov]
+            entries.append(e)
+            built += 1
+            log.append(f"BUILD T_FX_{name}: {e['width']}x{e['height']}, {e['frames']} frames, {time.time() - t0:.0f}s")
+        except Exception as ex:
+            failed += 1
+            log.append(f"FAIL  T_FX_{name}: {type(ex).__name__}: {ex}")
+            if prev:
+                entries.append(prev)
+    path = vfx.write_manifest(entries)
+    log.append(f"flipbooks: built {built}, failed {failed} -> {path}")
+    return failed
+
+
 def main():
     a = _args()
     budgets = pipeline.load_budgets()
@@ -104,7 +146,7 @@ def main():
             old = {e["name"]: e for e in json.load(f).get("assets", [])}
     specs = collect(a)
     if not specs:
-        print("nothing to do: pass --samples, --characters, --source or --jobs")
+        print("nothing to do: pass --samples, --vfx, --characters, --source or --jobs")
         return 2
     entries, log = [], []
     built = skipped = failed = 0
@@ -145,6 +187,8 @@ def main():
     seen = {e["name"] for e in entries}
     entries += [e for n, e in old.items() if n not in seen]
     path = pipeline.write_manifest(entries, a.out)
+    if a.vfx:   # after the meshes: rendering resets the Blender scene
+        failed += build_flipbooks(a.force, log)
     summary = f"built {built}, unchanged {skipped}, failed {failed} -> {path}"
     log.append(summary)
     os.makedirs(os.path.join(HERE, "logs"), exist_ok=True)

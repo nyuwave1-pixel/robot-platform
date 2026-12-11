@@ -133,7 +133,7 @@ namespace SpecialSoldier
             Sounds++;
             Play(_explosion, pos, true, 1f, Random.Range(0.9f, 1.1f));
             Synth("explosion-body", pos, true, 0.9f);
-            if (UseVfxLibrary) Vfx.VfxSpawner.I.Play("explosion.grenade", pos, Vector3.up);
+            Vfx.VfxDirector.I.Play("explosion.grenade", pos, Quaternion.identity);   // layered on Grenade.Flash when a prefab exists
         }
 
         public void Reload(float reloadSeconds) { Sounds++; Play(ReloadClip(reloadSeconds), Vector3.zero, false, 1f, 1f); }
@@ -168,23 +168,26 @@ namespace SpecialSoldier
 
         public void MuzzleFlash(Vector3 pos) => MuzzleFlash(pos, Vector3.zero, null);
 
-        /// <summary>Muzzle light, plus the particle flash / smoke wisp (Vfx.VfxSpawner) when the direction is known.</summary>
+        /// <summary>Muzzle effect for the weapon class (muzzle.rifle / smg / sniper …, Core MuzzleRules.IdFor) aimed down the
+        /// barrel (+Z = <paramref name="dir"/>; the prefabs emit along +Z). <paramref name="scale"/> = MuzzleRules.FirstPersonScale:
+        /// 0 (scoped) = light only so the flash never hides the target; prefabs play at authored size otherwise.
+        /// Without a prefab: the plain point light.</summary>
         public void MuzzleFlash(Vector3 pos, Vector3 dir, string weaponClass, float scale = 1f)
         {
+            // an authored muzzle prefab (Resources/Vfx/{Graph,Particles}/muzzle.*) replaces the plain point light
+            var rot = Quaternion.LookRotation(dir.sqrMagnitude > 1e-6f ? dir : Vector3.forward);
+            if (scale > 0f && Vfx.VfxDirector.I.Play(MuzzleRules.IdFor(weaponClass), pos, rot)) return;
             _flash.transform.position = pos; _flash.intensity = 6f; _flashT = 0.05f;
-            if (UseVfxLibrary && dir.sqrMagnitude > 1e-6f) Vfx.VfxSpawner.I.Play(VfxRecipes.MuzzleIdFor(weaponClass), pos, dir, scale);
         }
-
-        /// <summary>Off = the slice's original single dust / spark emitters only (A/B comparison, tests).</summary>
-        public static bool UseVfxLibrary = true;
 
         /// <summary>Bullet impact: dust on the ground and walls, a spark burst when it hits a character.</summary>
         public void Impact(Vector3 point, Vector3 normal, bool character, string surface = null)
         {
             Impacts++;
             Synth("impact:" + (character ? "flesh" : surface ?? "concrete"), point, true, 0.8f);
-            string id = "impact." + (character ? "flesh" : surface ?? "concrete");
-            if (UseVfxLibrary && Vfx.VfxSpawner.I.Has(id)) { Vfx.VfxSpawner.I.Play(id, point + normal * 0.03f, normal); return; }
+            // authored impact prefab per surface (Core.Vfx.Surfaces) when one exists; otherwise the built-in dust / sparks
+            string id = Core.Vfx.Surfaces.Get(character ? Core.Vfx.Surface.Flesh : Core.Vfx.Surfaces.FromName(surface ?? "concrete")).ImpactVfx;
+            if (Vfx.VfxDirector.I.Play(id, point + normal * 0.03f, Quaternion.LookRotation(normal.sqrMagnitude > 0 ? normal : Vector3.up))) return;
             var ps = character ? _spark : _dust;
             ps.transform.SetPositionAndRotation(point + normal * 0.03f, Quaternion.LookRotation(normal.sqrMagnitude > 0 ? normal : Vector3.up));
             ps.Emit(character ? 6 : 10);

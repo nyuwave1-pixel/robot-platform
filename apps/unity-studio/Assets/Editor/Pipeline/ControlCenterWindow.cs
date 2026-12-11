@@ -239,38 +239,39 @@ namespace SpecialSoldier.PipelineEditor
             else EditorGUILayout.LabelField("Enter Play mode for live frame stats. Use the Profiler for timings that count.");
 
             EditorGUILayout.Space();
-            EditorGUILayout.LabelField("VFX (VFXManager + Shuriken library)", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("VFX (VFXManager + VfxDirector)", EditorStyles.boldLabel);
             EditorGUILayout.LabelField($"VFXManager fixedTimeStep {UnityEngine.VFX.VFXManager.fixedTimeStep * 1000f:0.0} ms, maxDeltaTime {UnityEngine.VFX.VFXManager.maxDeltaTime * 1000f:0} ms, " +
-                                       $"compute shaders {(SystemInfo.supportsComputeShaders ? "yes (VFX Graph can run)" : "no (Shuriken only)")}");
+                                       $"compute shaders {(SystemInfo.supportsComputeShaders ? "yes (VFX Graph can run)" : "no (Shuriken prefabs only)")}");
             if (Application.isPlaying)
             {
                 var stats = Vfx.VfxManagerSetup.Snapshot();
-                var q = Vfx.VfxManagerSetup.Current?.Quality ?? VfxQuality.High;
-                EditorGUILayout.LabelField(VfxBatchReport.Summary(stats) + $", {Vfx.VfxManagerSetup.Flushes} flush(es)");
+                var q = Vfx.VfxDirector.Exists ? Vfx.VfxDirector.I.Quality : VfxQuality.High;
+                EditorGUILayout.LabelField(VfxBatchReport.Summary(stats) + $", {Vfx.VfxManagerSetup.Flushes} flush(es) on scene unload");
                 foreach (var w in VfxBatchReport.Warnings(stats, VfxBatchReport.GpuBudgetBytes(q))) EditorGUILayout.HelpBox(w, MessageType.Warning);
-                var sp = Vfx.VfxSpawner.I;
-                EditorGUILayout.LabelField($"Shuriken effects: {sp.LiveEffects} live / {sp.Budget.MaxLiveEffects}, {sp.LiveLights} lights / {sp.Budget.MaxEffectLights}, {sp.Spawned} spawned, {sp.Culled} culled ({sp.Budget.Quality})");
+                EditorGUILayout.LabelField($"VfxDirector ({q}): {Vfx.VfxDirector.Spawned} spawned, {Vfx.VfxDirector.Culled} culled, {Vfx.VfxDirector.Missing} without prefab, {Vfx.VfxDirector.Recycled} recycled");
+                using (new EditorGUILayout.HorizontalScope())
+                    foreach (VfxQuality vq in System.Enum.GetValues(typeof(VfxQuality)))
+                        if (GUILayout.Button(vq.ToString())) Vfx.VfxDirector.I.SetQuality(vq);
                 using (new EditorGUILayout.HorizontalScope())
                 {
-                    foreach (VfxQuality vq in System.Enum.GetValues(typeof(VfxQuality)))
-                        if (GUILayout.Button(vq.ToString())) sp.SetQuality(vq);
+                    if (GUILayout.Button("Test effects in front of the camera")) TestEffects();
+                    if (GUILayout.Button("Flush empty VFX Graph batches")) Vfx.VfxManagerSetup.FlushNow();
                 }
-                if (GUILayout.Button("Test effects in front of the camera")) TestEffects(sp);
-                if (GUILayout.Button("Flush empty VFX Graph batches now")) UnityEngine.VFX.VFXManager.FlushEmptyBatches();
             }
         }
 
-        static void TestEffects(Vfx.VfxSpawner sp)
+        static void TestEffects()
         {
             var cam = Camera.main;
-            if (!cam) { Debug.LogWarning("[VFX] no main camera"); return; }
-            var o = cam.transform.position + cam.transform.forward * 8f;
-            var right = cam.transform.right;
-            sp.Play("muzzle.rifle", o - right * 3f, cam.transform.right);
-            sp.Play("impact.concrete", o - right * 1.5f, -cam.transform.forward);
-            sp.Play("impact.metal", o, -cam.transform.forward);
-            sp.Play("impact.sand", o + right * 1.5f, Vector3.up);
-            sp.Play("explosion.grenade", o + cam.transform.forward * 10f, Vector3.up);
+            if (!cam) { UnityEngine.Debug.LogWarning("[VFX] no main camera"); return; }
+            var t = cam.transform; var o = t.position + t.forward * 8f;
+            var d = Vfx.VfxDirector.I;
+            d.Play("muzzle.rifle", o - t.right * 3f, Quaternion.LookRotation(t.right));
+            d.Play("impact.concrete", o - t.right * 1.5f, Quaternion.LookRotation(-t.forward));
+            d.Play("impact.metal", o, Quaternion.LookRotation(-t.forward));
+            d.Play("impact.sand", o + t.right * 1.5f, Quaternion.LookRotation(Vector3.up));
+            d.Play("explosion.grenade", o + t.forward * 10f, Quaternion.identity);
+            UnityEngine.Debug.Log($"[VFX] test burst: {Vfx.VfxDirector.Missing} ids without prefab so far (Tools ▸ Special Soldier ▸ VFX ▸ Build Blender VFX Prefabs)");
         }
 
         static string MeasureScene()

@@ -1,110 +1,60 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace SpecialSoldier.Core.Vfx
 {
     /// <summary>
-    /// Values for UnityEngine.VFX.VFXManager (Project Settings ▸ VFX, also settable at runtime):
-    /// <see cref="FixedTimeStep"/> is the step of VFX Graph systems whose update mode is "Fixed Delta Time";
-    /// <see cref="MaxDeltaTime"/> caps the step a system takes after a hitch (it limits both fixed and variable updates),
-    /// so a 200 ms frame does not throw every particle 200 ms forward at once.
+    /// Values for Unity's <c>UnityEngine.VFX.VFXManager</c> (Unity 6 script reference): <c>fixedTimeStep</c> is the interval
+    /// VFX Graph simulates at, <c>maxDeltaTime</c> caps how much time one update may simulate (both in seconds, both scaled by
+    /// <c>Time.timeScale</c>). The project default (ProjectSettings/VFXManager.asset) is 1/60 s and 0.05 s.
+    /// Lower presets simulate less often; every preset keeps maxDeltaTime ≥ fixedTimeStep and at most
+    /// <see cref="MaxCatchUpSteps"/> fixed steps per frame, so a hitch never turns into a burst of catch-up simulation.
     /// </summary>
-    public sealed class VfxSimSettings
+    public readonly struct VfxManagerSettings
     {
-        public VfxQuality Quality;
-        public float FixedTimeStep, MaxDeltaTime;
+        public readonly float FixedTimeStep, MaxDeltaTime;
+        public VfxManagerSettings(float fixedTimeStep, float maxDeltaTime) { FixedTimeStep = fixedTimeStep; MaxDeltaTime = maxDeltaTime; }
 
-        /// <summary>Unity's defaults (ProjectSettings/VFXManager.asset as shipped): 1/60 s and 0.05 s.</summary>
-        public static readonly VfxSimSettings UnityDefault = new VfxSimSettings { Quality = VfxQuality.High, FixedTimeStep = 1f / 60f, MaxDeltaTime = 0.05f };
+        public const float ProjectFixedTimeStep = 1f / 60f, ProjectMaxDeltaTime = 0.05f;
+        public const int MaxCatchUpSteps = 4;
 
-        public static VfxSimSettings For(VfxQuality q)
+        public static VfxManagerSettings For(VfxQuality q)
         {
             switch (q)
             {
-                // Low: half-rate simulation (fixed systems update every other frame at 60 fps) and a looser cap
-                case VfxQuality.Low: return new VfxSimSettings { Quality = q, FixedTimeStep = 1f / 30f, MaxDeltaTime = 0.1f };
-                case VfxQuality.Medium: return new VfxSimSettings { Quality = q, FixedTimeStep = 1f / 60f, MaxDeltaTime = 0.05f };
-                case VfxQuality.High: return new VfxSimSettings { Quality = q, FixedTimeStep = 1f / 60f, MaxDeltaTime = 0.05f };
-                case VfxQuality.Ultra: return new VfxSimSettings { Quality = q, FixedTimeStep = 1f / 90f, MaxDeltaTime = 0.05f };
-                // Cinematic (capture, replays): fine steps and a tight cap so recorded frames stay smooth
-                default: return new VfxSimSettings { Quality = q, FixedTimeStep = 1f / 120f, MaxDeltaTime = 1f / 30f };
+                case VfxQuality.Low: return new VfxManagerSettings(1f / 30f, 0.1f);
+                case VfxQuality.Medium: return new VfxManagerSettings(1f / 45f, 0.0666667f);
+                case VfxQuality.High: return new VfxManagerSettings(ProjectFixedTimeStep, ProjectMaxDeltaTime);
+                case VfxQuality.Ultra: return new VfxManagerSettings(ProjectFixedTimeStep, ProjectMaxDeltaTime);
+                default: return new VfxManagerSettings(1f / 120f, ProjectMaxDeltaTime);   // Cinematic: smoother slow motion
             }
         }
 
-        /// <summary>Fixed steps a system runs in a frame of <paramref name="frameDelta"/> seconds (what MaxDeltaTime clamps).</summary>
-        public int StepsFor(float frameDelta, ref float carry)
-        {
-            float dt = Math.Min(Math.Max(0f, frameDelta), MaxDeltaTime) + carry;
-            int n = (int)Math.Floor(dt / FixedTimeStep + 1e-4f);
-            carry = Math.Max(0f, dt - n * FixedTimeStep);
-            return n;
-        }
+        /// <summary>Fixed steps one update may run (maxDeltaTime / fixedTimeStep, rounded down).</summary>
+        public int CatchUpSteps => (int)Math.Floor(MaxDeltaTime / FixedTimeStep + 1e-4f);
     }
 
-    public enum VfxBackend { None, Shuriken, VfxGraph }
+    /// <summary>Which kind of prefab an effect plays with.</summary>
+    public enum VfxBackend { None, Graph, Particles }
 
     /// <summary>
-    /// Which particle system plays an effect. VFX Graph simulates on the GPU and needs compute shaders (not available on
-    /// WebGL 2 or very old GPUs); everything also has a Shuriken (CPU ParticleSystem) version so every platform shows it.
-    /// Only large effects (explosions, big smoke, fire: <see cref="EffectDefinition.Large"/>) go to VFX Graph, and only when
-    /// a VFX Graph asset exists for the id; small frequent ones (muzzle, impacts) stay on pooled Shuriken.
+    /// VFX Graph needs compute shaders (not available on WebGL and some low-end devices); Shuriken particles run everywhere.
+    /// Big effects prefer a Graph prefab when the device can run it; anything else, or a missing Graph prefab, falls back to
+    /// the Particles prefab; with neither the caller keeps its old built-in effect.
     /// </summary>
     public static class VfxBackendRules
     {
-        public static VfxBackend Choose(EffectDefinition e, bool computeShaders, bool hasGraphAsset, bool hasShuriken)
+        public static VfxBackend Choose(bool supportsCompute, bool hasGraphPrefab, bool hasParticlePrefab)
         {
-            if (e == null) return VfxBackend.None;
-            if (e.Large && computeShaders && hasGraphAsset) return VfxBackend.VfxGraph;
-            if (hasShuriken) return VfxBackend.Shuriken;
-            return computeShaders && hasGraphAsset ? VfxBackend.VfxGraph : VfxBackend.None;
-        }
-    }
-
-    /// <summary>Engine-free copy of UnityEngine.VFX.VFXBatchedEffectInfo (VFXManager.GetBatchedEffectInfos).</summary>
-    public sealed class VfxBatchStat
-    {
-        public string Asset = "";
-        public int ActiveBatches, InactiveBatches, ActiveInstances, UnbatchedInstances, MaxInstancesPerBatch, InstanceCapacity;
-        public long CpuBytes, GpuBytes;
-    }
-
-    /// <summary>Reads VFX Graph batching stats: memory per asset, idle batches that FlushEmptyBatches would free, unbatched instances.</summary>
-    public static class VfxBatchReport
-    {
-        public static long TotalGpuBytes(IEnumerable<VfxBatchStat> s) => s.Sum(x => x.GpuBytes);
-        public static long TotalCpuBytes(IEnumerable<VfxBatchStat> s) => s.Sum(x => x.CpuBytes);
-
-        /// <summary>Flush idle batches (VFXManager.FlushEmptyBatches) on a level change when any asset holds one: memory back
-        /// right away instead of after the project's batch-empty lifetime.</summary>
-        public static bool ShouldFlush(IEnumerable<VfxBatchStat> s) => s.Any(x => x.InactiveBatches > 0);
-
-        public static List<string> Warnings(IEnumerable<VfxBatchStat> stats, long gpuBudgetBytes)
-        {
-            var list = new List<string>();
-            var all = stats.ToList();
-            foreach (var x in all)
-            {
-                if (x.UnbatchedInstances > 0)
-                    list.Add($"{x.Asset}: {x.UnbatchedInstances} instance(s) not batched (exposed properties or per-instance settings differ)");
-                if (x.InstanceCapacity > 0 && x.ActiveInstances * 4 < x.InstanceCapacity && x.InstanceCapacity >= 8)
-                    list.Add($"{x.Asset}: capacity {x.InstanceCapacity} for {x.ActiveInstances} live instance(s); lower the pool or flush");
-            }
-            long gpu = TotalGpuBytes(all);
-            if (gpuBudgetBytes > 0 && gpu > gpuBudgetBytes)
-                list.Add($"VFX Graph GPU memory {gpu / 1048576f:0.0} MB over the {gpuBudgetBytes / 1048576f:0.0} MB budget");
-            return list;
+            if (supportsCompute && hasGraphPrefab) return VfxBackend.Graph;
+            if (hasParticlePrefab) return VfxBackend.Particles;
+            return VfxBackend.None;
         }
 
-        public static string Summary(IEnumerable<VfxBatchStat> stats)
-        {
-            var all = stats.ToList();
-            if (all.Count == 0) return "no VFX Graph assets in use";
-            return $"{all.Count} VFX Graph asset(s), {all.Sum(x => x.ActiveInstances)} live instance(s) in {all.Sum(x => x.ActiveBatches)} batch(es) " +
-                   $"(+{all.Sum(x => x.InactiveBatches)} idle), GPU {TotalGpuBytes(all) / 1048576f:0.00} MB, CPU {TotalCpuBytes(all) / 1048576f:0.00} MB";
-        }
+        /// <summary>Resources path of an effect prefab: Graph prefabs in <c>Resources/Vfx/Graph</c>, Shuriken in
+        /// <c>Resources/Vfx/Particles</c>, file name = effect id ("impact.metal" → "Vfx/Graph/impact.metal").</summary>
+        public static string Path(VfxBackend b, string id) => b == VfxBackend.Graph ? "Vfx/Graph/" + id : b == VfxBackend.Particles ? "Vfx/Particles/" + id : "";
 
-        /// <summary>GPU memory budget for VFX Graph buffers per quality (MB).</summary>
-        public static long GpuBudgetBytes(VfxQuality q) => (q == VfxQuality.Low ? 16L : q == VfxQuality.Medium ? 32L : q == VfxQuality.High ? 64L : q == VfxQuality.Ultra ? 128L : 256L) * 1048576L;
+        /// <summary>Burst size after quality and LOD scaling: never 0 for a spawned effect, so a far impact still shows a puff.</summary>
+        public static int ScaledCount(int authored, float particleScale) => authored <= 0 ? 0 : Math.Max(1, (int)Math.Round(authored * Math.Max(0f, particleScale)));
     }
 }
