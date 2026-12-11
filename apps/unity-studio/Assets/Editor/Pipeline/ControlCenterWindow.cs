@@ -8,6 +8,7 @@ using SpecialSoldier.Audio;
 using SpecialSoldier.Core.Audio;
 using SpecialSoldier.Core.Net;
 using SpecialSoldier.Core.Pipeline;
+using SpecialSoldier.Core.Vfx;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
@@ -147,7 +148,14 @@ namespace SpecialSoldier.PipelineEditor
                         EditorGUILayout.LabelField(plan.Action.ToString(), GUILayout.Width(80));
                         EditorGUILayout.LabelField(errors > 0 ? $"{errors} errors" : warns > 0 ? $"{warns} warnings" : "ok", GUILayout.Width(80));
                         if (GUILayout.Button("Place", GUILayout.Width(50))) Place(a);
+                        if (a.IsCharacter && GUILayout.Button("Build Animator", GUILayout.Width(110)))
+                        {
+                            bool ok = CharacterAnimatorBuilder.Build(a, out var msg);
+                            if (ok) Debug.Log("[Pipeline] " + msg); else Debug.LogWarning("[Pipeline] " + msg);
+                        }
                     }
+                    if (a.IsCharacter && a.Rig != null)
+                        EditorGUILayout.LabelField($"   rig {a.Rig.Type}, {a.Rig.Bones} bones, clips {string.Join(", ", a.Clips.Select(c => c.Name + (c.Speed.HasValue ? $" {c.Speed:0.##}m/s" : "")))}", EditorStyles.miniLabel);
                     foreach (var i in issues.Where(i => i.Severity != Severity.Info)) EditorGUILayout.LabelField("   " + i, EditorStyles.miniLabel);
                 }
                 int todo = _plan.Count(p => p.Action == ImportAction.Import || p.Action == ImportAction.Reimport);
@@ -159,8 +167,8 @@ namespace SpecialSoldier.PipelineEditor
             EditorGUILayout.Space();
             var blender = PipelineData.BlenderExe();
             using (new EditorGUI.DisabledScope(blender == null || _proc != null))
-                if (GUILayout.Button("Run Blender pipeline (samples, incremental)"))
-                    Run("Blender", blender, $"--background --factory-startup --python \"{Path.Combine(PipelineData.BlenderDir, "run.py")}\" -- --samples --previews \"{Path.Combine(PipelineData.BlenderDir, "previews")}\"");
+                if (GUILayout.Button("Run Blender pipeline (samples + characters, incremental)"))
+                    Run("Blender", blender, $"--background --factory-startup --python \"{Path.Combine(PipelineData.BlenderDir, "run.py")}\" -- --samples --characters --previews \"{Path.Combine(PipelineData.BlenderDir, "previews")}\"");
             if (blender == null) EditorGUILayout.HelpBox("Blender not found: set BLENDER_EXE (tools/dev-env/setup.ps1 does it) and restart Unity.", MessageType.Info);
             using (new EditorGUILayout.HorizontalScope())
             {
@@ -229,6 +237,40 @@ namespace SpecialSoldier.PipelineEditor
                 EditorGUILayout.HelpBox($"Last frame (Editor stats): {UnityStats.drawCalls} draw calls, {UnityStats.setPassCalls} SetPass, " +
                                         $"{UnityStats.triangles:N0} tris, {UnityStats.vertices:N0} verts", MessageType.Info);
             else EditorGUILayout.LabelField("Enter Play mode for live frame stats. Use the Profiler for timings that count.");
+
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField("VFX (VFXManager + Shuriken library)", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField($"VFXManager fixedTimeStep {UnityEngine.VFX.VFXManager.fixedTimeStep * 1000f:0.0} ms, maxDeltaTime {UnityEngine.VFX.VFXManager.maxDeltaTime * 1000f:0} ms, " +
+                                       $"compute shaders {(SystemInfo.supportsComputeShaders ? "yes (VFX Graph can run)" : "no (Shuriken only)")}");
+            if (Application.isPlaying)
+            {
+                var stats = Vfx.VfxManagerSetup.Snapshot();
+                var q = Vfx.VfxManagerSetup.Current?.Quality ?? VfxQuality.High;
+                EditorGUILayout.LabelField(VfxBatchReport.Summary(stats) + $", {Vfx.VfxManagerSetup.Flushes} flush(es)");
+                foreach (var w in VfxBatchReport.Warnings(stats, VfxBatchReport.GpuBudgetBytes(q))) EditorGUILayout.HelpBox(w, MessageType.Warning);
+                var sp = Vfx.VfxSpawner.I;
+                EditorGUILayout.LabelField($"Shuriken effects: {sp.LiveEffects} live / {sp.Budget.MaxLiveEffects}, {sp.LiveLights} lights / {sp.Budget.MaxEffectLights}, {sp.Spawned} spawned, {sp.Culled} culled ({sp.Budget.Quality})");
+                using (new EditorGUILayout.HorizontalScope())
+                {
+                    foreach (VfxQuality vq in System.Enum.GetValues(typeof(VfxQuality)))
+                        if (GUILayout.Button(vq.ToString())) sp.SetQuality(vq);
+                }
+                if (GUILayout.Button("Test effects in front of the camera")) TestEffects(sp);
+                if (GUILayout.Button("Flush empty VFX Graph batches now")) UnityEngine.VFX.VFXManager.FlushEmptyBatches();
+            }
+        }
+
+        static void TestEffects(Vfx.VfxSpawner sp)
+        {
+            var cam = Camera.main;
+            if (!cam) { Debug.LogWarning("[VFX] no main camera"); return; }
+            var o = cam.transform.position + cam.transform.forward * 8f;
+            var right = cam.transform.right;
+            sp.Play("muzzle.rifle", o - right * 3f, cam.transform.right);
+            sp.Play("impact.concrete", o - right * 1.5f, -cam.transform.forward);
+            sp.Play("impact.metal", o, -cam.transform.forward);
+            sp.Play("impact.sand", o + right * 1.5f, Vector3.up);
+            sp.Play("explosion.grenade", o + cam.transform.forward * 10f, Vector3.up);
         }
 
         static string MeasureScene()

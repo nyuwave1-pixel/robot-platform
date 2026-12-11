@@ -16,8 +16,34 @@ namespace SpecialSoldier.Core.Pipeline
         /// <summary>Unity axes: x, y (up), z — metres.</summary>
         public float[] Size = { 0, 0, 0 };
         public bool LightmapUV;
+        /// <summary>Characters only (category "character"): skeleton facts and the clips in the FBX.</summary>
+        public RigInfo Rig;
+        public readonly List<ClipInfo> Clips = new List<ClipInfo>();
+        public bool IsCharacter => Rig != null;
 
         public int Lod0Tris => LodTris.Length > 0 ? LodTris[0] : 0;
+        public ClipInfo FindClip(string name) => Clips.Find(c => c.Name == name);
+    }
+
+    /// <summary>Skeleton written by BlenderPipeline~/rig_pipeline.py.</summary>
+    public sealed class RigInfo
+    {
+        public string Type = "generic";                 // "humanoid" when every required Humanoid bone was found
+        public int Bones, MaxInfluences;
+        public readonly Dictionary<string, string> HumanoidMap = new Dictionary<string, string>();
+        public string[] Missing = Array.Empty<string>();
+        public bool IsHumanoid => Type == "humanoid";
+    }
+
+    /// <summary>One animation take. <see cref="Take"/> is the FBX take name Unity lists ("&lt;Armature&gt;|&lt;Clip&gt;").</summary>
+    public sealed class ClipInfo
+    {
+        public string Name = "", Take = "";
+        public int Frames, Fps = 24;
+        public bool Loop;
+        /// <summary>Ground speed in m/s the clip was authored for (null = not known, e.g. an imported file).</summary>
+        public float? Speed;
+        public float Seconds => Fps > 0 ? Frames / (float)Fps : 0f;
     }
 
     public sealed class AssetManifest
@@ -52,6 +78,20 @@ namespace SpecialSoldier.Core.Pipeline
                 a.Size = Floats(e.Arr("size"));
                 a.Materials = Strings(e.Arr("materials"));
                 a.Warnings = Strings(e.Arr("warnings"));
+                if (e.Obj("rig") is JsonObject rig)
+                {
+                    a.Rig = new RigInfo { Type = rig.Str("type", "generic"), Bones = rig.Int("bones"), MaxInfluences = rig.Int("maxInfluences"),
+                                          Missing = Strings(rig.Arr("missing")) };
+                    if (rig.Obj("humanoidMap") is JsonObject map)
+                        foreach (var k in map.Keys) a.Rig.HumanoidMap[k] = map.Str(k, "");
+                }
+                foreach (var c in e.Arr("clips") ?? new List<object>())
+                {
+                    if (!(c is JsonObject cj)) continue;
+                    var sp = cj.NumOrNull("speed");
+                    a.Clips.Add(new ClipInfo { Name = cj.Str("name", ""), Take = cj.Str("take", ""), Frames = cj.Int("frames"),
+                                               Fps = cj.Int("fps", 24), Loop = cj.Bool("loop"), Speed = sp.HasValue ? (float)sp.Value : (float?)null });
+                }
                 if (a.Name.Length == 0) throw new FormatException("asset without a name");
                 m.Assets.Add(a);
             }

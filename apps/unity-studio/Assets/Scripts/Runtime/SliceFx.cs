@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using SpecialSoldier.Core;
+using SpecialSoldier.Core.Vfx;
 using UnityEngine;
 
 namespace SpecialSoldier
@@ -132,6 +133,7 @@ namespace SpecialSoldier
             Sounds++;
             Play(_explosion, pos, true, 1f, Random.Range(0.9f, 1.1f));
             Synth("explosion-body", pos, true, 0.9f);
+            if (UseVfxLibrary) Vfx.VfxSpawner.I.Play("explosion.grenade", pos, Vector3.up);
         }
 
         public void Reload(float reloadSeconds) { Sounds++; Play(ReloadClip(reloadSeconds), Vector3.zero, false, 1f, 1f); }
@@ -164,16 +166,25 @@ namespace SpecialSoldier
             Play(_steps[Random.Range(0, _steps.Length)], pos, false, sprint ? 0.32f : 0.2f, Random.Range(0.9f, 1.1f));
         }
 
-        public void MuzzleFlash(Vector3 pos)
+        public void MuzzleFlash(Vector3 pos) => MuzzleFlash(pos, Vector3.zero, null);
+
+        /// <summary>Muzzle light, plus the particle flash / smoke wisp (Vfx.VfxSpawner) when the direction is known.</summary>
+        public void MuzzleFlash(Vector3 pos, Vector3 dir, string weaponClass, float scale = 1f)
         {
             _flash.transform.position = pos; _flash.intensity = 6f; _flashT = 0.05f;
+            if (UseVfxLibrary && dir.sqrMagnitude > 1e-6f) Vfx.VfxSpawner.I.Play(VfxRecipes.MuzzleIdFor(weaponClass), pos, dir, scale);
         }
+
+        /// <summary>Off = the slice's original single dust / spark emitters only (A/B comparison, tests).</summary>
+        public static bool UseVfxLibrary = true;
 
         /// <summary>Bullet impact: dust on the ground and walls, a spark burst when it hits a character.</summary>
         public void Impact(Vector3 point, Vector3 normal, bool character, string surface = null)
         {
             Impacts++;
             Synth("impact:" + (character ? "flesh" : surface ?? "concrete"), point, true, 0.8f);
+            string id = "impact." + (character ? "flesh" : surface ?? "concrete");
+            if (UseVfxLibrary && Vfx.VfxSpawner.I.Has(id)) { Vfx.VfxSpawner.I.Play(id, point + normal * 0.03f, normal); return; }
             var ps = character ? _spark : _dust;
             ps.transform.SetPositionAndRotation(point + normal * 0.03f, Quaternion.LookRotation(normal.sqrMagnitude > 0 ? normal : Vector3.up));
             ps.Emit(character ? 6 : 10);

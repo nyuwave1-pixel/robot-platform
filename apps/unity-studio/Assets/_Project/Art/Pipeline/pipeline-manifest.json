@@ -4,6 +4,134 @@
   "blender": "5.3.0",
   "assets": [
     {
+      "name": "SK_Operator",
+      "category": "character",
+      "source": "characters.py:Operator",
+      "sourceSha256": "procedural",
+      "fbx": "SK_Operator/SK_Operator.fbx",
+      "fbxSha256": "c304f49dc08cc1dd610327772ef9674b1d1d0f12ced321b84a496f3f1bd7a54d",
+      "lods": [
+        {
+          "level": 0,
+          "tris": 2176
+        },
+        {
+          "level": 1,
+          "tris": 1088
+        }
+      ],
+      "lodScreenHeights": [
+        0.5,
+        0.22
+      ],
+      "collision": "none",
+      "materials": [
+        "M_Operator_Cloth",
+        "M_Operator_Vest",
+        "M_Operator_Skin",
+        "M_Operator_Gear"
+      ],
+      "size": [
+        1.74,
+        1.8238,
+        0.38
+      ],
+      "scale": 1.0,
+      "pivot": "bottom-center",
+      "lightmapUV": false,
+      "rig": {
+        "type": "humanoid",
+        "bones": 21,
+        "maxInfluences": 2,
+        "humanoidMap": {
+          "Chest": "Chest",
+          "Head": "Head",
+          "Hips": "Hips",
+          "LeftFoot": "LeftFoot",
+          "LeftHand": "LeftHand",
+          "LeftLowerArm": "LeftLowerArm",
+          "LeftLowerLeg": "LeftLowerLeg",
+          "LeftShoulder": "LeftShoulder",
+          "LeftToes": "LeftToes",
+          "LeftUpperArm": "LeftUpperArm",
+          "LeftUpperLeg": "LeftUpperLeg",
+          "Neck": "Neck",
+          "RightFoot": "RightFoot",
+          "RightHand": "RightHand",
+          "RightLowerArm": "RightLowerArm",
+          "RightLowerLeg": "RightLowerLeg",
+          "RightShoulder": "RightShoulder",
+          "RightToes": "RightToes",
+          "RightUpperArm": "RightUpperArm",
+          "RightUpperLeg": "RightUpperLeg",
+          "Spine": "Spine"
+        },
+        "missing": []
+      },
+      "clips": [
+        {
+          "name": "Crawl",
+          "frames": 48,
+          "fps": 24,
+          "loop": true,
+          "speed": 0.45,
+          "take": "SK_Operator_Rig|Crawl"
+        },
+        {
+          "name": "CrouchIdle",
+          "frames": 48,
+          "fps": 24,
+          "loop": true,
+          "speed": 0.0,
+          "take": "SK_Operator_Rig|CrouchIdle"
+        },
+        {
+          "name": "CrouchWalk",
+          "frames": 36,
+          "fps": 24,
+          "loop": true,
+          "speed": 1.0,
+          "take": "SK_Operator_Rig|CrouchWalk"
+        },
+        {
+          "name": "Idle",
+          "frames": 48,
+          "fps": 24,
+          "loop": true,
+          "speed": 0.0,
+          "take": "SK_Operator_Rig|Idle"
+        },
+        {
+          "name": "ProneIdle",
+          "frames": 48,
+          "fps": 24,
+          "loop": true,
+          "speed": 0.0,
+          "take": "SK_Operator_Rig|ProneIdle"
+        },
+        {
+          "name": "Run",
+          "frames": 18,
+          "fps": 24,
+          "loop": true,
+          "speed": 4.2,
+          "take": "SK_Operator_Rig|Run"
+        },
+        {
+          "name": "Walk",
+          "frames": 32,
+          "fps": 24,
+          "loop": true,
+          "speed": 1.4,
+          "take": "SK_Operator_Rig|Walk"
+        }
+      ],
+      "warnings": [
+        "generated UVs: UV0+UV1"
+      ],
+      "recipeSha256": "ad5d521787bfce0494a960696893af20e2c60d82023ce5a6b5624da261eb51ce"
+    },
+    {
       "name": "SM_BasaltRock",
       "category": "environment",
       "source": "samples.py:BasaltRock",

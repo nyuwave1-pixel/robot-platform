@@ -6,6 +6,7 @@ Run the Blender -> Unity pipeline.
 
 Options
   --samples                 build the procedural sample props (samples.py)
+  --characters              build the procedural rigged characters (characters.py -> rig_pipeline.py)
   --source FILE --category C [--name N] [--height M]   one outside file
   --jobs jobs.json          a list of {source, category, name?, height?, glb?} (paths relative to the json)
   --out DIR                 default: apps/unity-studio/Assets/_Project/Art/Pipeline
@@ -27,8 +28,10 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-import pipeline  # noqa: E402
-import samples   # noqa: E402
+import pipeline      # noqa: E402
+import samples       # noqa: E402
+import characters    # noqa: E402
+import rig_pipeline  # noqa: E402
 
 DEFAULT_OUT = os.path.normpath(os.path.join(HERE, "..", "Assets", "_Project", "Art", "Pipeline"))
 
@@ -37,6 +40,7 @@ def _args():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     p = argparse.ArgumentParser()
     p.add_argument("--samples", action="store_true")
+    p.add_argument("--characters", action="store_true", help="build the procedural rigged characters (characters.py)")
     p.add_argument("--source")
     p.add_argument("--category", default="prop")
     p.add_argument("--name")
@@ -55,7 +59,10 @@ def _file_hash(path):
 
 def recipe_hash(spec, source_hash):
     h = hashlib.sha256()
-    for f in ("pipeline.py", "samples.py", "budgets.json"):
+    files = ("pipeline.py", "samples.py", "budgets.json")
+    if spec.get("category") == "character":
+        files += ("rig_pipeline.py", "characters.py")
+    for f in files:
         h.update(_file_hash(os.path.join(HERE, f)).encode())
     clean = {k: v for k, v in spec.items() if k not in ("build",)}
     h.update(json.dumps(clean, sort_keys=True).encode())
@@ -69,6 +76,10 @@ def collect(a):
         for name, (build, cat, height) in samples.SAMPLES.items():
             specs.append({"name": name, "category": cat, "height": height, "source": f"samples.py:{name}",
                           "build": build, "glb": a.glb})
+    if a.characters:
+        for name, (build, cat, height) in characters.CHARACTERS.items():
+            specs.append({"name": name, "category": cat, "height": height, "source": f"characters.py:{name}",
+                          "build": build})
     if a.source:
         specs.append({"source": os.path.abspath(a.source), "category": a.category, "name": a.name, "height": a.height, "glb": a.glb})
     if a.jobs:
@@ -93,7 +104,7 @@ def main():
             old = {e["name"]: e for e in json.load(f).get("assets", [])}
     specs = collect(a)
     if not specs:
-        print("nothing to do: pass --samples, --source or --jobs")
+        print("nothing to do: pass --samples, --characters, --source or --jobs")
         return 2
     entries, log = [], []
     built = skipped = failed = 0
@@ -115,13 +126,15 @@ def main():
             spec["sourceHash"] = src_hash
             if a.previews:
                 spec["preview"] = os.path.join(os.path.abspath(a.previews), name + ".png")
-            e = pipeline.process_asset(spec, a.out, budgets, build=build)
+            proc = rig_pipeline.process_character if spec["category"] == "character" else pipeline.process_asset
+            e = proc(spec, a.out, budgets, build=build)
             e.pop("sourceHash", None)
             e["recipeSha256"] = rh
             entries.append(e)
             built += 1
             lods = "/".join(str(l["tris"]) for l in e["lods"])
-            log.append(f"BUILD {name}: tris {lods}, collision {e['collision']}, {time.time() - t0:.1f}s"
+            extra = f", {e['rig']['bones']} bones, clips {'/'.join(c['name'] for c in e['clips'])}" if "rig" in e else ""
+            log.append(f"BUILD {name}: tris {lods}, collision {e['collision']}{extra}, {time.time() - t0:.1f}s"
                        + ("".join(f"\n      ! {w}" for w in e["warnings"])))
         except Exception as ex:  # one broken source must not stop the batch
             failed += 1

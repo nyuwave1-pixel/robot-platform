@@ -176,6 +176,71 @@ namespace SpecialSoldier.Core.Tests
             Assert.AreEqual("unknown category 'spaceship'", AssetRules.Check(a).Single().Message);
         }
 
+        // ------------------------------------------------------------- characters (rig_pipeline.py)
+
+        [Test]
+        public void RigBudgetMatchesTheBlenderSide()
+        {
+            var rig = ((JsonObject)MiniJson.Parse(Read("BlenderPipeline~", "budgets.json"))).Obj("rig");
+            CollectionAssert.AreEqual(RigBudget.HumanoidRequired, rig.Arr("humanoidRequired").Cast<string>().ToArray());
+            Assert.AreEqual(RigBudget.MaxBones, rig.Int("maxBones"));
+            Assert.AreEqual(RigBudget.MaxInfluences, rig.Int("maxInfluences"));
+            CollectionAssert.AreEqual(RigBudget.LoopClipKeywords, rig.Arr("loopClipKeywords").Cast<string>().ToArray());
+        }
+
+        [Test]
+        public void CommittedCharacterIsHumanoidWithLocomotion()
+        {
+            var a = AssetManifest.Parse(Read(ManifestRel)).Find("SK_Operator");
+            Assert.IsNotNull(a, "run: python BlenderPipeline~/run.py --characters");
+            Assert.IsTrue(a.IsCharacter && a.Rig.IsHumanoid);
+            CollectionAssert.IsSubsetOf(RigBudget.HumanoidRequired, a.Rig.HumanoidMap.Keys.ToArray());
+            Assert.LessOrEqual(a.Rig.MaxInfluences, RigBudget.MaxInfluences);
+            foreach (var c in a.Clips)
+            {
+                Assert.IsTrue(c.Loop, c.Name);
+                Assert.AreEqual("SK_Operator_Rig|" + c.Name, c.Take);
+            }
+            var loco = LocomotionSet.From(a);
+            CollectionAssert.AreEqual(new[] { "Idle", "Walk", "Run" }, loco.ByStance[LocoStance.Stand].Select(c => c.Name).ToArray());
+            CollectionAssert.AreEqual(new[] { "CrouchIdle", "CrouchWalk" }, loco.ByStance[LocoStance.Crouch].Select(c => c.Name).ToArray());
+            CollectionAssert.AreEqual(new[] { "ProneIdle", "Crawl" }, loco.ByStance[LocoStance.Prone].Select(c => c.Name).ToArray());
+        }
+
+        [Test]
+        public void LocomotionBlendsBySpeedAndStopsFootSliding()
+        {
+            var a = AssetManifest.Parse(Read(ManifestRel)).Find("SK_Operator");
+            var loco = LocomotionSet.From(a);
+            CollectionAssert.AreEqual(new[] { 1f, 0f, 0f }, loco.Weights(LocoStance.Stand, 0f));
+            var mid = loco.Weights(LocoStance.Stand, 2.8f);                        // halfway between Walk 1.4 and Run 4.2
+            Assert.AreEqual(0f, mid[0]); Assert.AreEqual(0.5f, mid[1], 1e-4); Assert.AreEqual(0.5f, mid[2], 1e-4);
+            CollectionAssert.AreEqual(new[] { 0f, 0f, 1f }, loco.Weights(LocoStance.Stand, 9f));
+            Assert.AreEqual(1f, loco.PlaybackRate(LocoStance.Stand, 1.4f), 1e-4);   // authored speed: normal rate
+            Assert.AreEqual(1.6f, loco.PlaybackRate(LocoStance.Stand, 9f), 1e-4);   // faster than any clip: capped
+            Assert.AreEqual(1f, loco.PlaybackRate(LocoStance.Stand, 0f));           // idle keeps its own pace
+            Assert.AreEqual(0.6f / 0.45f, loco.PlaybackRate(LocoStance.Prone, 0.6f), 1e-4);
+        }
+
+        [Test]
+        public void CharacterRulesCatchMissingBonesAndBadClips()
+        {
+            var a = AssetManifest.Parse(Read(ManifestRel)).Find("SK_Operator");
+            a.Rig.HumanoidMap.Remove("LeftHand");
+            a.Rig.MaxInfluences = 6;
+            a.Clips[0].Loop = false;
+            a.Clips.Add(new ClipInfo { Name = a.Clips[1].Name, Take = "x", Frames = 0, Fps = 24, Speed = 40 });
+            var msgs = AssetRules.Check(a).Select(i => i.Severity + " " + i.Message).ToList();
+            Assert.IsTrue(msgs.Any(m => m.StartsWith("Error not Humanoid, missing bones: LeftHand")), string.Join("|", msgs));
+            Assert.IsTrue(msgs.Any(m => m.StartsWith("Error 6 bone influences")));
+            Assert.IsTrue(msgs.Any(m => m.StartsWith("Warning clip 'Crawl' looks like a loop")));
+            Assert.IsTrue(msgs.Any(m => m.Contains("twice")));
+            Assert.IsTrue(msgs.Any(m => m.Contains("has no frames")));
+            Assert.IsTrue(msgs.Any(m => m.Contains("not plausible")));
+            a.Rig = null;
+            Assert.IsTrue(AssetRules.Check(a).Any(i => i.Message.StartsWith("character without a rig")));
+        }
+
         // ------------------------------------------------------------- licence registry
 
         [Test]

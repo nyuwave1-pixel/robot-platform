@@ -8,9 +8,9 @@ run in the Editor), **partial**, **not started**. Nothing is "done" without a ch
 | 1 | Environment analysis + 6 documents | **done** (cloud scope) | this folder; Editor-only facts (Hub version, frame times) wait for a PC |
 | 2 | GitHub research, licences, registry | **done** | `LICENSE_AUDIT.md`, `apps/unity-studio/ASSET_SOURCE_REGISTRY.json`, `THIRD_PARTY_NOTICES.md`; policy test passes. Stars not recorded (API unreachable) |
 | 3 | Blender automation + Unity auto-import | **done**, Unity side **PC check pending** | `BlenderPipeline~/pipeline.py` 24 functions, `test_pipeline.py` 13/13; `Editor/Pipeline/BlenderModelPostprocessor.cs` (LODGroup, UCX colliders, hash record) compiles vs 6000.6.9f1 |
-| 4 | VFX + shaders | partial (rules only, earlier session) | `Core/Vfx/VfxRules.cs`. Next: install VFX Graph on PC, import `keijiro/VfxGraphAssets`, impact/muzzle effects per surface |
+| 4 | VFX + shaders | **done (Shuriken library + VFXManager), PC check pending** | `Packages/manifest.json` adds `com.unity.visualeffectgraph` 17.6.0 (built-in with 6000.6.9f1; pulls Shader Graph 17.6.0). `Core/Vfx/VfxRuntimeRules.cs`: VFXManager `fixedTimeStep`/`maxDeltaTime` per quality, VFX Graph vs Shuriken choice (compute shaders), batch-stat warnings. `Core/Vfx/VfxRecipes.cs`: layered recipes for every muzzle/impact/explosion/smoke/fire/glass/dust id, explosion timed by `ExplosionTimeline`, procedural textures. `Runtime/Vfx/VfxManagerSetup.cs` (applies settings, `FlushEmptyBatches` on scene unload, `GetBatchedEffectInfos` stats), `Runtime/Vfx/VfxSpawner.cs` (pooled Shuriken, `VfxRegistry.Decide`), wired into `SliceFx` (all shooters' muzzle, impacts, grenades). Tests: `VfxRuntimeTests` 9. Not yet: .vfx Graph assets (author on the PC), flipbook textures, decals |
 | 5 | SFX, spatial audio | **partial** | Surface-aware footsteps: `Core/Audio/Footsteps.cs` (tested), `Runtime/Audio/FootstepAudio.cs` (compiles; PlayMode pending). Next: AudioMixer groups + snapshots, distance layers for shots |
-| 6 | Characters + animation | not started (here) | existing UAL soldier animator; Animation Rigging not installed |
+| 6 | Characters + animation | **done (pipeline), PC check pending** | `BlenderPipeline~/characters.py` (SK_Operator: 21 Humanoid-named bones, 2 LODs, 7 in-place loops Idle/Walk/Run/CrouchIdle/CrouchWalk/ProneIdle/Crawl), `rig_pipeline.py` (bone-name normalising, Humanoid map, weight limit, armature FBX with one take per action). Blender tests 20/20 (seamless loops, stride = speed, all vertices weighted). Unity: postprocessor v4 (Humanoid avatar, clip names + loop flags from the manifest), `Editor/Pipeline/CharacterAnimatorBuilder.cs` (Stand/Crouch/Prone 1D blend trees, prefab), `Runtime/Characters/CharacterLocomotion.cs` (speed → blend + playback rate). Placeholder look (procedural); the existing UAL soldier is unchanged |
 | 7 | World / environment CGI | partial | 5 procedural props ready for placement; terrain/foliage already in Core (earlier work) |
 | 8 | Core gameplay systems | existing | weapons/missions/AI in Core (401 earlier tests); no new work this round |
 | 9 | Rendering pipeline + optimisation | decided (URP), **no measurements** | `TECH_STACK.md`, `PERFORMANCE_BASELINE.md` plan |
@@ -29,6 +29,8 @@ run in the Editor), **partial**, **not started**. Nothing is "done" without a ch
 
 1. PC: open project, Control Center ▸ Asset Pipeline ▸ Import changed → confirm LODGroup + colliders; place props in IslandSlice.
 2. PC: walk on sand / wood / concrete in IslandSlice, confirm `FootstepAudio.Played` grows and the surfaces change.
-3. Phase 4: VFX Graph package + first impact effects (cloud writes rules/tests; PC checks visuals).
-4. Phase 5: AudioMixer + shot distance layers.
-5. Phase 9: baseline numbers on the PC, then LOD/culling work driven by them.
+3. PC: Control Center ▸ Asset Pipeline ▸ Import changed → SK_Operator gets a Humanoid avatar (Inspector ▸ Rig ▸ Configure all green) → **Build Animator** → drop `SK_Operator.prefab` in a scene, move it, check walk/run/crouch/prone.
+4. PC: Play IslandSlice, Control Center ▸ Performance ▸ "Test effects in front of the camera"; shoot sand / crates / metal; throw a grenade. Check the URP particle shader is in the build (Graphics ▸ Always Included if effects are pink in a player build).
+5. Phase 4b: first VFX Graph assets (explosion, smoke) on the PC; `VfxBackendRules` then routes large effects to them.
+6. Phase 5: AudioMixer + shot distance layers.
+7. Phase 9: baseline numbers on the PC, then LOD/culling work driven by them.

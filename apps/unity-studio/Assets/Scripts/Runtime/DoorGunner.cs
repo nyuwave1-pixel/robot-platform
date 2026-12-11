@@ -102,7 +102,7 @@ namespace SpecialSoldier
                 SliceFx.I.Impact(hit.point, hit.normal, target, SliceFx.SurfaceOf(hit.collider));
             }
             if (++_shotN % 2 == 0) SliceFx.I.Shot(eye, true, 1f, "LMG");   // web: every second round is heard
-            SliceFx.I.MuzzleFlash(eye + dir * 1.2f);
+            SliceFx.I.MuzzleFlash(eye + dir * 1.2f, dir, "LMG");
             _d.ReportNoise(eye, 110f);
         }
 
