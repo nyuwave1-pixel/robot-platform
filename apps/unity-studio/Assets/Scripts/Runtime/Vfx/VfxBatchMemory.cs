@@ -1,6 +1,6 @@
 // VFX Graph batch memory: frees empty batches at scene changes (VFXManager.FlushEmptyBatches) and reports batch use
 // (VFXManager.GetBatchedEffectInfos). Rules in Core/Vfx/VfxBatchRules.cs. The simulation clock is VfxDirector.SetQuality's job;
-// to also free batches when the preset drops, VfxDirector can call VfxBatchMemory.OnQualityChanged(old, new).
+// VfxDirector.SetQuality calls VfxBatchMemory.OnQualityChanged(old, new), so lowering the preset frees empty batches.
 // URP already calls VFXManager.PrepareCamera / ProcessCameraCommand each frame (the 6000.0 reference: HDRP and URP implement
 // those calls), so nothing here touches rendering.
 #if SS_HAS_VFX

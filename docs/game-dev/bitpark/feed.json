@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T08:07:19.867Z",
+  "generatedAt": "2026-12-11T08:59:00.577Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/sharp-heisenberg-bd7pxt",
-    "commit": "ab56353"
+    "commit": "4c1d4ce"
   },
   "section": {
     "id": "game-dev-lab",
@@ -929,10 +929,34 @@
   },
   "devlog": [
     {
+      "hash": "4c1d4ce",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge base (VOLTHOP); regenerate BIT PARK feed"
+    },
+    {
+      "hash": "163f44b",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge remote branch; regenerate lab index and BIT PARK feed"
+    },
+    {
+      "hash": "510c16f",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "VOLTHOP: original precision platformer lab game (10 rooms, replay proofs, PP items)"
+    },
+    {
       "hash": "ab56353",
       "date": "2026-12-11",
       "area": "general",
       "subject": "Merge base: route SliceFx audio through AudioMixDirector, keep step variation and combat-music hold"
+    },
+    {
+      "hash": "4228ccf",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge pull request #73 from nyuwave1-pixel/claude/loving-keller-3s6key"
     },
     {
       "hash": "51b0b5a",
@@ -971,6 +995,12 @@
       "subject": "Merge base into PR branch: Blender VFX/characters next to the audio mix work"
     },
     {
+      "hash": "0acd3c5",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge the work branch; keep only the VFX batch-memory part (clock is VfxDirector's)"
+    },
+    {
       "hash": "67550b4",
       "date": "2026-12-11",
       "area": "general",
@@ -981,6 +1011,12 @@
       "date": "2026-12-11",
       "area": "general",
       "subject": "Merge VFX runtime from the parallel session; keep VfxDirector, add batch stats and per-weapon muzzles"
+    },
+    {
+      "hash": "c8a2699",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "unity-studio: connect Unity's VFX Manager (clock per quality, empty-batch flush, batch report)"
     },
     {
       "hash": "15947e3",
@@ -1131,42 +1167,6 @@
       "date": "2026-12-11",
       "area": "general",
       "subject": "SPECIAL SOLDIER HOLDOUT: records per difficulty"
-    },
-    {
-      "hash": "95257b2",
-      "date": "2026-12-11",
-      "area": "hub",
-      "subject": "docs(hub): STARFALL/NIGHTBLOOM sent to BIT PARK; lab games pushed to airobotphysical main"
-    },
-    {
-      "hash": "3fc85b1",
-      "date": "2026-12-10",
-      "area": "general",
-      "subject": "Merge base into PR branch; regenerate feed.json"
-    },
-    {
-      "hash": "23f1132",
-      "date": "2026-12-10",
-      "area": "special-soldier",
-      "subject": "feat(special-soldier): HOLDOUT in Korean; PC request for the Unity HOLDOUT play layer"
-    },
-    {
-      "hash": "02f163a",
-      "date": "2026-12-10",
-      "area": "general",
-      "subject": "Merge base into PR branch; regenerate feed.json"
-    },
-    {
-      "hash": "2109434",
-      "date": "2026-12-10",
-      "area": "holdout",
-      "subject": "feat(holdout): readable banner subtitle; HOLDOUT rules and prices in Unity Core with web parity tests"
-    },
-    {
-      "hash": "7697619",
-      "date": "2026-12-10",
-      "area": "unity-studio",
-      "subject": "docs(unity-studio): full run-batch on e22930e (EditMode 425/426, PlayMode 40/42); UDS shared-memory crash while another 6000.6.9f1 editor runs"
     }
   ]
 }
