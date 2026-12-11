@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T07:35:54.946Z",
+  "generatedAt": "2026-12-11T08:00:45.852Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/relaxed-ramanujan-83okpi",
-    "commit": "15947e3"
+    "commit": "a8f44c7"
   },
   "section": {
     "id": "game-dev-lab",
@@ -860,10 +860,46 @@
   },
   "devlog": [
     {
+      "hash": "a8f44c7",
+      "date": "2026-12-11",
+      "area": "hub",
+      "subject": "docs(hub): claim audio mix work (roadmap phase 5)"
+    },
+    {
+      "hash": "d98faa7",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge branch 'claude/relaxed-ramanujan-83okpi' of https://github.com/nyuwave1-pixel/robot-platform into claude/relaxed-ramanujan-83okpi"
+    },
+    {
+      "hash": "ee4abc8",
+      "date": "2026-12-11",
+      "area": "vfx",
+      "subject": "feat(vfx): rendered Blender flipbooks and FX meshes, with content tests"
+    },
+    {
+      "hash": "67550b4",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge branch 'claude/relaxed-ramanujan-83okpi' of https://github.com/nyuwave1-pixel/robot-platform into claude/relaxed-ramanujan-83okpi"
+    },
+    {
+      "hash": "953d187",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge VFX runtime from the parallel session; keep VfxDirector, add batch stats and per-weapon muzzles"
+    },
+    {
       "hash": "15947e3",
       "date": "2026-12-11",
       "area": "hub",
       "subject": "docs(hub): request PC check of Blender VFX sources"
+    },
+    {
+      "hash": "1302c08",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Unity: Blender→Unity rigged character pipeline + VFXManager/Shuriken VFX library"
     },
     {
       "hash": "3496b6f",
@@ -1062,42 +1098,6 @@
       "date": "2026-12-04",
       "area": "general",
       "subject": "Merge branch 'claude/relaxed-ramanujan-83okpi' of https://github.com/nyuwave1-pixel/robot-platform into claude/relaxed-ramanujan-83okpi"
-    },
-    {
-      "hash": "6d0f46c",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "STARFALL: original vertical shooter (3 stages, multi-phase bosses, graze/bombs), replay-verified tick inputs, touch, PP items, shared FX"
-    },
-    {
-      "hash": "56b7c66",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "hub: claim HOLDOUT wave survival mode files"
-    },
-    {
-      "hash": "dc7006a",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "Unity multiplayer: session, WebSocket transport, island<->Unity coords (Core)"
-    },
-    {
-      "hash": "5010b22",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "MP roster: a living player never shows 0 hp; reset clears the clock"
-    },
-    {
-      "hash": "4abaa9f",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "STUDIO_HUB: claim Unity multiplayer connection files"
-    },
-    {
-      "hash": "689c8ab",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "BEAT LAB, TURBO LAP, SURVIVAL WORLD: shared FX; FX panel opens away from the nearer edge; per-game VFX results"
     }
   ]
 }

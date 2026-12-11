@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using SpecialSoldier.Audio;
 using SpecialSoldier.Core;
+using SpecialSoldier.Core.Audio;
 using SpecialSoldier.Core.Vfx;
 using UnityEngine;
 
@@ -18,9 +20,9 @@ namespace SpecialSoldier
         public static int Shots, Steps, Impacts, Sounds;
 
         AudioClip _shot; AudioClip[] _steps;
-        AudioSource[] _pool; int _next;
         AudioSource _stealth, _combat, _battle;
         AudioClip _explosion;
+        AudioLowPassFilter _loopLp;
         readonly Dictionary<string, AudioClip> _synth = new Dictionary<string, AudioClip>();
         readonly Dictionary<string, AudioClip> _shotBody = new Dictionary<string, AudioClip>();
         SfxSynth _gen;
@@ -34,13 +36,7 @@ namespace SpecialSoldier
             _steps = new AudioClip[4];
             for (int k = 0; k < 4; k++) _steps[k] = Resources.Load<AudioClip>($"Audio/step_gravel{k + 1}");
 
-            _pool = new AudioSource[16];
-            for (int k = 0; k < _pool.Length; k++)
-            {
-                var go = new GameObject("Sfx" + k); go.transform.SetParent(transform);
-                var a = go.AddComponent<AudioSource>(); a.playOnAwake = false; a.rolloffMode = AudioRolloffMode.Linear; a.minDistance = 4f; a.maxDistance = 140f; a.dopplerLevel = 0f;
-                _pool[k] = a;
-            }
+            // one-shots play through AudioMixDirector's pool (buses, snapshots, voice budget); the loops below stay here
             _explosion = Resources.Load<AudioClip>("Audio/explosion");
             // the web game's procedural sounds, rendered once by the engine-free Core.SfxSynth (reload, click, hit, kill, hurt, whiz, impacts)
             _gen = new SfxSynth();
@@ -49,6 +45,7 @@ namespace SpecialSoldier
             _battle = Loop("Audio/battle", 0f);
             _stealth = Loop("Audio/music_stealth", 0.35f);
             _combat = Loop("Audio/music_combat", 0f);
+            _loopLp = gameObject.AddComponent<AudioLowPassFilter>(); _loopLp.cutoffFrequency = AudioMix.OpenHz;   // muffles the loops after a blast
 
             var mat = new Material(Shader.Find("Sprites/Default"));
             _dust = MakeParticles("ImpactDust", mat, new Color(0.62f, 0.56f, 0.45f, 0.85f), 0.12f, 0.35f, 2.2f, 0.55f, 0.6f);
@@ -98,11 +95,26 @@ namespace SpecialSoldier
             return ps;
         }
 
-        void Play(AudioClip clip, Vector3 pos, bool spatial, float vol, float pitch)
+        void Play(AudioClip clip, Vector3 pos, bool spatial, float vol, float pitch, Bus bus = Bus.World, string key = null, int priority = 1)
         {
-            if (!clip) return;
-            var a = _pool[_next]; _next = (_next + 1) % _pool.Length;
-            a.transform.position = pos; a.spatialBlend = spatial ? 1f : 0f; a.volume = vol; a.pitch = pitch; a.clip = clip; a.Play();
+            AudioMixDirector.I.Play(clip, pos, spatial, vol, pitch, bus, key, priority);
+        }
+
+        /// <summary>Bus, rate-limit key and priority of each synthetic sound (Core/Audio/VoiceLimiter priorities: 0 steps … 5 UI).</summary>
+        static (Bus bus, string key, int priority) Route(string name)
+        {
+            if (name.StartsWith("impact:")) return (Bus.World, "impact", 1);
+            switch (name)
+            {
+                case "click": case "ui": return (Bus.Ui, name, 5);
+                case "hit": case "kill": return (Bus.Ui, "hit", 5);
+                case "hurt": return (Bus.Voice, name, 4);
+                case "whiz": return (Bus.Weapons, name, 2);
+                case "thunder": return (Bus.Ambience, name, 1);
+                case "alarm": return (Bus.World, name, 3);
+                case "explosion-body": return (Bus.World, name, 4);
+                default: return (Bus.World, name, 1);
+            }
         }
 
         /// <summary>A gunshot. Player shots are 2D and louder; enemy shots are positional so you can hear where they come from.
@@ -114,29 +126,37 @@ namespace SpecialSoldier
             string cls = weaponClass ?? (player ? null : "ENEMY");
             if (cls == null || !SfxSynth.ShotProfiles.TryGetValue(cls, out var p))
             {
-                Play(_shot, pos, !player, (player ? 0.55f : 0.8f) * Mathf.Clamp01(loudness), Random.Range(0.92f, 1.08f) * (player ? 1f : 0.95f));
+                if (player) Play(_shot, pos, false, 0.55f * Mathf.Clamp01(loudness), Random.Range(0.92f, 1.08f), Bus.Weapons, "shot", 3);
+                else AudioMixDirector.I.PlayShotAtDistance(_shot, null, pos, null, 0.8f * Mathf.Clamp01(loudness), 0.95f * Random.Range(0.92f, 1.08f), 1f);
                 return;
             }
             float vol = (player ? 0.7f : 0.85f) * Mathf.Clamp01(loudness);
-            if (_shotBody.TryGetValue(cls, out var body)) Play(body, pos, !player, vol, 1f);
-            if (p.rate > 0f) Play(_shot, pos, !player, Mathf.Clamp01(vol * p.sampleGain), p.rate * Random.Range(0.96f, 1.04f));
+            _shotBody.TryGetValue(cls, out var body);
+            if (!player)
+            {   // enemies: near / far / echo layers by distance, delayed by the speed of sound (Core/Audio/ShotLayers)
+                AudioMixDirector.I.PlayShotAtDistance(_shot, body, pos, cls, vol, p.rate, p.sampleGain);
+                return;
+            }
+            if (body) Play(body, pos, false, vol, 1f, Bus.Weapons, "shot", 3);
+            if (p.rate > 0f) Play(_shot, pos, false, Mathf.Clamp01(vol * p.sampleGain), p.rate * Random.Range(0.96f, 1.04f), Bus.Weapons, "shot", 3);
         }
 
         void Synth(string name, Vector3 pos, bool spatial, float vol = 1f)
         {
-            if (_synth.TryGetValue(name, out var c)) { Sounds++; Play(c, pos, spatial, vol, 1f); }
+            if (_synth.TryGetValue(name, out var c)) { Sounds++; var r = Route(name); Play(c, pos, spatial, vol, 1f, r.bus, r.key, r.priority); }
         }
 
         /// <summary>Grenade / barrel blast: the CC0 recording plus the synthetic low-end body, positional.</summary>
         public void Explosion(Vector3 pos)
         {
             Sounds++;
-            Play(_explosion, pos, true, 1f, Random.Range(0.9f, 1.1f));
+            Play(_explosion, pos, true, 1f, Random.Range(0.9f, 1.1f), Bus.World, "explosion", 4);
+            AudioMixDirector.I.Blast(pos, Explosives.HandGrenadeRadius);   // ears ring: the mix dips and muffles by distance
             Synth("explosion-body", pos, true, 0.9f);
             Vfx.VfxDirector.I.Play("explosion.grenade", pos, Quaternion.identity);   // layered on Grenade.Flash when a prefab exists
         }
 
-        public void Reload(float reloadSeconds) { Sounds++; Play(ReloadClip(reloadSeconds), Vector3.zero, false, 1f, 1f); }
+        public void Reload(float reloadSeconds) { Sounds++; Play(ReloadClip(reloadSeconds), Vector3.zero, false, 1f, 1f, Bus.Weapons, "reload", 3); }
         public void Click() => Synth("click", Vector3.zero, false);
         public void HitConfirm(bool kill) => Synth(kill ? "kill" : "hit", Vector3.zero, false);
         public void Hurt() => Synth("hurt", Vector3.zero, false);
@@ -163,7 +183,7 @@ namespace SpecialSoldier
         {
             Steps++;
             if (Audio.FootstepAudio.Active) return;   // surface-aware recorded steps play instead (Runtime/Audio/FootstepAudio)
-            Play(_steps[Random.Range(0, _steps.Length)], pos, false, sprint ? 0.32f : 0.2f, Random.Range(0.9f, 1.1f));
+            Play(_steps[Random.Range(0, _steps.Length)], pos, false, sprint ? 0.32f : 0.2f, Random.Range(0.9f, 1.1f), Bus.Footsteps, "step", 0);
         }
 
         public void MuzzleFlash(Vector3 pos) => MuzzleFlash(pos, Vector3.zero, null);
@@ -204,12 +224,17 @@ namespace SpecialSoldier
             float k = Time.deltaTime / 1.5f;
             // music level from the settings (0.5 = the levels tuned on the PC); master volume is AudioListener.volume
             var set = SettingsStore.Current;
-            float music = set.Music / 0.5f;
             AudioListener.volume = set.Volume;
-            if (_combat.clip) _combat.volume = Mathf.MoveTowards(_combat.volume, fighting ? 0.4f * music : 0f, k * 0.4f);
-            if (_stealth.clip) _stealth.volume = Mathf.MoveTowards(_stealth.volume, fighting ? 0f : 0.35f * music, k * 0.35f);
+            // mix snapshot (Core/Audio/AudioMix): pause menu > intro shots > combat > explore; bus gains scale the loops too
+            var mix = AudioMixDirector.I;
+            mix.Feed(PauseMenu.IsOpen, d && d.Cinematic, fighting);
+            float music = set.Music / 0.5f * mix.Gain(Bus.Music), amb = mix.Gain(Bus.Ambience);
+            float kk = Mathf.Max(k, Time.unscaledDeltaTime / 1.5f);   // keep fading while the pause menu stops game time
+            if (_combat.clip) _combat.volume = Mathf.MoveTowards(_combat.volume, fighting ? 0.4f * music : 0f, kk * 0.4f);
+            if (_stealth.clip) _stealth.volume = Mathf.MoveTowards(_stealth.volume, fighting ? 0f : 0.35f * music, kk * 0.35f);
             if (_combat.clip && !_combat.isPlaying) _combat.Play();
-            if (_battle.clip) _battle.volume = Mathf.MoveTowards(_battle.volume, fighting ? 0.18f : 0f, k * 0.18f);   // distant firefight bed (web: loop 'battle')
+            if (_battle.clip) _battle.volume = Mathf.MoveTowards(_battle.volume, fighting ? 0.18f * amb : 0f, kk * 0.18f);   // distant firefight bed (web: loop 'battle')
+            _loopLp.cutoffFrequency = mix.LowpassHz(Bus.Music);
         }
 
         void OnDestroy() { if (_i == this) _i = null; }
