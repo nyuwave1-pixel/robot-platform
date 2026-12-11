@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T02:36:47.321Z",
+  "generatedAt": "2026-12-11T05:21:22.381Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/relaxed-ramanujan-83okpi",
-    "commit": "23f1132"
+    "commit": "148e8e3"
   },
   "section": {
     "id": "game-dev-lab",
@@ -753,10 +753,61 @@
         "tests": 9,
         "path": "apps/game-lab/nightbloom",
         "screenshot": "docs/game-dev/screenshots/game-lab-nightbloom.png"
+      },
+      {
+        "slug": "orbit-golf",
+        "name": "ORBIT GOLF",
+        "genre": "golf",
+        "status": "playable",
+        "engine": "web (ES modules, Canvas 2D, Web Audio, shared FX engine)",
+        "summary": "오리지널 우주 미니골프 — 떠 있는 코스 9홀에서 퍼팅. 행성 중력이 공을 휘고, 범퍼·모래·블랙홀(1타 벌점)·웜홀·움직이는 소행성. 끌어서 조준(궤적 미리보기 없음), 결정적 물리(240Hz, 자체 sin/cos), 샷 기록 리플레이 검증, 터치·키보드, 가로 화면 자동 회전, 한국어/영어.",
+        "created": "2026-12-11",
+        "learnedFrom": [],
+        "portal": {
+          "airobotphysical": {
+            "message": "game_result",
+            "rpByGrade": {
+              "S": 30,
+              "A": 22,
+              "B": 15,
+              "C": 8
+            },
+            "rpReward": 30
+          },
+          "bitpark": {
+            "sdk": "1.0.0",
+            "verify": "src/verify.js",
+            "levels": "src/levels.js",
+            "status": "verify-ready (not registered)",
+            "metric": "strokes (lower is better)",
+            "proof": "{ shots: [[angle 0..719, power 1..100], ...] }"
+          }
+        },
+        "tests": 10,
+        "path": "apps/game-lab/orbit-golf",
+        "screenshot": null
       }
     ]
   },
   "devlog": [
+    {
+      "hash": "148e8e3",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge branch 'claude/relaxed-ramanujan-83okpi' of https://github.com/nyuwave1-pixel/robot-platform into claude/relaxed-ramanujan-83okpi"
+    },
+    {
+      "hash": "9b7fa6a",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "SPECIAL SOLDIER HOLDOUT: records per difficulty"
+    },
+    {
+      "hash": "95257b2",
+      "date": "2026-12-11",
+      "area": "hub",
+      "subject": "docs(hub): STARFALL/NIGHTBLOOM sent to BIT PARK; lab games pushed to airobotphysical main"
+    },
     {
       "hash": "23f1132",
       "date": "2026-12-10",
@@ -978,24 +1029,6 @@
       "date": "2026-12-04",
       "area": "general",
       "subject": "Portal integration v2 for all lab games: portal currency names, cloud save, consumables, error reports"
-    },
-    {
-      "hash": "4ddd54b",
-      "date": "2026-12-04",
-      "area": "hub",
-      "subject": "docs(hub): claim multiplayer prop sync files"
-    },
-    {
-      "hash": "d94d020",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "RIFTWARD: original tower defense — 3 towers with 3 levels, 5 creature kinds incl. a boss, 4 maps, replay verifier"
-    },
-    {
-      "hash": "ff44f0e",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "ARENA TACTICS: first-mission walkthrough tips (select → move → attack → end turn → enemy range → terrain)"
     }
   ]
 }
