@@ -9,7 +9,9 @@ import { fmtTime } from '../core/util.js';
 import { POI } from '../world/build.js';
 
 import { FIELD_MODS, COMBOS, computeMods, offerFor, modPrice, newCombos } from '../config/fieldmods.js';
-import { HOLD_SOURCES, HOLD_SNIPERS, HOLD_BREAK_S, HOLD_FIRST_S, HOLD_STALL_S, MORTAR, HOLD_MODS, holdoutWave, supplyLeft, holdPrice } from '../config/holdout.js';
+import { HOLD_SOURCES, HOLD_SNIPERS, HOLD_BREAK_S, HOLD_FIRST_S, HOLD_STALL_S, MORTAR, HOLD_MODS, holdoutWave, supplyLeft, holdPrice, holdRecord, holdNewMedal } from '../config/holdout.js';
+/** Medal gong pitch by tier: each step up rings a little brighter. */
+export const MEDAL_RATE = { bronze: 0.9, silver: 1, gold: 1.12 };
 export * from '../config/holdout.js';
 
 const crateMat = new THREE.MeshStandardMaterial({ color: 0x4a5a34, roughness: 0.8 }), stripeMat = new THREE.MeshStandardMaterial({ color: 0xe8d060, emissive: 0x6a5a10, emissiveIntensity: 0.6 });
@@ -28,7 +30,7 @@ export const HOLDOUT = {
   spawn: () => ({ x: PAD().x - 4, z: PAD().z + 2, yaw: Math.PI / 2 }),
   brief: ['Hold the airfield helipad against endless BLACK COBRA waves. One life — the run ends when you fall.', 'Every fifth wave changes the rules: armour, sniper overwatch, an elite strike from two sides.', 'Between waves: free ammo at the supply crate; spend your score on a med kit, a mortar strike on the next entry, or one of two FIELD MODS — own the right pair and a COMBO switches on.'],
   setup(M) {
-    const p = PAD(); M.hold = { diff: G.settings.difficulty, wave: 0, cleared: 0, phase: 'break', t: HOLD_FIRST_S, spent: 0, mortar: false, strike: null, waveT: 0, plan: null, stallT: 0, mods: [] };
+    const p = PAD(); M.hold = { diff: G.settings.difficulty, prevBest: holdRecord(G.save.holdout, G.settings.difficulty).best, medal: null, wave: 0, cleared: 0, phase: 'break', t: HOLD_FIRST_S, spent: 0, mortar: false, strike: null, waveT: 0, plan: null, stallT: 0, mods: [] };
     G.mods = computeMods([]);
     if (M.holdCrate) G.scene.remove(M.holdCrate); const c = (M.holdCrate = supplyCrate()), cx = p.x - 7, cz = p.z + 6; c.position.set(cx, top(cx, cz), cz); G.scene.add(c);
     const y = top(cx, cz) + 0.8, at = { x: cx, y, z: cz }, open = () => M.hold.phase === 'break', cost = (k) => holdPrice(k, M.hold.cleared);
@@ -72,7 +74,9 @@ function startWave(M) {
 }
 function endWave(M) {
   const h = M.hold; h.cleared = h.wave; h.phase = 'break'; h.t = HOLD_BREAK_S; const bonus = Math.round(100 * h.wave * (G.mods ? G.mods.bonus : 1)); M.stats.score += bonus; h.offer = offerFor(h.wave, h.mods);
-  G.hud.banner(`WAVE ${h.wave} CLEARED`, `+${bonus} PTS · SUPPLY BREAK ${HOLD_BREAK_S}s`); G.audio.play('ui:ok');
+  const md = holdNewMedal(Math.max(h.prevBest, h.medal ? h.medal.wave : 0), h.cleared); // first time past a medal wave on this difficulty: the medal is the headline
+  if (md) { h.medal = md; G.hud.banner(`${md.label} MEDAL`, `WAVE ${h.wave} CLEARED · +${bonus} PTS · SUPPLY BREAK ${HOLD_BREAK_S}s`); G.audio.play('rec:hold_medal', null, { rate: MEDAL_RATE[md.id], fb: 'ui:ok' }); }
+  else { G.hud.banner(`WAVE ${h.wave} CLEARED`, `+${bonus} PTS · SUPPLY BREAK ${HOLD_BREAK_S}s`); G.audio.play('ui:ok'); }
   if (G.player.health < 100) G.player.health = Math.min(100, G.player.health + 25); // a breather heals a little; med kits do the rest
   G.hud.objective(M.objText(), true);
 }

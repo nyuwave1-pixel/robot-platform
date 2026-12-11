@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T05:27:53.457Z",
+  "generatedAt": "2026-12-11T05:37:32.327Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/sharp-heisenberg-bd7pxt",
-    "commit": "83f39c2"
+    "commit": "32a3b4c"
   },
   "section": {
     "id": "game-dev-lab",
@@ -827,6 +827,18 @@
   },
   "devlog": [
     {
+      "hash": "32a3b4c",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge claude/relaxed-ramanujan-83okpi (ORBIT GOLF) into PR branch; regenerate feed.json"
+    },
+    {
+      "hash": "5c4f7cb",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "ORBIT GOLF: original space mini-golf (9 holes, gravity, wormholes, black holes) with portal RP, replay verify and PP shop"
+    },
+    {
       "hash": "83f39c2",
       "date": "2026-12-11",
       "area": "general",
@@ -1053,18 +1065,6 @@
       "date": "2026-12-04",
       "area": "general",
       "subject": "STARFALL: original vertical shooter (3 stages, multi-phase bosses, graze/bombs), replay-verified tick inputs, touch, PP items, shared FX"
-    },
-    {
-      "hash": "90442bb",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "Merge branch 'claude/relaxed-ramanujan-83okpi' of https://github.com/nyuwave1-pixel/robot-platform into claude/sharp-heisenberg-bd7pxt"
-    },
-    {
-      "hash": "74123a0",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "Merge base into VFX branch: keep the src/fx/ engine (user decision), drop the parallel flat fx*.js engine"
     }
   ]
 }

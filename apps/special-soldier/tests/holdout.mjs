@@ -31,9 +31,9 @@ await shot('brief');
 await page.click('[data-a="holdGo"]'); await page.waitForFunction(() => SS.state === 'playing', null, { timeout: 20000 });
 const start = await ev(() => ({ code: SS.mission.def.code, hold: !!SS.mission.hold, phase: SS.mission.hold.phase, enemies: SS.enemies.count(), obj: SS.mission.objText() }));
 check('run starts on the helipad in a supply break with no hostiles', start.code === 'HOLDOUT' && start.phase === 'break' && start.enemies === 0, JSON.stringify(start));
-await ev(() => SS.audio.init()); const REC = ['hold_horn', 'hold_siren', 'mortar_fire', 'crate_open', 'ammo_pick'];
+await ev(() => SS.audio.init()); const REC = ['hold_horn', 'hold_siren', 'mortar_fire', 'crate_open', 'ammo_pick', 'hold_medal'];
 const dec = await page.waitForFunction((r) => r.every((n) => SS.audio.buf[n]), REC, { timeout: 60000 }).then(() => ev((r) => ({ st: SS.audio.ctx.state, d: r.map((n) => SS.audio.buf[n].duration.toFixed(2)) }), REC)).catch((e) => ({ err: e.message.slice(0, 80) }));
-check('HOLDOUT recordings decode in the game (horn, siren, mortar report, crate, ammo)', dec.st === 'running' && dec.d && dec.d.every((x) => x > 0.2), JSON.stringify(dec));
+check('HOLDOUT recordings decode in the game (horn, siren, mortar report, crate, ammo, medal)', dec.st === 'running' && dec.d && dec.d.every((x) => x > 0.2), JSON.stringify(dec));
 
 // ---------- wave 1 ----------
 await run(6.5);
@@ -123,6 +123,25 @@ await ev(() => SS.menu.holdout()); await page.click('[data-a="holdDiff"][data-v=
 const vet = await ev(() => ({ d: SS.settings.difficulty, h: [...document.querySelectorAll('#menu aside h3')][0].textContent, best: document.querySelector('#menu aside li b').textContent }));
 check('briefing difficulty switch: VETERAN shows its own empty record', vet.d === 'veteran' && /VETERAN/.test(vet.h) && vet.best === '0', JSON.stringify(vet));
 await page.click('[data-a="holdDiff"][data-v="regular"]'); check('back on REGULAR the record is still there', await ev(() => document.querySelector('#menu aside li b').textContent === '2'));
+
+// ---------- medals: BRONZE at wave 5 per difficulty — banner + gong in the run, pop on the result, chip on the briefing ----------
+const bm0 = await ev(() => ({ off: document.querySelectorAll('#menu aside .medal.off').length, all: document.querySelectorAll('#menu aside .medal').length, next: [...document.querySelectorAll('#menu aside small')].map((x) => x.textContent).join('|') }));
+check('briefing shows three medal silhouettes and the next goal (best 2 → BRONZE at wave 5)', bm0.all === 3 && bm0.off === 3 && bm0.next.includes('Next medal: BRONZE — clear wave 5'), JSON.stringify(bm0));
+await page.click('[data-a="holdGo"]'); await page.waitForFunction(() => SS.state === 'playing', null, { timeout: 20000 });
+await ev(() => { SS.godMode = true; SS.audio.recLog = []; }); await run(7);
+const mw = await ev(() => { const h = SS.mission.hold; h.wave = 5; for (const e of SS.enemies.list) if (e.alive && e.group === 'hold') SS.enemies.kill(e, 'body', null); return { phase0: 'wave', prevBest: h.prevBest }; }); await run(0.3);
+const mb = await ev(() => ({ banner: document.querySelector('#banner h2').textContent, sub: document.querySelector('#banner p').textContent, medal: SS.mission.hold.medal && SS.mission.hold.medal.id, log: SS.audio.recLog || [] }));
+check('clearing wave 5 for the first time on REGULAR: BRONZE MEDAL is the banner headline, the gong rings', mb.banner === 'BRONZE MEDAL' && /WAVE 5 CLEARED/.test(mb.sub) && mb.medal === 'bronze' && mb.log.includes('hold_medal') && !mb.log.some((x) => x.includes(':fal')), JSON.stringify({ ...mw, ...mb }));
+await ev(() => SS.pause()); await page.click('[data-a="endRun"]');
+await page.waitForTimeout(1600); // the medal pops in on real time (CSS)
+const mr = await ev(() => ({ st: SS.state, won: (document.querySelector('#menu .gcol .medal.won') || {}).textContent, tag: !!document.querySelector('#menu .gcol .newm'), next: (document.querySelector('#menu .nextm') || {}).textContent, wavesRow: document.querySelector('#menu .tbl tr td + td').textContent, best: SS.save.holdout.byDiff.regular.best, gongs: (SS.audio.recLog || []).filter((x) => x === 'hold_medal').length }));
+check('result: BRONZE pops in with NEW MEDAL (no second NEW BEST on the waves row), next goal SILVER, best 5 saved, gong again', mr.st === 'result' && mr.won === 'BRONZE' && mr.tag && mr.next === 'Next medal: SILVER — clear wave 10' && !/NEW BEST/.test(mr.wavesRow) && mr.best === 5 && mr.gongs === 2, JSON.stringify(mr));
+await shot('medal-result');
+await ev(() => SS.menu.holdout());
+const bm1 = await ev(() => [...document.querySelectorAll('#menu aside .medal')].map((m) => m.textContent + (m.classList.contains('off') ? ':off' : ':on')));
+check('briefing: BRONZE chip lit, SILVER and GOLD still silhouettes', bm1.join() === 'BRONZE:on,SILVER:off,GOLD:off', bm1.join());
+await page.click('[data-a="holdDiff"][data-v="veteran"]'); check('VETERAN has no medal yet (medals are per difficulty)', await ev(() => document.querySelectorAll('#menu aside .medal.off').length === 3));
+await page.click('[data-a="holdDiff"][data-v="regular"]');
 
 // ---------- layout at other sizes ----------
 for (const [w, h] of [[1280, 720], [1366, 768], [1920, 1080], [844, 390]]) {

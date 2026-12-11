@@ -109,3 +109,17 @@ nav{max-height:calc(100vh - 8vh - clamp(180px,29vh,320px) - 3vh - 44px);overflow
 @media (max-height:1000px){nav{gap:2px}nav button{padding:.22em .9em}nav button small{font-size:10px}}
 @media (max-height:780px){nav button small{display:none}nav button{padding:.3em .9em}}
 @media (max-height:560px){.title{top:4vh}.title h1{font-size:34px;margin:6px 0 2px}.title .kicker,.title .sub{font-size:10px;letter-spacing:.3em}nav{top:calc(4vh + 104px);max-height:calc(96vh - 104px - 8px);display:grid;grid-template-columns:1fr 1fr;width:min(820px,92vw);gap:3px 10px}nav button small{display:none}nav button b{font-size:15px}.status{display:none}}
+/* HOLDOUT medals (v0.32): a coloured disc hung from a short ribbon + the medal name; .off = not earned (silhouette), .won = just earned */
+.medals{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0 4px}.medals .medal{font-size:11px;letter-spacing:1px;padding:3px 7px 3px 5px;gap:5px}.medals .medal i{width:13px;height:13px}.medals .medal i::before{left:3px;width:7px;top:-6px;height:6px}
+.medal{--mc:#c9824a;display:inline-flex;align-items:center;gap:7px;font-size:11px;letter-spacing:2px;color:var(--mc);border:1px solid color-mix(in srgb,var(--mc) 55%,transparent);padding:4px 9px 4px 6px;background:rgba(0,0,0,.35)}
+.medal i{position:relative;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8 0 18%,var(--mc) 42%,color-mix(in srgb,var(--mc) 55%,#000) 100%);box-shadow:0 0 0 1px #0008 inset;margin-top:5px}
+.medal i::before{content:'';position:absolute;left:4px;top:-7px;width:8px;height:7px;background:linear-gradient(90deg,#a3262a 0 33%,#e8e2d0 33% 66%,#a3262a 66%)}
+.medal.off{color:#6a6f73;border-color:#3a3e42;background:rgba(0,0,0,.2)}.medal.off i{background:#2a2d30;box-shadow:0 0 0 1px #4a4e52 inset}.medal.off i::before{background:#3a3e42}
+.gcol{display:flex;flex-direction:column;align-items:center;gap:10px}
+.gcol .medal{font-size:13px;padding:6px 12px 6px 8px}.gcol .medal i{width:22px;height:22px}.gcol .medal i::before{left:6px;width:10px}
+.medal.won{animation:medalIn .7s cubic-bezier(.2,1.6,.4,1) .45s both;box-shadow:0 0 18px color-mix(in srgb,var(--mc) 45%,transparent)}
+@keyframes medalIn{0%{transform:scale(2.2) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+.gcol b.newm{color:#101010;background:var(--amber);padding:1px 6px;font-size:11px;letter-spacing:1px;animation:newPop .5s ease-out .9s both}
+.nextm{margin:12px 0 0;color:var(--sil);font-size:12px;letter-spacing:1px}
+@media (prefers-reduced-motion:reduce){.medal.won,.gcol b.newm{animation:none}}
+.tbl.hrules td:nth-child(2){white-space:nowrap} /* "waves 3, 8, 13…" on one line keeps the start button on screen at 1280×720 */

@@ -23,7 +23,8 @@
   "hold_siren": "hold_siren",
   "mortar_fire": "mortar_fire",
   "crate_open": "crate_open",
-  "ammo_pick": "ammo_pick"
+  "ammo_pick": "ammo_pick",
+  "hold_medal": "hold_medal"
  },
  "sources": [
   {
@@ -152,6 +153,16 @@
    "source": "opengameart",
    "author": "rubberduck",
    "title": "100 CC0 SFX (wooded_box_open.ogg)",
+   "url": "https://opengameart.org/content/100-cc0-sfx",
+   "file": "https://opengameart.org/sites/default/files/100-CC0-SFX_0.zip",
+   "license": "CC0 1.0",
+   "sha256": "a5c135878c132f1c59cca54e60061c296cd0ac27ad031ca2c41b8cd5cab3c706"
+  },
+  {
+   "key": "gong",
+   "source": "opengameart",
+   "author": "rubberduck",
+   "title": "100 CC0 SFX (gong_01.ogg)",
    "url": "https://opengameart.org/content/100-cc0-sfx",
    "file": "https://opengameart.org/sites/default/files/100-CC0-SFX_0.zip",
    "license": "CC0 1.0",

@@ -67,3 +67,16 @@ test('records are kept per difficulty; an old single record moves to REGULAR', a
   assert.deepEqual([b.rec.best, b.rec.bestScore, b.rec.runs], [7, 9500, 5], 'best wave kept, best score raised, run counted');
   assert.equal(b.saved.byDiff.veteran.best, 3, 'VETERAN kept');
 });
+
+test('medals: BRONZE / SILVER / GOLD sit on the armour waves, are read from the best wave, and a run names only the highest new one', async () => {
+  const { HOLD_MEDALS, holdMedal, holdNextMedal, holdNewMedal } = await import('../src/config/holdout.js');
+  assert.deepEqual(HOLD_MEDALS.map((m) => m.id), ['bronze', 'silver', 'gold']);
+  for (const m of HOLD_MEDALS) assert.equal(holdoutWave(m.wave).mod, holdoutWave(5).mod, `${m.label} needs an armour column cleared (wave ${m.wave})`);
+  assert.equal(holdMedal(4), null); assert.equal(holdMedal(5).id, 'bronze'); assert.equal(holdMedal(14).id, 'silver'); assert.equal(holdMedal(40).id, 'gold');
+  assert.equal(holdNextMedal(0).id, 'bronze'); assert.equal(holdNextMedal(9).id, 'silver'); assert.equal(holdNextMedal(15), null, 'nothing left after GOLD');
+  assert.equal(holdNewMedal(3, 4), null, 'no medal yet');
+  assert.equal(holdNewMedal(4, 5).id, 'bronze');
+  assert.equal(holdNewMedal(6, 9), null, 'BRONZE already held');
+  assert.equal(holdNewMedal(2, 12).id, 'silver', 'jumping past two medals headlines only the highest');
+  assert.equal(holdNewMedal(15, 20), null);
+});

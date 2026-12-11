@@ -30,6 +30,7 @@ OGA = {
     'cannon': ('https://opengameart.org/sites/default/files/cannon_fire_1.ogg', 'Bobjt', 'Battle at sea (cannon_fire_1)', 'https://opengameart.org/content/battle-at-sea', None),
     'clicks': ('https://opengameart.org/sites/default/files/equipmentclicks.wav', 'Anonymous (OpenGameArt)', 'Equipment Clicks II', 'https://opengameart.org/content/equipment-clicks-ii', None),
     'box':    ('https://opengameart.org/sites/default/files/100-CC0-SFX_0.zip', 'rubberduck', '100 CC0 SFX (wooded_box_open.ogg)', 'https://opengameart.org/content/100-cc0-sfx', 'wooded_box_open.ogg'),
+    'gong':   ('https://opengameart.org/sites/default/files/100-CC0-SFX_0.zip', 'rubberduck', '100 CC0 SFX (gong_01.ogg)', 'https://opengameart.org/content/100-cc0-sfx', 'gong_01.ogg'),
 }
 SHA = {}  # filled from sha256.json so a changed upstream file is noticed
 SHA_FILE = os.path.join(HERE, 'audio_sha256.json')
@@ -118,12 +119,13 @@ def main():
 
 
 def hold(files):
-    """HOLDOUT (v0.31): wave horn, armour-wave siren, fire-base mortar report, supply crate + ammo clicks."""
+    """HOLDOUT (v0.31): wave horn, armour-wave siren, fire-base mortar report, supply crate + ammo clicks; v0.32 medal gong."""
     files['hold_horn'] = enc('hold_horn', fetch_oga('horn'), 0, 3.3, fade=0.6, norm=-15, lim=True)
     files['hold_siren'] = enc('hold_siren', fetch_oga('siren'), 3.5, 4.0, fade=0.5, fadein=0.03, norm=-17, lim=True)
     files['mortar_fire'] = enc('mortar_fire', fetch_oga('cannon'), 0, 2.6, fade=1.2, norm=-16, lim=True)
     files['crate_open'] = enc('crate_open', fetch_oga('box'), 0, 0.37, fade=0.08, norm=-16, lim=True)
     files['ammo_pick'] = enc('ammo_pick', fetch_oga('clicks'), 1.95, 0.8, fade=0.1, norm=-17, lim=True)
+    files['hold_medal'] = enc('hold_medal', fetch_oga('gong'), 0, 1.4, fade=0.5, norm=-16, lim=True)
 
 
 def write(files, credits):

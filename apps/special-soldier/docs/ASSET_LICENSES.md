@@ -12,7 +12,7 @@
 | Poly Haven 사진 텍스처 (v0.8–0.9, v0.16) | 12 | CC0 1.0 | 없음 | `src/assets/tex/*.jpg` | `tools/blender/textures.py` |
 | Freesound 녹음 효과음 (v0.14) | 6 | CC0 1.0 | 없음 | `public/audio/{shot,explosion,heli,battle,step_*}.mp3` (Unity: `shot`·`step_gravel1-4` 를 `apps/unity-studio/Assets/Resources/Audio/` 에 복사 2026-11-24, `explosion`·`battle` 추가 복사 2026-11-25) | `tools/assets/build_audio.py` |
 | Freesound 음악 루프 (v0.14) | 3 | CC0 1.0 | 없음 | `public/audio/music_{menu,stealth,combat}.mp3` (Unity: `music_stealth`·`music_combat` 복사, 2026-11-24) | `tools/assets/build_audio.py` |
-| OpenGameArt 녹음 효과음 (HOLDOUT, v0.31) | 5 | CC0 1.0 | 없음 | `public/audio/{hold_horn,hold_siren,mortar_fire,crate_open,ammo_pick}.mp3` | `tools/assets/build_audio.py hold` |
+| OpenGameArt 녹음 효과음 (HOLDOUT, v0.31–v0.32) | 6 | CC0 1.0 | 없음 | `public/audio/{hold_horn,hold_siren,mortar_fire,crate_open,ammo_pick,hold_medal}.mp3` | `tools/assets/build_audio.py hold` |
 | 자체 제작 3D 모델 | 53 | 프로젝트 소유 | — | `src/assets/assets.glb` | `tools/blender/*.py` |
 | Higgsfield 생성 캐릭터 (분대원 + 적 6종) | 7 | Higgsfield 생성물 — 이용 조건은 Higgsfield 약관(Ultra 플랜 계정)을 따름 | 약관 확인 필요 | `src/assets/soldier_hf*.glb` | Higgsfield `gpt_image_2_6` → `image_to_3d`(Meshy) → `tools/blender/hf_soldier.py` |
 
@@ -47,6 +47,7 @@ CC-BY 에셋은 아직 없다. 게임 내 크레딧 화면(v0.16, `src/config/cr
 | Sirens and Alarm Noise | OpenGameArt | looneybits | CC0 1.0 | 2026-12-10 | `fabe96ad…248b` | HOLDOUT 장갑 웨이브 사이렌 (`hold_siren.mp3`) |
 | Battle at sea — cannon_fire_1 | OpenGameArt | Bobjt | CC0 1.0 | 2026-12-10 | `2b21ffa4…599d` | HOLDOUT 박격포 발사음 (`mortar_fire.mp3`) |
 | 100 CC0 SFX — wooded_box_open (zip) | OpenGameArt | rubberduck | CC0 1.0 | 2026-12-10 | zip `a5c13587…c706` | HOLDOUT 보급 상자 (`crate_open.mp3`) |
+| 100 CC0 SFX — gong_01 (같은 zip) | OpenGameArt | rubberduck | CC0 1.0 | 2026-12-11 | zip `a5c13587…c706` | HOLDOUT 메달 (`hold_medal.mp3`) |
 | Equipment Clicks II | OpenGameArt | 익명 업로드 | CC0 1.0 | 2026-12-10 | `42d40e49…3a47` | HOLDOUT 탄약 보급 (`ammo_pick.mp3`) |
 
 전체 SHA-256: `tools/assets/audio_sha256.json`(빌드 스크립트가 다시 받을 때 대조). Freesound 파일은 원본 WAV가 아니라 공식 CDN의
