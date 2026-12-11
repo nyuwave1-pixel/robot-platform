@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T05:21:22.381Z",
+  "generatedAt": "2026-12-11T05:36:33.910Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/relaxed-ramanujan-83okpi",
-    "commit": "148e8e3"
+    "commit": "5c4f7cb"
   },
   "section": {
     "id": "game-dev-lab",
@@ -63,6 +63,7 @@
         "docs/game-dev/screenshots/game-lab-beat-lab.png",
         "docs/game-dev/screenshots/game-lab-hearthvale.png",
         "docs/game-dev/screenshots/game-lab-nightbloom.png",
+        "docs/game-dev/screenshots/game-lab-orbit-golf.png",
         "docs/game-dev/screenshots/game-lab-riftward.png",
         "docs/game-dev/screenshots/game-lab-rogue-legends-en.png",
         "docs/game-dev/screenshots/game-lab-rogue-legends-map.png",
@@ -785,11 +786,17 @@
         },
         "tests": 10,
         "path": "apps/game-lab/orbit-golf",
-        "screenshot": null
+        "screenshot": "docs/game-dev/screenshots/game-lab-orbit-golf.png"
       }
     ]
   },
   "devlog": [
+    {
+      "hash": "5c4f7cb",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "ORBIT GOLF: original space mini-golf (9 holes, gravity, wormholes, black holes) with portal RP, replay verify and PP shop"
+    },
     {
       "hash": "148e8e3",
       "date": "2026-12-11",
@@ -1023,12 +1030,6 @@
       "date": "2026-12-04",
       "area": "special-soldier",
       "subject": "feat(special-soldier): multiplayer destructible prop sync"
-    },
-    {
-      "hash": "94ee494",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "Portal integration v2 for all lab games: portal currency names, cloud save, consumables, error reports"
     }
   ]
 }

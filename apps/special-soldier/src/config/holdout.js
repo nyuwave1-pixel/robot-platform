@@ -49,3 +49,17 @@ export function holdRecordAfter(saved, diff, run, at = 0) {
   const rec = { best: Math.max(old.best, run.cleared), bestScore: Math.max(old.bestScore, run.score), runs: old.runs + 1, last: { cleared: run.cleared, score: run.score, at } };
   return { saved: { byDiff: { ...all, [diff]: rec } }, old, rec };
 }
+
+/** Wave medals, per difficulty (read from that difficulty's best wave — nothing extra is saved).
+ *  Each one sits on a wave the rules make hard: wave 5 is the first ARMOUR COLUMN, 10 the second, 15 the third. */
+export const HOLD_MEDALS = [
+  { id: 'bronze', wave: 5, label: 'BRONZE', color: '#c9824a' },
+  { id: 'silver', wave: 10, label: 'SILVER', color: '#c8d0d8' },
+  { id: 'gold', wave: 15, label: 'GOLD', color: '#f2c14e' },
+];
+/** Highest medal reached with `best` waves cleared, or null. */
+export const holdMedal = (best) => HOLD_MEDALS.filter((m) => best >= m.wave).pop() || null;
+/** The next medal still to earn, or null when GOLD is held. */
+export const holdNextMedal = (best) => HOLD_MEDALS.find((m) => best < m.wave) || null;
+/** Medal newly earned by a run that moved the best from `oldBest` to `newBest`, or null. */
+export const holdNewMedal = (oldBest, newBest) => { const a = holdMedal(oldBest), b = holdMedal(newBest); return b && b !== a ? b : null; };

@@ -224,7 +224,7 @@ export const KO = {
   'RESUPPLY AMMO — FREE': '탄약 보급 — 무료', 'FIRE BASE: Copy, mortar laid on the next entry. Shells out when they show.': 'FIRE BASE: 알았다, 다음 진입로에 박격포 조준. 놈들이 보이면 쏜다.',
   'Tango down.': '적 제거.', 'Target neutralised.': '목표 제압.', 'One less.': '하나 줄었다.', 'Clear on my side.': '내 쪽 이상 없음.', "I'm hit! Going down!": '맞았다! 쓰러진다!', 'Back in the fight.': '다시 싸운다.',
   'END RUN — SEE RESULTS': '도전 끝내기 — 결과 보기', 'RESTART RUN': '처음부터 다시', 'ABORT TO MAIN MENU (NO RECORD)': '메인 메뉴로 (기록 안 남김)',
-  'Difficulty': '난이도', 'Each difficulty keeps its own records.': '난이도마다 기록을 따로 남깁니다.', 'WAVES': '웨이브', 'Waves cleared': '막아낸 웨이브', 'Fell on wave': '쓰러진 웨이브', 'Time held': '버틴 시간', 'NEW BEST': '신기록', '▶ RUN IT AGAIN': '▶ 다시 도전',
+  'Difficulty': '난이도', 'Each difficulty keeps its own records.': '난이도마다 기록을 따로 남깁니다.', 'WAVES': '웨이브', 'Waves cleared': '막아낸 웨이브', 'Fell on wave': '쓰러진 웨이브', 'Time held': '버틴 시간', 'NEW BEST': '신기록', 'BRONZE': '동메달', 'SILVER': '은메달', 'GOLD': '금메달', 'NEW MEDAL': '새 메달', 'All medals held': '메달을 모두 땄습니다', '▶ RUN IT AGAIN': '▶ 다시 도전',
 };
 
 // Text built from parts at run time: [regex, replacement]. Applied when no exact entry matches.
@@ -232,7 +232,7 @@ export const KO_RULES = [
   // HOLDOUT
   [/^(WAVE (\d+) CLEARED — )?SUPPLY BREAK (\d+:\d\d) · (\d+) PTS · crate: ammo \/ med kit \/ mortar$/, (m, c, w, t, p) => `${c ? `웨이브 ${w} 클리어 — ` : ''}보급 휴식 ${t} · ${p} PTS · 상자: 탄약 / 구급 키트 / 박격포`],
   [/^WAVE (\d+) · (.+) — (\d+) hostiles · (\d+) PTS$/, (m, w, md, n, p) => `웨이브 ${w} · ${KO[md] || md} — 적 ${n}명 · ${p} PTS`],
-  [/^WAVE (\d+)$/, '웨이브 $1'], [/^WAVE (\d+) CLEARED$/, '웨이브 $1 클리어'], [/^\+(\d+) PTS · SUPPLY BREAK (\d+)s$/, '+$1 PTS · 보급 휴식 $2초'],
+  [/^WAVE (\d+)$/, '웨이브 $1'], [/^WAVE (\d+) CLEARED$/, '웨이브 $1 클리어'], [/^(BRONZE|SILVER|GOLD) MEDAL$/, (m, k) => KO[k]], [/^WAVE (\d+) CLEARED · \+(\d+) PTS · SUPPLY BREAK (\d+)s$/, '웨이브 $1 클리어 · +$2 PTS · 보급 휴식 $3초'], [/^Next medal: (BRONZE|SILVER|GOLD) — clear wave (\d+)$/, (m, k, w) => `다음 메달: ${KO[k]} — 웨이브 ${w} 클리어`], [/^\+(\d+) PTS · SUPPLY BREAK (\d+)s$/, '+$1 PTS · 보급 휴식 $2초'],
   [/^(ASSAULT WAVE|ARMOUR COLUMN|SNIPER OVERWATCH|ELITE STRIKE) — (.+)$/, (m, md, src) => `${KO[md]} — ${src}`],
   [/^waves (\d+), (\d+), (\d+)…$/, '웨이브 $1, $2, $3…'], [/^SUPPLY BREAK \((\d+) s\)$/, '보급 휴식 ($1초)'],
   [/^— (\d+) pts after wave 1, \+(\d+) each wave$/, '— 웨이브 1 뒤 $1점, 웨이브마다 +$2'],
