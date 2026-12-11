@@ -70,9 +70,17 @@ if (Step "packages") {
   New-Item -ItemType Directory -Force -Path (Join-Path $Proj "Packages") | Out-Null
   $manifest = Join-Path $Proj "Packages\manifest.json"
   if (-not (Test-Path $manifest)) {
-    @{ dependencies = $deps; testables = @() } | ConvertTo-Json -Depth 4 | Set-Content -Path $manifest -Encoding UTF8
+    # Unity 의 JSON 파서는 BOM 을 받지 않는다 → BOM 없는 UTF-8 로 쓴다 (PS 5.1 의 -Encoding UTF8 은 BOM 을 붙임)
+    $json = @{ dependencies = $deps; testables = @() } | ConvertTo-Json -Depth 4
+    [IO.File]::WriteAllText($manifest, $json, (New-Object Text.UTF8Encoding($false)))
     Say "manifest.json 작성 ($($deps.Count) 패키지)"
-  } else { Say "manifest.json 있음 (그대로 둠)" }
+  } else {
+    $bytes = [IO.File]::ReadAllBytes($manifest)
+    if ($bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF) {
+      [IO.File]::WriteAllBytes($manifest, $bytes[3..($bytes.Length - 1)])
+      Say "manifest.json 의 BOM 제거"
+    } else { Say "manifest.json 있음 (그대로 둠)" }
+  }
 }
 
 # 3) 글꼴 — Noto Sans KR (OFL). 맑은 고딕 등 OS 글꼴은 재배포 금지라 쓰지 않음
