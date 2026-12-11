@@ -128,8 +128,15 @@ function BattleView({ b, onBack }: { b: Battle; onBack: () => void }) {
       <div className="grid grid-cols-2 gap-2">
         {([0, 1] as const).map((s) => {
           const p = side(s);
+          // 방금 이 쪽에 일어난 일: 맞음(평타 · 스킬) 또는 회복
+          const e = !done && i > 0 ? ev[i - 1] : null;
+          const hitHere = e && e.kind !== "heal" && e.side !== s ? e : null;
+          const healHere = e && e.kind === "heal" && e.side === s ? e : null;
           return (
-            <div key={s} className={`rounded-xl p-3 border ${done && b.duel.winner === s ? "border-gold-400/70 bg-gold-500/10" : "border-white/10 bg-ink-800"}`}>
+            <div key={hitHere ? `${s}-${i}` : s} className={`relative rounded-xl p-3 border ${hitHere ? "fx-shake" : ""} ${done && b.duel.winner === s ? "border-gold-400/70 bg-gold-500/10" : "border-white/10 bg-ink-800"}`}>
+              {hitHere && <div className="fx-flash" style={{ background: hitHere.kind === "strike" ? "radial-gradient(circle, rgba(255,140,60,.55), rgba(255,80,40,0) 70%)" : "radial-gradient(circle, rgba(255,255,255,.35), rgba(255,255,255,0) 70%)" }} />}
+              {hitHere && <div className={`fx-rise ${hitHere.kind === "strike" ? "text-orange-300 text-2xl" : "text-white text-lg"}`}>{fmt(hitHere.value)}{hitHere.kind === "strike" ? "!!" : ""}</div>}
+              {healHere && <div key={`h-${i}`} className="fx-rise text-green-300 text-lg">+{fmt(healHere.value)}</div>}
               <div className="text-[11px] text-white/50">{s === 0 ? "나" : "상대"}</div>
               <b className="block truncate">{p.name}</b>
               <div className="text-xs text-white/55">Lv.{p.level} {className(p.classId)} · 전투력 {fmt(p.power)}</div>

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { BOSS_ARENA, CLASSES, COMBAT_SKILL_MAP, WORLD_BOSS_MAP, ZONE_MAP, ZONES } from "../../../shared/data";
 import PhaserView from "../game/PhaserView";
+import { loadFxQuality, saveFxQuality, type FxQuality } from "../game/vfx";
 import { claimNow, loadBoss, loadMe, sendChat, useGame, type ChatChannel } from "../store";
 import { Bar, Panel, dur, fmt } from "./common";
 import { BossPanel, EnhanceDialog, GuildPanel } from "./features";
@@ -54,14 +55,16 @@ export default function GameScreen() {
   const st = ch?.derived.skills?.strike;
   const strikeKey = st ? `${st.id}:${st.mult}` : "";
   const strikeInfo = useMemo(() => (st ? { name: COMBAT_SKILL_MAP[st.id]?.name ?? "", icon: COMBAT_SKILL_MAP[st.id]?.icon ?? "", mult: st.mult, cd: st.cd } : null), [strikeKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  const modalOpen = useGame((x) => !!x.summary);
   const sync = useMemo(() => ({
+    paused: modalOpen,
     zoneId: !ch?.activity ? ZONES[0].id : ch.activity.type === "hunt" ? ch.activity.zoneId : ch.activity.type === "boss" ? BOSS_ARENA.id
       : ZONES.find((z) => z.nodes.includes((ch.activity as { nodeId: string }).nodeId))?.id ?? ZONES[0].id,
     activity: ch?.activity ?? null,
     self: ch ? { name: ch.name, classId: ch.classId, level: ch.level, atk: ch.derived.atk, interval: ch.derived.interval, pet: petSpecies, strike: strikeInfo } : null,
     players,
     boss: fightingBoss && boss?.boss ? { id: boss.boss.instance, bossId: boss.boss.bossId, name: boss.boss.name, level: boss.boss.level, hp: boss.boss.hp, maxHp: boss.boss.maxHp, def: boss.boss.def } : null,
-  }), [ch?.activity, ch?.name, ch?.classId, ch?.level, ch?.derived.atk, ch?.derived.interval, petSpecies, strikeInfo, players, fightingBoss, boss?.boss]);
+  }), [ch?.activity, ch?.name, ch?.classId, ch?.level, ch?.derived.atk, ch?.derived.interval, petSpecies, strikeInfo, players, fightingBoss, boss?.boss, modalOpen]);
 
   if (!ch) return <div className="h-full grid place-items-center text-white/50">불러오는 중…</div>;
   const zone = ZONE_MAP[sync.zoneId] ?? BOSS_ARENA;
@@ -140,6 +143,7 @@ export default function GameScreen() {
           {!ch.activity && (
             <button className="absolute top-14 left-1/2 -translate-x-1/2 btn btn-gold animate-pulse" onClick={() => setTab("activity")} data-testid="choose-activity">사냥터를 골라 모험을 시작하세요</button>
           )}
+          <FxToggle />
           <Chat />
         </main>
 
@@ -218,5 +222,21 @@ function Chat() {
         {open && <input className="flex-1 rounded-lg bg-ink-800/90 border border-white/10 px-2 text-sm" value={text} onChange={(e) => setText(e.target.value)} maxLength={120} placeholder={ch === "guild" ? "길드 채팅" : "지역 채팅"} />}
       </form>
     </div>
+  );
+}
+
+/** 이펙트 품질 전환 (저사양 기기 · 멀미 방지) */
+function FxToggle() {
+  const [q, setQ] = useState<FxQuality>(loadFxQuality);
+  const next = q === "high" ? "low" : "high";
+  return (
+    <button
+      className="absolute bottom-2 right-2 panel px-2 py-1 text-[11px] text-white/70 hover:text-white"
+      onClick={() => { saveFxQuality(next); setQ(next); }}
+      title="화면 흔들림 · 번쩍임 · 입자 수를 조절합니다"
+      data-testid="fx-toggle"
+    >
+      ✨ 이펙트 {q === "high" ? "높음" : "낮음"}
+    </button>
   );
 }

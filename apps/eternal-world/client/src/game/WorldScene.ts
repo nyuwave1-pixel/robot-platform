@@ -5,6 +5,7 @@
 import Phaser from "phaser";
 import { BOSS_ARENA, CLASSES, MONSTERS, NODES, PETS, PET_MAP, WORLD_BOSSES, WORLD_BOSS_MAP, ZONE_MAP, ZONES, type ZoneDef } from "../../../shared/data";
 import { bossDps, type Activity } from "../../../shared/engine";
+import { FX_EVENT, loadFxQuality, Vfx, type FxQuality } from "./vfx";
 
 const TW = 72, TH = 36, N = 12;
 const DPR = Math.min(3, Math.max(1, window.devicePixelRatio || 1));
@@ -13,6 +14,8 @@ export interface WorldSync {
   activity: Activity | null;
   self: { name: string; classId: string; level: number; atk: number; interval: number; pet?: string | null; strike?: { name: string; icon: string; mult: number; cd: number } | null } | null;
   players: { id: string; name: string; classId: string; level: number; doing: string }[];
+  /** 정산 보고서 같은 창이 화면을 덮고 있으면 true: 레벨 업 연출을 창이 닫힐 때까지 미룬다 */
+  paused?: boolean;
   /** 월드 보스 전장일 때 서버가 알려 준 공유 체력 */
   boss?: { id: number; bossId: string; name: string; level: number; hp: number; maxHp: number; def: number } | null;
 }
@@ -45,11 +48,23 @@ export class WorldScene extends Phaser.Scene {
   private ready = false;
   private bossHp?: Phaser.GameObjects.Graphics;
   private bossRatio = 1;
+  private fx!: Vfx;
+  /** 상시 효과 (오라 · 횃불 · 보스 불티): 다시 그릴 때 지운다 */
+  private ambient: { destroy(): void }[] = [];
+  private actFx: { destroy(): void }[] = [];
+  private lastSelf: { name: string; level: number } | null = null;
+  private pendingLevelUp = 0;
 
   constructor() { super("world"); }
 
   create() {
     this.makeTextures();
+    this.fx = new Vfx(this, loadFxQuality());
+    const onFx = (e: Event) => this.setFxQuality((e as CustomEvent<FxQuality>).detail);
+    window.addEventListener(FX_EVENT, onFx);
+    // 개발 · 점검용: 브라우저 콘솔에서 __ewVfx() 로 이펙트 묶음 상태를 본다 (읽기 전용)
+    (window as unknown as { __ewVfx?: () => unknown }).__ewVfx = () => this.fx.stats();
+    this.events.once(Phaser.Scenes.Events.DESTROY, () => { window.removeEventListener(FX_EVENT, onFx); delete (window as unknown as { __ewVfx?: unknown }).__ewVfx; });
     this.world = this.add.container(0, 0);
     this.ground = this.add.graphics();
     this.world.add(this.ground);
@@ -68,13 +83,35 @@ export class WorldScene extends Phaser.Scene {
     this.cameras.main.centerOn(0, mapH / 2 - 10);
   }
 
+  /** 이펙트 품질을 바꾸면 상시 효과까지 다시 그린다 */
+  setFxQuality(q: FxQuality) {
+    if (!this.fx || this.fx.quality === q) return;
+    this.fx.quality = q;
+    if (!this.ready) return;
+    this.zoneId = "";
+    this.sync(this.state);
+  }
+
   /** React 쪽 상태를 반영 */
   sync(s: WorldSync) {
     this.state = s;
     if (!this.ready) return;
     if (s.zoneId !== this.zoneId) this.buildZone(ZONE_MAP[s.zoneId] ?? (s.zoneId === BOSS_ARENA.id ? BOSS_ARENA : ZONES[0]));
     const key = JSON.stringify([s.activity, s.self?.classId, s.self?.name, s.self?.level, s.self?.pet ?? null, s.self?.strike?.mult ?? null, s.boss?.id ?? null]);
-    if (key !== this.actKey) { this.actKey = key; this.buildActivity(); }
+    if (key !== this.actKey) {
+      this.actKey = key;
+      this.buildActivity();
+      // 같은 캐릭터의 레벨이 올랐으면 레벨 업 연출
+      const prev = this.lastSelf;
+      if (s.self && prev && prev.name === s.self.name && s.self.level > prev.level) this.pendingLevelUp = s.self.level;
+      else if (!s.self || (prev && prev.name !== s.self.name)) this.pendingLevelUp = 0;
+    }
+    if (this.pendingLevelUp && !s.paused && this.hero) {
+      this.fx.levelUp({ x: this.hero.x, y: this.hero.y });
+      this.floatText(this.hero.x, this.hero.y - 96, `LEVEL UP! Lv.${this.pendingLevelUp}`, "#ffe27a", 22);
+      this.pendingLevelUp = 0;
+    }
+    this.lastSelf = s.self ? { name: s.self.name, level: s.self.level } : null;
     if (s.boss) { this.bossRatio = Math.max(0, s.boss.hp / s.boss.maxHp); this.drawBossHp(); }
     this.syncOthers();
   }
@@ -167,6 +204,8 @@ export class WorldScene extends Phaser.Scene {
     this.zoneId = z.id;
     this.props.forEach((p) => p.destroy());
     this.props = [];
+    this.ambient.forEach((a) => a.destroy());
+    this.ambient = [];
     const g = this.ground.clear();
     const rnd = new Phaser.Math.RandomDataGenerator([z.id]);
     for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
@@ -197,7 +236,11 @@ export class WorldScene extends Phaser.Scene {
       const key = rnd.pick(list);
       const s = this.add.image(x + rnd.between(-8, 8), y + TH / 2, key).setOrigin(0.5, 0.92);
       s.setDepth(y);
-      if (key === "torch") this.props.push(this.add.circle(s.x, s.y - 38, 46, 0xffb347, 0.12).setDepth(y - 1));
+      if (key === "torch") {
+        this.props.push(this.add.circle(s.x, s.y - 38, 46, 0xffb347, 0.12).setDepth(y - 1));
+        const flame = this.fx.torch(s.x, s.y - 40);
+        if (flame) this.ambient.push(flame);
+      }
       this.world.add(s);
       this.props.push(s);
     }
@@ -221,6 +264,8 @@ export class WorldScene extends Phaser.Scene {
   private buildActivity() {
     this.loopTimer?.remove();
     this.hero?.destroy(); this.target?.destroy(); this.targetHp?.destroy(); this.bossHp?.destroy();
+    this.actFx.forEach((a) => a.destroy());
+    this.actFx = [];
     this.hero = this.target = undefined; this.targetHp = undefined; this.bossHp = undefined;
     const self = this.state.self;
     if (!self) return;
@@ -234,6 +279,9 @@ export class WorldScene extends Phaser.Scene {
       this.tweens.add({ targets: pet, y: 0, duration: 380 + Math.random() * 120, yoyo: true, repeat: -1, ease: "Sine.easeInOut" });
     }
     this.world.add(this.hero);
+    const aura = this.fx.aura(this.hero, self.classId, self.level);
+    if (aura) this.actFx.push(aura);
+    const heroTex = `hero_${self.classId}`;
     const a = this.state.activity;
     if (!a) {
       const camp = this.add.image(center.x + 30, center.y + 20, "camp").setDepth(center.y + 20);
@@ -260,21 +308,29 @@ export class WorldScene extends Phaser.Scene {
       drawHp();
       this.loopTimer = this.time.addEvent({
         delay: Math.max(450, self.interval * 1000), loop: true, callback: () => {
-          if (!this.hero || !this.target) return;
-          this.lunge(this.hero, 1);
-          if (this.strikeNow(self, this.target.x, this.target.y - 50, self.atk)) { /* 스킬 연출 */ } else {
+          if (!this.hero || !this.target || left <= 0) return;
+          const tg = this.target, hero = this.hero;
+          this.lunge(hero, 1);
+          const feet = { x: tg.x, y: tg.y }, body = { x: tg.x, y: tg.y - 22 };
+          const onHit = () => {
+            if (this.target !== tg || !tg.active) return;
+            this.tweens.add({ targets: tg, alpha: 0.5, duration: 70, yoyo: true });
+            this.recoil(tg);
+            left--;
+            if (left <= 0) {
+              this.floatText(tg.x, tg.y - 70, `+${m.exp} EXP`, "#8fe3ff", 16);
+              this.fx.kill(body, m.color, { x: hero.x, y: hero.y });
+              this.tweens.add({ targets: tg, alpha: 0, scale: 0.6, duration: 220, onComplete: () => { if (tg.active) { tg.setAlpha(1).setScale(1); left = hits; drawHp(); } } });
+            }
+            drawHp();
+          };
+          if (!this.strikeNow(self, heroTex, feet, body, self.atk, onHit)) {
             const crit = Math.random() < 0.15;
-            this.floatText(this.target.x, this.target.y - 50, crit ? `${Math.round(self.atk * 1.8)}!` : `${self.atk}`, crit ? "#ffd75e" : "#ffffff", crit ? 22 : 17);
+            this.fx.hit(self.classId, heroTex, { x: hero.x, y: hero.y }, body, crit, () => {
+              this.floatText(tg.x, tg.y - 50, crit ? `${Math.round(self.atk * 1.8)}!` : `${self.atk}`, crit ? "#ffd75e" : "#ffffff", crit ? 22 : 17);
+              onHit();
+            });
           }
-          this.slash(this.target.x, this.target.y - 22);
-          this.tweens.add({ targets: this.target, alpha: 0.5, duration: 70, yoyo: true });
-          left--;
-          if (left <= 0) {
-            this.floatText(this.target.x, this.target.y - 70, `+${m.exp} EXP`, "#8fe3ff", 16);
-            this.sparkle(this.target.x, this.target.y - 10);
-            this.tweens.add({ targets: this.target, alpha: 0, scale: 0.6, duration: 220, onComplete: () => { this.target?.setAlpha(1).setScale(1); left = hits; drawHp(); } });
-          }
-          drawHp();
         },
       });
     } else if (a.type === "gather") {
@@ -291,6 +347,8 @@ export class WorldScene extends Phaser.Scene {
           this.lunge(this.hero, 0.5);
           this.tweens.add({ targets: img, angle: { from: -3, to: 3 }, duration: 90, yoyo: true, repeat: 1 });
           this.floatText(this.target.x, this.target.y - 40, `+1 ${node.name.includes("광맥") ? "광석" : ""}`.trim(), "#c8ffb0", 15);
+          const kind = node.skill === "woodcutting" ? "wood" : node.skill === "mining" ? "ore" : node.skill === "fishing" ? "water" : "herb";
+          this.fx.gather(kind, { x: this.target.x - 10, y: this.target.y - (kind === "water" ? 6 : 20) });
         },
       });
     }
@@ -300,6 +358,7 @@ export class WorldScene extends Phaser.Scene {
   /** 월드 보스: 화면의 피해 숫자는 연출, 체력 막대는 서버 값 */
   private buildBoss(center: { x: number; y: number }) {
     const self = this.state.self!;
+    const heroTex = `hero_${self.classId}`;
     const b = this.state.boss;
     this.hero!.setPosition(center.x - 70, center.y + 34).setDepth(center.y + 34);
     if (!b) {
@@ -319,24 +378,25 @@ export class WorldScene extends Phaser.Scene {
     this.world.add(this.target);
     this.drawBossHp();
     this.tweens.add({ targets: img, scaleY: 1.03, scaleX: 0.99, duration: 1400, yoyo: true, repeat: -1, ease: "Sine.easeInOut" });
+    const embers = this.fx.bossAura(this.target.x, this.target.y - 20, def?.color ?? 0xd06bff);
+    if (embers) this.actFx.push(embers);
     const per = Math.max(1, Math.round(bossDps({ atk: self.atk, interval: self.interval, crit: 0.1, def: 0, maxHp: 1, power: 0 }, def?.def ?? 0) * self.interval));
     this.loopTimer = this.time.addEvent({
       delay: Math.max(450, self.interval * 1000), loop: true, callback: () => {
         if (!this.hero || !this.target) return;
-        this.lunge(this.hero, 1.3);
-        if (!this.strikeNow(self, this.target.x, this.target.y - 110, per)) {
+        const tg = this.target, hero = this.hero;
+        this.lunge(hero, 1.3);
+        const body = { x: tg.x - 24, y: tg.y - 60 };
+        const onHit = () => { if (img.active) this.tweens.add({ targets: img, alpha: 0.7, duration: 60, yoyo: true }); };
+        if (!this.strikeNow(self, heroTex, { x: tg.x - 30, y: tg.y }, body, per, onHit)) {
           const crit = Math.random() < 0.15;
-          this.floatText(this.target.x + Phaser.Math.Between(-30, 30), this.target.y - 110, crit ? `${Math.round(per * 1.8)}!` : `${per}`, crit ? "#ffd75e" : "#ffffff", crit ? 24 : 18);
+          this.fx.hit(self.classId, heroTex, { x: hero.x, y: hero.y }, body, crit, () => {
+            this.floatText(tg.x + Phaser.Math.Between(-30, 30), tg.y - 110, crit ? `${Math.round(per * 1.8)}!` : `${per}`, crit ? "#ffd75e" : "#ffffff", crit ? 24 : 18);
+            onHit();
+          });
         }
-        this.slash(this.target.x - 20, this.target.y - 60);
-        this.tweens.add({ targets: img, alpha: 0.7, duration: 60, yoyo: true });
         // 가끔 보스의 광역 공격 연출
-        if (Math.random() < 0.12) {
-          this.cameras.main.shake(220, 0.006);
-          const ring = this.add.circle(this.target.x, this.target.y - 10, 30, 0xff4a4a, 0.25).setDepth(9400);
-          this.world.add(ring);
-          this.tweens.add({ targets: ring, scale: 6, alpha: 0, duration: 600, onComplete: () => ring.destroy() });
-        }
+        if (Math.random() < 0.12) this.fx.bossSlam({ x: tg.x, y: tg.y });
       },
     });
   }
@@ -363,35 +423,27 @@ export class WorldScene extends Phaser.Scene {
     this.tweens.add({ targets: o, x: o.x + 16 * f, y: o.y - 6 * f, duration: 90, yoyo: true, ease: "Quad.easeOut" });
   }
 
-  private slash(x: number, y: number) {
-    const g = this.add.graphics().setDepth(9500);
-    g.lineStyle(4, 0xffffff, 0.9).beginPath().arc(x, y, 22, -2.2, -0.6).strokePath();
-    this.world.add(g);
-    this.tweens.add({ targets: g, alpha: 0, duration: 220, onComplete: () => g.destroy() });
-  }
-
-  private sparkle(x: number, y: number) {
-    for (let k = 0; k < 8; k++) {
-      const s = this.add.star(x, y, 4, 2, 5, 0xffe27a).setDepth(9500);
-      this.world.add(s);
-      const ang = (k / 8) * Math.PI * 2;
-      this.tweens.add({ targets: s, x: x + Math.cos(ang) * 34, y: y + Math.sin(ang) * 20 - 10, alpha: 0, angle: 180, duration: 520, onComplete: () => s.destroy() });
-    }
-  }
-
   /** 강타 스킬 연출: 재사용 대기마다 한 번 (실제 피해는 서버 정산) */
   private hitNo = 0;
-  private strikeNow(self: NonNullable<WorldSync["self"]>, x: number, y: number, base: number) {
+  private strikeNow(self: NonNullable<WorldSync["self"]>, heroTex: string, feet: { x: number; y: number }, body: { x: number; y: number }, base: number, onHit: () => void) {
     const s = self.strike;
     if (!s || !this.hero) return false;
     const every = Math.max(1, Math.round(s.cd / Math.max(0.45, self.interval)));
     if (++this.hitNo % every !== 0) return false;
-    this.floatText(x, y - 26, `${s.icon} ${s.name}`, "#ff9e5e", 15);
-    this.floatText(x, y, `${Math.round(base * s.mult)}!!`, "#ff6b3d", 26);
-    const ring = this.add.circle(x, y + 30, 16, 0xff7a3d, 0.45).setDepth(9400);
-    this.world.add(ring);
-    this.tweens.add({ targets: ring, scale: 3.2, alpha: 0, duration: 380, onComplete: () => ring.destroy() });
+    const y = body.y - 28;
+    this.floatText(this.hero.x, this.hero.y - 84, `${s.icon} ${s.name}`, "#ff9e5e", 15);
+    this.fx.strike(self.classId, heroTex, { x: this.hero.x, y: this.hero.y }, body, feet, () => {
+      this.floatText(body.x, y, `${Math.round(base * s.mult)}!!`, "#ff6b3d", 28);
+      onHit();
+    });
     return true;
+  }
+
+  /** 맞은 쪽이 살짝 밀려났다 돌아온다 */
+  private recoil(o: Phaser.GameObjects.Container) {
+    const img = o.list[0] as Phaser.GameObjects.Image;
+    if (!img) return;
+    this.tweens.add({ targets: img, x: 6, duration: 60, yoyo: true, ease: "Quad.easeOut" });
   }
 
   private floatText(x: number, y: number, text: string, color: string, size: number) {
@@ -440,12 +492,16 @@ export class WorldScene extends Phaser.Scene {
 
   update(_t: number, dt: number) {
     const w = (N * TW) / 2;
-    for (const p of this.particles) {
-      p.o.x += p.vx * dt * 0.06; p.o.y += p.vy * dt * 0.06;
-      if (p.o.y > N * TH + 60) p.o.y = -120;
-      if (p.o.y < -130) p.o.y = N * TH + 50;
-      if (p.o.x > w) p.o.x = -w;
-    }
+    // 날씨 입자: VFXManager 의 fixedTimeStep · maxDeltaTime 규칙으로 고정 간격 갱신
+    this.fx.fixedUpdate(dt, (step) => {
+      const k = step * 1000 * 0.06;
+      for (const p of this.particles) {
+        p.o.x += p.vx * k; p.o.y += p.vy * k;
+        if (p.o.y > N * TH + 60) p.o.y = -120;
+        if (p.o.y < -130) p.o.y = N * TH + 50;
+        if (p.o.x > w) p.o.x = -w;
+      }
+    });
     // 낮과 밤 (한국 시간)
     const h = (new Date().getUTCHours() + 9) % 24 + new Date().getUTCMinutes() / 60;
     const dark = h >= 20 || h < 5 ? 0.38 : h >= 18 ? (h - 18) / 2 * 0.38 : h < 7 ? (7 - h) / 2 * 0.38 : 0;
