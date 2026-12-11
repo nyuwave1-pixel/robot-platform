@@ -19,6 +19,8 @@ param(
   [string[]]$Steps = @("worktree", "packages", "font", "models", "setup", "test", "win", "webgl")
 )
 $ErrorActionPreference = "Stop"
+# 진행 표시줄이 켜져 있으면 Windows PowerShell 5.1 의 내려받기가 매우 느려진다
+$ProgressPreference = "SilentlyContinue"
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 
 $App = Join-Path $Root "apps\eternal-world"
