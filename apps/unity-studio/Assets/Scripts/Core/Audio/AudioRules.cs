@@ -13,7 +13,7 @@ namespace SpecialSoldier.Core.Audio
     /// It also caps how many copies of one sound play at once (so 30 enemies firing are not 30 overlapping gunshots):
     /// over the cap, the oldest copy of that same sound is reused. Times are seconds on any clock the caller uses.
     /// </summary>
-    public sealed class VoiceLimiter
+    public sealed class VoicePool
     {
         struct Voice { public string Id; public int Priority; public double Start, End; }
         readonly Voice[] _v;
@@ -22,7 +22,7 @@ namespace SpecialSoldier.Core.Audio
         public int Dropped { get; private set; }
         public int Stolen { get; private set; }
 
-        public VoiceLimiter(int voices)
+        public VoicePool(int voices)
         {
             if (voices <= 0) throw new ArgumentOutOfRangeException(nameof(voices));
             _v = new Voice[voices];

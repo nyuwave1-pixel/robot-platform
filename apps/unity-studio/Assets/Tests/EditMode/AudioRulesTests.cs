@@ -11,7 +11,7 @@ namespace SpecialSoldier.Core.Tests
         [Test]
         public void FreeVoicesAreUsedFirstAndFinishedVoicesAreReused()
         {
-            var v = new VoiceLimiter(2);
+            var v = new VoicePool(2);
             Assert.AreEqual(0, v.Allocate("a", SoundPriority.Combat, 0, 1));
             Assert.AreEqual(1, v.Allocate("b", SoundPriority.Combat, 0, 1));
             Assert.AreEqual(0, v.Allocate("c", SoundPriority.Combat, 1.5, 1), "voice 0 finished at t=1");
@@ -21,7 +21,7 @@ namespace SpecialSoldier.Core.Tests
         [Test]
         public void HigherPriorityStealsLowestPriorityNeverTheReverse()
         {
-            var v = new VoiceLimiter(2);
+            var v = new VoicePool(2);
             v.Allocate("step", SoundPriority.Footstep, 0, 5);
             v.Allocate("shot", SoundPriority.Combat, 0.1, 5);
             Assert.AreEqual(0, v.Allocate("boom", SoundPriority.Critical, 0.2, 5), "takes the footstep's voice");
@@ -33,11 +33,11 @@ namespace SpecialSoldier.Core.Tests
         [Test]
         public void EqualPriorityTakesTheOldestButAmbientNeverSteals()
         {
-            var v = new VoiceLimiter(2);
+            var v = new VoicePool(2);
             v.Allocate("a", SoundPriority.Combat, 0, 5);
             v.Allocate("b", SoundPriority.Combat, 1, 5);
             Assert.AreEqual(0, v.Allocate("c", SoundPriority.Combat, 2, 5));
-            var w = new VoiceLimiter(1);
+            var w = new VoicePool(1);
             w.Allocate("wind", SoundPriority.Ambient, 0, 5);
             Assert.AreEqual(-1, w.Allocate("birds", SoundPriority.Ambient, 1, 5));
         }
@@ -45,7 +45,7 @@ namespace SpecialSoldier.Core.Tests
         [Test]
         public void PerSoundCapReusesTheOldestCopy()
         {
-            var v = new VoiceLimiter(16);
+            var v = new VoicePool(16);
             v.SetCap("shot", 3);
             var used = Enumerable.Range(0, 3).Select(i => v.Allocate("shot", SoundPriority.Combat, i * 0.1, 2)).ToList();
             int fourth = v.Allocate("shot", SoundPriority.Combat, 0.35, 2);

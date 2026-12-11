@@ -5,7 +5,7 @@ namespace SpecialSoldier.Core.Audio
     /// <summary>How a gunshot changes with distance, so a far firefight sounds far: it arrives later (speed of sound),
     /// loses its highs (low-pass), and the sharp near "crack" gives way to a duller far "boom" plus room tail.
     /// Engine-free; Runtime/SliceFx.cs applies it to the pooled AudioSources (PlayDelayed + AudioLowPassFilter).</summary>
-    public static class ShotLayers
+    public static class ShotDistance
     {
         public const float SpeedOfSound = 343f;   // m/s in air at 20 °C
         /// <summary>Below this the shot is pure near layer; beyond <see cref="FarFull"/> it is pure far layer.</summary>
