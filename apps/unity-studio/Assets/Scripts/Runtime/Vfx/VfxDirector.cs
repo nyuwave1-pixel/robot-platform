@@ -54,11 +54,14 @@ namespace SpecialSoldier.Vfx
         /// <summary>Quality preset: effect budgets plus the global VFX Graph simulation step.</summary>
         public void SetQuality(VfxQuality q)
         {
+            var old = _budget.Quality;
             _budget = VfxBudget.For(q);
 #if SS_HAS_VFX
             var s = VfxManagerSettings.For(q);
             VFXManager.fixedTimeStep = s.FixedTimeStep;
             VFXManager.maxDeltaTime = s.MaxDeltaTime;
+            // Lowering the preset frees the now-empty VFX Graph batches (same or higher keeps them for reuse).
+            VfxBatchMemory.OnQualityChanged(old, q);
 #endif
         }
 
