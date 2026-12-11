@@ -95,7 +95,10 @@ if (Step "models") {
   $out = Join-Path $Proj "Assets\Resources\Models"
   $prev = Join-Path $Builds "model-previews"
   Say "Blender 모델 생성"
-  & $Blender -b --factory-startup --python $py -- --data $data --out $out --preview $prev 2>&1 | Where-Object { $_ -match "\[EW\]|Error|Traceback" }
+  # Blender 는 경고를 stderr 로 내보낸다: Stop 상태면 PowerShell 이 그걸 오류로 보고 멈추므로 잠시 Continue
+  $prevEap = $ErrorActionPreference; $ErrorActionPreference = "Continue"
+  & $Blender -b --factory-startup --python $py -- --data $data --out $out --preview $prev 2>&1 | ForEach-Object { "$_" } | Where-Object { $_ -match "\[EW\]|Error|Traceback" }
+  $ErrorActionPreference = $prevEap
   if ($LASTEXITCODE -ne 0) { throw "Blender 실패 (exit $LASTEXITCODE)" }
 }
 
