@@ -18,18 +18,5 @@
         }
       ]
     }
-  ],
-  "redirects": [
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "mediderma-lounge(-.*)?\\.vercel\\.app"
-        }
-      ],
-      "destination": "https://beautylife-game.vercel.app/:path*",
-      "permanent": true
-    }
   ]
 }
