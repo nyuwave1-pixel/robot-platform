@@ -58,13 +58,15 @@ namespace SpecialSoldier
             if (_world == null) Prepare();
             var cam = Camera.main;
             if (cam) GeometryUtility.CalculateFrustumPlanes(cam, _planes);
+            // the graphics tier can draw less than this component's own distance (roadmap 9, GraphicsDirector)
+            float dist = Mathf.Min(drawDistance, Rendering.GraphicsDirector.VegetationDistance);
             int drawn = 0;
             for (int c = 0; c < cells.Length; c++)
             {
                 var cell = cells[c];
                 if (cam)
                 {
-                    if (cell.bounds.SqrDistance(cam.transform.position) > drawDistance * drawDistance) continue;
+                    if (cell.bounds.SqrDistance(cam.transform.position) > dist * dist) continue;
                     var wide = cell.bounds; wide.Expand(40f);   // trees just off-screen still cast shadows into view
                     if (!GeometryUtility.TestPlanesAABB(_planes, wide)) continue;
                 }
@@ -76,7 +78,7 @@ namespace SpecialSoldier
                     var rp = new RenderParams(part.material)
                     {
                         worldBounds = cell.bounds, receiveShadows = true,
-                        shadowCastingMode = castShadows ? ShadowCastingMode.On : ShadowCastingMode.Off,
+                        shadowCastingMode = castShadows && Rendering.GraphicsDirector.VegetationShadows ? ShadowCastingMode.On : ShadowCastingMode.Off,
                     };
                     var all = _world[c][p];
                     for (int start = 0; start < all.Length; start += 1023)

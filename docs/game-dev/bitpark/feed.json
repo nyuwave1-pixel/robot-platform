@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T08:16:25.312Z",
+  "generatedAt": "2026-12-11T09:55:16.286Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/relaxed-ramanujan-83okpi",
-    "commit": "ecc4dd6"
+    "commit": "48799f0"
   },
   "section": {
     "id": "game-dev-lab",
@@ -894,6 +894,24 @@
   },
   "devlog": [
     {
+      "hash": "48799f0",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "STUDIO_HUB: claim graphics quality + dynamic resolution (roadmap phase 9)"
+    },
+    {
+      "hash": "e3679d6",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "STUDIO_HUB: VOLTHOP live on airobotphysical.com (PR #19)"
+    },
+    {
+      "hash": "e70fda9",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Unity world dressing: Blender pipeline props placed on the island (roadmap phase 7)"
+    },
+    {
       "hash": "ecc4dd6",
       "date": "2026-12-11",
       "area": "general",
@@ -1114,24 +1132,6 @@
       "date": "2026-12-10",
       "area": "holdout",
       "subject": "feat(holdout): readable banner subtitle; HOLDOUT rules and prices in Unity Core with web parity tests"
-    },
-    {
-      "hash": "7697619",
-      "date": "2026-12-10",
-      "area": "unity-studio",
-      "subject": "docs(unity-studio): full run-batch on e22930e (EditMode 425/426, PlayMode 40/42); UDS shared-memory crash while another 6000.6.9f1 editor runs"
-    },
-    {
-      "hash": "410bae0",
-      "date": "2026-12-10",
-      "area": "general",
-      "subject": "Merge PR #70: main-menu EXIT no longer covered by the status footer (e2e 66/66)"
-    },
-    {
-      "hash": "97f1c97",
-      "date": "2026-12-10",
-      "area": "special-soldier",
-      "subject": "feat(special-soldier): HOLDOUT polish — recorded CC0 SFX, scaled supply prices, toasts clear of the banner"
     }
   ]
 }

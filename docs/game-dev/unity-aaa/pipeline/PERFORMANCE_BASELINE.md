@@ -29,3 +29,5 @@ measured offline (asset side) or copied from earlier PC records, marked as such.
 4. Control Center ▸ Performance ▸ "Measure open scene" for static counts (renderers, triangles at full LOD, LOD groups, lights with
    realtime shadows, heavy meshes without LOD).
 5. Write the table here with date, PC name, GPU and the build hash. Optimisations are only accepted with before/after numbers.
+6. Run each scene once per graphics tier (LOW / MEDIUM / HIGH / ULTRA, pause menu ▸ GRAPHICS), with DYNAMIC RES **off** so the
+   render scale stays fixed. Then run once more on AUTO with DYNAMIC RES on, and note the render scale it settles at. Tiers: `RENDERING.md`.

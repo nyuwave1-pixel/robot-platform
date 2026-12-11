@@ -17,9 +17,11 @@ namespace SpecialSoldier.Core
         public const float RadiansPerPixel = 0.0022f;
 
         float _fov = 78, _sens = 1, _volume = 0.7f, _music = 0.5f;
-        string _difficulty = "regular", _sky = "day";
+        string _difficulty = "regular", _sky = "day", _graphics = "auto";
         public bool InvertY;
         public bool ShowFps = true;
+        /// <summary>Lets the render scale drop below the tier's start when frames run long (Core/Rendering/GraphicsQuality.cs).</summary>
+        public bool DynamicResolution = true;
 
         public float Fov { get => _fov; set => _fov = Snap(value, FovMin, FovMax, FovStep); }
         public float Sensitivity { get => _sens; set => _sens = Snap(value, SensMin, SensMax, SensStep); }
@@ -27,6 +29,8 @@ namespace SpecialSoldier.Core
         public float Music { get => _music; set => _music = Snap(value, 0, 1, VolStep); }
         public string DifficultyId { get => _difficulty; set => _difficulty = Difficulty.FromId(value).Id; }
         public string SkyId { get => _sky; set => _sky = SkyPresets.Get(value).Id; }
+        /// <summary>"auto" (chosen from the device) or a tier id: low, medium, high, ultra. Anything else becomes "auto".</summary>
+        public string GraphicsId { get => _graphics; set => _graphics = Rendering.GraphicsQuality.IsValidId(value) ? value : "auto"; }
 
         public Difficulty Difficulty => Difficulty.FromId(_difficulty);
 
@@ -61,6 +65,7 @@ namespace SpecialSoldier.Core
             void Bool(string k, bool v) => sb.Append('"').Append(k).Append("\":").Append(v ? "true" : "false").Append(',');
             Num("fov", _fov); Num("sens", _sens); Num("volume", _volume); Num("music", _music);
             Bool("invertY", InvertY); Bool("showFps", ShowFps); Str("difficulty", _difficulty); Str("sky", _sky);
+            Str("graphics", _graphics); Bool("dynRes", DynamicResolution);
             sb.Length--; sb.Append('}');
             return sb.ToString();
         }
@@ -84,6 +89,8 @@ namespace SpecialSoldier.Core
                     case "showFps": s.ShowFps = v != "false"; break;
                     case "difficulty": s.DifficultyId = v; break;
                     case "sky": s.SkyId = v; break;
+                    case "graphics": s.GraphicsId = v; break;
+                    case "dynRes": s.DynamicResolution = v != "false"; break;
                 }
             }
             return s;
