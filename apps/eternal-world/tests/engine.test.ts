@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { applyExp, derive, fight, rollGear, settle, simulateGather, sumGear, defaultStats, validateActivity, createRng, enhancedStats, bossDamage, bossRewardFactor } from "../shared/engine";
-import { CLASS_IDS, EQUIPMENT_BY_TIER, MONSTERS, NODES, RECIPES, ITEMS, ZONES, expToNext, LIFE_SKILLS, MAX_ENHANCE, WORLD_BOSSES, enhanceCost, enhanceRate, guildBonus, guildExpToNext, guildMemberLimit } from "../shared/data";
+import { applyExp, derive, fight, rollGear, settle, simulateGather, sumGear, defaultStats, validateActivity, createRng, enhancedStats, bossDamage, bossRewardFactor, runDungeon, applyPet } from "../shared/engine";
+import { CLASS_IDS, EQUIPMENT_BY_TIER, MONSTERS, NODES, RECIPES, ITEMS, ZONES, expToNext, LIFE_SKILLS, MAX_ENHANCE, WORLD_BOSSES, enhanceCost, enhanceRate, guildBonus, guildExpToNext, guildMemberLimit, DUNGEONS, PETS, dungeonMonster, petBonusValue, petFoodValue } from "../shared/data";
 
 const lvl1 = derive("warrior", 1, defaultStats(), sumGear([]));
 const skills = Object.fromEntries(LIFE_SKILLS.map((s) => [s.id, { level: 1 }])) as Parameters<typeof validateActivity>[2];
@@ -36,7 +36,14 @@ describe("결정론적 정산", () => {
     const s = settle({ ...input, now: 20 * H });
     expect(s.cappedSec).toBe(12 * 3600);
     expect(s.seconds).toBeLessThanOrEqual(8 * 3600);
-    expect(s.newLastSettledAt).toBe(12 * H + Math.floor(s.seconds * 1000));
+    expect(s.newLastSettledAt).toBe(12 * H + Math.floor(s.seconds * 1000 + 1e-6));
+  });
+  it("기준 시각은 쓴 시간만큼 옮긴다 (1ms 안쪽 오차, 현재 시각을 넘지 않음)", () => {
+    for (let k = 0; k < 30; k++) {
+      const s = settle({ ...input, characterId: `ms-${k}` });
+      expect(Math.abs(s.newLastSettledAt - input.lastSettledAt - s.seconds * 1000)).toBeLessThan(1);
+      expect(s.newLastSettledAt).toBeLessThanOrEqual(input.now);
+    }
   });
   it("쓰지 못한 자투리 시간은 다음 정산으로 넘어간다", () => {
     const s = settle(input);
@@ -166,5 +173,55 @@ describe("강화 · 월드 보스 · 길드 규칙", () => {
     expect(guildMemberLimit(10)).toBe(42);
     expect(guildBonus(1)).toBeCloseTo(0.01);
     expect(guildBonus(99)).toBeCloseTo(0.1);
+  });
+});
+
+describe("던전 · 펫 규칙", () => {
+  it("던전 데이터: 단계 5개, 재료 · 보상 장비 등급이 존재", () => {
+    for (const d of DUNGEONS) {
+      expect(d.stages).toHaveLength(5);
+      expect(ITEMS[d.part], d.part).toBeTruthy();
+      expect(EQUIPMENT_BY_TIER(d.tier).length).toBeGreaterThan(0);
+      expect(dungeonMonster(d, 4).boss).toBe(true);
+      expect(dungeonMonster(d, 4).hp).toBeGreaterThan(dungeonMonster(d, 3).hp);
+    }
+  });
+
+  it("같은 시드면 같은 던전 결과, 지면 그 뒤 단계는 없다", () => {
+    const p = derive("warrior", 9, defaultStats(), sumGear([]));
+    const d = DUNGEONS[0];
+    const a = runDungeon(createRng("x"), p, d, { potion_small: 2, potion_large: 0 }, "warrior", false);
+    const b = runDungeon(createRng("x"), p, d, { potion_small: 2, potion_large: 0 }, "warrior", false);
+    expect(a).toEqual(b);
+    if (!a.cleared) {
+      expect(a.stages[a.stages.length - 1].win).toBe(false);
+      expect(a.gear).toBeNull();
+      expect(a.egg).toBe(false);
+    }
+    expect(a.potionsUsed.potion_small).toBeLessThanOrEqual(2);
+    // 압도적으로 강하면 완주, 첫 완주는 알 확정
+    const strong = derive("warrior", 60, defaultStats(), sumGear([]));
+    const c = runDungeon(createRng("y"), strong, d, { potion_small: 0, potion_large: 0 }, "warrior", true);
+    expect(c.cleared).toBe(true);
+    expect(c.egg).toBe(true);
+    expect(c.items.pet_egg).toBe(1);
+    expect(c.gear).not.toBeNull();
+  });
+
+  it("펫 보너스: 능력치 펫은 능력치 · 전투력, 경험치/골드 펫은 그대로", () => {
+    const base = derive("warrior", 10, defaultStats(), sumGear([]));
+    const fox = applyPet(base, { species: "ember_fox", level: 1 });
+    expect(fox.atk).toBe(Math.round(base.atk * 1.03));
+    expect(fox.power).toBeGreaterThan(base.power);
+    expect(applyPet(base, { species: "night_owl", level: 30 }).crit).toBeCloseTo(base.crit + petBonusValue("crit", 30));
+    expect(applyPet(base, { species: "jelly_pup", level: 30 })).toEqual(base);
+    expect(applyPet(base, null)).toEqual(base);
+    expect(petBonusValue("atk", 30)).toBeCloseTo(0.1025);
+    expect(petBonusValue("atk", 99)).toBeCloseTo(0.1025);
+    expect(petFoodValue("goblin_ear")).toBe(6);
+    expect(petFoodValue("pet_egg")).toBe(0);
+    expect(petFoodValue("boss_core")).toBe(0);
+    expect(petFoodValue("potion_small")).toBe(0);
+    expect(PETS.reduce((s, x) => s + x.weight, 0)).toBe(100);
   });
 });

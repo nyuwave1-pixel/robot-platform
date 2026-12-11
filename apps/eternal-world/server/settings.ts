@@ -2,7 +2,7 @@
 import type { AdminRole } from "./config";
 import type { Db, Tx } from "./db";
 import { GameError } from "./db";
-import { DEFAULT_OFFLINE_CAP_HOURS } from "../shared/data";
+import { DEFAULT_DUNGEON_DAILY_ENTRIES, DEFAULT_OFFLINE_CAP_HOURS } from "../shared/data";
 
 interface SettingDef { def: number | boolean; min?: number; max?: number; roles: AdminRole[]; label: string }
 
@@ -16,6 +16,7 @@ export const SETTINGS = {
   boss_enabled: { def: true, roles: ["game"], label: "월드 보스 사용" },
   boss_respawn_minutes: { def: 60, min: 1, max: 1440, roles: ["game"], label: "월드 보스 처치 후 재등장까지(분)" },
   boss_hp_scale: { def: 1, min: 0.05, max: 20, roles: ["game"], label: "월드 보스 체력 배율" },
+  dungeon_daily_entries: { def: DEFAULT_DUNGEON_DAILY_ENTRIES, min: 0, max: 20, roles: ["game"], label: "캐릭터당 하루 던전 입장 횟수" },
 } satisfies Record<string, SettingDef>;
 
 export type SettingKey = keyof typeof SETTINGS;

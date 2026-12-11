@@ -9,14 +9,14 @@ import { balances, gpEarnedToday, kstDay, post } from "./ledger";
 import { applyBossDamage, ensureBoss } from "./boss";
 import { addGuildExp, lockMyGuild } from "./guild";
 import {
-  CharRow, addGold, addMaterial, bagCount, bumpQuest, checkLevelAchievements, derivedOf, grantGameGp, itemsOf, lockCharacter, materialsOf,
+  CharRow, PetRow, activePetOf, addGold, addMaterial, bagCount, bumpQuest, checkLevelAchievements, derivedOf, grantGameGp, itemsOf, lockCharacter, materialsOf,
   refreshPower, skillsOf, useMaterial,
 } from "./charcore";
 import { Settings, loadSettings } from "./settings";
 import {
   ATTENDANCE_GP, BASE_STATS, BOSS_GP, CLASSES, ClassId, DAILY_QUESTS, EQUIPMENT_BY_TIER, EquipDef, INVENTORY_LIMIT, ITEMS, LifeSkill,
   MAX_CHARACTERS_PER_ACCOUNT, MAX_ENHANCE, NODES, RECIPES, Rarity, SHOP, STAT_KEYS, StatKey, WORLD_BOSS_MAP, enhanceCost, enhanceRate, expToNext,
-  guildBonus, skillExpToNext,
+  PET_MAP, guildBonus, petBonusValue, petExpToNext, skillExpToNext,
 } from "../shared/data";
 import {
   Activity, Potions, Settlement, applyExp, applySkillExp, bossDamage, createRng, derive, gearSellPrice, rollGear, rollRarity, settle, sumGear,
@@ -38,13 +38,15 @@ export async function characterView(c: Tx, accountId: string, charId: string, no
   const quests = (await c.query("select quest_id, progress, claimed_at from quest_progress where character_id = $1 and period = $2", [ch.id, kstDay(now)])).rows;
   const ach = (await c.query("select achievement_id, achieved_at from achievements where character_id = $1", [ch.id])).rows;
   const guild = (await c.query("select g.name, g.level from guild_members m join guilds g on g.id = m.guild_id where m.character_id = $1", [ch.id])).rows[0];
+  const pets: PetRow[] = (await c.query("select * from character_pets where character_id = $1 order by active desc, level desc, created_at", [ch.id])).rows;
+  const activePet = pets.find((p) => p.active) ?? null;
   const bossPending = Number((await c.query("select count(*) n from boss_rewards where character_id = $1 and claimed_at is null", [ch.id])).rows[0].n);
   const spent = STAT_KEYS.reduce((s, k) => s + ch.stats[k] - BASE_STATS[k], 0);
   const capSec = settings.offline_cap_hours * 3600;
   const elapsed = Math.max(0, (now.getTime() - ch.last_settled_at.getTime()) / 1000);
   return {
     id: ch.id, name: ch.name, classId: ch.class_id, level: ch.level, exp: Number(ch.exp), expToNext: expToNext(ch.level), gold: Number(ch.gold),
-    stats: ch.stats, freePoints: totalStatPoints(ch.level) - spent, derived: derivedOf(ch, items), kills: Number(ch.kills), deaths: Number(ch.deaths),
+    stats: ch.stats, freePoints: totalStatPoints(ch.level) - spent, derived: derivedOf(ch, items, activePet), kills: Number(ch.kills), deaths: Number(ch.deaths),
     activity: ch.activity, lastSettledAt: ch.last_settled_at.toISOString(), pendingSec: ch.activity ? Math.min(elapsed, capSec) : 0, capSec,
     skills: Object.fromEntries(Object.entries(skills).map(([k, v]) => [k, { ...v, toNext: skillExpToNext(v.level) }])),
     materials,
@@ -56,6 +58,7 @@ export async function characterView(c: Tx, accountId: string, charId: string, no
     achievements: ach.map((a) => a.achievement_id),
     guild: guild ? { name: guild.name as string, level: guild.level as number, bonus: guildBonus(guild.level) } : null,
     bossRewardsPending: bossPending,
+    pets: pets.map((p) => ({ id: p.id, species: p.species, level: p.level, exp: Number(p.exp), toNext: petExpToNext(p.level), active: p.active, bonus: petBonusValue(PET_MAP[p.species]?.bonus ?? "atk", p.level) })),
     serverNow: now.toISOString(),
   };
 }
@@ -116,20 +119,23 @@ export interface ClaimSummary {
   potionsUsed: Potions; gathers: number; skill: LifeSkill | null; skillXp: number; levelsGained: number; level: number;
   achievements: { level: number; gp: number }[]; soldOverflowGold: number;
   guildBonusExp: number; guildBonusGold: number; guildExp: number; bossDamage: number; bossKilled: boolean;
+  petBonusExp: number; petBonusGold: number;
 }
 
-async function settleLocked(c: Tx, ch: CharRow, now: Date, settings: Settings): Promise<ClaimSummary | null> {
+/** 지금까지의 방치 활동을 정산 (캐릭터 행을 잠근 트랜잭션 안에서만 부른다) */
+export async function settleLocked(c: Tx, ch: CharRow, now: Date, settings: Settings): Promise<ClaimSummary | null> {
   if (!ch.activity) return null;
   if (now.getTime() - ch.last_settled_at.getTime() < MIN_CLAIM_MS) return null;
   if (ch.activity.type === "boss") return settleBossLocked(c, ch, now, settings);
   const items = await itemsOf(c, ch.id);
   const skills = await skillsOf(c, ch.id);
   const mats = await materialsOf(c, ch.id);
+  const pet = await activePetOf(c, ch.id);
   const seq = ch.settle_seq + 1;
   const node = ch.activity.type === "gather" ? NODES[ch.activity.nodeId] : null;
   const s: Settlement = settle({
     characterId: ch.id, seq, activity: ch.activity, lastSettledAt: ch.last_settled_at.getTime(), now: now.getTime(), capHours: settings.offline_cap_hours,
-    derived: derivedOf(ch, items), potions: { potion_small: mats.potion_small ?? 0, potion_large: mats.potion_large ?? 0 }, skillLevel: node ? skills[node.skill].level : 1,
+    derived: derivedOf(ch, items, pet), potions: { potion_small: mats.potion_small ?? 0, potion_large: mats.potion_large ?? 0 }, skillLevel: node ? skills[node.skill].level : 1,
   });
   if (s.seconds === 0 && s.cappedSec === 0) return null; // 아직 한 번도 끝나지 않음
   const from = ch.last_settled_at;
@@ -141,8 +147,12 @@ async function settleLocked(c: Tx, ch: CharRow, now: Date, settings: Settings): 
   const guildBonusExp = Math.floor(s.exp * bonus);
   const guildBonusGold = Math.floor(s.gold * bonus);
   const guildExp = guild ? await addGuildExp(c, guild, ch.id, s.kills + s.gathers) : 0;
+  // 경험치 · 골드 펫 보너스 (사냥 · 채집 기본 획득량 기준)
+  const petKind = pet ? PET_MAP[pet.species]?.bonus : null;
+  const petBonusExp = pet && petKind === "exp" ? Math.floor(s.exp * petBonusValue("exp", pet.level)) : 0;
+  const petBonusGold = pet && petKind === "gold" ? Math.floor(s.gold * petBonusValue("gold", pet.level)) : 0;
   // 성장
-  const lv = applyExp(ch.level, Number(ch.exp), s.exp + guildBonusExp);
+  const lv = applyExp(ch.level, Number(ch.exp), s.exp + guildBonusExp + petBonusExp);
   // 장비: 가방 한도를 넘으면 자동 판매
   const room = Math.max(0, INVENTORY_LIMIT - (await bagCount(c, ch.id)));
   const keep = s.gear.slice(0, room);
@@ -169,11 +179,11 @@ async function settleLocked(c: Tx, ch: CharRow, now: Date, settings: Settings): 
     [ch.id, lv.level, lv.exp, s.kills, s.deaths, to, seq],
   );
   ch.level = lv.level;
-  await addGold(c, ch, s.gold + guildBonusGold + sold, "settle", { seq });
+  await addGold(c, ch, s.gold + guildBonusGold + petBonusGold + sold, "settle", { seq });
   await c.query(
     `insert into offline_rewards(character_id, seq, activity, settled_from, settled_to, elapsed_sec, capped_sec, used_sec, result)
      values ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
-    [ch.id, seq, ch.activity, from, to, s.elapsedSec, s.cappedSec, s.seconds, { kills: s.kills, deaths: s.deaths, exp: s.exp, gold: s.gold, items: s.items, gear: gearOut.length, sold, potionsUsed: s.potionsUsed, gathers: s.gathers, skillXp: s.skillXp, guildBonusExp, guildBonusGold, guildExp }],
+    [ch.id, seq, ch.activity, from, to, s.elapsedSec, s.cappedSec, s.seconds, { kills: s.kills, deaths: s.deaths, exp: s.exp, gold: s.gold, items: s.items, gear: gearOut.length, sold, potionsUsed: s.potionsUsed, gathers: s.gathers, skillXp: s.skillXp, guildBonusExp, guildBonusGold, guildExp, petBonusExp, petBonusGold }],
   );
   await bumpQuest(c, ch.id, "kills", s.kills, now);
   await bumpQuest(c, ch.id, "gathers", s.gathers, now);
@@ -182,9 +192,9 @@ async function settleLocked(c: Tx, ch: CharRow, now: Date, settings: Settings): 
   ch.settle_seq = seq;
   ch.last_settled_at = to;
   return {
-    seq, activity: ch.activity, elapsedSec: s.elapsedSec, usedSec: s.seconds, cappedSec: s.cappedSec, kills: s.kills, deaths: s.deaths, exp: s.exp + guildBonusExp, gold: s.gold + guildBonusGold,
+    seq, activity: ch.activity, elapsedSec: s.elapsedSec, usedSec: s.seconds, cappedSec: s.cappedSec, kills: s.kills, deaths: s.deaths, exp: s.exp + guildBonusExp + petBonusExp, gold: s.gold + guildBonusGold + petBonusGold,
     items: s.items, gear: gearOut, potionsUsed: s.potionsUsed, gathers: s.gathers, skill: s.skill, skillXp: s.skillXp, levelsGained: lv.levelsGained, level: lv.level,
-    achievements, soldOverflowGold: sold, guildBonusExp, guildBonusGold, guildExp, bossDamage: 0, bossKilled: false,
+    achievements, soldOverflowGold: sold, guildBonusExp, guildBonusGold, guildExp, bossDamage: 0, bossKilled: false, petBonusExp, petBonusGold,
   };
 }
 
@@ -202,7 +212,7 @@ async function settleBossLocked(c: Tx, ch: CharRow, now: Date, settings: Setting
   if (windowMs < MIN_CLAIM_MS) return null;
   const def = WORLD_BOSS_MAP[boss.boss_id];
   const items = await itemsOf(c, ch.id);
-  const dmg = bossDamage(derivedOf(ch, items), def.def, windowMs / 1000);
+  const dmg = bossDamage(derivedOf(ch, items, await activePetOf(c, ch.id)), def.def, windowMs / 1000);
   const r = await applyBossDamage(c, boss, ch.id, dmg, now);
   const guild = await lockMyGuild(c, ch.id);
   const guildExp = guild ? await addGuildExp(c, guild, ch.id, r.applied / 500) : 0;
@@ -220,7 +230,7 @@ async function settleBossLocked(c: Tx, ch: CharRow, now: Date, settings: Setting
   return {
     seq, activity: ch.activity!, elapsedSec, usedSec: windowMs / 1000, cappedSec: Math.max(0, elapsedSec - windowMs / 1000), kills: 0, deaths: 0, exp: 0, gold: 0,
     items: {}, gear: [], potionsUsed: { potion_small: 0, potion_large: 0 }, gathers: 0, skill: null, skillXp: 0, levelsGained: 0, level: ch.level,
-    achievements: [], soldOverflowGold: 0, guildBonusExp: 0, guildBonusGold: 0, guildExp, bossDamage: r.applied, bossKilled: r.killed,
+    achievements: [], soldOverflowGold: 0, guildBonusExp: 0, guildBonusGold: 0, guildExp, bossDamage: r.applied, bossKilled: r.killed, petBonusExp: 0, petBonusGold: 0,
   };
 }
 

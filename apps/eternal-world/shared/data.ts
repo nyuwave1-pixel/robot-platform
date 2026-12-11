@@ -105,6 +105,8 @@ const mats: MaterialDef[] = [
   { id: "wyrm_scale", kind: "material", name: "서리 비룡 비늘", sell: 40, icon: "🐉" },
   // 월드 보스 전리품 (+7 이상 강화 재료)
   { id: "boss_core", kind: "material", name: "거신의 핵", sell: 120, icon: "🔮" },
+  // 던전 전리품: 부화하면 펫 (유료 판매 · 뽑기 없음, 던전 보상으로만 얻는다)
+  { id: "pet_egg", kind: "material", name: "신비한 알", sell: 30, icon: "🥚" },
   // 소비 아이템
   { id: "potion_small", kind: "consumable", name: "작은 회복 물약", sell: 8, heal: 0.35, icon: "🧪" },
   { id: "potion_large", kind: "consumable", name: "큰 회복 물약", sell: 20, heal: 0.6, icon: "⚗️" },
@@ -338,3 +340,62 @@ export const BOSS_GP = 5;
 export const BOSS_ARENA: ZoneDef = {
   id: "world_boss", name: "월드 보스 전장", desc: "모든 모험가가 함께 싸우는 전장", levels: [BOSS_MIN_LEVEL, 100], monsters: [], nodes: [], ground: 0x4a3a5a, accent: 0x7a5a8a,
 };
+
+// ───────────────────────── 던전 ─────────────────────────
+/**
+ * 하루 입장 횟수 안에서 즉시 진행되는 5단계 던전. 단계 사이 체력이 이어지고(단계마다 25% 회복),
+ * 물약은 가방에서 자동으로 쓴다. 결과는 서버 난수로만 정해진다.
+ */
+export interface DungeonDef { id: string; name: string; desc: string; reqLevel: number; level: number; tier: number; part: string; color: number; stages: string[] }
+export const DUNGEONS: DungeonDef[] = [
+  { id: "goblin_den", name: "고블린 소굴", desc: "초원 지하에 숨은 고블린 본거지", reqLevel: 8, level: 9, tier: 1, part: "goblin_ear", color: 0x7fa34a,
+    stages: ["고블린 보초", "고블린 투석병", "고블린 주술사", "고블린 광전사", "고블린 족장 그락"] },
+  { id: "shadow_grove", name: "그림자 숲 심부", desc: "빛이 닿지 않는 숲의 가장 깊은 곳", reqLevel: 18, level: 19, tier: 2, part: "elf_feather", color: 0x5a4a7a,
+    stages: ["뒤틀린 덩굴", "그림자 늑대", "타락한 나무정령", "그림자 사냥꾼", "숲의 군주 모르간"] },
+  { id: "deep_mine", name: "버려진 심층 광산", desc: "코볼트가 버리고 떠난 가장 깊은 갱도", reqLevel: 26, level: 27, tier: 3, part: "golem_core", color: 0xb08a4a,
+    stages: ["광산 거미", "폭주 광차 골렘", "코볼트 망령", "수정 골렘", "심층의 거대 골렘"] },
+  { id: "frost_citadel", name: "서리 성채", desc: "얼어붙은 왕국의 버려진 성채", reqLevel: 36, level: 38, tier: 4, part: "wyrm_scale", color: 0x8fc3e0,
+    stages: ["얼음 기사", "서리 마법사", "설원 트롤 경비대장", "얼음 비룡", "서리 왕 이스가르"] },
+];
+export const DUNGEON_MAP = Object.fromEntries(DUNGEONS.map((d) => [d.id, d])) as Record<string, DungeonDef>;
+export const DEFAULT_DUNGEON_DAILY_ENTRIES = 3;
+/** 단계 사이 회복 (최대 체력 대비) */
+export const DUNGEON_STAGE_HEAL = 0.25;
+/** 단계별 몬스터 (마지막은 보스) */
+export function dungeonMonster(d: DungeonDef, stage: number): MonsterDef {
+  const last = stage === d.stages.length - 1;
+  const m = monster(`${d.id}_${stage}`, d.stages[stage], d.level + stage, d.part, d.tier, d.color, last ? 1.6 : 1.05 + stage * 0.08);
+  return { ...m, boss: last, interval: last ? 2.4 : 2.0 };
+}
+/** 완주 보상: 펫 알 확률 (첫 완주는 확정) */
+export const DUNGEON_EGG_CHANCE = 0.25;
+
+// ───────────────────────── 펫 ─────────────────────────
+export type PetBonus = "atk" | "def" | "hp" | "crit" | "exp" | "gold";
+export interface PetDef { id: string; name: string; bonus: PetBonus; weight: number; color: number; icon: string }
+export const PETS: PetDef[] = [
+  { id: "ember_fox", name: "불꽃 여우", bonus: "atk", weight: 20, color: 0xff8a3d, icon: "🦊" },
+  { id: "moss_turtle", name: "이끼 거북", bonus: "def", weight: 20, color: 0x5fae6a, icon: "🐢" },
+  { id: "honey_bear", name: "꿀단지 곰", bonus: "hp", weight: 20, color: 0xc28a4a, icon: "🐻" },
+  { id: "night_owl", name: "밤 부엉이", bonus: "crit", weight: 15, color: 0x7d6bd6, icon: "🦉" },
+  { id: "jelly_pup", name: "말랑 젤리", bonus: "exp", weight: 15, color: 0x6fdcc8, icon: "🫧" },
+  { id: "lucky_cat", name: "행운 고양이", bonus: "gold", weight: 10, color: 0xf2d16b, icon: "🐱" },
+];
+export const PET_MAP = Object.fromEntries(PETS.map((p) => [p.id, p])) as Record<string, PetDef>;
+export const PET_BONUS_NAMES: Record<PetBonus, string> = { atk: "공격력", def: "방어력", hp: "최대 체력", crit: "치명타 확률", exp: "사냥 경험치", gold: "사냥 골드" };
+export const PET_MAX_LEVEL = 30;
+export const PET_LIMIT = 20;
+export function petExpToNext(level: number) {
+  return Math.floor(40 * Math.pow(level, 1.6));
+}
+/** 펫 보너스: 치명타는 +1%p (레벨당 +0.1%p), 나머지는 +3% (레벨당 +0.25%) */
+export function petBonusValue(bonus: PetBonus, level: number) {
+  const L = Math.min(PET_MAX_LEVEL, Math.max(1, level)) - 1;
+  return bonus === "crit" ? Math.round((0.01 + 0.001 * L) * 10000) / 10000 : Math.round((0.03 + 0.0025 * L) * 10000) / 10000;
+}
+/** 펫 먹이: 재료 판매가 1 = 펫 경험치 1. 알 · 거신의 핵은 먹일 수 없다 */
+export function petFoodValue(itemId: string): number {
+  const d = ITEMS[itemId];
+  if (!d || d.kind !== "material" || itemId === "pet_egg" || itemId === "boss_core") return 0;
+  return d.sell;
+}

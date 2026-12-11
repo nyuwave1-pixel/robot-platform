@@ -13,6 +13,8 @@
    ├─ server/charcore.ts 캐릭터 잠금·재료·골드·능력치 공용 함수
    ├─ server/guild.ts    길드 (창설·가입·권한·기부·길드 경험치)
    ├─ server/boss.ts     월드 보스 (공유 체력·등장·처치 보상 계산)
+   ├─ server/dungeon.ts  던전 (하루 입장 횟수, 즉시 판정, 시드 기록)
+   ├─ server/pets.ts     펫 (부화·동행·먹이)
    ├─ server/ledger.ts   GP/SP 원장 (append-only, 멱등 키)
    ├─ server/sales.ts    주문 → 보류 → 확정 → 환불 회수
    ├─ server/presence.ts 지역별 접속자·지역/길드 채팅 (메모리)
@@ -30,6 +32,8 @@ PostgreSQL (스키마 ew)          ◀ 비트파크 주문 웹훅 (HMAC-SHA256 �
 5. **독립 모듈**: 포털 코드·DB 를 건드리지 않는다. 연동은 (a) 서명 토큰 로그인 (b) 서명 웹훅 (c) iframe 메시지 세 가지뿐.
 
 6. **공유 자원 동시성**: 잠금 순서는 항상 캐릭터 → 길드, 캐릭터 → 보스. 살아 있는 보스는 부분 유니크 인덱스로 1마리, 새 보스 생성은 advisory lock 안에서 다시 확인. 보스 피해는 보스 행을 잠근 채 남은 체력까지만 반영하고, 처치한 트랜잭션이 순위 보상을 `boss_rewards` 에 미리 계산해 둔다 (수령은 1회).
+
+7. **던전 판정**: 입장 시 서버가 무작위 시드를 만들어 `createRng("dungeon:"+seed)` 로 5단계를 한 번에 계산하고, 시드와 결과를 `dungeon_runs` 에 남긴다. 클라이언트는 결과를 단계별로 연출만 한다.
 
 ## 클라이언트
 

@@ -7,12 +7,13 @@ import { GameError } from "./db";
 import { gpEarnedToday, kstDay, post } from "./ledger";
 import type { Settings } from "./settings";
 import { ClassId, DAILY_QUESTS, GearStats, LEVEL_ACHIEVEMENTS, LIFE_SKILLS, LifeSkill, QuestMetric, Rarity, StatKey } from "../shared/data";
-import { Activity, Derived, derive, enhancedStats, sumGear } from "../shared/engine";
+import { Activity, Derived, applyPet, derive, enhancedStats, sumGear } from "../shared/engine";
 
 export interface CharRow {
   id: string; account_id: string; name: string; class_id: ClassId; level: number; exp: string; gold: string; stats: Record<StatKey, number>;
   activity: Activity | null; last_settled_at: Date; settle_seq: number; kills: string; deaths: string; power: number; created_at: Date; guild_left_at: Date | null;
 }
+export interface PetRow { id: string; species: string; level: number; exp: string; active: boolean; source: string; created_at: Date }
 export interface ItemRow { id: string; item_id: string; rarity: Rarity; stats: GearStats; equipped_slot: string | null; locked: boolean; enhance: number; enhance_fails: number; created_at: Date }
 
 // ───────── 불러오기 ─────────
@@ -39,8 +40,14 @@ export async function itemsOf(c: Tx, charId: string): Promise<ItemRow[]> {
   return (await c.query("select id, item_id, rarity, stats, equipped_slot, locked, enhance, enhance_fails, created_at from character_items where character_id = $1 order by created_at desc", [charId])).rows;
 }
 
-export function derivedOf(ch: CharRow, items: ItemRow[]): Derived {
-  return derive(ch.class_id, ch.level, ch.stats, sumGear(items.filter((i) => i.equipped_slot).map((i) => enhancedStats(i.stats, i.enhance))));
+/** 함께하는 펫 (없으면 null) */
+export async function activePetOf(c: Tx, charId: string): Promise<PetRow | null> {
+  return (await c.query("select * from character_pets where character_id = $1 and active", [charId])).rows[0] ?? null;
+}
+
+/** 최종 능력치 = 직업 · 레벨 · 능력치 + 장비(강화 포함) + 함께하는 펫 */
+export function derivedOf(ch: CharRow, items: ItemRow[], pet: PetRow | null): Derived {
+  return applyPet(derive(ch.class_id, ch.level, ch.stats, sumGear(items.filter((i) => i.equipped_slot).map((i) => enhancedStats(i.stats, i.enhance)))), pet);
 }
 
 export async function addMaterial(c: Tx, charId: string, itemId: string, qty: number) {
@@ -106,7 +113,7 @@ export async function checkLevelAchievements(c: Tx, ch: CharRow, now: Date, sett
 
 export async function refreshPower(c: Tx, charId: string) {
   const ch: CharRow = (await c.query("select * from characters where id = $1", [charId])).rows[0];
-  const d = derivedOf(ch, await itemsOf(c, charId));
+  const d = derivedOf(ch, await itemsOf(c, charId), await activePetOf(c, charId));
   await c.query("update characters set power = $2 where id = $1", [charId, d.power]);
   return d;
 }

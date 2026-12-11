@@ -433,6 +433,7 @@ export function SummaryModal() {
           )}
         </div>
         {(s.guildBonusExp > 0 || s.guildBonusGold > 0) && <div className="text-xs text-green-300 text-center mt-2">길드 보너스 경험치 +{fmt(s.guildBonusExp)} · 골드 +{fmt(s.guildBonusGold)} (포함)</div>}
+        {(s.petBonusExp > 0 || s.petBonusGold > 0) && <div className="text-xs text-aether-300 text-center mt-1">🐾 펫 보너스 {s.petBonusExp ? `경험치 +${fmt(s.petBonusExp)}` : `골드 +${fmt(s.petBonusGold)}`} (포함)</div>}
         {s.activity.type === "boss" && <div className="text-xs text-white/50 text-center mt-2">보스가 쓰러지면 피해 순위에 따라 보상을 받습니다 (월드 보스 메뉴)</div>}
         {s.deaths > 0 && <div className="text-xs text-red-300 text-center mt-2">{s.deaths}번 쓰러졌습니다. 더 쉬운 몬스터나 물약을 준비하세요.</div>}
         {(s.potionsUsed.potion_small + s.potionsUsed.potion_large) > 0 && <div className="text-xs text-white/50 text-center mt-1">물약 {s.potionsUsed.potion_small + s.potionsUsed.potion_large}개 사용</div>}

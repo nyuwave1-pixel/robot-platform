@@ -3,7 +3,7 @@
  * 화면의 전투 · 채집 연출은 보여 주기용이고, 실제 결과는 서버 정산만 인정한다.
  */
 import Phaser from "phaser";
-import { BOSS_ARENA, CLASSES, MONSTERS, NODES, WORLD_BOSSES, WORLD_BOSS_MAP, ZONE_MAP, ZONES, type ZoneDef } from "../../../shared/data";
+import { BOSS_ARENA, CLASSES, MONSTERS, NODES, PETS, PET_MAP, WORLD_BOSSES, WORLD_BOSS_MAP, ZONE_MAP, ZONES, type ZoneDef } from "../../../shared/data";
 import { bossDps, type Activity } from "../../../shared/engine";
 
 const TW = 72, TH = 36, N = 12;
@@ -11,7 +11,7 @@ const DPR = Math.min(3, Math.max(1, window.devicePixelRatio || 1));
 export interface WorldSync {
   zoneId: string;
   activity: Activity | null;
-  self: { name: string; classId: string; level: number; atk: number; interval: number } | null;
+  self: { name: string; classId: string; level: number; atk: number; interval: number; pet?: string | null } | null;
   players: { id: string; name: string; classId: string; level: number; doing: string }[];
   /** 월드 보스 전장일 때 서버가 알려 준 공유 체력 */
   boss?: { id: number; bossId: string; name: string; level: number; hp: number; maxHp: number; def: number } | null;
@@ -73,7 +73,7 @@ export class WorldScene extends Phaser.Scene {
     this.state = s;
     if (!this.ready) return;
     if (s.zoneId !== this.zoneId) this.buildZone(ZONE_MAP[s.zoneId] ?? (s.zoneId === BOSS_ARENA.id ? BOSS_ARENA : ZONES[0]));
-    const key = JSON.stringify([s.activity, s.self?.classId, s.self?.name, s.self?.level, s.boss?.id ?? null]);
+    const key = JSON.stringify([s.activity, s.self?.classId, s.self?.name, s.self?.level, s.self?.pet ?? null, s.boss?.id ?? null]);
     if (key !== this.actKey) { this.actKey = key; this.buildActivity(); }
     if (s.boss) { this.bossRatio = Math.max(0, s.boss.hp / s.boss.maxHp); this.drawBossHp(); }
     this.syncOthers();
@@ -127,6 +127,19 @@ export class WorldScene extends Phaser.Scene {
       g.fillStyle(0xf5ecd0).fillTriangle(62, 118, 66, 128, 70, 118).fillTriangle(90, 118, 94, 128, 98, 118);
       if (b.id === "frost_queen") g.fillStyle(0xdff6ff).fillTriangle(60, 44, 80, 4, 100, 44).fillTriangle(48, 50, 58, 22, 70, 46).fillTriangle(112, 50, 102, 22, 90, 46);
       g.generateTexture(`boss_${b.id}`, 160, 160);
+    }
+    // 펫 (작고 동그란 몸 + 귀 + 눈, 종류별 색)
+    for (const p of PETS) {
+      g.clear();
+      g.fillStyle(0x000000, 0.28).fillEllipse(20, 37, 26, 7);
+      g.fillStyle(shade(p.color, 0.75)).fillTriangle(8, 14, 11, 2, 17, 12).fillTriangle(32, 14, 29, 2, 23, 12);
+      if (p.id === "moss_turtle") g.fillStyle(shade(p.color, 0.6)).fillEllipse(20, 22, 32, 22);
+      g.fillStyle(p.color).fillEllipse(20, 23, 26, 24);
+      g.fillStyle(shade(p.color, 1.3), 0.7).fillEllipse(15, 17, 9, 6);
+      g.fillStyle(0x111111).fillCircle(15, 23, 2).fillCircle(25, 23, 2);
+      g.fillStyle(0xffffff).fillCircle(15.6, 22.3, 0.7).fillCircle(25.6, 22.3, 0.7);
+      if (p.id === "night_owl") g.fillStyle(0xffd75e).fillTriangle(18, 27, 22, 27, 20, 30);
+      g.generateTexture(`pet_${p.id}`, 40, 40);
     }
     g.clear();
     g.lineStyle(3, 0xb48aff, 0.8).strokeEllipse(70, 35, 136, 64).strokeEllipse(70, 35, 100, 46);
@@ -214,6 +227,12 @@ export class WorldScene extends Phaser.Scene {
     const center = iso(N / 2, N / 2);
     this.hero = this.unit(`hero_${self.classId}`, self.name, `Lv.${self.level}`, "#ffe29a");
     this.hero.setPosition(center.x - 50, center.y + 10).setDepth(center.y + 10);
+    // 함께하는 펫: 캐릭터 옆에서 따라다니며 통통 튄다
+    if (self.pet && PET_MAP[self.pet]) {
+      const pet = this.add.image(-30, 6, `pet_${self.pet}`).setOrigin(0.5, 0.9);
+      this.hero.add(pet);
+      this.tweens.add({ targets: pet, y: 0, duration: 380 + Math.random() * 120, yoyo: true, repeat: -1, ease: "Sine.easeInOut" });
+    }
     this.world.add(this.hero);
     const a = this.state.activity;
     if (!a) {

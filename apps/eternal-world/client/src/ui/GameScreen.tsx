@@ -4,15 +4,18 @@ import PhaserView from "../game/PhaserView";
 import { claimNow, loadBoss, loadMe, sendChat, useGame, type ChatChannel } from "../store";
 import { Bar, Panel, dur, fmt } from "./common";
 import { BossPanel, EnhanceDialog, GuildPanel } from "./features";
+import { DungeonPanel, PetPanel } from "./dungeon";
 import { ActivityPanel, CharacterPanel, CraftPanel, InventoryPanel, QuestList, RankPanel, SalesPanel, ShopPanel, SummaryModal, WalletPanel, activityLabel } from "./panels";
 
-type Tab = "activity" | "character" | "bag" | "craft" | "shop" | "boss" | "guild" | "wallet" | "sales" | "rank";
+type Tab = "activity" | "character" | "bag" | "craft" | "shop" | "dungeon" | "pet" | "boss" | "guild" | "wallet" | "sales" | "rank";
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: "activity", label: "사냥 · 생활", icon: "🗺️" },
   { id: "character", label: "캐릭터", icon: "🧝" },
   { id: "bag", label: "가방", icon: "🎒" },
   { id: "craft", label: "제작", icon: "🔨" },
   { id: "shop", label: "상점", icon: "🏪" },
+  { id: "dungeon", label: "던전", icon: "🏰" },
+  { id: "pet", label: "펫", icon: "🐾" },
   { id: "boss", label: "월드 보스", icon: "🐉" },
   { id: "guild", label: "길드", icon: "🛡️" },
   { id: "wallet", label: "지갑", icon: "💎" },
@@ -43,14 +46,15 @@ export default function GameScreen() {
     return () => clearInterval(t);
   }, [fightingBoss]);
 
+  const petSpecies = ch?.pets.find((p) => p.active)?.species ?? null;
   const sync = useMemo(() => ({
     zoneId: !ch?.activity ? ZONES[0].id : ch.activity.type === "hunt" ? ch.activity.zoneId : ch.activity.type === "boss" ? BOSS_ARENA.id
       : ZONES.find((z) => z.nodes.includes((ch.activity as { nodeId: string }).nodeId))?.id ?? ZONES[0].id,
     activity: ch?.activity ?? null,
-    self: ch ? { name: ch.name, classId: ch.classId, level: ch.level, atk: ch.derived.atk, interval: ch.derived.interval } : null,
+    self: ch ? { name: ch.name, classId: ch.classId, level: ch.level, atk: ch.derived.atk, interval: ch.derived.interval, pet: petSpecies } : null,
     players,
     boss: fightingBoss && boss?.boss ? { id: boss.boss.instance, bossId: boss.boss.bossId, name: boss.boss.name, level: boss.boss.level, hp: boss.boss.hp, maxHp: boss.boss.maxHp, def: boss.boss.def } : null,
-  }), [ch?.activity, ch?.name, ch?.classId, ch?.level, ch?.derived.atk, ch?.derived.interval, players, fightingBoss, boss?.boss]);
+  }), [ch?.activity, ch?.name, ch?.classId, ch?.level, ch?.derived.atk, ch?.derived.interval, petSpecies, players, fightingBoss, boss?.boss]);
 
   if (!ch) return <div className="h-full grid place-items-center text-white/50">불러오는 중…</div>;
   const zone = ZONE_MAP[sync.zoneId] ?? BOSS_ARENA;
@@ -154,6 +158,8 @@ export default function GameScreen() {
                 {tab === "bag" && <InventoryPanel />}
                 {tab === "craft" && <CraftPanel />}
                 {tab === "shop" && <ShopPanel />}
+                {tab === "dungeon" && <DungeonPanel />}
+                {tab === "pet" && <PetPanel />}
                 {tab === "boss" && <BossPanel />}
                 {tab === "guild" && <GuildPanel />}
                 {tab === "wallet" && <WalletPanel />}

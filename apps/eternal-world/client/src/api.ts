@@ -45,5 +45,7 @@ export const ERRORS: Record<string, string> = {
   guild_full: "길드 인원이 가득 찼습니다", guild_cooldown: "길드를 떠난 뒤 1시간 동안은 가입 · 창설할 수 없습니다", not_in_guild: "길드에 가입되어 있지 않습니다",
   leader_must_transfer: "길드원이 남아 있으면 길드장을 넘긴 뒤 떠날 수 있습니다", guild_forbidden: "길드 권한이 없습니다", guild_not_found: "길드를 찾을 수 없습니다",
   member_not_found: "길드원을 찾을 수 없습니다", bad_amount: "금액을 확인해 주세요", no_boss_rewards: "받을 보스 보상이 없습니다",
+  bad_dungeon: "없는 던전입니다", no_dungeon_entries: "오늘 던전 입장 횟수를 모두 썼습니다", pet_limit: "펫은 20마리까지 데리고 있을 수 있습니다",
+  pet_not_found: "펫을 찾을 수 없습니다", pet_max_level: "이미 최대 레벨입니다", not_pet_food: "먹일 수 없는 재료입니다", bad_quantity: "개수를 확인해 주세요",
 };
 export const errText = (e: unknown) => (e instanceof ApiError ? ERRORS[e.code] ?? e.code : "알 수 없는 오류");

@@ -11,6 +11,8 @@ import * as auth from "./auth";
 import * as game from "./game";
 import * as sales from "./sales";
 import * as guild from "./guild";
+import * as dungeon from "./dungeon";
+import * as pets from "./pets";
 import { bossView, ensureBoss } from "./boss";
 import { post, reverse } from "./ledger";
 import { SETTINGS, canEditSetting, loadSettings, validateSetting } from "./settings";
@@ -156,6 +158,16 @@ export async function buildApp(deps: AppDeps) {
     return game.buy(db, (await requireAccount(req)).id, charId(req), b.shopId, b.qty, b.requestId, clock);
   });
   app.post("/api/characters/:id/enhance", async (req) => game.enhance(db, (await requireAccount(req)).id, charId(req), body(req).itemUid, clock));
+
+  // ───────── 던전 · 펫 ─────────
+  app.get("/api/characters/:id/dungeons", async (req) => dungeon.dungeonInfo(db, (await requireAccount(req)).id, charId(req), clock));
+  app.post("/api/characters/:id/dungeons/:dungeon/enter", async (req) =>
+    dungeon.enterDungeon(db, (await requireAccount(req)).id, charId(req), (req.params as { dungeon: string }).dungeon, clock));
+  app.post("/api/characters/:id/pets/hatch", async (req) => pets.hatchEgg(db, (await requireAccount(req)).id, charId(req), clock));
+  app.post("/api/characters/:id/pets/:pet/active", async (req) =>
+    pets.setActivePet(db, (await requireAccount(req)).id, charId(req), (req.params as { pet: string }).pet, body(req).active, clock));
+  app.post("/api/characters/:id/pets/:pet/feed", async (req) =>
+    pets.feedPet(db, (await requireAccount(req)).id, charId(req), (req.params as { pet: string }).pet, body(req).materials, clock));
 
   // ───────── 길드 ─────────
   app.get("/api/guilds", async (req) => { await requireAccount(req); return guild.listGuilds(db, (req.query as { q?: string }).q); });

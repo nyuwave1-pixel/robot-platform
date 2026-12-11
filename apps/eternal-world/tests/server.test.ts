@@ -106,7 +106,7 @@ run("ETERNAL WORLD 서버", () => {
       const third = await call("POST", `/api/characters/${p.charId}/claim`, { token: p.token });
       expect(third.body.summary).toBeNull();
       const rows = (await t.db.query("select sum(used_sec)::float s, max(settled_to) t from ew.offline_rewards where character_id = $1", [p.charId])).rows[0];
-      expect(rows.s).toBeLessThanOrEqual(3600);
+      expect(rows.s).toBeLessThanOrEqual(3600 + 1e-6); // DB 의 부동소수점 합계 오차만 허용
     });
 
     it("동시에 여러 번 받아도 한 번만 정산된다", async () => {

@@ -5,7 +5,7 @@
 import {
   BASE_STATS, CLASSES, ClassId, EquipDef, GearStats, ITEMS, LifeSkill, MAX_LEVEL, MONSTERS, MonsterDef, NODES, NodeDef,
   RARITIES, RARITY_MAP, Rarity, STAT_POINTS_PER_LEVEL, StatKey, ZERO_STATS, ZONE_MAP, EQUIPMENT_BY_TIER, expToNext, skillExpToNext,
-  BOSS_MIN_LEVEL, ENHANCE_STAT_BONUS, MAX_ENHANCE,
+  BOSS_MIN_LEVEL, ENHANCE_STAT_BONUS, MAX_ENHANCE, DungeonDef, DUNGEON_STAGE_HEAL, DUNGEON_EGG_CHANCE, PET_MAP, dungeonMonster, petBonusValue,
 } from "./data";
 import { Rng, createRng, pickWeighted } from "./rng";
 
@@ -34,9 +34,26 @@ export function derive(classId: ClassId, level: number, stats: Record<StatKey, n
   const def = Math.round(c.base.def + c.growth.def * L + stats.vit * 0.3 + gear.def);
   const crit = Math.min(0.6, c.base.crit + stats.dex * 0.002 + gear.crit);
   const interval = c.base.interval;
-  // 전투력: 화면 · 랭킹 표시용 요약 수치
-  const power = Math.round((atk / interval) * (1 + crit * 0.8) * 4 + maxHp * 0.6 + def * 6);
-  return { maxHp, atk, def, crit, interval, power };
+  return { maxHp, atk, def, crit, interval, power: powerOf(atk, def, maxHp, crit, interval) };
+}
+
+/** 전투력: 화면 · 랭킹 표시용 요약 수치 */
+export function powerOf(atk: number, def: number, maxHp: number, crit: number, interval: number) {
+  return Math.round((atk / interval) * (1 + crit * 0.8) * 4 + maxHp * 0.6 + def * 6);
+}
+
+/** 함께하는 펫의 능력치 보너스 (경험치 · 골드 펫은 능력치를 바꾸지 않는다) */
+export function applyPet(d: Derived, pet: { species: string; level: number } | null): Derived {
+  const def = pet ? PET_MAP[pet.species] : null;
+  if (!def || def.bonus === "exp" || def.bonus === "gold") return d;
+  const v = petBonusValue(def.bonus, pet!.level);
+  const out = { ...d };
+  if (def.bonus === "atk") out.atk = Math.round(d.atk * (1 + v));
+  if (def.bonus === "def") out.def = Math.round(d.def * (1 + v));
+  if (def.bonus === "hp") out.maxHp = Math.round(d.maxHp * (1 + v));
+  if (def.bonus === "crit") out.crit = Math.min(0.6, Math.round((d.crit + v) * 10000) / 10000);
+  out.power = powerOf(out.atk, out.def, out.maxHp, out.crit, out.interval);
+  return out;
 }
 
 export function defaultStats(): Record<StatKey, number> {
@@ -118,8 +135,8 @@ export function damage(rng: Rng, atk: number, def: number, crit: number): number
 }
 
 /** 1:1 전투 한 번 (이벤트 시간순 진행) */
-export function fight(rng: Rng, p: Derived, m: MonsterDef, potions: Potions): FightResult {
-  let php = p.maxHp;
+export function fight(rng: Rng, p: Derived, m: MonsterDef, potions: Potions, startHp = p.maxHp): FightResult {
+  let php = Math.min(p.maxHp, startHp);
   let mhp = m.hp;
   let tp = p.interval * 0.5; // 선제 공격
   let tm = m.interval;
@@ -252,8 +269,9 @@ export function settle(i: SettleInput): Settlement {
   if (a.type === "hunt") r = simulateHunt(rng, i.derived, a.monsterId, budgetSec, i.potions);
   else if (a.type === "gather") r = simulateGather(rng, NODES[a.nodeId], i.skillLevel, budgetSec);
   else r = emptyResult(); // 월드 보스는 서버에서 따로 계산 (bossDamage)
-  // 쓴 시간만큼만 기준 시각을 옮긴다 → 자주 정산해도 손해 · 이득이 없다
-  const newLastSettledAt = i.lastSettledAt + cappedMs + Math.floor(r.seconds * 1000);
+  // 쓴 시간만큼만 기준 시각을 옮긴다 → 자주 정산해도 손해 · 이득이 없다.
+  // (+1e-6: 전투 시간을 더할 때 생기는 부동소수점 오차로 1ms 가 깎이지 않게)
+  const newLastSettledAt = i.lastSettledAt + cappedMs + Math.floor(r.seconds * 1000 + 1e-6);
   return { ...r, elapsedSec: elapsedMs / 1000, cappedSec: cappedMs / 1000, newLastSettledAt };
 }
 
@@ -305,3 +323,51 @@ function ZONES_WITH_NODE(nodeId: string) {
 }
 
 export { createRng };
+
+// ───────────────────────── 던전 ─────────────────────────
+export interface DungeonStageResult { stage: number; name: string; win: boolean; seconds: number; hpStart: number; hpLeft: number; exp: number; gold: number; parts: number }
+export interface DungeonResult {
+  stages: DungeonStageResult[]; stagesCleared: number; cleared: boolean; exp: number; gold: number; items: Record<string, number>;
+  potionsUsed: Potions; gear: RolledGear | null; egg: boolean; seconds: number;
+}
+
+/**
+ * 던전 1회 진행. 단계 사이 체력이 이어지고 DUNGEON_STAGE_HEAL 만큼 회복, 지면 거기서 끝 (깬 단계 보상은 받는다).
+ * firstClear: 처음 완주면 펫 알 확정. 시드는 서버가 무작위로 만들어 기록한다.
+ */
+export function runDungeon(rng: Rng, p: Derived, d: DungeonDef, potions: Potions, classId: ClassId, firstClear: boolean): DungeonResult {
+  const used: Potions = { potion_small: 0, potion_large: 0 };
+  const stages: DungeonStageResult[] = [];
+  const items: Record<string, number> = {};
+  let hp = p.maxHp, exp = 0, gold = 0, seconds = 0;
+  for (let i = 0; i < d.stages.length; i++) {
+    const m = dungeonMonster(d, i);
+    const left = { potion_small: potions.potion_small - used.potion_small, potion_large: potions.potion_large - used.potion_large };
+    const f = fight(rng, p, m, left, hp);
+    used.potion_small += f.potionsUsed.potion_small;
+    used.potion_large += f.potionsUsed.potion_large;
+    seconds += f.seconds;
+    const row: DungeonStageResult = { stage: i + 1, name: m.name, win: f.win, seconds: Math.round(f.seconds), hpStart: hp, hpLeft: f.hpLeft, exp: 0, gold: 0, parts: 0 };
+    stages.push(row);
+    if (!f.win) break;
+    row.exp = Math.round(m.exp * 4);
+    row.gold = Math.round(((m.gold[0] + m.gold[1]) / 2) * 6);
+    row.parts = rng.int(1, 3) + (m.boss ? 3 : 0);
+    exp += row.exp;
+    gold += row.gold;
+    items[d.part] = (items[d.part] ?? 0) + row.parts;
+    hp = Math.min(p.maxHp, f.hpLeft + Math.round(p.maxHp * DUNGEON_STAGE_HEAL));
+  }
+  const stagesCleared = stages.filter((x) => x.win).length;
+  const cleared = stagesCleared === d.stages.length;
+  let gear: RolledGear | null = null;
+  let egg = false;
+  if (cleared) {
+    gold += d.level * 40;
+    const pool = EQUIPMENT_BY_TIER(d.tier).filter((e) => !e.classOnly || e.classOnly === classId);
+    gear = rollGear(rng, pool[rng.int(0, pool.length - 1)].id, rollRarity(rng, 0.35));
+    egg = firstClear || rng.chance(DUNGEON_EGG_CHANCE);
+    if (egg) items.pet_egg = 1;
+  }
+  return { stages, stagesCleared, cleared, exp, gold, items, potionsUsed: used, gear, egg, seconds: Math.round(seconds) };
+}
