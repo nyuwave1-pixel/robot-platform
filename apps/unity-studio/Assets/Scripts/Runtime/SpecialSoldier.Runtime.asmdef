@@ -36,9 +36,9 @@
             "define": "SS_HAS_URP"
         },
         {
-            "name": "com.unity.visualeffectgraph",
+            "name": "com.unity.modules.vfx",
             "expression": "1.0.0",
-            "define": "SS_HAS_VFXGRAPH"
+            "define": "SS_HAS_VFX"
         }
     ],
     "noEngineReferences": false
