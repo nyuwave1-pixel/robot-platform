@@ -28,6 +28,7 @@
 | siren | https://opengameart.org/content/sirens-and-alarm-noise | looneybits | 41.3 s | 3.5–7.5 s → `hold_siren.mp3` | 장갑 웨이브(5의 배수) 시작 |
 | cannon | https://opengameart.org/content/battle-at-sea (`cannon_fire_1.ogg`) | Bobjt | 3.6 s | 0–2.6 s → `mortar_fire.mp3` | 박격포 발사음 5발(탄착 약 2초 전) |
 | box | https://opengameart.org/content/100-cc0-sfx (zip 안 `wooded_box_open.ogg`) | rubberduck | 0.37 s | 전체 → `crate_open.mp3` | 보급 상자에서 구급킷 구매 |
+| gong | https://opengameart.org/content/100-cc0-sfx (zip 안 `gong_01.ogg`) | rubberduck | 1.42 s | 0–1.4 s → `hold_medal.mp3` | HOLDOUT 결과 화면에서 새 메달 |
 | clicks | https://opengameart.org/content/equipment-clicks-ii | 익명 업로드 | 5.7 s | 1.95–2.75 s → `ammo_pick.mp3` | 무료 탄약 보급 |
 
 라이선스 원문: https://creativecommons.org/publicdomain/zero/1.0/

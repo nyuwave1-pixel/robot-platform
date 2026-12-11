@@ -14,7 +14,7 @@ import { Enemies } from './game/enemies.js';
 import { Squad } from './game/squad.js';
 import { Gear } from './game/gear.js';
 import { MissionSys, MISSIONS, TRAINING } from './game/missions.js';
-import { HOLDOUT, holdRecordAfter } from './game/holdout.js';
+import { HOLDOUT, holdRecordAfter, holdNewMedal, holdMedal, holdNextMedal } from './game/holdout.js';
 import { INTEL } from './config/intel.js';
 import { Cine } from './game/cinematics.js';
 import { Hud } from './ui/hud.js';
@@ -108,7 +108,7 @@ G.onMissionComplete = () => {
 G.onHoldoutEnd = (kind) => {
   const m = G.mission, st = m.stats, s = G.save, h = m.hold || { cleared: 0, wave: 0 }, acc = st.shots ? Math.round((st.hits / st.shots) * 100) : 0;
   const score = Math.round(st.score), diff = h.diff || G.settings.difficulty, after = holdRecordAfter(s.holdout, diff, { cleared: h.cleared, score }, Date.now()), old = after.old; // records per difficulty
-  const res = { cleared: h.cleared, reached: h.wave, kills: st.kills, headshots: st.headshots, acc, hits: st.hits, shots: st.shots, time: st.time, score, kind, diff, newBest: h.cleared > old.best, newScore: score > old.bestScore, prevBest: old.best };
+  const res = { cleared: h.cleared, reached: h.wave, kills: st.kills, headshots: st.headshots, acc, hits: st.hits, shots: st.shots, time: st.time, score, kind, diff, newBest: h.cleared > old.best, newScore: score > old.bestScore, prevBest: old.best, medal: holdNewMedal(old.best, after.rec.best), held: holdMedal(after.rec.best), next: holdNextMedal(after.rec.best) };
   s.holdout = after.saved;
   s.stats.kills += st.kills; s.stats.headshots += st.headshots; s.stats.shots += st.shots; s.stats.hits += st.hits; s.stats.deaths += 1; s.stats.time += st.time; storeSave(s);
   if (window.parent !== window) { try { window.parent.postMessage({ type: 'game_result', game: 'special-soldier', score, rp: Math.min(60, h.cleared * 4), mission: 'HOLDOUT', grade: 'W' + h.cleared }, '*'); } catch (e) {} }
