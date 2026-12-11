@@ -8,9 +8,28 @@
     {
       "source": "/events.json",
       "headers": [
-        { "key": "Access-Control-Allow-Origin", "value": "*" },
-        { "key": "Cache-Control", "value": "public, max-age=300" }
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "mediderma-lounge(-.*)?\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://beautylife-game.vercel.app/:path*",
+      "permanent": true
     }
   ]
 }
