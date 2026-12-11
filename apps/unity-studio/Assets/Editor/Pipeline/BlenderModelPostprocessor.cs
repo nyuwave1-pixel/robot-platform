@@ -14,7 +14,7 @@ namespace SpecialSoldier.PipelineEditor
     /// </summary>
     public sealed class BlenderModelPostprocessor : AssetPostprocessor
     {
-        public override uint GetVersion() => 3;   // bump when the rules below change: Unity reimports pipeline models
+        public override uint GetVersion() => 4;   // bump when the rules below change: Unity reimports pipeline models
 
         void OnPreprocessModel()
         {
@@ -35,6 +35,56 @@ namespace SpecialSoldier.PipelineEditor
             mi.addCollider = false;                      // collision comes from UCX_ hulls / the manifest
             mi.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
             mi.materialLocation = ModelImporterMaterialLocation.InPrefab;
+
+            var entry = EntryFor(assetPath);
+            if (entry == null || !entry.IsCharacter || entry.Rig == null) return;
+            // skinned character: Humanoid avatar when every required bone is there (retargetable clips), else Generic
+            mi.animationType = entry.Rig.IsHumanoid ? ModelImporterAnimationType.Human : ModelImporterAnimationType.Generic;
+            mi.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+            mi.optimizeGameObjects = false;              // keep bones visible for weapon / IK attach points
+            mi.skinWeights = ModelImporterSkinWeights.Standard;   // 4 per vertex (pipeline writes <= RigBudget.MaxInfluences)
+            mi.importAnimation = entry.Clips.Count > 0;
+            mi.animationCompression = ModelImporterAnimationCompression.Optimal;
+            mi.resampleCurves = true;
+        }
+
+        /// <summary>
+        /// One Unity clip per Blender action. The FBX takes are "&lt;Armature&gt;|&lt;Clip&gt;" (manifest "take"); they become
+        /// clips named after the action with loop flags from the manifest. Clips are in place: root rotation and XZ stay
+        /// baked into the pose, root Y follows the original so crouch/prone keep their height.
+        /// </summary>
+        void OnPreprocessAnimation()
+        {
+            if (!PipelineData.IsPipelineModel(assetPath)) return;
+            var entry = EntryFor(assetPath);
+            if (entry == null || !entry.IsCharacter) return;
+            var mi = (ModelImporter)assetImporter;
+            var defaults = mi.defaultClipAnimations;
+            if (defaults == null || defaults.Length == 0) return;
+            var clips = new List<ModelImporterClipAnimation>();
+            foreach (var d in defaults)
+            {
+                var info = entry.Clips.FirstOrDefault(c => c.Take == d.takeName)
+                           ?? entry.Clips.FirstOrDefault(c => d.takeName.EndsWith("|" + c.Name));
+                if (info == null) continue;                 // a take the manifest does not list (e.g. Blender's default action)
+                d.name = info.Name;
+                d.loopTime = info.Loop;
+                d.loopPose = info.Loop;
+                d.lockRootRotation = true;
+                d.keepOriginalOrientation = true;
+                d.lockRootPositionXZ = true;
+                d.keepOriginalPositionXZ = true;
+                d.lockRootHeightY = true;
+                d.keepOriginalPositionY = true;
+                clips.Add(d);
+            }
+            if (clips.Count > 0) mi.clipAnimations = clips.ToArray();
+        }
+
+        static ManifestAsset EntryFor(string path)
+        {
+            var manifest = PipelineData.LoadManifest(out _);
+            return manifest?.Assets.FirstOrDefault(a => path.EndsWith(a.Fbx));
         }
 
         void OnPostprocessModel(GameObject root)

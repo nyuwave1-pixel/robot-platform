@@ -19,6 +19,7 @@
   <ItemGroup>
     <Compile Include="../Assets/Scripts/Core/**/*.cs" />
     <Compile Include="../Assets/Scripts/Runtime/Audio/**/*.cs" />
+    <Compile Include="../Assets/Scripts/Runtime/Characters/**/*.cs" />
     <Compile Include="../Assets/Scripts/Runtime/Vfx/**/*.cs" />
     <Compile Include="../Assets/Editor/Pipeline/**/*.cs" />
   </ItemGroup>

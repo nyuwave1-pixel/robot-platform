@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using SpecialSoldier.Core;
+using SpecialSoldier.Core.Vfx;
 using UnityEngine;
 
 namespace SpecialSoldier
@@ -165,10 +166,17 @@ namespace SpecialSoldier
             Play(_steps[Random.Range(0, _steps.Length)], pos, false, sprint ? 0.32f : 0.2f, Random.Range(0.9f, 1.1f));
         }
 
-        public void MuzzleFlash(Vector3 pos)
+        public void MuzzleFlash(Vector3 pos) => MuzzleFlash(pos, Vector3.zero, null);
+
+        /// <summary>Muzzle effect for the weapon class (muzzle.rifle / smg / sniper …, Core MuzzleRules.IdFor) aimed down the
+        /// barrel (+Z = <paramref name="dir"/>; the prefabs emit along +Z). <paramref name="scale"/> = MuzzleRules.FirstPersonScale:
+        /// 0 (scoped) = light only so the flash never hides the target; prefabs play at authored size otherwise.
+        /// Without a prefab: the plain point light.</summary>
+        public void MuzzleFlash(Vector3 pos, Vector3 dir, string weaponClass, float scale = 1f)
         {
-            // an authored muzzle prefab (Resources/Vfx/{Graph,Particles}/muzzle.rifle) replaces the plain point light
-            if (Vfx.VfxDirector.I.Play("muzzle.rifle", pos, Quaternion.identity)) return;
+            // an authored muzzle prefab (Resources/Vfx/{Graph,Particles}/muzzle.*) replaces the plain point light
+            var rot = Quaternion.LookRotation(dir.sqrMagnitude > 1e-6f ? dir : Vector3.forward);
+            if (scale > 0f && Vfx.VfxDirector.I.Play(MuzzleRules.IdFor(weaponClass), pos, rot)) return;
             _flash.transform.position = pos; _flash.intensity = 6f; _flashT = 0.05f;
         }
 

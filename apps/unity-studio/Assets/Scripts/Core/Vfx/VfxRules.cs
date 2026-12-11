@@ -231,5 +231,17 @@ namespace SpecialSoldier.Core.Vfx
         public static float FirstPersonScale(bool aiming, bool scope) => scope && aiming ? 0f : aiming ? 0.45f : 1f;
         /// <summary>Frames a flash stays (2 for fast guns, up to 4 for slow heavy ones) at 60 fps.</summary>
         public static int Frames(float rpm) => rpm >= 900 ? 2 : rpm >= 500 ? 3 : 4;
+
+        /// <summary>Muzzle effect id for a weapon class as the game names it ("ASSAULT RIFLE", "SMG", "LMG", "SNIPER RIFLE"…).</summary>
+        public static string IdFor(string weaponClass)
+        {
+            var c = (weaponClass ?? "").ToUpperInvariant();
+            if (c.Contains("SMG")) return "muzzle.smg";
+            if (c.Contains("PISTOL")) return "muzzle.pistol";
+            if (c.Contains("SHOTGUN")) return "muzzle.shotgun";
+            if (c.Contains("SNIPER") || c.Contains("DMR")) return "muzzle.sniper";
+            if (c.Contains("LAUNCHER") || c.Contains("RPG")) return "muzzle.launcher";
+            return "muzzle.rifle";
+        }
     }
 }
