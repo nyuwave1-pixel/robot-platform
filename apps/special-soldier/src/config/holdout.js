@@ -31,3 +31,21 @@ export function holdoutWave(n) {
 /** Supply points = score earned this run minus what was spent. */
 export const supplyLeft = (score, spent) => Math.max(0, Math.floor(score) - spent);
 
+
+/** HOLDOUT records are kept per difficulty: enemy damage and reaction time differ, so a RECRUIT wave count is not a VETERAN one.
+ *  A save from before the split holds one record; it is filed under REGULAR, the default difficulty. */
+export const holdEmpty = () => ({ best: 0, bestScore: 0, runs: 0 });
+export function holdRecords(saved) {
+  if (!saved) return {};
+  if (saved.byDiff) return saved.byDiff;
+  const { best = 0, bestScore = 0, runs = 0, last } = saved;
+  return { regular: last ? { best, bestScore, runs, last } : { best, bestScore, runs } };
+}
+/** The record of one difficulty (zeros when never played there). */
+export const holdRecord = (saved, diff) => ({ ...holdEmpty(), ...(holdRecords(saved)[diff] || {}) });
+/** Save after a run on `diff` ({ cleared, score }): returns the new save value, the record before and after. Other difficulties are untouched. */
+export function holdRecordAfter(saved, diff, run, at = 0) {
+  const all = holdRecords(saved), old = holdRecord(saved, diff);
+  const rec = { best: Math.max(old.best, run.cleared), bestScore: Math.max(old.bestScore, run.score), runs: old.runs + 1, last: { cleared: run.cleared, score: run.score, at } };
+  return { saved: { byDiff: { ...all, [diff]: rec } }, old, rec };
+}

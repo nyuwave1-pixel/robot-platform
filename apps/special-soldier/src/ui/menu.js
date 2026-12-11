@@ -5,7 +5,7 @@ import { fmtTime } from '../core/util.js';
 import { storeSave, resetSave, loadSave, DIFFICULTY } from '../core/save.js';
 import { WEAPONS, burstDps, effectiveDps, hitChance, timeToKill, cycleTime } from '../config/weapons.js';
 import { MISSIONS, unlockedWeapons } from '../game/missions.js';
-import { HOLDOUT, holdoutWave, HOLD_MODS, HOLD_BREAK_S, MORTAR, holdPrice } from '../game/holdout.js';
+import { HOLDOUT, holdoutWave, HOLD_MODS, HOLD_BREAK_S, MORTAR, holdPrice, holdRecord } from '../game/holdout.js';
 import { GEAR } from '../game/gear.js';
 import { ENEMY_TYPES } from '../game/enemies.js';
 import { CREDITS } from '../config/credits.js';
@@ -58,6 +58,7 @@ export class Menu {
       case 'skipTraining': G.save.skipTraining = true; storeSave(G.save); return G.startMission(0);
       case 'trainApply': G.settings.difficulty = v; storeSave(G.save); return this.campaign();
       case 'diff': G.settings.difficulty = v; storeSave(G.save); return this.campaign();
+      case 'holdDiff': G.settings.difficulty = v; storeSave(G.save); return this.holdout();
       case 'wsel': this.sel = v; return this.weapons();
       case 'equip': { const L = G.save.loadout, w = WEAPONS[this.sel]; if (w.slot === 'sidearm') L.sidearm = this.sel; else if (v === 'secondary') { if (L.primary === this.sel) L.primary = L.secondary; L.secondary = this.sel; } else { if (L.secondary === this.sel) L.secondary = L.primary; L.primary = this.sel; } storeSave(G.save); return this.weapons(); }
       case 'resume': return G.resume(); case 'restart': return G.respawn(); case 'restartMission': return G.startMission(G.mission.idx, true); case 'quit': return G.toMenu();
@@ -183,15 +184,15 @@ export class Menu {
   death(kind) { this.open(`<div class="panel small kia"><h2>K.I.A.</h2><p>${{ bullet: 'You were shot.', explosion: 'You were killed by an explosion.', fall: 'You fell.' }[kind] || 'You were killed.'} SQUAD 07 falls back to the last checkpoint.</p>${tip()}<div class="col">${this.reviveHtml()}<button class="primary" data-a="restart">RESTART FROM CHECKPOINT</button><button data-a="restartMission">RESTART MISSION</button><button data-a="quit">ABORT TO MAIN MENU</button></div></div>`, 'red'); }
   /** HOLDOUT briefing: the rule changes, the supply break, the operator's records. */
   holdout() {
-    const H = G.save.holdout || { best: 0, bestScore: 0, runs: 0 };
+    const dk = G.settings.difficulty, H = holdRecord(G.save.holdout, dk); // records are per difficulty
     this.open(this.frame('HOLDOUT — LANDING ZONE', `<div class="brief"><div><h3>SURVIVAL · AIRFIELD HELIPAD · DUSK</h3>${HOLDOUT.brief.map((b) => `<p>${b}</p>`).join('')}
       <h3>WAVE RULES</h3><table class="tbl">${[1, 3, 4, 5].map((n) => { const w = holdoutWave(n); return `<tr><td><b>${HOLD_MODS[w.mod].name}</b></td><td>${n === 1 ? 'most waves' : 'waves ' + n + ', ' + (n + 5) + ', ' + (n + 10) + '…'}</td><td>${HOLD_MODS[w.mod].line}</td></tr>`; }).join('')}</table>
       <h3>SUPPLY BREAK (${HOLD_BREAK_S} s)</h3><ul class="objs"><li><em>AMMO</em> — free, once per break</li><li><em>MED KIT</em> — ${holdPrice('medkit', 1)} pts after wave 1, +${holdPrice('medkit', 2) - holdPrice('medkit', 1)} each wave</li><li><em>MORTAR</em> — ${holdPrice('mortar', 1)} pts after wave 1, +${holdPrice('mortar', 2) - holdPrice('mortar', 1)} each wave: red smoke marks the next entry, ${MORTAR.shells} shells follow that group</li></ul></div>
-      <aside><h3>RECORDS</h3><ul><li>Best wave: <b>${H.best}</b></li><li>Best score: <b>${H.bestScore}</b></li><li>Runs: ${H.runs}</li></ul><h3>LOADOUT</h3><ul>${['primary', 'secondary', 'sidearm'].map((s, k) => `<li><em>${k + 1}</em> ${WEAPONS[G.save.loadout[s]].name}</li>`).join('')}</ul><button data-a="weapons">CHANGE LOADOUT</button><h3>DIFFICULTY</h3><p>${DIFFICULTY[G.settings.difficulty].label}</p></aside></div>
+      <aside><h3>RECORDS — ${DIFFICULTY[dk].label}</h3><ul><li>Best wave: <b>${H.best}</b></li><li>Best score: <b>${H.bestScore}</b></li><li>Runs: ${H.runs}</li></ul><h3>LOADOUT</h3><ul>${['primary', 'secondary', 'sidearm'].map((s, k) => `<li><em>${k + 1}</em> ${WEAPONS[G.save.loadout[s]].name}</li>`).join('')}</ul><button data-a="weapons">CHANGE LOADOUT</button><h3>DIFFICULTY</h3><div class="diff">${Object.entries(DIFFICULTY).map(([k, d]) => `<button data-a="holdDiff" data-v="${k}" class="${dk === k ? 'on' : ''}">${d.label}</button>`).join('')}</div><p><small>Each difficulty keeps its own records.</small></p></aside></div>
       <div class="actions"><button class="primary" data-a="holdGo">▶ HOLD THE LZ</button></div>`));
   }
   holdoutResult(r) {
-    this.open(`<div class="panel"><header><h2>HOLDOUT — ${r.kind === 'quit' ? 'RUN ENDED' : 'OPERATOR DOWN'}</h2></header><div class="body"><div class="result"><div class="grade gW">${r.cleared}<small>WAVES</small></div><table class="tbl"><tr><td>Waves cleared</td><td>${r.cleared}${r.newBest ? ' <b class="new">NEW BEST</b>' : ` (best ${Math.max(r.prevBest, r.cleared)})`}</td></tr><tr><td>Fell on wave</td><td>${r.kind === 'quit' ? '—' : r.reached}</td></tr><tr><td>Time held</td><td>${fmtTime(r.time)}</td></tr><tr><td>Hostiles neutralised</td><td>${r.kills}</td></tr><tr><td>Headshots</td><td>${r.headshots}</td></tr><tr><td>Accuracy</td><td>${r.acc}% (${r.hits}/${r.shots})</td></tr><tr><td>Score</td><td>${r.score}${r.newScore ? ' <b class="new">NEW BEST</b>' : ''}</td></tr></table></div>
+    this.open(`<div class="panel"><header><h2>HOLDOUT — ${r.kind === 'quit' ? 'RUN ENDED' : 'OPERATOR DOWN'}</h2></header><div class="body"><div class="result"><div class="grade gW">${r.cleared}<small>WAVES</small></div><table class="tbl"><tr><td>Waves cleared</td><td>${r.cleared}${r.newBest ? ' <b class="new">NEW BEST</b>' : ` (best ${Math.max(r.prevBest, r.cleared)})`}</td></tr><tr><td>Difficulty</td><td>${DIFFICULTY[r.diff] ? DIFFICULTY[r.diff].label : '—'}</td></tr><tr><td>Fell on wave</td><td>${r.kind === 'quit' ? '—' : r.reached}</td></tr><tr><td>Time held</td><td>${fmtTime(r.time)}</td></tr><tr><td>Hostiles neutralised</td><td>${r.kills}</td></tr><tr><td>Headshots</td><td>${r.headshots}</td></tr><tr><td>Accuracy</td><td>${r.acc}% (${r.hits}/${r.shots})</td></tr><tr><td>Score</td><td>${r.score}${r.newScore ? ' <b class="new">NEW BEST</b>' : ''}</td></tr></table></div>
       <div class="actions"><button class="primary" data-a="holdGo">▶ RUN IT AGAIN</button><button data-a="weapons">ARMORY</button><button data-a="main">MAIN MENU</button></div></div></div>`, 'dim');
   }
   result(r) {

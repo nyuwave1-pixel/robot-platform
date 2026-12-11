@@ -28,7 +28,7 @@ export const HOLDOUT = {
   spawn: () => ({ x: PAD().x - 4, z: PAD().z + 2, yaw: Math.PI / 2 }),
   brief: ['Hold the airfield helipad against endless BLACK COBRA waves. One life — the run ends when you fall.', 'Every fifth wave changes the rules: armour, sniper overwatch, an elite strike from two sides.', 'Between waves: free ammo at the supply crate; spend your score on a med kit, a mortar strike on the next entry, or one of two FIELD MODS — own the right pair and a COMBO switches on.'],
   setup(M) {
-    const p = PAD(); M.hold = { wave: 0, cleared: 0, phase: 'break', t: HOLD_FIRST_S, spent: 0, mortar: false, strike: null, waveT: 0, plan: null, stallT: 0, mods: [] };
+    const p = PAD(); M.hold = { diff: G.settings.difficulty, wave: 0, cleared: 0, phase: 'break', t: HOLD_FIRST_S, spent: 0, mortar: false, strike: null, waveT: 0, plan: null, stallT: 0, mods: [] };
     G.mods = computeMods([]);
     if (M.holdCrate) G.scene.remove(M.holdCrate); const c = (M.holdCrate = supplyCrate()), cx = p.x - 7, cz = p.z + 6; c.position.set(cx, top(cx, cz), cz); G.scene.add(c);
     const y = top(cx, cz) + 0.8, at = { x: cx, y, z: cz }, open = () => M.hold.phase === 'break', cost = (k) => holdPrice(k, M.hold.cleared);

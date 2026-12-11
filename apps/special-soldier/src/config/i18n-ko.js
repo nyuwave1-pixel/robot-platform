@@ -224,7 +224,7 @@ export const KO = {
   'RESUPPLY AMMO — FREE': '탄약 보급 — 무료', 'FIRE BASE: Copy, mortar laid on the next entry. Shells out when they show.': 'FIRE BASE: 알았다, 다음 진입로에 박격포 조준. 놈들이 보이면 쏜다.',
   'Tango down.': '적 제거.', 'Target neutralised.': '목표 제압.', 'One less.': '하나 줄었다.', 'Clear on my side.': '내 쪽 이상 없음.', "I'm hit! Going down!": '맞았다! 쓰러진다!', 'Back in the fight.': '다시 싸운다.',
   'END RUN — SEE RESULTS': '도전 끝내기 — 결과 보기', 'RESTART RUN': '처음부터 다시', 'ABORT TO MAIN MENU (NO RECORD)': '메인 메뉴로 (기록 안 남김)',
-  'WAVES': '웨이브', 'Waves cleared': '막아낸 웨이브', 'Fell on wave': '쓰러진 웨이브', 'Time held': '버틴 시간', 'NEW BEST': '신기록', '▶ RUN IT AGAIN': '▶ 다시 도전',
+  'Difficulty': '난이도', 'Each difficulty keeps its own records.': '난이도마다 기록을 따로 남깁니다.', 'WAVES': '웨이브', 'Waves cleared': '막아낸 웨이브', 'Fell on wave': '쓰러진 웨이브', 'Time held': '버틴 시간', 'NEW BEST': '신기록', '▶ RUN IT AGAIN': '▶ 다시 도전',
 };
 
 // Text built from parts at run time: [regex, replacement]. Applied when no exact entry matches.
@@ -239,7 +239,7 @@ export const KO_RULES = [
   [/^— (\d+) pts after wave 1, \+(\d+) each wave: red smoke marks the next entry, (\d+) shells follow that group$/, '— 웨이브 1 뒤 $1점, 웨이브마다 +$2: 붉은 연막이 다음 진입로를 표시하고 포탄 $3발이 그 무리를 쫓습니다'],
   [/^BUY MED KIT — (\d+) PTS$/, '구급 키트 구매 — $1 PTS'], [/^CALL MORTAR ON NEXT ENTRY — (\d+) PTS$/, '다음 진입로에 박격포 요청 — $1 PTS'],
   [/^MED KIT \+1 · (\d+) CARRIED$/, '구급 키트 +1 · $1개 보유'], [/^(REAPER|NOMAD|ATLAS): (.+)$/, (m, w, t) => (KO[t] ? `${w}: ${KO[t]}` : null)], [/^Runs: (\d+)$/, '도전 횟수: $1'],
-  [/^HOLDOUT — (RUN ENDED|OPERATOR DOWN)$/, (m, k) => `HOLDOUT — ${k === 'RUN ENDED' ? '도전 종료' : KO['OPERATOR DOWN']}`], [/^(\d+) \(best (\d+)\)$/, '$1 (최고 $2)'],
+  [/^HOLDOUT — (RUN ENDED|OPERATOR DOWN)$/, (m, k) => `HOLDOUT — ${k === 'RUN ENDED' ? '도전 종료' : KO['OPERATOR DOWN']}`], [/^(\d+) \(best (\d+)\)$/, '$1 (최고 $2)'], [/^RECORDS — (RECRUIT|REGULAR|VETERAN)$/, (m, d) => `기록 — ${KO[d]}`],
   // HUD lines built from parts (all modes)
   [/^HOLD — (.+)$/, (m, t) => { const x = tr0(t); return x !== t ? `길게 누르기 — ${x}` : null; }],
   [/^COMBAT · (\d+) ENGAGING$/, '교전 · $1명 교전 중'], [/^G FRAG ×(\d+)$/, 'G 수류탄 ×$1'], [/^H MED ×(\d+)$/, 'H 구급 ×$1'], [/^B DRONE (\d+)%$/, 'B 드론 $1%'],

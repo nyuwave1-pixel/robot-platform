@@ -57,6 +57,7 @@ check('free ammo at the crate refills every reserve', ammo);
 await ev(() => { SS.mission.stats.score = 2600; }); const med0 = await ev(() => SS.player.medkits);
 const lab = await ev(([c]) => { QA.tp(c.x + 1.3, c.z + 1.6); SS.player.yaw = 0; }, [crate]).then(() => run(0.2)).then(() => ev(() => document.querySelector('#promptText').textContent));
 check('crate prompt shows the scaled price', lab.includes(`${MED} PTS`), lab);
+await ev(() => SS.hud.banner('WAVE 1 CLEARED', '+100 PTS · SUPPLY BREAK 15s')); // the clear banner plays 4.5 s of real time; on a slow machine the fight + crate steps outlast it, so show it again right before the purchase
 await use(1.3, 0.9); const med = await ev(() => ({ n: SS.player.medkits, spent: SS.mission.hold.spent }));
 check(`med kit bought for ${MED} pts (wave-1 price)`, med.n === med0 + 1 && med.spent === MED, JSON.stringify(med));
 await page.waitForTimeout(450); // the toast column slides down over 0.25 s of real time (QA.run fast-forwards game time only)
@@ -107,15 +108,21 @@ check('wave 3 is SNIPER OVERWATCH with two snipers', w3.mod === 'sniper' && w3.s
 await ev(() => { SS.skipRender = false; }); await run(1.5); await shot('wave3');
 await ev(() => { SS.godMode = false; SS.player.damage(500, SS.player.pos.x + 1, SS.player.pos.z, 'bullet'); }); await run(2.2);
 await page.waitForFunction(() => SS.state === 'result', null, { timeout: 8000 }).catch(() => {});
-const res = await ev(() => ({ st: SS.state, head: document.querySelector('#menu h2') && document.querySelector('#menu h2').textContent, rec: SS.save.holdout, revive: !!document.querySelector('[data-a="revive"]') }));
-check('death ends the run: result screen, no paid revive, best wave saved', res.st === 'result' && /OPERATOR DOWN/.test(res.head || '') && !res.revive && res.rec && res.rec.best === 2 && res.rec.runs === 1, JSON.stringify(res));
+const res = await ev(() => ({ st: SS.state, head: document.querySelector('#menu h2') && document.querySelector('#menu h2').textContent, rec: SS.save.holdout && SS.save.holdout.byDiff && SS.save.holdout.byDiff.regular, other: SS.save.holdout && Object.keys(SS.save.holdout.byDiff || {}), revive: !!document.querySelector('[data-a="revive"]') }));
+check('death ends the run: result screen, no paid revive, best wave saved', res.st === 'result' && /OPERATOR DOWN/.test(res.head || '') && !res.revive && res.rec && res.rec.best === 2 && res.rec.runs === 1 && res.other.join() === 'regular', JSON.stringify(res));
+check('result screen names the difficulty', /Difficulty\s*REGULAR/.test(await page.textContent('#menu')));
 await shot('result');
 
 // ---------- pause in a run: no checkpoint restart ----------
 await page.click('[data-a="holdGo"]'); await page.waitForFunction(() => SS.state === 'playing', null, { timeout: 20000 });
 await ev(() => SS.pause()); const pz = await ev(() => [...document.querySelectorAll('#menu button')].map((b) => b.dataset.a));
 check('pause menu offers END RUN, not a checkpoint restart', pz.includes('endRun') && !pz.includes('restart'), pz.join(','));
-await page.click('[data-a="endRun"]'); check('END RUN shows the result, record runs = 2', await ev(() => SS.state === 'result' && SS.save.holdout.runs === 2 && SS.save.holdout.best === 2));
+await page.click('[data-a="endRun"]'); check('END RUN shows the result, record runs = 2', await ev(() => SS.state === 'result' && SS.save.holdout.byDiff.regular.runs === 2 && SS.save.holdout.byDiff.regular.best === 2));
+// ---------- records per difficulty: switching on the briefing shows that difficulty's own (empty) record ----------
+await ev(() => SS.menu.holdout()); await page.click('[data-a="holdDiff"][data-v="veteran"]');
+const vet = await ev(() => ({ d: SS.settings.difficulty, h: [...document.querySelectorAll('#menu aside h3')][0].textContent, best: document.querySelector('#menu aside li b').textContent }));
+check('briefing difficulty switch: VETERAN shows its own empty record', vet.d === 'veteran' && /VETERAN/.test(vet.h) && vet.best === '0', JSON.stringify(vet));
+await page.click('[data-a="holdDiff"][data-v="regular"]'); check('back on REGULAR the record is still there', await ev(() => document.querySelector('#menu aside li b').textContent === '2'));
 
 // ---------- layout at other sizes ----------
 for (const [w, h] of [[1280, 720], [1366, 768], [1920, 1080], [844, 390]]) {

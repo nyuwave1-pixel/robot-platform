@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T07:32:43.602Z",
+  "generatedAt": "2026-12-11T02:38:10.561Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/sharp-heisenberg-bd7pxt",
-    "commit": "02f163a"
+    "commit": "3fc85b1"
   },
   "section": {
     "id": "game-dev-lab",
@@ -793,6 +793,18 @@
   },
   "devlog": [
     {
+      "hash": "3fc85b1",
+      "date": "2026-12-10",
+      "area": "general",
+      "subject": "Merge base into PR branch; regenerate feed.json"
+    },
+    {
+      "hash": "23f1132",
+      "date": "2026-12-10",
+      "area": "special-soldier",
+      "subject": "feat(special-soldier): HOLDOUT in Korean; PC request for the Unity HOLDOUT play layer"
+    },
+    {
       "hash": "02f163a",
       "date": "2026-12-10",
       "area": "general",
@@ -1019,18 +1031,6 @@
       "date": "2026-12-04",
       "area": "general",
       "subject": "MP roster: a living player never shows 0 hp; reset clears the clock"
-    },
-    {
-      "hash": "4abaa9f",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "STUDIO_HUB: claim Unity multiplayer connection files"
-    },
-    {
-      "hash": "ae63ce7",
-      "date": "2026-12-04",
-      "area": "general",
-      "subject": "FX: MINIMAL quality tier (40 particles, text only, no shake/flash/overlays), auto-degrade may reach it; tests 18/18; synced to 7 games"
     }
   ]
 }
