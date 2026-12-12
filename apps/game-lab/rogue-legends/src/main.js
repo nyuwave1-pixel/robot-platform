@@ -1,8 +1,9 @@
 // ROGUE LEGENDS — browser side (DOM + CSS + Web Audio). The rules are in ./logic.js; this file only draws the state and turns
 // clicks / keys into actions. The run is saved as its action list (localStorage) and replayed on load — the same list is the
 // replay proof the portals check with ./verify.js. Keys: 1–9 play a card · Tab next target · E end turn · D deck · Esc cancel.
+// Flasks: Z / X / C drink belt slot 1–3 (free; an aimed flask goes to the highlighted foe) · A draw pile · S discard pile.
 // Gamepad (Steam Deck): D-pad / stick move the focus · A select · B cancel · X end turn · Y deck · LB / RB change target.
-import { canRevive, newRun, apply, legal, choices, cardDef, HEROES, RELICS, EVENT_TEXT, ENEMIES, FLOORS, ACTS, RULES_VERSION, VARIANTS, SWELL, ECHO_EVERY, depth, enemyBonus, encode, decode, grade } from './logic.js';
+import { canRevive, newRun, apply, legal, choices, cardDef, HEROES, RELICS, EVENT_TEXT, ENEMIES, FLOORS, ACTS, RULES_VERSION, VARIANTS, SWELL, ECHO_EVERY, depth, enemyBonus, encode, decode, grade, FLASKS, FLASK_SLOTS, flaskActions, incoming } from './logic.js';
 import { LEVELS } from './levels.js';
 import { ENEMY_ART, HERO_ART, CARD_ICON, cardIcon, RELIC_ICON, NODE_ICON } from './art.js';
 import { createPortal } from './portal.js';
@@ -73,7 +74,7 @@ function act(a) {
   const beforeHp = S.combat ? S.combat.P.hp : S.hp, pre = fxBefore();
   try { apply(S, a); } catch (e) { toast(tr('할 수 없는 행동입니다')); console.warn(e.message); return; }
   run.tokens.push(encode(a)); store.set(SAVE, run);
-  if (a.a === 'play') sfx('card');
+  if (a.a === 'play' || a.a === 'flask' || a.a === 'buyflask') sfx('card');
   armed = -1;
   if (S.combat && target >= S.combat.enemies.length) target = 0;
   if (S.combat && S.combat.enemies[target]?.hp <= 0) target = S.combat.enemies.findIndex((e) => e.hp > 0);
@@ -150,7 +151,7 @@ function titleHtml() {
     <div class="levels">${[0, 1, 2].map((l) => `<button class="btn ${pickLevel === l ? 'sel' : ''}" data-level="${l}" ${pickVariant !== 'classic' && l ? 'disabled' : ''}>${tr('난이도 {l}', { l })}${l ? tr(' (+{p}% 체력·+{l} 피해)', { p: l * 8, l }) : tr(' (기본)')}</button>`).join('')}</div>
     <div class="row"><button class="btn primary" data-start>${tr('원정 시작')}</button><button class="btn" data-daily title="${esc(tr('오늘은 모두가 같은 지도·같은 카드로 겨룹니다 (난이도 0, 기본 규칙)'))}">📅 ${tr('오늘의 도전')} ${daily('rogue-legends').key.slice(5)}${daily('rogue-legends').best() != null ? ` · ${tr('최고')} ${daily('rogue-legends').best()}` : ''}</button>${saved && !saved.done ? `<button class="btn" data-resume>${tr('이어 하기')}</button>` : ''}<button class="btn" data-lang>${getLang() === 'en' ? '한국어' : 'English'}</button><button class="btn" data-shop>🛒 ${tr('PP 상점')}</button></div>
     ${hist.length ? `<p class="note">${tr('플레이 기록 {n}판 · 승리 {w}', { n: hist.length, w: hist.filter((h) => h.won).length })} · <button class="btn" data-export>${tr('기록 내보내기 (JSON)')}</button></p>` : ''}
-    <p class="note">${tr('두 개의 탑(각 13층)을 올라 잿불 거상과 심연의 조수룡을 쓰러뜨리세요 · 카드 숫자키 1–9 · Tab 대상 · E 턴 종료 · D 덱 보기 · M 음악')}<br/>${tr('모든 원정은 행동 기록으로 저장되고, 같은 기록으로 결과를 다시 계산해 확인할 수 있습니다.')}</p>
+    <p class="note">${tr('두 개의 탑(각 13층)을 올라 잿불 거상과 심연의 조수룡을 쓰러뜨리세요 · 카드 숫자키 1–9 · Tab 대상 · E 턴 종료 · D 덱 보기 · M 음악')}<br/>${tr('비약(🧪)은 전투 중 에너지 없이 마십니다: Z · X · C · 뽑을 카드 A · 버린 카드 S 로 더미 확인')}<br/>${tr('모든 원정은 행동 기록으로 저장되고, 같은 기록으로 결과를 다시 계산해 확인할 수 있습니다.')}</p>
   </div></div>`;
 }
 function bindTitle() {
@@ -175,6 +176,7 @@ function topHtml() {
     <span class="stat">❤️ <b>${Math.max(0, hp)}/${S.maxHp}</b></span><span class="stat">🪙 <b>${S.gold}</b></span>
     <span class="stat">${tr('{a}막', { a: S.act + 1 })} <b>${tr('{f}/{n}층', { f: Math.max(1, S.floor + 1), n: FLOORS })}</b></span><span class="stat">${tr('난이도')} <b>${S.level}</b></span>${S.variant !== 'classic' ? `<span class="stat"><b>${tr(VARIANT_NAME[S.variant])}</b></span>` : ''}
     <span class="relics">${S.relics.map((r) => `<span class="relic" data-tip="${esc(relicName(r, RELICS[r].name))}\n${esc(relicText(r, RELICS[r].text))}">${RELIC_ICON[r]}</span>`).join('')}</span>
+    ${S.combat ? '' : `<span class="relics belt" aria-label="${esc(tr('비약'))}">${beltHtml(false)}</span>`}
     <span class="grow"></span><button class="btn" data-music title="M">${musicOn() ? '🔊' : '🔇'}</button><button class="btn" data-deck>${tr('덱 {n}', { n: S.deck.length })}</button><button class="btn danger" data-quit>${S.result ? tr('처음으로') : tr('포기')}</button>`;
 }
 
@@ -203,13 +205,43 @@ function bindMap() {
 }
 
 // combat
-function intentOf(e) {
+// Flask belt. In combat the flasks are buttons (data-flask = belt slot); elsewhere they are a read-only row in the top bar.
+const FLASK_ICON = { fire: '💥', iron: '🛡️', vigor: '⚡', mend: '💚', haze: '🌫️', sight: '👁️' };
+function beltHtml(live) {
+  let h = '';
+  for (let i = 0; i < FLASK_SLOTS; i++) {
+    const id = S.flasks[i], F = id && FLASKS[id];
+    if (!F) { h += `<span class="flask empty" data-tip="${esc(tr('빈 비약 칸'))}">·</span>`; continue; }
+    const tip = `${esc(tr(F.name))}\n${esc(tr(F.text))}${live ? `\n${esc(tr('에너지 없이 사용 · 키 {k}', { k: 'ZXC'[i] }))}` : ''}`;
+    h += live ? `<button class="flask f-${id}" data-flask="${i}" data-tip="${tip}" aria-label="${esc(tr(F.name))}">${FLASK_ICON[id]}<i>${'ZXC'[i]}</i></button>`
+      : `<span class="flask f-${id}" data-tip="${tip}">${FLASK_ICON[id]}</span>`;
+  }
+  return h;
+}
+function useFlask(s) {
+  if (!S || S.phase !== 'combat' || overlay) return;
+  const id = S.flasks[s]; if (!id) return;
+  const opts = flaskActions(S).filter((x) => x.a === 'flask' && x.s === s); if (!opts.length) return;
+  act(opts.find((x) => x.t === target) || opts[0]);
+}
+/** Draw / discard / exhaust pile viewer. The draw pile is shown sorted, so the order of the next draws stays hidden. */
+function showPile(kind) {
+  const c = S.combat; if (!c) return;
+  const list = (kind === 'draw' ? c.draw.slice().sort() : kind === 'discard' ? c.discard.slice() : c.exhaust.slice());
+  const name = kind === 'draw' ? tr('뽑을 카드') : kind === 'discard' ? tr('버린 카드') : tr('소멸한 카드');
+  const o = panel(`<h2>${name} (${list.length})</h2>${kind === 'draw' ? `<p class="lead">${tr('이름순으로 보여 줍니다 — 뽑히는 순서는 알 수 없습니다.')}</p>` : ''}
+    <div class="deckGrid">${list.map((id) => cardHtml(id)).join('') || `<p class="lead">${tr('비어 있습니다')}</p>`}</div><div class="actions"><button class="btn" data-close>${tr('닫기')}</button></div>`);
+  o.querySelector('[data-close]').onclick = () => render();
+  applyFocus();
+}
+
+function intentOf(e, inc) {
   const m = e.intent; if (!m) return '';
   if (m.t === 'atk' || m.t === 'atkdeb') {
-    let d = m.n + enemyBonus(S) + (e.st.str || 0); if (e.st.weak) d = Math.floor(d * 0.75); if (S.combat.P.st.vuln) d = Math.floor(d * 1.5);
+    const d = inc ? inc.hit : 0;   // logic.incoming(): the damage this hit will really do when the turn ends
     return `<div class="intent atk" data-tip="${tr('공격')}${m.hits ? ` ${tr('{n}회', { n: m.hits })}` : ''}${m.st ? ` + ${stLabel(m.st)} ${m.k}` : ''}">⚔️ ${Math.max(0, d)}${m.hits ? `×${m.hits}` : ''}${m.st ? ' ✦' : ''}</div>`;
   }
-  if (m.t === 'drain') { let d = m.n + enemyBonus(S) + (e.st.str || 0); if (e.st.weak) d = Math.floor(d * 0.75); if (S.combat.P.st.vuln) d = Math.floor(d * 1.5);
+  if (m.t === 'drain') { const d = inc ? inc.hit : 0;
     return `<div class="intent atk" data-tip="${tr('흡혈 공격 — 준 피해만큼 회복')}">🩸 ${Math.max(0, d)}</div>`; }
   if (m.t === 'def') return `<div class="intent def" data-tip="${tr('방어 {n}', { n: m.n })}">🛡️ ${m.n}</div>`;
   if (m.t === 'buff') return `<div class="intent buff" data-tip="${stLabel(m.st)} +${m.n}">⬆️ ${stLabel(m.st)}</div>`;
@@ -227,27 +259,30 @@ function cardHtml(id, i = -1, opts = {}) {
 }
 
 function combatHtml() {
-  const c = S.combat, P = c.P;
+  const c = S.combat, P = c.P, inc = incoming(S);
+  const threat = inc.total > 0 ? `<div class="intent incoming ${inc.lethal ? 'lethal' : inc.loss ? 'atk' : 'def'}" data-tip="${esc(tr('지금 턴을 끝내면: 적의 공격 합계 {t}, 방어로 {b} 막고 체력 {l} 잃음', { t: inc.total, b: inc.blocked, l: inc.loss }))}">⚔️ ${inc.total} → ${inc.lethal ? `☠️ ${tr('치명상')}` : inc.loss ? `❤️ −${inc.loss}` : `🛡️ ${tr('모두 막음')}`}</div>` : '';
   const enemies = c.enemies.map((e, i) => `<div class="unit enemy ${e.hp <= 0 ? 'dead' : ''} ${i === target ? 'target' : ''}" data-enemy="${i}" id="u-${e.id}">
-      ${intentOf(e)}${e.block ? `<div class="blockPip"><b>${e.block}</b></div>` : ''}${ENEMY_ART[ENEMIES[e.kind].art]()}
+      ${intentOf(e, inc.per[i])}${e.block ? `<div class="blockPip"><b>${e.block}</b></div>` : ''}${ENEMY_ART[ENEMIES[e.kind].art]()}
       <div class="name">${esc(enemyName(e.kind, e.name))}${ENEMIES[e.kind].elite ? tr(' · 정예') : ENEMIES[e.kind].boss ? tr(' · 보스') : ''}</div>${bar(e)}<div class="sts">${stsHtml(e)}</div></div>`).join('');
   const hand = c.hand.map((id, i) => cardHtml(id, i, { off: cardDef(id).cost > c.energy, swell: S.variant === 'tide' ? c.swell[i] || 0 : 0 })).join('');
   return `<div class="combat">
     <div class="field">
-      <div class="unit" id="u-p">${P.block ? `<div class="blockPip"><b>${P.block}</b></div>` : ''}<span class="heroArt hero-${S.hero}">${HERO_ART[S.hero]()}</span><div class="name">${HEROES[S.hero].name}</div>${bar({ hp: P.hp, maxHp: S.maxHp })}<div class="sts">${stsHtml(P)}</div></div>
+      <div class="unit" id="u-p">${threat}${P.block ? `<div class="blockPip"><b>${P.block}</b></div>` : ''}<span class="heroArt hero-${S.hero}">${HERO_ART[S.hero]()}</span><div class="name">${HEROES[S.hero].name}</div>${bar({ hp: P.hp, maxHp: S.maxHp })}<div class="sts">${stsHtml(P)}</div></div>
       <div style="display:flex;gap:3vw">${enemies}</div>
     </div>
     ${armed >= 0 ? `<div class="hint">${tr('대상을 고르세요 (클릭 · Tab 후 같은 숫자키) · Esc 취소')}</div>` : ''}
     <div class="dock">
-      <div class="pile"><div class="energy" title="${tr('에너지')}">${c.energy}</div>${S.variant === 'echo' ? `<div class="echo">${tr('메아리까지 {n}장', { n: ECHO_EVERY - (c.played % ECHO_EVERY) })}</div>` : ''}${tr('뽑을 카드')} <b>${c.draw.length}</b></div>
+      <div class="pile"><div class="belt live">${beltHtml(true)}</div><div class="energy" title="${tr('에너지')}">${c.energy}</div>${S.variant === 'echo' ? `<div class="echo">${tr('메아리까지 {n}장', { n: ECHO_EVERY - (c.played % ECHO_EVERY) })}</div>` : ''}<button class="pileBtn" data-pile="draw" title="A">${tr('뽑을 카드')} <b>${c.draw.length}</b></button></div>
       <div class="hand">${hand}</div>
-      <div class="pile"><button class="btn primary endTurn" data-end>${tr('턴 종료 (E)')}</button>${tr('버린 카드')} <b>${c.discard.length}</b>${c.exhaust.length ? `<br/>${tr('소멸 {n}', { n: c.exhaust.length })}` : ''}</div>
+      <div class="pile"><button class="btn primary endTurn" data-end>${tr('턴 종료 (E)')}</button><button class="pileBtn" data-pile="discard" title="S">${tr('버린 카드')} <b>${c.discard.length}</b></button>${c.exhaust.length ? `<button class="pileBtn" data-pile="exhaust">${tr('소멸 {n}', { n: c.exhaust.length })}</button>` : ''}</div>
     </div></div>`;
 }
 function bindCombat() {
   document.querySelectorAll('[data-card]').forEach((el) => (el.onclick = () => playCard(+el.dataset.card)));
   document.querySelectorAll('[data-enemy]').forEach((el) => (el.onclick = () => { target = +el.dataset.enemy; if (armed >= 0) playCard(armed, true); else render(); }));
   $('[data-end]').onclick = () => act({ a: 'end' });
+  document.querySelectorAll('[data-flask]').forEach((el) => (el.onclick = () => useFlask(+el.dataset.flask)));
+  document.querySelectorAll('[data-pile]').forEach((el) => (el.onclick = () => showPile(el.dataset.pile)));
 }
 function playCard(i, confirmTarget = false) {
   const c = S.combat, id = c.hand[i]; if (id == null) return;
@@ -263,8 +298,9 @@ function showFx(fx, beforeHp) {
   for (const f of fx) {
     const el = document.getElementById('u-' + f.who); if (!el) continue;
     const span = document.createElement('div');
+    if (f.heal != null && !f.heal) continue;
     span.className = 'float ' + (f.burn ? 'burn' : f.rot ? 'rot' : f.n ? 'dmg' : 'blk');
-    span.textContent = f.n ? `-${f.n}` : f.blocked ? `🛡 ${f.blocked}` : '0';
+    span.textContent = f.heal ? `+${f.heal}` : f.n ? `-${f.n}` : f.blocked ? `🛡 ${f.blocked}` : '0';
     el.appendChild(span); setTimeout(() => span.remove(), 900);
     if (f.n) { el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); }
   }
@@ -318,6 +354,7 @@ function openPanel() {
   if (S.phase === 'reward') {
     const R = S.reward;
     const o = panel(`<h2>${R.actClear ? tr('{h} — {a}막 돌파! {b}막의 탑이 열린다', { h: HEROES[S.hero].name, a: R.actClear, b: R.actClear + 1 }) : R.cards.length ? tr('승리!') : tr('보물')}</h2>${R.actClear ? `<p class="lead">${tr('잃은 체력의 60%를 회복했습니다.')}</p>` : ''}<p class="lead">${R.gold ? tr('골드 +{n}', { n: R.gold }) : ''}${R.relic ? `${tr(' · 유물: ')}<b>${esc(relicName(R.relic, RELICS[R.relic].name))}</b> — ${esc(relicText(R.relic, RELICS[R.relic].text))}` : ''}</p>
+      ${R.flask ? `<p class="lead flaskLine"><span class="flask f-${R.flask.id}">${FLASK_ICON[R.flask.id]}</span> ${R.flask.kept ? tr('비약 획득: ') : tr('비약 칸이 가득 차서 두고 갑니다: ')}<b>${esc(tr(FLASKS[R.flask.id].name))}</b> — ${esc(tr(FLASKS[R.flask.id].text))}</p>` : ''}
       ${R.cards.length ? `<p class="lead">${tr('덱에 넣을 카드 1장을 고르세요.')}</p><div class="row">${R.cards.map((id, i) => cardHtml(id, -1, { attr: `data-take="${i}"` })).join('')}</div>` : ''}
       <div class="actions"><button class="btn" data-skip>${R.cards.length ? tr('건너뛰기') : tr('계속')}</button></div>`);
     o.querySelectorAll('[data-take]').forEach((el) => (el.onclick = () => act({ a: 'take', i: +el.dataset.take })));
@@ -331,10 +368,12 @@ function openPanel() {
     const o = panel(`<h2>${tr('떠돌이 상인')}</h2><p class="lead">${tr('가진 골드 {n}', { n: S.gold })}</p>
       <div class="row">${sh.cards.map((c, i) => (c ? `<div>${cardHtml(c.id, -1, { attr: `data-buy="${i}"`, off: S.gold < c.price })}<div class="price">🪙 ${c.price}</div></div>` : '')).join('')}</div>
       <div class="opts">${sh.relic ? `<button class="btn" data-buy="-1" ${S.gold < sh.relic.price ? 'disabled' : ''}>${RELIC_ICON[sh.relic.id]} ${esc(relicName(sh.relic.id, RELICS[sh.relic.id].name))} — ${esc(relicText(sh.relic.id, RELICS[sh.relic.id].text))} · 🪙 ${sh.relic.price}</button>` : ''}
+      ${sh.flask ? `<button class="btn" data-buyflask ${flaskActions(S).length ? '' : 'disabled'}>${FLASK_ICON[sh.flask.id]} ${esc(tr(FLASKS[sh.flask.id].name))} — ${esc(tr(FLASKS[sh.flask.id].text))} · 🪙 ${sh.flask.price}${S.flasks.length >= FLASK_SLOTS ? ` (${tr('비약 칸 가득')})` : ''}</button>` : ''}
       <button class="btn" data-remove ${sh.removed || S.gold < sh.removePrice || S.deck.length <= 5 ? 'disabled' : ''}>${tr('✂️ 카드 1장 제거 · 🪙 {n}', { n: sh.removePrice })}</button></div>
       <div class="actions"><button class="btn primary" data-leave>${tr('떠나기')}</button></div>`);
     o.querySelectorAll('[data-buy]').forEach((el) => (el.onclick = () => { const i = +el.dataset.buy; if (i >= 0 && S.gold < sh.cards[i].price) return toast(tr('골드가 부족합니다')); act({ a: 'buy', i }); }));
     o.querySelector('[data-remove]').onclick = () => act({ a: 'remove' });
+    const bf = o.querySelector('[data-buyflask]'); if (bf) bf.onclick = () => act({ a: 'buyflask' });
     o.querySelector('[data-leave]').onclick = () => act({ a: 'leave' });
   } else if (S.phase === 'event') {
     const E = eventText(S.event, EVENT_TEXT[S.event]);
@@ -351,7 +390,7 @@ function openPanel() {
     const r = S.result, g = grade(S);
     const o = panel(`<div class="end"><h2>${r.won ? tr('두 탑을 모두 정복했다!') : tr('원정 실패')}</h2><div class="big" style="color:${r.won ? 'var(--gold)' : 'var(--blood)'}">${g}</div>
       <table><tr><td>${tr('도달한 층')}</td><td>${tr('{a}막 {f}층 (전체 {d} / {n})', { a: r.act, f: r.floor + 1, d: r.depth + 1, n: FLOORS * ACTS })}</td></tr><tr><td>${tr('처치')}</td><td>${tr('{k} (정예 {e})', { k: r.kills, e: r.elites })}</td></tr>
-      <tr><td>${tr('턴')}</td><td>${r.turns}</td></tr><tr><td>${tr('남은 체력')}</td><td>${r.hp} / ${r.maxHp}</td></tr><tr><td>${tr('점수')}</td><td>${r.score}${r.newBest ? tr(' · 최고 기록!') : ''}</td></tr>${run.daily ? `<tr><td>${tr('오늘의 도전')} ${run.daily.slice(5)}</td><td>${tr('오늘 최고')} ${r.dailyTop ?? r.score}${r.dailyBest ? tr(' · 갱신!') : ''}</td></tr>` : ''}
+      <tr><td>${tr('턴')}</td><td>${r.turns}</td></tr><tr><td>${tr('마신 비약')}</td><td>${S.flasksUsed || 0}</td></tr><tr><td>${tr('남은 체력')}</td><td>${r.hp} / ${r.maxHp}</td></tr><tr><td>${tr('점수')}</td><td>${r.score}${r.newBest ? tr(' · 최고 기록!') : ''}</td></tr>${run.daily ? `<tr><td>${tr('오늘의 도전')} ${run.daily.slice(5)}</td><td>${tr('오늘 최고')} ${r.dailyTop ?? r.score}${r.dailyBest ? tr(' · 갱신!') : ''}</td></tr>` : ''}
       ${portal.embedded && r.rp ? `<tr><td>${tr('포털 보상')}</td><td>+${r.rp} RP</td></tr>` : ''}</table>
       <p class="lead">${tr('이 원정의 행동 {n}개가 저장되었고, 같은 기록으로 결과를 다시 계산해 확인할 수 있습니다.', { n: run.tokens.length })}</p>
       ${r.unranked ? `<p class="lead">${tr('부활의 깃털을 쓴 연습 원정이라 순위·포인트에 들어가지 않습니다.')}</p>` : ''}
@@ -378,6 +417,9 @@ addEventListener('keydown', (e) => {
   else if (e.key === 'Tab') { e.preventDefault(); const live = c.enemies.map((x, k) => (x.hp > 0 ? k : -1)).filter((k) => k >= 0); target = live[(live.indexOf(target) + 1) % live.length]; render(); }
   else if (e.key === 'e' || e.key === 'E') act({ a: 'end' });
   else if (e.key === 'd' || e.key === 'D') showDeck();
+  else if ('zxc'.includes(e.key.toLowerCase()) && e.key.length === 1) useFlask('zxc'.indexOf(e.key.toLowerCase()));
+  else if (e.key === 'a' || e.key === 'A') showPile('draw');
+  else if (e.key === 's' || e.key === 'S') showPile('discard');
   else if (e.key === 'Escape') { armed = -1; render(); }
 });
 
@@ -385,9 +427,9 @@ addEventListener('keydown', (e) => {
 let gpOn = false, gpIndex = 0, gpPrev = [], gpRepeat = 0;
 function focusables() {
   const sel = overlay
-    ? '#overlay [data-take], #overlay [data-o], #overlay [data-buy]:not([disabled]):not(.off), #overlay [data-remove]:not([disabled]), #overlay [data-opt]:not([disabled]), #overlay [data-pick], #overlay [data-skip], #overlay [data-leave], #overlay [data-cancel], #overlay [data-again], #overlay [data-revive], #overlay [data-shop2], #overlay [data-close]'
+    ? '#overlay [data-take], #overlay [data-o], #overlay [data-buy]:not([disabled]):not(.off), #overlay [data-remove]:not([disabled]), #overlay [data-buyflask]:not([disabled]), #overlay [data-opt]:not([disabled]), #overlay [data-pick], #overlay [data-skip], #overlay [data-leave], #overlay [data-cancel], #overlay [data-again], #overlay [data-revive], #overlay [data-shop2], #overlay [data-close]'
     : !S ? '[data-hero], [data-level], [data-start], [data-daily], [data-resume], [data-lang]'
-    : S.phase === 'map' ? '.mnode.can' : S.phase === 'combat' ? '[data-card], [data-end]' : '';
+    : S.phase === 'map' ? '.mnode.can' : S.phase === 'combat' ? '[data-card], [data-end], [data-flask]' : '';
   return sel ? [...document.querySelectorAll(sel)] : [];
 }
 function applyFocus() {
