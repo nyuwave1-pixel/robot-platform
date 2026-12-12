@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T02:29:11.348Z",
+  "generatedAt": "2026-12-12T05:37:35.301Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
-    "branch": "claude/relaxed-ramanujan-83okpi",
-    "commit": "db52344"
+    "branch": "claude/pensive-edison-ikjwtp",
+    "commit": "53ebb1f"
   },
   "section": {
     "id": "game-dev-lab",
@@ -475,9 +475,55 @@
             "status": "verify-ready (not registered)"
           }
         },
-        "tests": 10,
+        "tests": 19,
         "path": "apps/game-lab/beat-lab",
-        "screenshot": "docs/game-dev/screenshots/game-lab-beat-lab.png"
+        "screenshot": "docs/game-dev/screenshots/game-lab-beat-lab.png",
+        "version": "0.6.0",
+        "controls": {
+          "keyboard": [
+            "D F J K: 레인 1~4 누르기 (롱노트는 끝까지 누르고 있기)",
+            "1 2 3: EASY·NORMAL·HARD 고르기 (시작·결과 화면)",
+            "↑ ↓: 노트 속도 올리기·내리기",
+            "- =: 판정 오프셋 5ms씩 조정",
+            "Esc: 일시정지·계속 / 일시정지 중 R 다시 시작, Q 그만두기",
+            "O: 결과 화면에서 추천 오프셋 적용",
+            "P: PP 상점 (시작·결과 화면)",
+            "그 밖의 키: 시작·다시 하기"
+          ],
+          "touch": [
+            "레인 터치: 누르기 (롱노트는 누른 채 유지)",
+            "화면 버튼: 난이도, 속도 −/+, 상점, 오프셋 적용",
+            "오른쪽 위 II 버튼: 일시정지 → 계속·다시·그만",
+            "빈 곳 터치: 시작·다시 하기"
+          ],
+          "gamepad": []
+        },
+        "benchmark": {
+          "file": "apps/game-lab/beat-lab/BENCHMARK.md",
+          "references": [
+            "DJMAX RESPECT V",
+            "osu!mania",
+            "beatmania IIDX"
+          ],
+          "implemented": [
+            "그루브 게이지와 클리어/실패 판정 (리플레이 검증 포함)",
+            "클리어 램프 (FAILED·CLEAR·FULL COMBO·ALL PERFECT) 난이도별 저장",
+            "FAST/SLOW 표시와 결과 화면 오프셋 추천",
+            "노트 속도 조절 (×0.5~×3.0)",
+            "일시정지·다시 시작·그만두기"
+          ],
+          "remaining": [
+            "곡·차트 선택 화면 (여러 곡, 손으로 만든 차트)",
+            "동시 누르기(코드) 노트",
+            "타격음(키음)과 음량 조절",
+            "재개 전 카운트다운",
+            "오프셋 자동 보정 연습 화면",
+            "키 바꾸기와 게임패드 입력",
+            "첫 플레이 튜토리얼",
+            "결과 화면 타이밍 분포 그래프",
+            "색약 모드·화면 효과 줄이기 설정 모음"
+          ]
+        }
       },
       {
         "slug": "turbo-lap",
@@ -485,7 +531,7 @@
         "genre": "racing",
         "status": "playable",
         "engine": "web (ES modules, Canvas 2D / Web Audio)",
-        "summary": "탑다운 아케이드 레이싱 — 스플라인 서킷, 카트 물리, 드리프트 미니 터보, AI 3대와 3랩, 고정 스텝 리플레이 검증.",
+        "summary": "탑다운 아케이드 레이싱 — 스플라인 서킷 3개(트랙 선택·별 잠금 해제), 카트 물리, 드리프트 미니 터보, AI 3대, 미니맵, 고정 스텝 리플레이 검증.",
         "created": "2026-11-26",
         "learnedFrom": [
           {
@@ -527,9 +573,59 @@
             "status": "verify-ready (not registered)"
           }
         },
-        "tests": 8,
+        "tests": 18,
         "path": "apps/game-lab/turbo-lap",
-        "screenshot": "docs/game-dev/screenshots/game-lab-turbo-lap.png"
+        "screenshot": "docs/game-dev/screenshots/game-lab-turbo-lap.png",
+        "version": "0.5.0",
+        "controls": {
+          "keyboard": [
+            "W/↑ 가속",
+            "S/↓ 브레이크·후진",
+            "A D/← → 조향",
+            "Space/Shift 드리프트(떼면 부스트)",
+            "R 다시 시작",
+            "T/Esc 트랙 선택",
+            "N 다음 트랙(완주 뒤)",
+            "P 상점(카운트다운·완주 뒤)",
+            "트랙 선택: ←/→ 또는 1–3 고르기, Enter/Space 출발"
+          ],
+          "touch": [
+            "◀ ▶ 조향",
+            "▲ 가속",
+            "▼ 브레이크·후진",
+            "⤾ 드리프트",
+            "☰ 트랙 선택",
+            "↻ 다시 시작",
+            "🛒 상점",
+            "트랙 카드 누르기: 출발"
+          ],
+          "gamepad": []
+        },
+        "benchmark": {
+          "file": "apps/game-lab/turbo-lap/BENCHMARK.md",
+          "references": [
+            "Micro Machines 시리즈",
+            "Mario Kart 시리즈",
+            "Art of Rally"
+          ],
+          "implemented": [
+            "트랙 3개(서킷·하버·서밋)와 트랙 선택 화면",
+            "진행 구조: 3위 안에 들면 다음 트랙 열림, 트랙별 별·최고 기록",
+            "미니맵",
+            "역주행 경고"
+          ],
+          "remaining": [
+            "차끼리 부딪힘과 벽·장애물",
+            "소리(엔진·스키드·부스트)",
+            "출발 부스트",
+            "타임 어택과 고스트 차",
+            "난이도 선택과 일시정지",
+            "게임패드 지원",
+            "첫 판 조작 안내",
+            "부스트 패드 또는 아이템",
+            "서밋 트랙 난이도 사람 손 확인"
+          ]
+        }
       },
       {
         "slug": "hearthvale",
@@ -561,7 +657,10 @@
         },
         "tests": 9,
         "path": "apps/game-lab/hearthvale",
-        "screenshot": "docs/game-dev/screenshots/game-lab-hearthvale.png"
+        "screenshot": "docs/game-dev/screenshots/game-lab-hearthvale.png",
+        "version": null,
+        "controls": null,
+        "benchmark": null
       },
       {
         "slug": "rogue-legends",
@@ -590,9 +689,59 @@
             "status": "verify-ready (not registered)"
           }
         },
-        "tests": 18,
+        "tests": 26,
         "path": "apps/game-lab/rogue-legends",
-        "screenshot": "docs/game-dev/screenshots/game-lab-rogue-legends.png"
+        "screenshot": "docs/game-dev/screenshots/game-lab-rogue-legends.png",
+        "version": "0.8.0",
+        "controls": {
+          "keyboard": [
+            "숫자키 1–9: 카드 내기 (대상이 여럿이면 같은 숫자 한 번 더)",
+            "Tab: 대상 바꾸기",
+            "E: 턴 종료",
+            "Z · X · C: 비약 1–3번 칸 마시기",
+            "A: 뽑을 카드 보기 · S: 버린 카드 보기",
+            "D: 덱 보기",
+            "Esc: 취소·창 닫기",
+            "M: 음악 켜기/끄기"
+          ],
+          "touch": [
+            "카드 탭: 내기 (대상이 여럿이면 적 탭)",
+            "비약 탭: 마시기",
+            "뽑을 카드·버린 카드 탭: 더미 보기",
+            "지도 칸·버튼 탭 (끌기·길게 누르기 없음)"
+          ],
+          "gamepad": [
+            "십자키/왼쪽 스틱: 포커스 이동 (카드·비약·버튼·지도 칸)",
+            "A: 선택",
+            "B: 취소",
+            "X: 턴 종료",
+            "Y: 덱 보기",
+            "LB / RB: 대상 바꾸기"
+          ]
+        },
+        "benchmark": {
+          "file": "apps/game-lab/rogue-legends/BENCHMARK.md",
+          "references": [
+            "Slay the Spire",
+            "Monster Train",
+            "Balatro"
+          ],
+          "implemented": [
+            "비약(소모품) 6종·벨트 3칸: 전투 중 에너지 없이 사용, 전투·정예·보물·상점에서 획득, 리플레이 검증 포함",
+            "이번 턴 받을 피해 합계와 잃을 체력 미리보기 (치명상 경고)",
+            "뽑을 카드·버린 카드·소멸 더미 보기"
+          ],
+          "remaining": [
+            "판 사이 해금(카드·유물)",
+            "난이도 단계 확장과 해금",
+            "카드 희귀도·보스 유물 선택",
+            "사건 10종·유물 25종 이상",
+            "첫 판 안내",
+            "터치 전용 조작(길게 눌러 툴팁, 끌어서 내기)",
+            "세 번째 영웅·3막",
+            "봇·시뮬레이터에 비약 반영 후 밸런스 재조정"
+          ]
+        }
       },
       {
         "slug": "survival-world",
@@ -634,7 +783,10 @@
         },
         "tests": 8,
         "path": "apps/game-lab/survival-world",
-        "screenshot": "docs/game-dev/screenshots/game-lab-survival-world.png"
+        "screenshot": "docs/game-dev/screenshots/game-lab-survival-world.png",
+        "version": null,
+        "controls": null,
+        "benchmark": null
       },
       {
         "slug": "arena-tactics",
@@ -664,9 +816,50 @@
             "metric": "turns (lower is better)"
           }
         },
-        "tests": 8,
+        "tests": 14,
         "path": "apps/game-lab/arena-tactics",
-        "screenshot": "docs/game-dev/screenshots/game-lab-arena-tactics.png"
+        "screenshot": "docs/game-dev/screenshots/game-lab-arena-tactics.png",
+        "version": "0.7.0",
+        "controls": {
+          "keyboard": [
+            "1–3 아군 선택",
+            "G 경계",
+            "T 위험 범위 켜기/끄기",
+            "Z 되돌리기(이번 턴)",
+            "E 턴 종료",
+            "M 소리 끄기/켜기",
+            "L 한국어/English"
+          ],
+          "touch": [
+            "아군 탭 → 파란 칸 탭으로 이동",
+            "붉은 적 탭으로 공격, 초록 아군 탭으로 치료(의무병)",
+            "적 탭 → 그 적이 다음 턴 닿는 범위",
+            "화면 버튼: 경계·대기·되돌리기·턴 종료·위험 범위"
+          ],
+          "gamepad": []
+        },
+        "benchmark": {
+          "file": "apps/game-lab/arena-tactics/BENCHMARK.md",
+          "references": [
+            "XCOM 시리즈",
+            "Into the Breach",
+            "Fire Emblem 시리즈"
+          ],
+          "implemented": [
+            "경계(반응 공격) 명령 — 리플레이 검증 포함",
+            "전체 적 위험 범위 표시 토글"
+          ],
+          "remaining": [
+            "임무 간 분대 성장·장비 선택",
+            "임무 순차 해금과 캠페인 진행 표시",
+            "영웅별 고유 기술(재사용 대기)",
+            "적의 다음 행동 예고",
+            "승리 조건 다양화(거점·호위·버티기)",
+            "키보드 커서·게임패드 조작",
+            "난이도 선택",
+            "색각 보조·글자 크기 설정"
+          ]
+        }
       },
       {
         "slug": "riftward",
@@ -696,9 +889,55 @@
             "metric": "score (higher is better)"
           }
         },
-        "tests": 6,
+        "tests": 12,
         "path": "apps/game-lab/riftward",
-        "screenshot": "docs/game-dev/screenshots/game-lab-riftward.png"
+        "screenshot": "docs/game-dev/screenshots/game-lab-riftward.png",
+        "version": "0.6.0",
+        "controls": {
+          "keyboard": [
+            "방향키: 칸 선택 이동",
+            "1·2·3: 선택한 빈 칸에 화살·서리·대포탑 짓기",
+            "U: 선택한 탑 강화",
+            "X: 선택한 탑 판매",
+            "T: 선택한 탑 조준 우선순위 바꾸기",
+            "Space: 웨이브 시작",
+            "F: 2배속 켬/끔",
+            "P: 일시정지",
+            "M: 소리 켬/끔"
+          ],
+          "touch": [
+            "빈 칸 탭 → 탑 종류 버튼으로 짓기",
+            "탑 탭 → 강화·판매·조준 우선순위 버튼",
+            "▶ 버튼: 웨이브 시작",
+            "2× / 일시정지 버튼"
+          ],
+          "gamepad": []
+        },
+        "benchmark": {
+          "file": "apps/game-lab/riftward/BENCHMARK.md",
+          "references": [
+            "Kingdom Rush",
+            "Bloons TD",
+            "Plants vs. Zombies"
+          ],
+          "implemented": [
+            "다음 웨이브 예고(적 구성·체력 합·보상·조언)",
+            "탑 조준 우선순위(선두·후미·강한 적·약한 적, 검증 기록 포함)",
+            "짓기 전 사거리 미리보기",
+            "일시정지",
+            "키보드 조작(칸 이동·강화·판매·조준·배속)"
+          ],
+          "remaining": [
+            "단계별 튜토리얼과 적 도감",
+            "맵 해금·별 진행",
+            "웨이브 일찍 부르기 보상",
+            "쿨타임 기술",
+            "강화 갈래",
+            "웨이브 중 짓기·강화",
+            "맵·적 추가와 무한 모드",
+            "게임패드·색각 보조"
+          ]
+        }
       },
       {
         "slug": "starfall",
@@ -729,9 +968,56 @@
             "proof": "{ inputs: run-length per-tick input codes }"
           }
         },
-        "tests": 6,
+        "tests": 13,
         "path": "apps/game-lab/starfall",
-        "screenshot": "docs/game-dev/screenshots/game-lab-starfall.png"
+        "screenshot": "docs/game-dev/screenshots/game-lab-starfall.png",
+        "version": "0.8.0",
+        "controls": {
+          "keyboard": [
+            "←↑→↓ / WASD 이동",
+            "Shift 집중(느리게, 판정점 표시)",
+            "X 폭탄",
+            "P / Esc 일시정지",
+            "M 소리 켬·끔"
+          ],
+          "touch": [
+            "화면을 끌어서 이동",
+            "집중 버튼(누를 때마다 켬·끔)",
+            "폭탄 버튼"
+          ],
+          "gamepad": [
+            "왼쪽 스틱 / 십자키 이동",
+            "A · RB · RT 집중(누르는 동안)",
+            "X · B 폭탄",
+            "Start 일시정지",
+            "메뉴 선택은 미지원(키보드·터치로 선택)"
+          ]
+        },
+        "benchmark": {
+          "file": "apps/game-lab/starfall/BENCHMARK.md",
+          "references": [
+            "동방 프로젝트 시리즈(탄막 슈팅)",
+            "도돈파치 시리즈(아케이드 탄막)",
+            "이카루가(패턴형 슈팅)"
+          ],
+          "implemented": [
+            "아케이드 런: 세 스테이지 연속 진행(목숨·파워·폭탄·점수 이월, 스테이지 클리어 보너스)",
+            "점수 익스텐드(런에서 12만·26만 점에 목숨 +1)",
+            "게임패드 조작",
+            "보스 이름·페이즈·남은 시간 HUD",
+            "런 결과 화면의 스테이지별 기록"
+          ],
+          "remaining": [
+            "난이도 선택(쉬움/보통/어려움)",
+            "점수 배율·체인 시스템",
+            "리플레이 다시 보기",
+            "연습 모드(보스·페이즈 선택)",
+            "첫 플레이 튜토리얼",
+            "게임패드 메뉴 조작·키 설정",
+            "기체(샷 타입) 선택",
+            "접근성 옵션(탄 색·대비, 화면 흔들림 세부 조절)"
+          ]
+        }
       },
       {
         "slug": "nightbloom",
@@ -739,7 +1025,7 @@
         "genre": "survivor",
         "status": "playable",
         "engine": "web (ES modules, Canvas 2D, Web Audio, shared FX engine)",
-        "summary": "오리지널 서바이버 액션 — 등불지기가 밤의 정원에서 몰려오는 생물을 버팁니다. 무기 5종·부적 5종(레벨업마다 3개 중 선택), 밤 3개·보스 3종(씨앗 탄막·분노·새벽 제한), 정예. 결정적 시뮬레이션(자체 sin/cos), 틱 입력 기록 리플레이 검증, 키보드·터치 스틱, 한국어/영어.",
+        "summary": "오리지널 서바이버 액션 — 등불지기가 밤의 정원에서 몰려오는 생물을 버팁니다. 무기 5종·부적 5종(레벨업마다 3개 중 선택)·무기 진화 5종, 밤 3개·보스 3종(씨앗 탄막·분노·새벽 제한), 정예. 결정적 시뮬레이션(자체 sin/cos), 틱 입력 기록 리플레이 검증, 키보드·터치 스틱·게임패드, 한국어/영어.",
         "created": "2026-12-07",
         "learnedFrom": [],
         "portal": {
@@ -762,9 +1048,50 @@
             "proof": "{ inputs: run-length per-tick input codes }"
           }
         },
-        "tests": 9,
+        "tests": 18,
         "path": "apps/game-lab/nightbloom",
-        "screenshot": "docs/game-dev/screenshots/game-lab-nightbloom.png"
+        "screenshot": "docs/game-dev/screenshots/game-lab-nightbloom.png",
+        "version": "0.7.0",
+        "controls": {
+          "keyboard": [
+            "방향키 / WASD: 이동",
+            "1·2·3: 레벨업 카드 선택",
+            "P / Esc: 일시정지",
+            "M: 소리 켜고 끄기"
+          ],
+          "touch": [
+            "화면 어디든 누르고 끌기: 그 방향으로 이동(가상 스틱)",
+            "레벨업 카드·버튼 누르기"
+          ],
+          "gamepad": [
+            "왼쪽 스틱 / 십자키: 이동",
+            "레벨업: 좌우로 카드 고르고 A",
+            "Start: 일시정지, 일시정지 중 A: 계속"
+          ]
+        },
+        "benchmark": {
+          "file": "apps/game-lab/nightbloom/BENCHMARK.md",
+          "references": [
+            "Vampire Survivors",
+            "Brotato",
+            "20 Minutes Till Dawn"
+          ],
+          "implemented": [
+            "무기 진화 5종(무기 Lv5 + 짝 부적, 다음 레벨업에 확정 제시)",
+            "진화 도감(첫 화면·일시정지)과 레벨업 카드의 진화 짝 안내",
+            "결과 화면 무기별 피해 통계",
+            "게임패드 입력"
+          ],
+          "remaining": [
+            "다시 뽑기·건너뛰기",
+            "판 밖 영구 성장",
+            "정예 보물 상자·바닥 아이템",
+            "화면 밖 위험 표시·피해 숫자",
+            "시작 캐릭터 선택",
+            "게임 안 설정 화면",
+            "진화 포함 밸런스 재조정"
+          ]
+        }
       },
       {
         "slug": "brickstar",
@@ -772,7 +1099,7 @@
         "genre": "breakout",
         "status": "playable",
         "engine": "web (ES modules, Canvas 2D, Web Audio, shared FX engine)",
-        "summary": "오리지널 벽돌깨기 — 패들로 공을 튕겨 우주 정거장의 블록을 부숩니다. 단단한 블록·금속·폭발 블록, 캡슐 6종(넓은 패들·멀티볼·느린 공·레이저·붙잡기·생명), 스테이지 10개. 고정 틱 결정론, 입력 기록 리플레이 검증, 키보드·끌기·탭, 한국어/영어.",
+        "summary": "오리지널 벽돌깨기 — 패들로 공을 튕겨 우주 정거장의 블록을 부숩니다. 단단한 블록·금속·폭발 블록, 캡슐 7종(넓은 패들·멀티볼·느린 공·레이저·붙잡기·생명·관통 공[서바이벌]), 스테이지 10개 + 끝없는 서바이벌. 별 30개와 잠금 해제 진행. 고정 틱 결정론, 입력 기록 리플레이 검증, 키보드·끌기·탭, 한국어/영어.",
         "created": "2026-12-11",
         "learnedFrom": [],
         "portal": {
@@ -795,9 +1122,48 @@
             "proof": "{ inputs: run-length input codes per 1/120 s tick }"
           }
         },
-        "tests": 8,
+        "tests": 16,
         "path": "apps/game-lab/brickstar",
-        "screenshot": "docs/game-dev/screenshots/game-lab-brickstar.png"
+        "screenshot": "docs/game-dev/screenshots/game-lab-brickstar.png",
+        "version": "0.9.0",
+        "controls": {
+          "keyboard": [
+            "←→ 또는 A D: 패들 이동",
+            "Space · ↑ · W · Enter: 공 발사 / 레이저",
+            "P: 일시정지",
+            "M: 소리 켜고 끄기",
+            "Esc: 첫 화면으로"
+          ],
+          "touch": [
+            "끌기: 패들 이동",
+            "탭: 공 발사 / 레이저",
+            "일시정지 중 탭: 계속"
+          ],
+          "gamepad": []
+        },
+        "benchmark": {
+          "file": "apps/game-lab/brickstar/BENCHMARK.md",
+          "references": [
+            "Breakout",
+            "Arkanoid",
+            "DX-Ball"
+          ],
+          "implemented": [
+            "별(S3·A2·B1)과 스테이지 잠금 해제 진행, 다음 별 안내",
+            "서바이벌 모드(내려오는 벽, 날마다 같은 벽, 오늘·역대 최고 기록, verifySurvival)",
+            "관통 공 캡슐(서바이벌 전용)"
+          ],
+          "remaining": [
+            "서바이벌 기록 포털 순위 등록",
+            "스테이지 추가와 새 블록",
+            "나쁜 캡슐",
+            "게임패드 지원",
+            "마지막 블록 도움 장치",
+            "보스 스테이지",
+            "접근성 설정",
+            "관통 공의 일반 스테이지 적용 여부"
+          ]
+        }
       },
       {
         "slug": "lumen",
@@ -828,9 +1194,48 @@
             "proof": "{ taps: [cell index, ...] }"
           }
         },
-        "tests": 8,
+        "tests": 16,
         "path": "apps/game-lab/lumen",
-        "screenshot": "docs/game-dev/screenshots/game-lab-lumen.png"
+        "screenshot": "docs/game-dev/screenshots/game-lab-lumen.png",
+        "version": "0.6.0",
+        "controls": {
+          "keyboard": [
+            "방향키: 칸 고르기",
+            "Space / Enter: 고른 칸 누르기(돌리기)",
+            "Z / Backspace: 되돌리기",
+            "Y / Shift+Z: 다시 하기",
+            "R: 처음부터",
+            "C: 색 글자 표시 켜기·끄기",
+            "M: 소리 켜기·끄기",
+            "Esc: 퍼즐 목록으로"
+          ],
+          "touch": [
+            "칸 누르기: 거울·반거울 뒤집기, 발사기 돌리기",
+            "아래 단추: 되돌리기 · 다시 하기 · 처음부터 · 색 글자 · 처음으로"
+          ],
+          "gamepad": []
+        },
+        "benchmark": {
+          "file": "apps/game-lab/lumen/BENCHMARK.md",
+          "references": [
+            "Lazors",
+            "Laser Maze (ThinkFun)",
+            "Chromatron"
+          ],
+          "implemented": [
+            "별·진행 막대·이어하기와 순서대로 열리는 퍼즐(2개까지 건너뛰기)",
+            "색 글자 표시(색 구별 보조: 글자 + 빛줄기 무늬)",
+            "다시 하기(redo)"
+          ],
+          "remaining": [
+            "퍼즐 30개 이상과 챕터 묶음",
+            "따라 하기 방식의 처음 배우기",
+            "오늘의 퍼즐과 연속 기록",
+            "새 조각(색 필터·프리즘·옮기는 거울)",
+            "게임패드 조작",
+            "설정 화면"
+          ]
+        }
       },
       {
         "slug": "orbit-golf",
@@ -861,9 +1266,54 @@
             "proof": "{ shots: [[angle 0..719, power 1..100], ...] }"
           }
         },
-        "tests": 10,
+        "tests": 18,
         "path": "apps/game-lab/orbit-golf",
-        "screenshot": "docs/game-dev/screenshots/game-lab-orbit-golf.png"
+        "screenshot": "docs/game-dev/screenshots/game-lab-orbit-golf.png",
+        "version": "0.6.0",
+        "controls": {
+          "keyboard": [
+            "←→ 또는 A/D: 방향 (Shift: 미세)",
+            "↑↓ 또는 W/S: 세기",
+            "Space/Enter: 샷",
+            "Esc: 홀 목록",
+            "M: 소리 켬/끔"
+          ],
+          "touch": [
+            "화면을 누르고 뒤로 끌었다 놓기: 반대 방향으로 샷 (끈 길이 = 세기)",
+            "버튼 터치: 홀 선택·라운드·다음 홀·멀리건"
+          ],
+          "gamepad": [
+            "왼쪽 스틱/십자키 ←→: 방향",
+            "왼쪽 스틱/십자키 ↑↓: 세기",
+            "LB/RB 누른 채: 미세 조준",
+            "A: 샷 / 화면의 주 버튼",
+            "B 또는 Start: 홀 목록"
+          ]
+        },
+        "benchmark": {
+          "file": "apps/game-lab/orbit-golf/BENCHMARK.md",
+          "references": [
+            "Golf With Your Friends",
+            "Wonderputt",
+            "What the Golf?"
+          ],
+          "implemented": [
+            "9홀 라운드(합계 타수)와 스코어카드, 최고 라운드 저장",
+            "라운드 리플레이 검증(verifyRound)",
+            "게임패드 조작",
+            "직전 샷 표시"
+          ],
+          "remaining": [
+            "라운드 이어 하기(중간 저장)",
+            "홀 추가와 두 번째 코스",
+            "홀별 추가 목표(수집물·별)",
+            "샷 다시 보기 화면",
+            "같은 기기에서 번갈아 치기",
+            "라운드 기록 포털 순위",
+            "접근성 설정·게임패드 메뉴 이동",
+            "배경 음악"
+          ]
+        }
       },
       {
         "slug": "prismine",
@@ -871,7 +1321,7 @@
         "genre": "match3",
         "status": "playable",
         "engine": "web (ES modules, Canvas 2D, Web Audio, shared FX engine)",
-        "summary": "오리지널 매치-3 퍼즐 — 광부 로봇과 결정을 바꿔 3개 이상을 맞춥니다. 광선·폭탄·프리즘 특수 결정과 특수끼리 조합, 얼음·바위 장애물, 점수·색 모으기·얼음·바위 목표의 단계 12개(봇 40판으로 난이도 보정). 색과 모양을 함께 구분, 시드 결정론, 교환 기록 리플레이 검증, 끌기·두 번 누르기·키보드, 한국어/영어.",
+        "summary": "오리지널 매치-3 퍼즐 — 광부 로봇과 결정을 바꿔 3개 이상을 맞춥니다. 광선·폭탄·프리즘 특수 결정과 특수끼리 조합, 얼음·바위 장애물, 점수·색 모으기·얼음·바위·유물 내려보내기 목표의 단계 15개(봇 40판으로 난이도 보정). 색과 모양을 함께 구분, 시드 결정론, 교환 기록 리플레이 검증, 끌기·두 번 누르기·키보드, 한국어/영어.",
         "created": "2026-12-11",
         "learnedFrom": [],
         "portal": {
@@ -894,9 +1344,49 @@
             "proof": "{ moves: two base-36 chars per swap (cell*2 + 0 right / 1 down) }"
           }
         },
-        "tests": 8,
+        "tests": 17,
         "path": "apps/game-lab/prismine",
-        "screenshot": "docs/game-dev/screenshots/game-lab-prismine.png"
+        "screenshot": "docs/game-dev/screenshots/game-lab-prismine.png",
+        "version": "0.6.0",
+        "controls": {
+          "keyboard": [
+            "방향키(WASD): 칸 고르기",
+            "Space/Enter 후 방향키: 그 방향 결정과 교환",
+            "H: 힌트",
+            "R: 다시 시작",
+            "M: 소리 켬/끔",
+            "Esc: 단계 목록"
+          ],
+          "touch": [
+            "결정을 끌어서 이웃과 교환",
+            "두 결정을 차례로 눌러 교환",
+            "화면 버튼: 단계 선택·상점·언어·이동 +5"
+          ],
+          "gamepad": []
+        },
+        "benchmark": {
+          "file": "apps/game-lab/prismine/BENCHMARK.md",
+          "references": [
+            "Candy Crush Saga",
+            "Bejeweled",
+            "Homescapes"
+          ],
+          "implemented": [
+            "유물 발굴 목표(맨 아래까지 내려보내기) + 단계 13~15",
+            "단계 지도 잠금(앞 단계 클리어 시 열림)과 별 합계",
+            "연쇄 ×n 문구"
+          ],
+          "remaining": [
+            "목표에 도움이 되는 수를 고르는 힌트",
+            "뒤쪽 장애물(잠긴 결정·퍼지는 장애물)",
+            "단계 30개 이상과 사람 플레이 기준 재조정",
+            "손가락 안내가 있는 처음 배우기",
+            "일시정지·설정 화면",
+            "게임패드 조작",
+            "판 안에서 쓰는 무료 도구",
+            "매일 다른 판"
+          ]
+        }
       },
       {
         "slug": "volthop",
@@ -927,13 +1417,164 @@
             "proof": "{ inputs: run-length input bit masks per 1/120 s tick }"
           }
         },
-        "tests": 8,
+        "tests": 15,
         "path": "apps/game-lab/volthop",
-        "screenshot": "docs/game-dev/screenshots/game-lab-volthop.png"
+        "screenshot": "docs/game-dev/screenshots/game-lab-volthop.png",
+        "version": "0.8.0",
+        "controls": {
+          "keyboard": [
+            "←→ / A D 이동",
+            "Z · Space · ↑ · W · J 점프 (길게 누르면 높이)",
+            "X · Shift · K 대시",
+            "R 다시",
+            "P 일시정지",
+            "G 고스트 켬/끔",
+            "M 소리",
+            "Esc 처음 화면"
+          ],
+          "touch": [
+            "◀ ▶ 이동 버튼",
+            "⤒ 점프 버튼",
+            "⚡ 대시 버튼",
+            "화면 탭으로 일시정지 풀기",
+            "첫 화면 👻 버튼으로 고스트 켬/끔"
+          ],
+          "gamepad": [
+            "왼쪽 스틱 / 십자키 좌우 이동",
+            "A 점프",
+            "X · B · RB · RT 대시",
+            "Start 일시정지",
+            "Back 다시",
+            "메뉴: 십자키·스틱으로 고르고 A로 선택"
+          ]
+        },
+        "benchmark": {
+          "file": "apps/game-lab/volthop/BENCHMARK.md",
+          "references": [
+            "Celeste",
+            "Super Meat Boy",
+            "N++"
+          ],
+          "implemented": [
+            "개인 최고 판 고스트(입력 기록 재생) + 고스트 대비 시간 차 + 방 목록 최고 시간",
+            "게임패드 지원(플레이·일시정지·다시·메뉴 선택)"
+          ],
+          "remaining": [
+            "조작 키 바꾸기(리매핑)와 접근성 보조(속도 낮추기 등, 기록 제외)",
+            "방 묶음(월드)과 잠금 해제 흐름, 방 수 늘리기",
+            "방 안 체크포인트가 필요한 긴 방 / 움직이는 발판 등 새 장치",
+            "죽은 직후 즉시 재시작 옵션과 전체 통계(총 죽음·총 시간)",
+            "8방향 대시 등 이동 기술 확장",
+            "고스트 클라우드 동기화·친구/세계 기록 고스트",
+            "배경 음악"
+          ]
+        }
       }
     ]
   },
   "devlog": [
+    {
+      "hash": "53ebb1f",
+      "date": "2026-12-12",
+      "area": "prismine",
+      "subject": "feat(prismine): relic objective with three new levels and level-map unlocks from the genre benchmark (v0.6.0)"
+    },
+    {
+      "hash": "8ad138d",
+      "date": "2026-12-12",
+      "area": "turbo-lap",
+      "subject": "feat(turbo-lap): two new circuits, track select with career stars, minimap and wrong-way warning from the genre benchmark (v0.5.0)"
+    },
+    {
+      "hash": "42d02ac",
+      "date": "2026-12-12",
+      "area": "brickstar",
+      "subject": "feat(brickstar): star progression with unlocks, daily survival wall and pierce capsule from the genre benchmark (v0.9.0)"
+    },
+    {
+      "hash": "3e5cead",
+      "date": "2026-12-12",
+      "area": "rogue-legends",
+      "subject": "feat(rogue-legends): flasks, incoming-damage preview and pile viewer from the genre benchmark (v0.8.0)"
+    },
+    {
+      "hash": "e13f00e",
+      "date": "2026-12-12",
+      "area": "nightbloom",
+      "subject": "feat(nightbloom): weapon evolutions, recipe guide and per-weapon damage from the genre benchmark (v0.7.0)"
+    },
+    {
+      "hash": "9dc84ea",
+      "date": "2026-12-12",
+      "area": "beat-lab",
+      "subject": "feat(beat-lab): groove gauge, clear lamps, timing feedback, scroll speed and pause from the genre benchmark (v0.6.0)"
+    },
+    {
+      "hash": "f95d256",
+      "date": "2026-12-12",
+      "area": "orbit-golf",
+      "subject": "feat(orbit-golf): 9-hole round with scorecard, gamepad and last-shot marker from the genre benchmark (v0.6.0)"
+    },
+    {
+      "hash": "8bcd51e",
+      "date": "2026-12-12",
+      "area": "starfall",
+      "subject": "feat(starfall): arcade run across three stages, score extends, gamepad and boss HUD from the genre benchmark (v0.8.0)"
+    },
+    {
+      "hash": "c060083",
+      "date": "2026-12-12",
+      "area": "volthop",
+      "subject": "feat(volthop): personal-best ghost and gamepad support from the genre benchmark (v0.8.0)"
+    },
+    {
+      "hash": "c2f38f8",
+      "date": "2026-12-12",
+      "area": "riftward",
+      "subject": "feat(riftward): next-wave preview and tower targeting priority from the genre benchmark (v0.6.0)"
+    },
+    {
+      "hash": "e6cb006",
+      "date": "2026-12-12",
+      "area": "lumen",
+      "subject": "feat(lumen): star progression, colour-letter mode and redo from the genre benchmark (v0.6.0)"
+    },
+    {
+      "hash": "0520746",
+      "date": "2026-12-12",
+      "area": "arena-tactics",
+      "subject": "feat(arena-tactics): guard stance and danger-zone overlay from the genre benchmark (v0.7.0)"
+    },
+    {
+      "hash": "ceac636",
+      "date": "2026-12-12",
+      "area": "game-lab",
+      "subject": "feat(game-lab): feed carries version, controls and genre benchmark per lab game"
+    },
+    {
+      "hash": "82f3d45",
+      "date": "2026-12-12",
+      "area": "general",
+      "subject": "Merge base into 3d-asset-library-alt; keep the other session's profiles.json"
+    },
+    {
+      "hash": "290b16f",
+      "date": "2026-12-12",
+      "area": "general",
+      "subject": "3D asset library (WIP): licence gate, BP ids, registry CLI, first real ingest"
+    },
+    {
+      "hash": "4fe6534",
+      "date": "2026-12-12",
+      "area": "general",
+      "subject": "hub: claim BITPARK 3D asset pipeline files"
+    },
+    {
+      "hash": "70c27b1",
+      "date": "2026-12-12",
+      "area": "general",
+      "subject": "Control Center: Gameplay and Characters tabs (roadmap phase 10)"
+    },
     {
       "hash": "db52344",
       "date": "2026-12-12",
@@ -1071,108 +1712,6 @@
       "date": "2026-12-11",
       "area": "general",
       "subject": "Merge branch 'claude/relaxed-ramanujan-83okpi' of https://github.com/nyuwave1-pixel/robot-platform into claude/relaxed-ramanujan-83okpi"
-    },
-    {
-      "hash": "953d187",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "Merge VFX runtime from the parallel session; keep VfxDirector, add batch stats and per-weapon muzzles"
-    },
-    {
-      "hash": "c8a2699",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "unity-studio: connect Unity's VFX Manager (clock per quality, empty-batch flush, batch report)"
-    },
-    {
-      "hash": "15947e3",
-      "date": "2026-12-11",
-      "area": "hub",
-      "subject": "docs(hub): request PC check of Blender VFX sources"
-    },
-    {
-      "hash": "1302c08",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "Unity: Blender→Unity rigged character pipeline + VFXManager/Shuriken VFX library"
-    },
-    {
-      "hash": "3496b6f",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "Merge branch 'claude/relaxed-ramanujan-83okpi' of https://github.com/nyuwave1-pixel/robot-platform into claude/relaxed-ramanujan-83okpi"
-    },
-    {
-      "hash": "dd60c89",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "Blender VFX sources: flipbook renderer, FX meshes, recipes and prefab builder"
-    },
-    {
-      "hash": "2666b19",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "UnityCompileCheck: keep the XML comment valid (no double dash)"
-    },
-    {
-      "hash": "10371eb",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "UnityCompileCheck: tar needs --wildcards to extract the managed DLLs"
-    },
-    {
-      "hash": "8c08174",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "Unity VFX runtime: VFXManager timing per quality, VfxDirector, starter particle prefab builder"
-    },
-    {
-      "hash": "8a54a28",
-      "date": "2026-12-11",
-      "area": "hub",
-      "subject": "docs(hub): BRICKSTAR deployed to airobotphysical.com"
-    },
-    {
-      "hash": "0259c66",
-      "date": "2026-12-11",
-      "area": "hub",
-      "subject": "docs(hub): BRICKSTAR registration requested, airobotverse PR #18"
-    },
-    {
-      "hash": "2577cee",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "BRICKSTAR: original brick breaker in the game lab, portal points and PP items"
-    },
-    {
-      "hash": "bf3bb41",
-      "date": "2026-12-11",
-      "area": "hub",
-      "subject": "docs(hub): LUMEN deployed to airobotphysical.com"
-    },
-    {
-      "hash": "77ff9ce",
-      "date": "2026-12-11",
-      "area": "hub",
-      "subject": "docs(hub): LUMEN BIT PARK request sent, airobotverse PR open"
-    },
-    {
-      "hash": "3ae2390",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "LUMEN: original laser puzzle (12 generated puzzles, colour mixing, splitters, gates) with portal RP, replay verify and PP shop"
-    },
-    {
-      "hash": "9bdb87a",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "Merge branch 'claude/relaxed-ramanujan-83okpi' of https://github.com/nyuwave1-pixel/robot-platform into claude/relaxed-ramanujan-83okpi"
-    },
-    {
-      "hash": "9428800",
-      "date": "2026-12-11",
-      "area": "hub",
-      "subject": "docs(hub): ORBIT GOLF deployed to airobotphysical.com, BIT PARK request sent"
     }
   ]
 }
