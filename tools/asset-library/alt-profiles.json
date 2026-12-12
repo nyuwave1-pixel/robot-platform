@@ -1,0 +1,52 @@
+{
+  "_note": "Game-type profiles for BIT PARK 3D assets. 'clips' are the animation names a character needs for that game type (case-insensitive match on the clip name, any of the listed synonyms). Budgets are LOD0 triangles / largest texture per platform. Pipeline categories map to apps/unity-studio/BlenderPipeline~/budgets.json.",
+  "schema": "bitpark-3d-profiles/1",
+  "platforms": ["pc", "mobile", "web"],
+  "categories": {
+    "CHR": { "name": "Characters",   "pipeline": "character", "folder": "Characters" },
+    "MON": { "name": "Monsters",     "pipeline": "character", "folder": "Monsters" },
+    "NPC": { "name": "NPC",          "pipeline": "character", "folder": "NPC" },
+    "PET": { "name": "Pets",         "pipeline": "character", "folder": "Pets" },
+    "WPN": { "name": "Weapons",      "pipeline": "weapon",    "folder": "Weapons" },
+    "ARM": { "name": "Armor",        "pipeline": "weapon",    "folder": "Armor" },
+    "VEH": { "name": "Vehicles",     "pipeline": "hero",      "folder": "Vehicles" },
+    "BLD": { "name": "Buildings",    "pipeline": "environment", "folder": "Buildings" },
+    "ENV": { "name": "Environment",  "pipeline": "environment", "folder": "Environment" },
+    "PRP": { "name": "Props",        "pipeline": "prop",      "folder": "Props" },
+    "ITM": { "name": "Items",        "pipeline": "prop",      "folder": "Items" },
+    "FX":  { "name": "Effects",      "pipeline": "vfx",       "folder": "Effects" },
+    "UI":  { "name": "UI 3D objects","pipeline": "prop",      "folder": "UI" }
+  },
+  "profiles": {
+    "mmorpg": {
+      "name": "MMORPG",
+      "rig": "humanoid",
+      "clips": [["idle"], ["walk"], ["run", "sprint", "jog"], ["attack", "slash", "punch", "sword"], ["skill", "cast", "spell"], ["hit", "hurt", "hitreact"], ["death", "die"], ["jump"], ["victory", "win", "cheer", "dance"]],
+      "budgets": { "pc": { "tris": 40000, "texture": 2048 }, "mobile": { "tris": 12000, "texture": 1024 }, "web": { "tris": 15000, "texture": 1024 } }
+    },
+    "fps": {
+      "name": "FPS",
+      "rig": "humanoid",
+      "clips": [["idle"], ["walk"], ["run", "sprint"], ["fire", "shoot"], ["reload"], ["aim", "ads"], ["hit", "hurt", "hitreact"], ["death", "die"]],
+      "budgets": { "pc": { "tris": 40000, "texture": 2048 }, "mobile": { "tris": 10000, "texture": 1024 }, "web": { "tris": 15000, "texture": 1024 } }
+    },
+    "casual": {
+      "name": "Puzzle / casual",
+      "rig": "any",
+      "clips": [["idle"], ["walk", "move", "run"], ["jump"], ["celebrate", "victory", "win", "cheer", "dance", "wave", "yes"]],
+      "budgets": { "pc": { "tris": 8000, "texture": 1024 }, "mobile": { "tris": 3000, "texture": 512 }, "web": { "tris": 4000, "texture": 512 } }
+    },
+    "idle": {
+      "name": "Idle MMORPG",
+      "rig": "any",
+      "clips": [["idle"], ["attack", "slash", "punch"], ["hit", "hurt"], ["death", "die"]],
+      "budgets": { "pc": { "tris": 15000, "texture": 1024 }, "mobile": { "tris": 6000, "texture": 512 }, "web": { "tris": 6000, "texture": 512 } }
+    },
+    "static": {
+      "name": "Static object (props, weapons, buildings)",
+      "rig": "none",
+      "clips": [],
+      "budgets": { "pc": { "tris": 30000, "texture": 2048 }, "mobile": { "tris": 5000, "texture": 1024 }, "web": { "tris": 8000, "texture": 1024 } }
+    }
+  }
+}

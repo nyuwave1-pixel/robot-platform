@@ -1,52 +1,75 @@
 {
-  "_note": "Game-type profiles for BIT PARK 3D assets. 'clips' are the animation names a character needs for that game type (case-insensitive match on the clip name, any of the listed synonyms). Budgets are LOD0 triangles / largest texture per platform. Pipeline categories map to apps/unity-studio/BlenderPipeline~/budgets.json.",
+  "_note": "BITPARK character profiles and platform budgets (docs/3d/CHARACTER_STANDARD.md, PERFORMANCE_STANDARD.md). The asset library check, the Blender normalizer and the Unity package read this file; change numbers here only.",
   "schema": "bitpark-3d-profiles/1",
-  "platforms": ["pc", "mobile", "web"],
-  "categories": {
-    "CHR": { "name": "Characters",   "pipeline": "character", "folder": "Characters" },
-    "MON": { "name": "Monsters",     "pipeline": "character", "folder": "Monsters" },
-    "NPC": { "name": "NPC",          "pipeline": "character", "folder": "NPC" },
-    "PET": { "name": "Pets",         "pipeline": "character", "folder": "Pets" },
-    "WPN": { "name": "Weapons",      "pipeline": "weapon",    "folder": "Weapons" },
-    "ARM": { "name": "Armor",        "pipeline": "weapon",    "folder": "Armor" },
-    "VEH": { "name": "Vehicles",     "pipeline": "hero",      "folder": "Vehicles" },
-    "BLD": { "name": "Buildings",    "pipeline": "environment", "folder": "Buildings" },
-    "ENV": { "name": "Environment",  "pipeline": "environment", "folder": "Environment" },
-    "PRP": { "name": "Props",        "pipeline": "prop",      "folder": "Props" },
-    "ITM": { "name": "Items",        "pipeline": "prop",      "folder": "Items" },
-    "FX":  { "name": "Effects",      "pipeline": "vfx",       "folder": "Effects" },
-    "UI":  { "name": "UI 3D objects","pipeline": "prop",      "folder": "UI" }
-  },
-  "profiles": {
+  "characterProfiles": {
     "mmorpg": {
-      "name": "MMORPG",
+      "label": "MMORPG character",
       "rig": "humanoid",
-      "clips": [["idle"], ["walk"], ["run", "sprint", "jog"], ["attack", "slash", "punch", "sword"], ["skill", "cast", "spell"], ["hit", "hurt", "hitreact"], ["death", "die"], ["jump"], ["victory", "win", "cheer", "dance"]],
-      "budgets": { "pc": { "tris": 40000, "texture": 2048 }, "mobile": { "tris": 12000, "texture": 1024 }, "web": { "tris": 15000, "texture": 1024 } }
+      "heightM": [1.6, 2.0],
+      "requiredClips": ["Idle", "Walk", "Run", "Attack", "Skill", "Hit", "Death", "Jump", "Victory"],
+      "triangles": { "pc": 30000, "mobile": 12000, "web": 15000 },
+      "texture": { "pc": 2048, "mobile": 1024, "web": 1024 }
     },
     "fps": {
-      "name": "FPS",
+      "label": "FPS soldier (third person) + first-person arms",
       "rig": "humanoid",
-      "clips": [["idle"], ["walk"], ["run", "sprint"], ["fire", "shoot"], ["reload"], ["aim", "ads"], ["hit", "hurt", "hitreact"], ["death", "die"]],
-      "budgets": { "pc": { "tris": 40000, "texture": 2048 }, "mobile": { "tris": 10000, "texture": 1024 }, "web": { "tris": 15000, "texture": 1024 } }
+      "heightM": [1.7, 1.95],
+      "requiredClips": ["Idle", "Walk", "Run", "Fire", "Aim", "Reload", "Hit", "Death"],
+      "optionalClips": ["Recoil", "WeaponSwitch", "CrouchIdle", "CrouchWalk", "ProneIdle", "Crawl"],
+      "triangles": { "pc": 40000, "mobile": 15000, "web": 20000 },
+      "texture": { "pc": 2048, "mobile": 1024, "web": 1024 }
     },
     "casual": {
-      "name": "Puzzle / casual",
-      "rig": "any",
-      "clips": [["idle"], ["walk", "move", "run"], ["jump"], ["celebrate", "victory", "win", "cheer", "dance", "wave", "yes"]],
-      "budgets": { "pc": { "tris": 8000, "texture": 1024 }, "mobile": { "tris": 3000, "texture": 512 }, "web": { "tris": 4000, "texture": 512 } }
+      "label": "Puzzle / casual stylized character",
+      "rig": "generic",
+      "heightM": [0.5, 1.8],
+      "requiredClips": ["Idle", "Move", "Jump", "Celebrate", "Emote"],
+      "triangles": { "pc": 8000, "mobile": 4000, "web": 5000 },
+      "texture": { "pc": 1024, "mobile": 512, "web": 512 }
     },
     "idle": {
-      "name": "Idle MMORPG",
-      "rig": "any",
-      "clips": [["idle"], ["attack", "slash", "punch"], ["hit", "hurt"], ["death", "die"]],
-      "budgets": { "pc": { "tris": 15000, "texture": 1024 }, "mobile": { "tris": 6000, "texture": 512 }, "web": { "tris": 6000, "texture": 512 } }
+      "label": "Idle MMORPG unit (character, monster, pet)",
+      "rig": "generic",
+      "heightM": [0.3, 3.0],
+      "requiredClips": ["Idle", "Attack", "Hit", "Death"],
+      "optionalClips": ["Skill", "Victory", "Walk"],
+      "triangles": { "pc": 10000, "mobile": 5000, "web": 6000 },
+      "texture": { "pc": 1024, "mobile": 512, "web": 512 }
     },
-    "static": {
-      "name": "Static object (props, weapons, buildings)",
+    "prop": {
+      "label": "Static prop / item / building piece",
       "rig": "none",
-      "clips": [],
-      "budgets": { "pc": { "tris": 30000, "texture": 2048 }, "mobile": { "tris": 5000, "texture": 1024 }, "web": { "tris": 8000, "texture": 1024 } }
+      "heightM": [0.02, 60],
+      "requiredClips": [],
+      "triangles": { "pc": 10000, "mobile": 3000, "web": 5000 },
+      "texture": { "pc": 2048, "mobile": 1024, "web": 1024 }
     }
+  },
+  "clipAliases": {
+    "Idle": ["idle", "breathing", "stand"],
+    "Walk": ["walk", "walking"],
+    "Run": ["run", "running", "sprint"],
+    "Move": ["move", "walk", "run", "hop"],
+    "Attack": ["attack", "slash", "punch", "sword", "melee", "swing"],
+    "Skill": ["skill", "cast", "spell", "magic"],
+    "Hit": ["hit", "hurt", "damage", "recieve", "receive"],
+    "Death": ["death", "die", "dead"],
+    "Jump": ["jump"],
+    "Victory": ["victory", "cheer", "celebrate", "win"],
+    "Celebrate": ["celebrate", "victory", "cheer", "dance", "win"],
+    "Emote": ["emote", "wave", "dance", "yes", "no", "clap"],
+    "Fire": ["fire", "shoot", "shot"],
+    "Aim": ["aim", "ads"],
+    "Reload": ["reload"]
+  },
+  "platforms": {
+    "pc": { "maxDrawCalls": 2500, "maxTextureMB": 1024, "lodScreenHeights": [0.5, 0.2, 0.05] },
+    "mobile": { "maxDrawCalls": 300, "maxTextureMB": 256, "lodScreenHeights": [0.6, 0.3, 0.1] },
+    "web": { "maxDrawCalls": 500, "maxTextureMB": 192, "maxGlbMB": 8, "lodScreenHeights": [0.6, 0.3, 0.1] }
+  },
+  "categories": {
+    "CHR": "Characters", "MON": "Monsters", "NPC": "NPC", "WPN": "Weapons", "ARM": "Armor", "PET": "Pets",
+    "VEH": "Vehicles", "BLD": "Buildings", "ENV": "Environment", "PRP": "Props", "ITM": "Items", "FX": "Effects",
+    "ANM": "Animations", "UI": "UI"
   }
 }

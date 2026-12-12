@@ -12,7 +12,7 @@ export const APPROVAL = ['pending', 'approved', 'rejected'];
 
 export const loadJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
 export const POLICY = loadJson(join(HERE, 'licenses.json'));
-export const PROFILES = loadJson(join(HERE, 'profiles.json'));
+export const PROFILES = loadJson(join(HERE, 'alt-profiles.json'));
 
 export const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
 
