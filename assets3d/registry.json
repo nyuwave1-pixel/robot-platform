@@ -1,0 +1,2178 @@
+{
+  "schema": "bitpark-3d-library/1",
+  "counters": {
+    "PRP": 5,
+    "PET": 1,
+    "CHR": 9,
+    "ENV": 3,
+    "ANM": 1,
+    "FX": 6
+  },
+  "assets": [
+    {
+      "id": "BP-ANM-000001",
+      "name": "Universal Animation Library 1 (Standard)",
+      "category": "ANM",
+      "stage": "licensed",
+      "approval": "pending",
+      "tags": [
+        "animation",
+        "humanoid",
+        "mannequin",
+        "cc0"
+      ],
+      "games": [
+        "special-soldier-unity"
+      ],
+      "profile": "prop",
+      "platforms": [],
+      "source": {
+        "kind": "download",
+        "key": "quaternius/ual1",
+        "site": "",
+        "url": "https://quaternius.com",
+        "author": "Quaternius",
+        "originalFile": "apps/unity-studio/Assets/ThirdParty/Quaternius/UAL/UAL1_Standard.fbx"
+      },
+      "license": {
+        "spdx": "CC0-1.0",
+        "commercial": true,
+        "modify": true,
+        "attribution": false,
+        "attributionText": "",
+        "notes": "Humanoid clip source retargeted onto soldiers (U3). License.txt in the folder says CC0 1.0.",
+        "evidenceUrl": "https://quaternius.com",
+        "reviewedBy": ""
+      },
+      "files": [
+        {
+          "role": "in-place",
+          "path": "../apps/unity-studio/Assets/ThirdParty/Quaternius/UAL/UAL1_Standard.fbx",
+          "format": "fbx",
+          "bytes": 23754684,
+          "sha256": "21b32d912da3cb93426d974fb945e86f5b2e86970acd2ce89905e0fbf9f1dcc2"
+        }
+      ],
+      "stats": {},
+      "previews": [],
+      "versions": [
+        {
+          "v": 1,
+          "date": "2026-12-12",
+          "note": "scan",
+          "sha256": "21b32d912da3cb93426d974fb945e86f5b2e86970acd2ce89905e0fbf9f1dcc2"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-12",
+          "action": "scan",
+          "by": "claude-session",
+          "note": "registered in place from quaternius/ual1"
+        }
+      ]
+    },
+    {
+      "id": "BP-CHR-000001",
+      "name": "Cesium Man",
+      "category": "CHR",
+      "stage": "quarantine",
+      "approval": "pending",
+      "tags": [],
+      "games": [],
+      "profile": "mmorpg",
+      "platforms": [],
+      "source": {
+        "kind": "download",
+        "site": "Khronos glTF-Sample-Assets",
+        "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CesiumMan",
+        "downloadUrl": "",
+        "author": "Cesium",
+        "originalFile": "CesiumMan.glb",
+        "format": "glb",
+        "version": "",
+        "downloaded": "2026-12-12",
+        "sha256": "b7001eaeea8254bd44773bcd247e78696d94169388fbb2a1800fc69434e777d9"
+      },
+      "license": {
+        "spdx": "LicenseRef-LegalMark-Cesium",
+        "commercial": false,
+        "modify": false,
+        "attribution": false,
+        "attributionText": "",
+        "notes": "Mesh CC-BY-4.0 but the texture carries the Cesium logo (trademark, LicenseRef-LegalMark-Cesium): not cleared for a commercial game",
+        "evidenceUrl": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CesiumMan/metadata.json",
+        "verifiedBy": "claude-session",
+        "verifiedOn": "2026-12-12"
+      },
+      "files": [
+        {
+          "role": "original",
+          "path": "source/quarantine/BP-CHR-000001/CesiumMan.glb",
+          "format": "glb",
+          "bytes": 438044,
+          "sha256": "b7001eaeea8254bd44773bcd247e78696d94169388fbb2a1800fc69434e777d9"
+        }
+      ],
+      "stats": {},
+      "previews": [],
+      "versions": [
+        {
+          "v": 1,
+          "date": "2026-12-12",
+          "note": "added",
+          "sha256": "b7001eaeea8254bd44773bcd247e78696d94169388fbb2a1800fc69434e777d9"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-12",
+          "action": "add",
+          "by": "claude-session",
+          "note": "licence 'LicenseRef-LegalMark-Cesium' is not in the policy — quarantined until verified"
+        }
+      ]
+    },
+    {
+      "id": "BP-CHR-000002",
+      "name": "SoldierHF squad operator",
+      "category": "CHR",
+      "stage": "licensed",
+      "approval": "pending",
+      "tags": [
+        "soldier",
+        "squad",
+        "generated"
+      ],
+      "games": [
+        "special-soldier"
+      ],
+      "profile": "fps",
+      "platforms": [
+        "pc",
+        "web"
+      ],
+      "source": {
+        "kind": "service",
+        "key": "special-soldier/soldier_hf",
+        "site": "",
+        "url": "apps/special-soldier/docs/ASSET_LICENSES.md",
+        "author": "Higgsfield image_to_3d (Meshy) on the project account",
+        "originalFile": "apps/special-soldier/src/assets/soldier_hf.glb"
+      },
+      "license": {
+        "spdx": "Service-Terms",
+        "commercial": true,
+        "modify": true,
+        "attribution": false,
+        "attributionText": "",
+        "notes": "ASSET_LICENSES.md: '약관 확인 필요'. Stays in review until a person confirms the Higgsfield plan terms.",
+        "evidenceUrl": "apps/special-soldier/docs/ASSET_LICENSES.md",
+        "reviewedBy": ""
+      },
+      "files": [
+        {
+          "role": "in-place",
+          "path": "../apps/special-soldier/src/assets/soldier_hf.glb",
+          "format": "glb",
+          "bytes": 1471536,
+          "sha256": "c1349cfbd93efc1ae8a7c0831d4c6267fe21e45e51e660ffd2c32f6ba05f10f4"
+        }
+      ],
+      "stats": {
+        "tris": 16638,
+        "textureMax": 1024,
+        "materials": 1,
+        "bones": 0,
+        "clips": [],
+        "size": [
+          0.678,
+          1.84,
+          0.605
+        ],
+        "extensionsRequired": [],
+        "rig": "none",
+        "note": "measured from the GLB (not processed by the pipeline)"
+      },
+      "previews": [],
+      "versions": [
+        {
+          "v": 1,
+          "date": "2026-12-12",
+          "note": "scan",
+          "sha256": "c1349cfbd93efc1ae8a7c0831d4c6267fe21e45e51e660ffd2c32f6ba05f10f4"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-12",
+          "action": "scan",
+          "by": "claude-session",
+          "note": "registered in place from special-soldier/soldier_hf"
+        }
+      ]
+    },
+    {
+      "id": "BP-CHR-000003",
+      "name": "SoldierHF enemy guard",
+      "category": "CHR",
+      "stage": "licensed",
+      "approval": "pending",
+      "tags": [
+        "soldier",
+        "enemy",
+        "generated"
+      ],
+      "games": [
+        "special-soldier"
+      ],
+      "profile": "fps",
+      "platforms": [
+        "pc",
+        "mobile",
+        "web"
+      ],
+      "source": {
+        "kind": "service",
+        "key": "special-soldier/soldier_hf_guard",
+        "site": "",
+        "url": "apps/special-soldier/docs/ASSET_LICENSES.md",
+        "author": "Higgsfield image_to_3d (Meshy) on the project account",
+        "originalFile": "apps/special-soldier/src/assets/soldier_hf_guard.glb"
+      },
+      "license": {
+        "spdx": "Service-Terms",
+        "commercial": true,
+        "modify": true,
+        "attribution": false,
+        "attributionText": "",
+        "notes": "",
+        "evidenceUrl": "apps/special-soldier/docs/ASSET_LICENSES.md",
+        "reviewedBy": ""
+      },
+      "files": [
+        {
+          "role": "in-place",
+          "path": "../apps/special-soldier/src/assets/soldier_hf_guard.glb",
+          "format": "glb",
+          "bytes": 1015128,
+          "sha256": "f0441378e707997f27b70747412974b50b861f010dbe191bf2943cc515f0e26f"
+        }
+      ],
+      "stats": {
+        "tris": 12486,
+        "textureMax": 768,
+        "materials": 1,
+        "bones": 0,
+        "clips": [],
+        "size": [
+          0.731,
+          1.84,
+          0.724
+        ],
+        "extensionsRequired": [],
+        "rig": "none",
+        "note": "measured from the GLB (not processed by the pipeline)"
+      },
+      "previews": [],
+      "versions": [
+        {
+          "v": 1,
+          "date": "2026-12-12",
+          "note": "scan",
+          "sha256": "f0441378e707997f27b70747412974b50b861f010dbe191bf2943cc515f0e26f"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-12",
+          "action": "scan",
+          "by": "claude-session",
+          "note": "registered in place from special-soldier/soldier_hf_guard"
+        }
+      ]
+    },
+    {
+      "id": "BP-CHR-000004",
+      "name": "SoldierHF enemy assault",
+      "category": "CHR",
+      "stage": "licensed",
+      "approval": "pending",
+      "tags": [
+        "soldier",
+        "enemy",
+        "generated"
+      ],
+      "games": [
+        "special-soldier"
+      ],
+      "profile": "fps",
+      "platforms": [
+        "pc",
+        "mobile",
+        "web"
+      ],
+      "source": {
+        "kind": "service",
+        "key": "special-soldier/soldier_hf_assault",
+        "site": "",
+        "url": "apps/special-soldier/docs/ASSET_LICENSES.md",
+        "author": "Higgsfield image_to_3d (Meshy) on the project account",
+        "originalFile": "apps/special-soldier/src/assets/soldier_hf_assault.glb"
+      },
+      "license": {
+        "spdx": "Service-Terms",
+        "commercial": true,
+        "modify": true,
+        "attribution": false,
+        "attributionText": "",
+        "notes": "",
+        "evidenceUrl": "apps/special-soldier/docs/ASSET_LICENSES.md",
+        "reviewedBy": ""
+      },
+      "files": [
+        {
+          "role": "in-place",
+          "path": "../apps/special-soldier/src/assets/soldier_hf_assault.glb",
+          "format": "glb",
+          "bytes": 1032200,
+          "sha256": "89a3015e68bfae1d0c346f8125699120724cdb36558c2deb75e08673188946aa"
+        }
+      ],
+      "stats": {
+        "tris": 12496,
+        "textureMax": 768,
+        "materials": 1,
+        "bones": 0,
+        "clips": [],
+        "size": [
+          0.658,
+          1.84,
+          0.594
+        ],
+        "extensionsRequired": [],
+        "rig": "none",
+        "note": "measured from the GLB (not processed by the pipeline)"
+      },
+      "previews": [],
+      "versions": [
+        {
+          "v": 1,
+          "date": "2026-12-12",
+          "note": "scan",
+          "sha256": "89a3015e68bfae1d0c346f8125699120724cdb36558c2deb75e08673188946aa"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-12",
+          "action": "scan",
+          "by": "claude-session",
+          "note": "registered in place from special-soldier/soldier_hf_assault"
+        }
+      ]
+    },
+    {
+      "id": "BP-CHR-000005",
+      "name": "SoldierHF enemy sniper",
+      "category": "CHR",
+      "stage": "licensed",
+      "approval": "pending",
+      "tags": [
+        "soldier",
+        "enemy",
+        "generated"
+      ],
+      "games": [
+        "special-soldier"
+      ],
+      "profile": "fps",
+      "platforms": [
+        "pc",
+        "mobile",
+        "web"
+      ],
+      "source": {
+        "kind": "service",
+        "key": "special-soldier/soldier_hf_sniper",
+        "site": "",
+        "url": "apps/special-soldier/docs/ASSET_LICENSES.md",
+        "author": "Higgsfield image_to_3d (Meshy) on the project account",
+        "originalFile": "apps/special-soldier/src/assets/soldier_hf_sniper.glb"
+      },
+      "license": {
+        "spdx": "Service-Terms",
+        "commercial": true,
+        "modify": true,
+        "attribution": false,
+        "attributionText": "",
+        "notes": "",
+        "evidenceUrl": "apps/special-soldier/docs/ASSET_LICENSES.md",
+        "reviewedBy": ""
+      },
+      "files": [
+        {
+          "role": "in-place",
+          "path": "../apps/special-soldier/src/assets/soldier_hf_sniper.glb",
+          "format": "glb",
+          "bytes": 1195048,
+          "sha256": "9f64743990fa264f82422a7193eee9ece1c05bf2bbb154efb66f67edc07635f5"
+        }
+      ],
+      "stats": {
+        "tris": 12437,
+        "textureMax": 768,
+        "materials": 1,
+        "bones": 0,
+        "clips": [],
+        "size": [
+          0.935,
+          1.84,
+          0.846
+        ],
+        "extensionsRequired": [],
+        "rig": "none",
+        "note": "measured from the GLB (not processed by the pipeline)"
+      },
+      "previews": [],
+      "versions": [
+        {
+          "v": 1,
+          "date": "2026-12-12",
+          "note": "scan",
+          "sha256": "9f64743990fa264f82422a7193eee9ece1c05bf2bbb154efb66f67edc07635f5"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-12",
+          "action": "scan",
+          "by": "claude-session",
+          "note": "registered in place from special-soldier/soldier_hf_sniper"
+        }
+      ]
+    },
+    {
+      "id": "BP-CHR-000006",
+      "name": "SoldierHF enemy heavy",
+      "category": "CHR",
+      "stage": "licensed",
+      "approval": "pending",
+      "tags": [
+        "soldier",
+        "enemy",
+        "generated"
+      ],
+      "games": [
+        "special-soldier"
+      ],
+      "profile": "fps",
+      "platforms": [
+        "pc",
+        "mobile",
+        "web"
+      ],
+      "source": {
+        "kind": "service",
+        "key": "special-soldier/soldier_hf_heavy",
+        "site": "",
+        "url": "apps/special-soldier/docs/ASSET_LICENSES.md",
+        "author": "Higgsfield image_to_3d (Meshy) on the project account",
+        "originalFile": "apps/special-soldier/src/assets/soldier_hf_heavy.glb"
+      },
+      "license": {
+        "spdx": "Service-Terms",
+        "commercial": true,
+        "modify": true,
+        "attribution": false,
+        "attributionText": "",
+        "notes": "",
+        "evidenceUrl": "apps/special-soldier/docs/ASSET_LICENSES.md",
+        "reviewedBy": ""
+      },
+      "files": [
+        {
+          "role": "in-place",
+          "path": "../apps/special-soldier/src/assets/soldier_hf_heavy.glb",
+          "format": "glb",
+          "bytes": 1063128,
+          "sha256": "9e893aa441ba8266802f6bba8a9472f52f1634a664841193fc00f5745753033a"
+        }
+      ],
+      "stats": {
+        "tris": 12454,
+        "textureMax": 768,
+        "materials": 1,
+        "bones": 0,
+        "clips": [],
+        "size": [
+          0.985,
+          1.84,
+          0.998
+        ],
+        "extensionsRequired": [],
+        "rig": "none",
+        "note": "measured from the GLB (not processed by the pipeline)"
+      },
+      "previews": [],
+      "versions": [
+        {
+          "v": 1,
+          "date": "2026-12-12",
+          "note": "scan",
+          "sha256": "9e893aa441ba8266802f6bba8a9472f52f1634a664841193fc00f5745753033a"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-12",
+          "action": "scan",
+          "by": "claude-session",
+          "note": "registered in place from special-soldier/soldier_hf_heavy"
+        }
+      ]
+    },
+    {
+      "id": "BP-CHR-000007",
+      "name": "SoldierHF enemy elite",
+      "category": "CHR",
+      "stage": "licensed",
+      "approval": "pending",
+      "tags": [
+        "soldier",
+        "enemy",
+        "generated"
+      ],
+      "games": [
+        "special-soldier"
+      ],
+      "profile": "fps",
+      "platforms": [
+        "pc",
+        "mobile",
+        "web"
+      ],
+      "source": {
+        "kind": "service",
+        "key": "special-soldier/soldier_hf_elite",
+        "site": "",
+        "url": "apps/special-soldier/docs/ASSET_LICENSES.md",
+        "author": "Higgsfield image_to_3d (Meshy) on the project account",
+        "originalFile": "apps/special-soldier/src/assets/soldier_hf_elite.glb"
+      },
+      "license": {
+        "spdx": "Service-Terms",
+        "commercial": true,
+        "modify": true,
+        "attribution": false,
+        "attributionText": "",
+        "notes": "",
+        "evidenceUrl": "apps/special-soldier/docs/ASSET_LICENSES.md",
+        "reviewedBy": ""
+      },
+      "files": [
+        {
+          "role": "in-place",
+          "path": "../apps/special-soldier/src/assets/soldier_hf_elite.glb",
+          "format": "glb",
+          "bytes": 1026684,
+          "sha256": "3becb0557d5dd0584e8adb03511f105f7524674d10c4d6ed6ae7b99f5f1cd02c"
+        }
+      ],
+      "stats": {
+        "tris": 12453,
+        "textureMax": 768,
+        "materials": 1,
+        "bones": 0,
+        "clips": [],
+        "size": [
+          0.64,
+          1.84,
+          0.614
+        ],
+        "extensionsRequired": [],
+        "rig": "none",
+        "note": "measured from the GLB (not processed by the pipeline)"
+      },
+      "previews": [],
+      "versions": [
+        {
+          "v": 1,
+          "date": "2026-12-12",
+          "note": "scan",
+          "sha256": "3becb0557d5dd0584e8adb03511f105f7524674d10c4d6ed6ae7b99f5f1cd02c"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-12",
+          "action": "scan",
+          "by": "claude-session",
+          "note": "registered in place from special-soldier/soldier_hf_elite"
+        }
+      ]
+    },
+    {
+      "id": "BP-CHR-000008",
+      "name": "SoldierHF enemy boss",
+      "category": "CHR",
+      "stage": "licensed",
+      "approval": "pending",
+      "tags": [
+        "soldier",
+        "enemy",
+        "boss",
+        "generated"
+      ],
+      "games": [
+        "special-soldier"
+      ],
+      "profile": "fps",
+      "platforms": [
+        "pc",
+        "mobile",
+        "web"
+      ],
+      "source": {
+        "kind": "service",
+        "key": "special-soldier/soldier_hf_boss",
+        "site": "",
+        "url": "apps/special-soldier/docs/ASSET_LICENSES.md",
+        "author": "Higgsfield image_to_3d (Meshy) on the project account",
+        "originalFile": "apps/special-soldier/src/assets/soldier_hf_boss.glb"
+      },
+      "license": {
+        "spdx": "Service-Terms",
+        "commercial": true,
+        "modify": true,
+        "attribution": false,
+        "attributionText": "",
+        "notes": "",
+        "evidenceUrl": "apps/special-soldier/docs/ASSET_LICENSES.md",
+        "reviewedBy": ""
+      },
+      "files": [
+        {
+          "role": "in-place",
+          "path": "../apps/special-soldier/src/assets/soldier_hf_boss.glb",
+          "format": "glb",
+          "bytes": 1038424,
+          "sha256": "f6ed9dfcf7bd7d1c6cde85977813fb6f870fc6b18745a759d6098c654414f402"
+        }
+      ],
+      "stats": {
+        "tris": 12336,
+        "textureMax": 768,
+        "materials": 1,
+        "bones": 0,
+        "clips": [],
+        "size": [
+          0.99,
+          1.84,
+          0.67
+        ],
+        "extensionsRequired": [],
+        "rig": "none",
+        "note": "measured from the GLB (not processed by the pipeline)"
+      },
+      "previews": [],
+      "versions": [
+        {
+          "v": 1,
+          "date": "2026-12-12",
+          "note": "scan",
+          "sha256": "f6ed9dfcf7bd7d1c6cde85977813fb6f870fc6b18745a759d6098c654414f402"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-12",
+          "action": "scan",
+          "by": "claude-session",
+          "note": "registered in place from special-soldier/soldier_hf_boss"
+        }
+      ]
+    },
+    {
+      "id": "BP-CHR-000009",
+      "name": "SK_Operator (procedural soldier)",
+      "category": "CHR",
+      "stage": "generated",
+      "approval": "pending",
+      "tags": [
+        "soldier",
+        "rigged",
+        "procedural"
+      ],
+      "games": [
+        "special-soldier-unity"
+      ],
+      "profile": "fps",
+      "platforms": [
+        "pc",
+        "mobile",
+        "web"
+      ],
+      "source": {
+        "kind": "in-house",
+        "key": "pipeline/SK_Operator",
+        "site": "",
+        "url": "",
+        "author": "BITPARK BlenderPipeline~/characters.py",
+        "originalFile": "apps/unity-studio/Assets/_Project/Art/Pipeline/SK_Operator/SK_Operator.fbx"
+      },
+      "license": {
+        "spdx": "Proprietary-Own",
+        "commercial": true,
+        "modify": true,
+        "attribution": false,
+        "attributionText": "",
+        "notes": "",
+        "evidenceUrl": "",
+        "reviewedBy": ""
+      },
+      "files": [
+        {
+          "role": "in-place",
+          "path": "../apps/unity-studio/Assets/_Project/Art/Pipeline/SK_Operator/SK_Operator.fbx",
+          "format": "fbx",
+          "bytes": 1601340,
+          "sha256": "c304f49dc08cc1dd610327772ef9674b1d1d0f12ced321b84a496f3f1bd7a54d"
+        }
+      ],
+      "stats": {
+        "tris": 2176,
+        "lods": [
+          2176,
+          1088
+        ],
+        "size": [
+          1.74,
+          1.8238,
+          0.38
+        ],
+        "materials": 4,
+        "textureMax": 0,
+        "rig": "humanoid",
+        "bones": 21,
+        "clips": [
+          "Crawl",
+          "CrouchIdle",
+          "CrouchWalk",
+          "Idle",
+          "ProneIdle",
+          "Run",
+          "Walk"
+        ],
+        "collision": "none",
+        "warnings": [
+          "generated UVs: UV0+UV1"
+        ]
+      },
+      "previews": [
+        "../apps/unity-studio/BlenderPipeline~/previews/SK_Operator.png"
+      ],
+      "versions": [
+        {
+          "v": 1,
+          "date": "2026-12-12",
+          "note": "scan",
+          "sha256": "c304f49dc08cc1dd610327772ef9674b1d1d0f12ced321b84a496f3f1bd7a54d"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-12",
+          "action": "scan",
+          "by": "claude-session",
+          "note": "registered in place from pipeline/SK_Operator"
+        }
+      ]
+    },
+    {
+      "id": "BP-ENV-000001",
+      "name": "SPECIAL SOLDIER island kit (53 models)",
+      "category": "ENV",
+      "stage": "generated",
+      "approval": "pending",
+      "tags": [
+        "island",
+        "buildings",
+        "vehicles",
+        "props",
+        "kit"
+      ],
+      "games": [
+        "special-soldier"
+      ],
+      "profile": "prop",
+      "platforms": [],
+      "source": {
+        "kind": "in-house",
+        "key": "special-soldier/assets.glb",
+        "site": "",
+        "url": "apps/special-soldier/docs/ASSET_LICENSES.md",
+        "author": "BITPARK (Blender, apps/special-soldier/blender)",
+        "originalFile": "apps/special-soldier/src/assets/assets.glb"
+      },
+      "license": {
+        "spdx": "Proprietary-Own",
+        "commercial": true,
+        "modify": true,
+        "attribution": false,
+        "attributionText": "",
+        "notes": "One GLB holding every world model; the game instantiates nodes by name. Over the per-asset web budget on purpose (it is a kit, not one asset) — see warnings.",
+        "evidenceUrl": "apps/special-soldier/docs/ASSET_LICENSES.md",
+        "reviewedBy": ""
+      },
+      "files": [
+        {
+          "role": "in-place",
+          "path": "../apps/special-soldier/src/assets/assets.glb",
+          "format": "glb",
+          "bytes": 7115696,
+          "sha256": "a81f409d9a1554e7b757ad8324a90a5c94ee659e7e05e84061505609e0f304d6"
+        }
+      ],
+      "stats": {
+        "tris": 104528,
+        "textureMax": 0,
+        "materials": 150,
+        "bones": 0,
+        "clips": [],
+        "size": [
+          419.28,
+          48.6,
+          96.157
+        ],
+        "extensionsRequired": [],
+        "rig": "none",
+        "note": "measured from the GLB (not processed by the pipeline)"
+      },
+      "previews": [],
+      "versions": [
+        {
+          "v": 1,
+          "date": "2026-12-12",
+          "note": "scan",
+          "sha256": "a81f409d9a1554e7b757ad8324a90a5c94ee659e7e05e84061505609e0f304d6"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-12",
+          "action": "scan",
+          "by": "claude-session",
+          "note": "registered in place from special-soldier/assets.glb"
+        }
+      ]
+    },
+    {
+      "id": "BP-ENV-000002",
+      "name": "SURVIVAL WORLD kit",
+      "category": "ENV",
+      "stage": "generated",
+      "approval": "pending",
+      "tags": [
+        "survival",
+        "kit",
+        "low-poly"
+      ],
+      "games": [
+        "survival-world",
+        "special-soldier-unity"
+      ],
+      "profile": "prop",
+      "platforms": [
+        "pc",
+        "mobile",
+        "web"
+      ],
+      "source": {
+        "kind": "in-house",
+        "key": "survival-world/survival.glb",
+        "site": "",
+        "url": "apps/game-lab/survival-world/ASSET_LICENSES.md",
+        "author": "BITPARK (Blender, survival.blend)",
+        "originalFile": "apps/game-lab/survival-world/assets/survival.glb"
+      },
+      "license": {
+        "spdx": "Proprietary-Own",
+        "commercial": true,
+        "modify": true,
+        "attribution": false,
+        "attributionText": "",
+        "notes": "",
+        "evidenceUrl": "apps/game-lab/survival-world/ASSET_LICENSES.md",
+        "reviewedBy": ""
+      },
+      "files": [
+        {
+          "role": "in-place",
+          "path": "../apps/game-lab/survival-world/assets/survival.glb",
+          "format": "glb",
+          "bytes": 124364,
+          "sha256": "ca8f4c5b5c7486800d74d974e3cc9e332da73540b39d5df2abf092baf061ecc1"
+        },
+        {
+          "role": "in-place",
+          "path": "../apps/unity-studio/Assets/Survival/Models/survival.glb",
+          "format": "glb",
+          "bytes": 124364,
+          "sha256": "ca8f4c5b5c7486800d74d974e3cc9e332da73540b39d5df2abf092baf061ecc1"
+        }
+      ],
+      "stats": {
+        "tris": 1262,
+        "textureMax": 0,
+        "materials": 15,
+        "bones": 0,
+        "clips": [],
+        "size": [
+          26.769,
+          7.292,
+          3.324
+        ],
+        "extensionsRequired": [],
+        "rig": "none",
+        "note": "measured from the GLB (not processed by the pipeline)"
+      },
+      "previews": [],
+      "versions": [
+        {
+          "v": 1,
+          "date": "2026-12-12",
+          "note": "scan",
+          "sha256": "ca8f4c5b5c7486800d74d974e3cc9e332da73540b39d5df2abf092baf061ecc1"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-12",
+          "action": "scan",
+          "by": "claude-session",
+          "note": "registered in place from survival-world/survival.glb"
+        }
+      ]
+    },
+    {
+      "id": "BP-ENV-000003",
+      "name": "Basalt rock",
+      "category": "ENV",
+      "stage": "generated",
+      "approval": "pending",
+      "tags": [
+        "rock",
+        "nature"
+      ],
+      "games": [
+        "special-soldier-unity"
+      ],
+      "profile": "prop",
+      "platforms": [
+        "pc",
+        "mobile",
+        "web"
+      ],
+      "source": {
+        "kind": "in-house",
+        "key": "pipeline/SM_BasaltRock",
+        "site": "",
+        "url": "",
+        "author": "BITPARK BlenderPipeline~/samples.py",
+        "originalFile": "apps/unity-studio/Assets/_Project/Art/Pipeline/SM_BasaltRock/SM_BasaltRock.fbx"
+      },
+      "license": {
+        "spdx": "Proprietary-Own",
+        "commercial": true,
+        "modify": true,
+        "attribution": false,
+        "attributionText": "",
+        "notes": "",
+        "evidenceUrl": "",
+        "reviewedBy": ""
+      },
+      "files": [
+        {
+          "role": "in-place",
+          "path": "../apps/unity-studio/Assets/_Project/Art/Pipeline/SM_BasaltRock/SM_BasaltRock.fbx",
+          "format": "fbx",
+          "bytes": 380268,
+          "sha256": "df7aa58fa75aa7b9cd96d5a773a1ad728b8840ad3608af42301c4441a26d241a"
+        }
+      ],
+      "stats": {
+        "tris": 1280,
+        "lods": [
+          1280,
+          640,
+          320,
+          128
+        ],
+        "size": [
+          2.3244,
+          1.1,
+          1.8262
+        ],
+        "materials": 1,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "collision": "mesh",
+        "warnings": [
+          "generated UVs: UV0+UV1"
+        ]
+      },
+      "previews": [
+        "../apps/unity-studio/BlenderPipeline~/previews/SM_BasaltRock.png"
+      ],
+      "versions": [
+        {
+          "v": 1,
+          "date": "2026-12-12",
+          "note": "scan",
+          "sha256": "df7aa58fa75aa7b9cd96d5a773a1ad728b8840ad3608af42301c4441a26d241a"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-12",
+          "action": "scan",
+          "by": "claude-session",
+          "note": "registered in place from pipeline/SM_BasaltRock"
+        }
+      ]
+    },
+    {
+      "id": "BP-FX-000001",
+      "name": "Muzzle flash cone mesh",
+      "category": "FX",
+      "stage": "generated",
+      "approval": "pending",
+      "tags": [
+        "vfx",
+        "muzzle"
+      ],
+      "games": [
+        "special-soldier-unity"
+      ],
+      "profile": "prop",
+      "platforms": [
+        "pc",
+        "mobile",
+        "web"
+      ],
+      "source": {
+        "kind": "in-house",
+        "key": "pipeline/FX_MuzzleCone",
+        "site": "",
+        "url": "",
+        "author": "BITPARK BlenderPipeline~/vfx.py",
+        "originalFile": "apps/unity-studio/Assets/_Project/Art/Pipeline/FX_MuzzleCone/FX_MuzzleCone.fbx"
+      },
+      "license": {
+        "spdx": "Proprietary-Own",
+        "commercial": true,
+        "modify": true,
+        "attribution": false,
+        "attributionText": "",
+        "notes": "",
+        "evidenceUrl": "",
+        "reviewedBy": ""
+      },
+      "files": [
+        {
+          "role": "in-place",
+          "path": "../apps/unity-studio/Assets/_Project/Art/Pipeline/FX_MuzzleCone/FX_MuzzleCone.fbx",
+          "format": "fbx",
+          "bytes": 17580,
+          "sha256": "7c9ca1465c3282e6aa44c384985e43fb2db377a9eadc80ed0d847b48f7f421b4"
+        }
+      ],
+      "stats": {
+        "tris": 6,
+        "lods": [
+          6
+        ],
+        "size": [
+          0.18,
+          0.35,
+          0.1559
+        ],
+        "materials": 1,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "collision": "none",
+        "warnings": [
+          "generated UVs: UV1"
+        ]
+      },
+      "previews": [],
+      "versions": [
+        {
+          "v": 1,
+          "date": "2026-12-12",
+          "note": "scan",
+          "sha256": "7c9ca1465c3282e6aa44c384985e43fb2db377a9eadc80ed0d847b48f7f421b4"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-12",
+          "action": "scan",
+          "by": "claude-session",
+          "note": "registered in place from pipeline/FX_MuzzleCone"
+        }
+      ]
+    },
+    {
+      "id": "BP-FX-000002",
+      "name": "Shockwave ring mesh",
+      "category": "FX",
+      "stage": "generated",
+      "approval": "pending",
+      "tags": [
+        "vfx",
+        "explosion"
+      ],
+      "games": [
+        "special-soldier-unity"
+      ],
+      "profile": "prop",
+      "platforms": [
+        "pc",
+        "mobile",
+        "web"
+      ],
+      "source": {
+        "kind": "in-house",
+        "key": "pipeline/FX_ShockwaveRing",
+        "site": "",
+        "url": "",
+        "author": "BITPARK BlenderPipeline~/vfx.py",
+        "originalFile": "apps/unity-studio/Assets/_Project/Art/Pipeline/FX_ShockwaveRing/FX_ShockwaveRing.fbx"
+      },
+      "license": {
+        "spdx": "Proprietary-Own",
+        "commercial": true,
+        "modify": true,
+        "attribution": false,
+        "attributionText": "",
+        "notes": "",
+        "evidenceUrl": "",
+        "reviewedBy": ""
+      },
+      "files": [
+        {
+          "role": "in-place",
+          "path": "../apps/unity-studio/Assets/_Project/Art/Pipeline/FX_ShockwaveRing/FX_ShockwaveRing.fbx",
+          "format": "fbx",
+          "bytes": 27340,
+          "sha256": "6e5a3c9ddd9f472a2609f909c1d0dc91bf5c3e8d3fa97bacfdfc55667d1dd3f3"
+        }
+      ],
+      "stats": {
+        "tris": 96,
+        "lods": [
+          96
+        ],
+        "size": [
+          2,
+          0.02,
+          2
+        ],
+        "materials": 1,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "collision": "none",
+        "warnings": [
+          "generated UVs: UV1"
+        ]
+      },
+      "previews": [],
+      "versions": [
+        {
+          "v": 1,
+          "date": "2026-12-12",
+          "note": "scan",
+          "sha256": "6e5a3c9ddd9f472a2609f909c1d0dc91bf5c3e8d3fa97bacfdfc55667d1dd3f3"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-12",
+          "action": "scan",
+          "by": "claude-session",
+          "note": "registered in place from pipeline/FX_ShockwaveRing"
+        }
+      ]
+    },
+    {
+      "id": "BP-FX-000003",
+      "name": "Shell casing mesh",
+      "category": "FX",
+      "stage": "generated",
+      "approval": "pending",
+      "tags": [
+        "vfx",
+        "shell"
+      ],
+      "games": [
+        "special-soldier-unity"
+      ],
+      "profile": "prop",
+      "platforms": [
+        "pc",
+        "mobile",
+        "web"
+      ],
+      "source": {
+        "kind": "in-house",
+        "key": "pipeline/FX_ShellCasing",
+        "site": "",
+        "url": "",
+        "author": "BITPARK BlenderPipeline~/vfx.py",
+        "originalFile": "apps/unity-studio/Assets/_Project/Art/Pipeline/FX_ShellCasing/FX_ShellCasing.fbx"
+      },
+      "license": {
+        "spdx": "Proprietary-Own",
+        "commercial": true,
+        "modify": true,
+        "attribution": false,
+        "attributionText": "",
+        "notes": "",
+        "evidenceUrl": "",
+        "reviewedBy": ""
+      },
+      "files": [
+        {
+          "role": "in-place",
+          "path": "../apps/unity-studio/Assets/_Project/Art/Pipeline/FX_ShellCasing/FX_ShellCasing.fbx",
+          "format": "fbx",
+          "bytes": 20364,
+          "sha256": "56efb939aaef52acda73f496fc77372691fc0d32eaefa359fc98694cfb7d66cd"
+        }
+      ],
+      "stats": {
+        "tris": 36,
+        "lods": [
+          36
+        ],
+        "size": [
+          0.0091,
+          0.045,
+          0.0096
+        ],
+        "materials": 1,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "collision": "none",
+        "warnings": [
+          "generated UVs: UV0+UV1"
+        ]
+      },
+      "previews": [],
+      "versions": [
+        {
+          "v": 1,
+          "date": "2026-12-12",
+          "note": "scan",
+          "sha256": "56efb939aaef52acda73f496fc77372691fc0d32eaefa359fc98694cfb7d66cd"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-12",
+          "action": "scan",
+          "by": "claude-session",
+          "note": "registered in place from pipeline/FX_ShellCasing"
+        }
+      ]
+    },
+    {
+      "id": "BP-FX-000004",
+      "name": "Metal debris mesh",
+      "category": "FX",
+      "stage": "generated",
+      "approval": "pending",
+      "tags": [
+        "vfx",
+        "debris"
+      ],
+      "games": [
+        "special-soldier-unity"
+      ],
+      "profile": "prop",
+      "platforms": [
+        "pc",
+        "mobile",
+        "web"
+      ],
+      "source": {
+        "kind": "in-house",
+        "key": "pipeline/FX_DebrisMetal",
+        "site": "",
+        "url": "",
+        "author": "BITPARK BlenderPipeline~/vfx.py",
+        "originalFile": "apps/unity-studio/Assets/_Project/Art/Pipeline/FX_DebrisMetal/FX_DebrisMetal.fbx"
+      },
+      "license": {
+        "spdx": "Proprietary-Own",
+        "commercial": true,
+        "modify": true,
+        "attribution": false,
+        "attributionText": "",
+        "notes": "",
+        "evidenceUrl": "",
+        "reviewedBy": ""
+      },
+      "files": [
+        {
+          "role": "in-place",
+          "path": "../apps/unity-studio/Assets/_Project/Art/Pipeline/FX_DebrisMetal/FX_DebrisMetal.fbx",
+          "format": "fbx",
+          "bytes": 19436,
+          "sha256": "d87bb979901668a5bf89b81a24607f8d405b7281d44441fa31a991bc6c6cad1e"
+        }
+      ],
+      "stats": {
+        "tris": 16,
+        "lods": [
+          16
+        ],
+        "size": [
+          0.16,
+          0.028,
+          0.11
+        ],
+        "materials": 1,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "collision": "none",
+        "warnings": [
+          "generated UVs: UV0+UV1"
+        ]
+      },
+      "previews": [],
+      "versions": [
+        {
+          "v": 1,
+          "date": "2026-12-12",
+          "note": "scan",
+          "sha256": "d87bb979901668a5bf89b81a24607f8d405b7281d44441fa31a991bc6c6cad1e"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-12",
+          "action": "scan",
+          "by": "claude-session",
+          "note": "registered in place from pipeline/FX_DebrisMetal"
+        }
+      ]
+    },
+    {
+      "id": "BP-FX-000005",
+      "name": "Rock debris mesh",
+      "category": "FX",
+      "stage": "generated",
+      "approval": "pending",
+      "tags": [
+        "vfx",
+        "debris"
+      ],
+      "games": [
+        "special-soldier-unity"
+      ],
+      "profile": "prop",
+      "platforms": [
+        "pc",
+        "mobile",
+        "web"
+      ],
+      "source": {
+        "kind": "in-house",
+        "key": "pipeline/FX_DebrisRock",
+        "site": "",
+        "url": "",
+        "author": "BITPARK BlenderPipeline~/vfx.py",
+        "originalFile": "apps/unity-studio/Assets/_Project/Art/Pipeline/FX_DebrisRock/FX_DebrisRock.fbx"
+      },
+      "license": {
+        "spdx": "Proprietary-Own",
+        "commercial": true,
+        "modify": true,
+        "attribution": false,
+        "attributionText": "",
+        "notes": "",
+        "evidenceUrl": "",
+        "reviewedBy": ""
+      },
+      "files": [
+        {
+          "role": "in-place",
+          "path": "../apps/unity-studio/Assets/_Project/Art/Pipeline/FX_DebrisRock/FX_DebrisRock.fbx",
+          "format": "fbx",
+          "bytes": 20572,
+          "sha256": "f17c193c3c0a1e0a8ed8ac83ab0492dadc3d56b773346e81ac09fd6f7ddae594"
+        }
+      ],
+      "stats": {
+        "tris": 20,
+        "lods": [
+          20
+        ],
+        "size": [
+          0.0984,
+          0.0768,
+          0.1085
+        ],
+        "materials": 1,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "collision": "none",
+        "warnings": [
+          "generated UVs: UV0+UV1"
+        ]
+      },
+      "previews": [],
+      "versions": [
+        {
+          "v": 1,
+          "date": "2026-12-12",
+          "note": "scan",
+          "sha256": "f17c193c3c0a1e0a8ed8ac83ab0492dadc3d56b773346e81ac09fd6f7ddae594"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-12",
+          "action": "scan",
+          "by": "claude-session",
+          "note": "registered in place from pipeline/FX_DebrisRock"
+        }
+      ]
+    },
+    {
+      "id": "BP-FX-000006",
+      "name": "Wood debris mesh",
+      "category": "FX",
+      "stage": "generated",
+      "approval": "pending",
+      "tags": [
+        "vfx",
+        "debris"
+      ],
+      "games": [
+        "special-soldier-unity"
+      ],
+      "profile": "prop",
+      "platforms": [
+        "pc",
+        "mobile",
+        "web"
+      ],
+      "source": {
+        "kind": "in-house",
+        "key": "pipeline/FX_DebrisWood",
+        "site": "",
+        "url": "",
+        "author": "BITPARK BlenderPipeline~/vfx.py",
+        "originalFile": "apps/unity-studio/Assets/_Project/Art/Pipeline/FX_DebrisWood/FX_DebrisWood.fbx"
+      },
+      "license": {
+        "spdx": "Proprietary-Own",
+        "commercial": true,
+        "modify": true,
+        "attribution": false,
+        "attributionText": "",
+        "notes": "",
+        "evidenceUrl": "",
+        "reviewedBy": ""
+      },
+      "files": [
+        {
+          "role": "in-place",
+          "path": "../apps/unity-studio/Assets/_Project/Art/Pipeline/FX_DebrisWood/FX_DebrisWood.fbx",
+          "format": "fbx",
+          "bytes": 18188,
+          "sha256": "2a7d8e261f3f71112e44b6f73b34b595935a7f097ba8bb549586d0feba97bb21"
+        }
+      ],
+      "stats": {
+        "tris": 12,
+        "lods": [
+          12
+        ],
+        "size": [
+          0.18,
+          0.012,
+          0.022
+        ],
+        "materials": 1,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "collision": "none",
+        "warnings": [
+          "generated UVs: UV0+UV1"
+        ]
+      },
+      "previews": [],
+      "versions": [
+        {
+          "v": 1,
+          "date": "2026-12-12",
+          "note": "scan",
+          "sha256": "2a7d8e261f3f71112e44b6f73b34b595935a7f097ba8bb549586d0feba97bb21"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-12",
+          "action": "scan",
+          "by": "claude-session",
+          "note": "registered in place from pipeline/FX_DebrisWood"
+        }
+      ]
+    },
+    {
+      "id": "BP-PET-000001",
+      "name": "Fox",
+      "category": "PET",
+      "stage": "processed",
+      "approval": "pending",
+      "tags": [
+        "animal",
+        "quadruped",
+        "animated"
+      ],
+      "games": [
+        "team-up"
+      ],
+      "profile": "casual",
+      "platforms": [
+        "pc",
+        "mobile",
+        "web"
+      ],
+      "source": {
+        "kind": "download",
+        "site": "Khronos glTF-Sample-Assets",
+        "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox",
+        "downloadUrl": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Fox/glTF-Binary/Fox.glb",
+        "author": "PixelMannen (model, CC0); tomkranis (rig & animation, CC-BY 4.0); @AsoboStudio and @scurest (glTF conversion, CC-BY 4.0)",
+        "originalFile": "Fox.glb",
+        "format": "glb",
+        "version": "",
+        "downloaded": "2026-12-12",
+        "sha256": "d97044e701822bac5a62696459b27d7b375aada5de8574ed4362edbba94771f7"
+      },
+      "license": {
+        "spdx": "CC-BY-4.0",
+        "commercial": true,
+        "modify": true,
+        "attribution": true,
+        "attributionText": "Fox: model by PixelMannen (CC0), rigging and animation by tomkranis (CC BY 4.0), glTF conversion by @AsoboStudio and @scurest (CC BY 4.0)",
+        "notes": "",
+        "evidenceUrl": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Fox/metadata.json",
+        "verifiedBy": "claude-session",
+        "verifiedOn": "2026-12-12"
+      },
+      "files": [
+        {
+          "role": "original",
+          "path": "source/licensed/BP-PET-000001/Fox.glb",
+          "format": "glb",
+          "bytes": 162852,
+          "sha256": "d97044e701822bac5a62696459b27d7b375aada5de8574ed4362edbba94771f7"
+        },
+        {
+          "role": "processed",
+          "path": "processed/BP-PET-000001/SK_Fox/SK_Fox.fbx",
+          "format": "fbx",
+          "bytes": 870860,
+          "sha256": "4f4ed3ddc894b9d75d9416696deb1d46b81e061f60518cc9432c993342b527be"
+        },
+        {
+          "role": "manifest",
+          "path": "processed/BP-PET-000001/pipeline-manifest.json",
+          "format": "json",
+          "bytes": 2468,
+          "sha256": "97227172e08423bfa3d2fe2013f538631e2de94a94506783f5ad2e94de98807c"
+        }
+      ],
+      "stats": {
+        "tris": 576,
+        "lods": [
+          576,
+          288
+        ],
+        "size": [
+          25.1854,
+          79.0289,
+          154.7199
+        ],
+        "materials": 1,
+        "textureMax": 0,
+        "rig": "generic",
+        "bones": 24,
+        "clips": [
+          "Run",
+          "Survey",
+          "Walk"
+        ],
+        "collision": "none",
+        "warnings": [
+          "generated UVs: UV1",
+          "Humanoid bones not found: Hips, Spine, Head, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperLeg, RightLowerLeg, RightFoot, LeftUpperArm, LeftLowerArm, LeftHand, RightUpperArm, RightLowerArm, RightHand",
+          "feet are -0.122 m from the origin (pivot should be at the feet)"
+        ]
+      },
+      "previews": [
+        "previews/SK_Fox.png"
+      ],
+      "versions": [
+        {
+          "v": 1,
+          "date": "2026-12-12",
+          "note": "added",
+          "sha256": "d97044e701822bac5a62696459b27d7b375aada5de8574ed4362edbba94771f7"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-12",
+          "action": "add",
+          "by": "claude-session",
+          "note": "-> licensed"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "process",
+          "by": "claude-session",
+          "note": "LOD 576/288 tris; 3 warnings"
+        }
+      ]
+    },
+    {
+      "id": "BP-PRP-000001",
+      "name": "Wooden Crate 01",
+      "category": "PRP",
+      "stage": "processed",
+      "approval": "pending",
+      "tags": [
+        "wood",
+        "crate",
+        "container"
+      ],
+      "games": [
+        "survival-world",
+        "special-soldier"
+      ],
+      "profile": "prop",
+      "platforms": [
+        "pc"
+      ],
+      "source": {
+        "kind": "download",
+        "site": "Poly Haven",
+        "url": "https://polyhaven.com/a/wooden_crate_01",
+        "downloadUrl": "https://api.polyhaven.com/files/wooden_crate_01",
+        "author": "James Ray Cock",
+        "originalFile": "wooden_crate_01_1k.gltf",
+        "format": "gltf",
+        "version": "1k-gltf",
+        "downloaded": "2026-12-12",
+        "sha256": "fd9c6073acfc671e12b64666053f2805ae33aff5d3dbbcfe5c97c08c06644927"
+      },
+      "license": {
+        "spdx": "CC0-1.0",
+        "commercial": true,
+        "modify": true,
+        "attribution": false,
+        "attributionText": "",
+        "notes": "",
+        "evidenceUrl": "https://polyhaven.com/license",
+        "verifiedBy": "claude-session",
+        "verifiedOn": "2026-12-12"
+      },
+      "files": [
+        {
+          "role": "original",
+          "path": "source/licensed/BP-PRP-000001/wooden_crate_01_1k.gltf",
+          "format": "gltf",
+          "bytes": 5612,
+          "sha256": "fd9c6073acfc671e12b64666053f2805ae33aff5d3dbbcfe5c97c08c06644927"
+        },
+        {
+          "role": "original-part",
+          "path": "source/licensed/BP-PRP-000001/wooden_crate_01.bin",
+          "format": "bin",
+          "bytes": 189408,
+          "sha256": "85f381f8035f7a6f2f3b848640894c6d3333b261946dd8a338c0fe19e0bea21e"
+        },
+        {
+          "role": "original-part",
+          "path": "source/licensed/BP-PRP-000001/textures/wooden_crate_01_nor_gl_1k.jpg",
+          "format": "jpg",
+          "bytes": 594076,
+          "sha256": "f4ea44c7dc1686123d337039cb713d74e8a2dbc6d1bd2beeac276d06f5df3fab"
+        },
+        {
+          "role": "original-part",
+          "path": "source/licensed/BP-PRP-000001/textures/wooden_crate_01_diff_1k.jpg",
+          "format": "jpg",
+          "bytes": 711292,
+          "sha256": "16653f4abaf4c1d9bca94bde3bd8c54d0ea9a5298d1648abcf57de1f7ecc34cc"
+        },
+        {
+          "role": "original-part",
+          "path": "source/licensed/BP-PRP-000001/textures/wooden_crate_01_arm_1k.jpg",
+          "format": "jpg",
+          "bytes": 776699,
+          "sha256": "cd0b031c3924905e16ffd78ead062c2cc274148c4104d09635310097738b4679"
+        },
+        {
+          "role": "processed",
+          "path": "processed/BP-PRP-000001/SM_WoodenCrate01/SM_WoodenCrate01.fbx",
+          "format": "fbx",
+          "bytes": 1513212,
+          "sha256": "195a712b78918c04c6b261d87e1b98b93cca999776a432b58969e91de802d0a3"
+        },
+        {
+          "role": "processed-glb",
+          "path": "processed/BP-PRP-000001/SM_WoodenCrate01/SM_WoodenCrate01.glb",
+          "format": "glb",
+          "bytes": 501772,
+          "sha256": "6f4d8bd35694348f62116bb3614e445e80cce154fb12b0e205162f50eed9e2bc"
+        },
+        {
+          "role": "manifest",
+          "path": "processed/BP-PRP-000001/pipeline-manifest.json",
+          "format": "json",
+          "bytes": 1464,
+          "sha256": "3f1e9ab1e275a4c0f34aad12cf5bfb13e149453416f2d33c6490624bd6c4f41e"
+        }
+      ],
+      "stats": {
+        "tris": 6576,
+        "lods": [
+          6576,
+          3288,
+          1643
+        ],
+        "size": [
+          1.0622,
+          0.45,
+          0.5264
+        ],
+        "materials": 1,
+        "textureMax": 1024,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "collision": "convex",
+        "warnings": [
+          "cleanup removed 184 vertices",
+          "LOD0 6576 tris over budget 5000",
+          "generated UVs: UV1"
+        ]
+      },
+      "previews": [
+        "previews/SM_WoodenCrate01.png"
+      ],
+      "versions": [
+        {
+          "v": 1,
+          "date": "2026-12-12",
+          "note": "added",
+          "sha256": "fd9c6073acfc671e12b64666053f2805ae33aff5d3dbbcfe5c97c08c06644927"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-12",
+          "action": "add",
+          "by": "claude-session",
+          "note": "-> licensed"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "process",
+          "by": "claude-session",
+          "note": "LOD 6576/3288/1643 tris; 3 warnings"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "set",
+          "by": "claude-session",
+          "note": "profile=prop"
+        }
+      ]
+    },
+    {
+      "id": "BP-PRP-000002",
+      "name": "Supply crate",
+      "category": "PRP",
+      "stage": "generated",
+      "approval": "pending",
+      "tags": [
+        "crate",
+        "cover"
+      ],
+      "games": [
+        "special-soldier-unity"
+      ],
+      "profile": "prop",
+      "platforms": [
+        "pc",
+        "mobile",
+        "web"
+      ],
+      "source": {
+        "kind": "in-house",
+        "key": "pipeline/SM_SupplyCrate",
+        "site": "",
+        "url": "",
+        "author": "BITPARK BlenderPipeline~/samples.py",
+        "originalFile": "apps/unity-studio/Assets/_Project/Art/Pipeline/SM_SupplyCrate/SM_SupplyCrate.fbx"
+      },
+      "license": {
+        "spdx": "Proprietary-Own",
+        "commercial": true,
+        "modify": true,
+        "attribution": false,
+        "attributionText": "",
+        "notes": "",
+        "evidenceUrl": "",
+        "reviewedBy": ""
+      },
+      "files": [
+        {
+          "role": "in-place",
+          "path": "../apps/unity-studio/Assets/_Project/Art/Pipeline/SM_SupplyCrate/SM_SupplyCrate.fbx",
+          "format": "fbx",
+          "bytes": 56092,
+          "sha256": "e34e0a1b724ee61f56f1c56dad50dc1d6853a24ffe26ba1c74576c65ad93b033"
+        }
+      ],
+      "stats": {
+        "tris": 180,
+        "lods": [
+          180,
+          90,
+          64
+        ],
+        "size": [
+          0.912,
+          0.916,
+          0.94
+        ],
+        "materials": 1,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "collision": "convex",
+        "warnings": [
+          "generated UVs: UV0+UV1"
+        ]
+      },
+      "previews": [
+        "../apps/unity-studio/BlenderPipeline~/previews/SM_SupplyCrate.png"
+      ],
+      "versions": [
+        {
+          "v": 1,
+          "date": "2026-12-12",
+          "note": "scan",
+          "sha256": "e34e0a1b724ee61f56f1c56dad50dc1d6853a24ffe26ba1c74576c65ad93b033"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-12",
+          "action": "scan",
+          "by": "claude-session",
+          "note": "registered in place from pipeline/SM_SupplyCrate"
+        }
+      ]
+    },
+    {
+      "id": "BP-PRP-000003",
+      "name": "Steel drum",
+      "category": "PRP",
+      "stage": "generated",
+      "approval": "pending",
+      "tags": [
+        "barrel",
+        "drum"
+      ],
+      "games": [
+        "special-soldier-unity"
+      ],
+      "profile": "prop",
+      "platforms": [
+        "pc",
+        "mobile",
+        "web"
+      ],
+      "source": {
+        "kind": "in-house",
+        "key": "pipeline/SM_SteelDrum",
+        "site": "",
+        "url": "",
+        "author": "BITPARK BlenderPipeline~/samples.py",
+        "originalFile": "apps/unity-studio/Assets/_Project/Art/Pipeline/SM_SteelDrum/SM_SteelDrum.fbx"
+      },
+      "license": {
+        "spdx": "Proprietary-Own",
+        "commercial": true,
+        "modify": true,
+        "attribution": false,
+        "attributionText": "",
+        "notes": "",
+        "evidenceUrl": "",
+        "reviewedBy": ""
+      },
+      "files": [
+        {
+          "role": "in-place",
+          "path": "../apps/unity-studio/Assets/_Project/Art/Pipeline/SM_SteelDrum/SM_SteelDrum.fbx",
+          "format": "fbx",
+          "bytes": 103132,
+          "sha256": "7d5c675456cc3e21a94920ac5a0442ee39c8171e716f2f389c168220eab8c146"
+        }
+      ],
+      "stats": {
+        "tris": 276,
+        "lods": [
+          276,
+          138,
+          68
+        ],
+        "size": [
+          0.604,
+          0.88,
+          0.604
+        ],
+        "materials": 1,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "collision": "convex",
+        "warnings": [
+          "generated UVs: UV0+UV1"
+        ]
+      },
+      "previews": [
+        "../apps/unity-studio/BlenderPipeline~/previews/SM_SteelDrum.png"
+      ],
+      "versions": [
+        {
+          "v": 1,
+          "date": "2026-12-12",
+          "note": "scan",
+          "sha256": "7d5c675456cc3e21a94920ac5a0442ee39c8171e716f2f389c168220eab8c146"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-12",
+          "action": "scan",
+          "by": "claude-session",
+          "note": "registered in place from pipeline/SM_SteelDrum"
+        }
+      ]
+    },
+    {
+      "id": "BP-PRP-000004",
+      "name": "Sandbag wall",
+      "category": "PRP",
+      "stage": "generated",
+      "approval": "pending",
+      "tags": [
+        "cover",
+        "sandbag"
+      ],
+      "games": [
+        "special-soldier-unity"
+      ],
+      "profile": "prop",
+      "platforms": [
+        "pc",
+        "mobile",
+        "web"
+      ],
+      "source": {
+        "kind": "in-house",
+        "key": "pipeline/SM_SandbagWall",
+        "site": "",
+        "url": "",
+        "author": "BITPARK BlenderPipeline~/samples.py",
+        "originalFile": "apps/unity-studio/Assets/_Project/Art/Pipeline/SM_SandbagWall/SM_SandbagWall.fbx"
+      },
+      "license": {
+        "spdx": "Proprietary-Own",
+        "commercial": true,
+        "modify": true,
+        "attribution": false,
+        "attributionText": "",
+        "notes": "",
+        "evidenceUrl": "",
+        "reviewedBy": ""
+      },
+      "files": [
+        {
+          "role": "in-place",
+          "path": "../apps/unity-studio/Assets/_Project/Art/Pipeline/SM_SandbagWall/SM_SandbagWall.fbx",
+          "format": "fbx",
+          "bytes": 241404,
+          "sha256": "df527f9729782239301894584e921fbb1e645a39eb39c52f641534eeae749c1e"
+        }
+      ],
+      "stats": {
+        "tris": 1188,
+        "lods": [
+          1188,
+          594,
+          296,
+          116
+        ],
+        "size": [
+          2.2176,
+          0.48,
+          0.34
+        ],
+        "materials": 1,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "collision": "mesh",
+        "warnings": [
+          "generated UVs: UV0+UV1"
+        ]
+      },
+      "previews": [
+        "../apps/unity-studio/BlenderPipeline~/previews/SM_SandbagWall.png"
+      ],
+      "versions": [
+        {
+          "v": 1,
+          "date": "2026-12-12",
+          "note": "scan",
+          "sha256": "df527f9729782239301894584e921fbb1e645a39eb39c52f641534eeae749c1e"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-12",
+          "action": "scan",
+          "by": "claude-session",
+          "note": "registered in place from pipeline/SM_SandbagWall"
+        }
+      ]
+    },
+    {
+      "id": "BP-PRP-000005",
+      "name": "Jersey barrier",
+      "category": "PRP",
+      "stage": "generated",
+      "approval": "pending",
+      "tags": [
+        "cover",
+        "concrete"
+      ],
+      "games": [
+        "special-soldier-unity"
+      ],
+      "profile": "prop",
+      "platforms": [
+        "pc",
+        "mobile",
+        "web"
+      ],
+      "source": {
+        "kind": "in-house",
+        "key": "pipeline/SM_JerseyBarrier",
+        "site": "",
+        "url": "",
+        "author": "BITPARK BlenderPipeline~/samples.py",
+        "originalFile": "apps/unity-studio/Assets/_Project/Art/Pipeline/SM_JerseyBarrier/SM_JerseyBarrier.fbx"
+      },
+      "license": {
+        "spdx": "Proprietary-Own",
+        "commercial": true,
+        "modify": true,
+        "attribution": false,
+        "attributionText": "",
+        "notes": "",
+        "evidenceUrl": "",
+        "reviewedBy": ""
+      },
+      "files": [
+        {
+          "role": "in-place",
+          "path": "../apps/unity-studio/Assets/_Project/Art/Pipeline/SM_JerseyBarrier/SM_JerseyBarrier.fbx",
+          "format": "fbx",
+          "bytes": 19068,
+          "sha256": "a3f02bb39cb4bc9f49425c0c8bd0195ab83074f6dddf5a04aa846f84d393b21a"
+        }
+      ],
+      "stats": {
+        "tris": 28,
+        "lods": [
+          28
+        ],
+        "size": [
+          3,
+          0.81,
+          0.6
+        ],
+        "materials": 1,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "collision": "mesh",
+        "warnings": [
+          "generated UVs: UV0+UV1"
+        ]
+      },
+      "previews": [
+        "../apps/unity-studio/BlenderPipeline~/previews/SM_JerseyBarrier.png"
+      ],
+      "versions": [
+        {
+          "v": 1,
+          "date": "2026-12-12",
+          "note": "scan",
+          "sha256": "a3f02bb39cb4bc9f49425c0c8bd0195ab83074f6dddf5a04aa846f84d393b21a"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-12",
+          "action": "scan",
+          "by": "claude-session",
+          "note": "registered in place from pipeline/SM_JerseyBarrier"
+        }
+      ]
+    }
+  ]
+}
