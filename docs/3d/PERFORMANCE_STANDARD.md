@@ -1,20 +1,21 @@
-# 성능 기준 (Phase 11)
+# 성능 기준
 
-수치 원본: `tools/asset-library/profiles.json`의 `platforms`와 프로필별 `triangles`·`texture`.
+예산은 `tools/asset3d/profiles.json`(장르·플랫폼별 캐릭터 예산, 플랫폼 드로우콜·텍스처 한도, LOD 화면 높이) + `apps/unity-studio/BlenderPipeline~/budgets.json`(캐릭터 외 분류의 공통 예산)에 있고, 가공 단계와 Unity `Optimize Model` 이 같은 숫자로 검사합니다.
 
-| 플랫폼 | 최대 드로콜 | 텍스처 메모리 | LOD 화면 높이(0→1→2→컬) | 기타 |
-|---|---|---|---|---|
-| PC | 2,500 | 1,024 MB | 0.5 / 0.2 / 0.05 | |
-| 모바일 | 300 | 256 MB | 0.6 / 0.3 / 0.1 | |
-| 웹 | 500 | 192 MB | 0.6 / 0.3 / 0.1 | GLB 한 개 8 MB 이하 |
+| 대상 | 한 프레임 목표 |
+|---|---|
+| 웹 캐주얼(모바일) | 화면 삼각형 10만 이하, 드로우콜 100 이하, 텍스처 512 위주 |
+| 웹 FPS(데스크톱) | 화면 삼각형 50만 이하, 드로우콜 300 이하 |
+| Unity PC | URP 기준 60 fps, 캐릭터 LOD 3단계 |
 
-## 자동으로 보는 것
+## 재는 방법 (실측만 기록)
 
-- 라이브러리: 삼각형·텍스처 최대 크기를 프로필 예산과 비교해 에셋마다 `platforms`(pc/mobile/web 통과 여부) 기록. 모든 플랫폼 초과면 승인 차단.
-- Unity `Optimize Model`: LODGroup 화면 높이를 위 표로 설정, 예산 보고 출력.
+- 에셋: `cli.mjs inspect <ID>` → 삼각형, 정점, 재질, 텍스처 크기·용량, 본, 동작.
+- 라이브러리 화면은 3D 보기 아래에 실제 렌더러의 draw calls·화면 삼각형을 보여줍니다(LOD1+·UCX 숨김 후 값).
+- 게임: 각 게임의 기존 측정 스크립트(웹 `tests/shots.mjs`, Unity Control Center)로 재고, 못 잰 값은 "측정 전"으로 적습니다.
 
-## 사람이 보는 것 (게임에 넣은 뒤)
+## 규칙
 
-- PC: Unity Profiler / 웹 게임은 기존 `tests/shots.mjs`·`web-game-qa` 스킬로 프레임 시간.
-- 모바일: 실제 폰 또는 Chrome 모바일 에뮬레이션, 60 fps 목표(최소 30).
-- 측정 전 수치는 "측정 전"으로 적습니다(가짜 수치 금지).
+- LOD0 예산 2배 초과는 가공 실패(problem)로 막고, `--fit-budget` 으로 줄인 뒤 미리보기로 모양을 확인합니다.
+- 웹 GLB 텍스처는 WebP. 큰 텍스처는 `limit_textures` 로 프로필 크기까지 줄입니다.
+- 같은 모델 여러 개는 인스턴싱(three `InstancedMesh`, Unity GPU Instancing).

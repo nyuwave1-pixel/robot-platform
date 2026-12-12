@@ -1,0 +1,9 @@
+# Raw downloads and intermediate builds are not committed: the registry keeps their URL and SHA-256,
+# `node tools/asset3d/cli.mjs fetch <ID>` gets a raw file back and `process <ID>` rebuilds.
+# Approved/ is committed: it is what games load.
+AssetSource/Original/*
+AssetSource/Licensed/*
+AssetSource/Generated/*
+AssetSource/Processed/*
+AssetSource/Rejected/*
+!AssetSource/*/README.md

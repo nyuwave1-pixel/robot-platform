@@ -1,28 +1,13 @@
 # Unity 작업 흐름
 
-Unity 6000.6.9f1, 프로젝트 `apps/unity-studio`. 코드: `Assets/Editor/Pipeline/Bitpark/`, `Assets/Scripts/Core/Pipeline/AssetLibrary.cs`.
+현재 상태와 설계는 [UNITY_INTEGRATION.md](UNITY_INTEGRATION.md) 에 있습니다. 요약:
 
-## 순서
+1. 라이브러리에서 승인 에셋을 고릅니다(`cli.mjs search --ship --rig humanoid` 등).
+2. Unity에서 `BITPARK > Asset Manager` 로 골라 들입니다. `catalog.json` 의 FBX가 `apps/unity-studio/Assets/BITPARK/3D/<분류>/<ID>/` 로 복사됩니다
+   (`shippable` 이 아닌 에셋은 막힘). 메뉴 동작은 **PC 확인 전**입니다. 새 파일 등록은 `BITPARK > Import 3D Model` 또는 `cli.mjs add`.
+3. ModelImporter: 리그가 humanoid면 `Human`, generic이면 `Generic`, 없으면 `None`. 스케일 1(가공에서 m 단위로 맞춤).
+4. `_LOD0.._LOD2` 는 LOD Group, `UCX_` 메시는 MeshCollider(렌더러 끔).
+5. 캐릭터는 기존 `Tools/Special Soldier/Pipeline/Build Animators for all characters` 방식으로 컨트롤러를 만듭니다.
+6. 크레딧이 필요한 에셋은 게임의 크레딧 화면과 `ASSET_LICENSES.md` 에 같이 적습니다.
 
-1. 저장소를 최신으로 받고 `node tools/asset-library/cli.mjs catalog --all` (카탈로그 갱신)
-2. **BITPARK ▸ Asset Manager** — 검색·분류·게임·플랫폼으로 찾고, 차단 사유가 없는 승인 에셋만 "Import into project"
-   → `Assets/BITPARK/3D/<분류>/<ID>/` + `<ID>.bitpark.json`
-3. **BITPARK ▸ Character Setup** — 캐릭터·NPC Humanoid, 몬스터·펫 Generic. 콘솔에 아바타 결과
-4. **BITPARK ▸ Animation Setup** — 루프 클립 지정, 빠진 필수 클립 목록
-5. **BITPARK ▸ Optimize Model** — LODGroup 프리팹(`*_LOD` 자식), 플랫폼 예산 보고
-6. **BITPARK ▸ Build Asset Bundle** — `bitpark/<게임>/<분류>` 묶음으로 `AssetBundles/<타깃>/`(커밋 안 함)
-7. 새 모델 등록은 **BITPARK ▸ Import 3D Model**(라이브러리 `add`를 부름 — 프로젝트에 직접 넣지 않음)
-
-## 폴더
-
-`Assets/BITPARK/3D/{Characters, Monsters, NPC, Weapons, Armor, Pets, Vehicles, Buildings, Environment, Props, Items, Effects, Animations, UI}`
-
-## 지키는 것
-
-- 승인되지 않은 에셋은 들여오기·번들 빌드 모두 거부됩니다.
-- `Library/`, `AssetBundles/`, 빌드 결과는 커밋하지 않습니다.
-- API 키는 Unity 프로젝트에 넣지 않습니다(Tripo는 CLI/서버에서만).
-
-## 확인 상태
-
-컴파일과 Core 테스트는 이 환경에서 통과(`dotnet test CoreTests~`, `UnityCompileCheck~`). **에디터 창 동작은 PC에서 확인 전**입니다.
+금지: Asset Store 에셋·`Library/`·빌드 결과 커밋, 기존 `Assets/_Project/` 파일 이동(GUID 깨짐), Addressables 같은 패키지 추가를 승인 없이 하는 것.

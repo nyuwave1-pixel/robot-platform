@@ -1,22 +1,17 @@
 # 캐릭터 표준
 
-수치의 원본은 `tools/asset-library/profiles.json`입니다. 여기 표를 바꾸려면 그 파일을 바꾸세요(라이브러리 검사·Unity 패키지가 같은 파일을 읽음).
+| 항목 | 기준 |
+|---|---|
+| 단위·방향 | 1 unit = 1 m, 위 +Y(glTF)/+Z(Blender), 정면 -Y(Blender) → 내보내기에서 축 변환 |
+| 피벗 | 발 사이 바닥 중앙(0,0,0) |
+| 키 | 사람형 1.8 m 기준(`--height 1.8`), 캐주얼 캐릭터는 게임이 정한 값 |
+| 리그 | 사람형은 Humanoid(엉덩이·척추·가슴·목·머리·양팔 3마디·양다리 3마디 필수). 동물·몬스터는 Generic |
+| 정점 영향 | 최대 4본 |
+| 본 수 | casual·idle 40, mmorpg·fps 75 이하 |
+| 키 범위 | 프로필 `heightM` (mmorpg 1.6–2.0, fps 1.7–1.95, casual 0.3–2.5, idle 0.3–3.0). 벗어나면 가공 문제로 막음 |
+| 동작 이름 | Idle, Walk, Run, Move, Jump, Attack, Skill, Hit, Death, Victory, Celebrate, Emote, Fire, Reload. 다른 이름은 `profiles.json` 의 `clipAliases` 로 매핑 |
+| 재질 | PBR(Base Color, Normal, ORM). 캐릭터 1~2개 재질 |
+| LOD | 프로필 LOD 수(2~3), LOD1은 약 50%, LOD2는 약 25% |
+| 동작 출처 | 직접 제작, CC0 라이브러리(Quaternius UAL 등), Mixamo(PC에서 받고 재배포 금지 조건 확인), Tripo 리타깃(유료 API일 때) |
 
-| 프로필 | 리그 | 키(m) | 필수 애니메이션 | 삼각형 PC / 모바일 / 웹 | 텍스처 PC / 모바일 / 웹 |
-|---|---|---|---|---|---|
-| mmorpg | Humanoid | 1.6–2.0 | Idle, Walk, Run, Attack, Skill, Hit, Death, Jump, Victory | 30,000 / 12,000 / 15,000 | 2048 / 1024 / 1024 |
-| fps | Humanoid | 1.7–1.95 | Idle, Walk, Run, Fire, Aim, Reload, Hit, Death (+선택: Recoil, WeaponSwitch, Crouch, Prone, Crawl) | 40,000 / 15,000 / 20,000 | 2048 / 1024 / 1024 |
-| casual | Generic | 0.5–1.8 | Idle, Move, Jump, Celebrate, Emote | 8,000 / 4,000 / 5,000 | 1024 / 512 / 512 |
-| idle | Generic | 0.3–3.0 | Idle, Attack, Hit, Death (+선택: Skill, Victory, Walk) | 10,000 / 5,000 / 6,000 | 1024 / 512 / 512 |
-
-## 규칙
-
-- 단위 미터, Y-up(Unity), 앞은 +Z, 피벗은 발 사이 바닥.
-- 뼈 75개·정점당 영향 4개 이하. Humanoid는 Mixamo/Rigify 이름이면 자동 매핑.
-- 클립 이름은 별칭으로도 인정(예: `sprint`→Run, `cheer`→Victory) — `clipAliases`.
-- 재질 3개 이하 권장, 텍스처는 PBR(BaseColor, Normal, ORM).
-- 한 플랫폼이라도 예산 안이면 통과, 모든 플랫폼 초과면 승인 차단.
-
-## 아바타 장비 소켓 (제안)
-
-`Head, Face, Back, HandR, HandL, Hips` — 장비 모델은 같은 피벗 규칙으로 만들고 소켓 이름에 붙입니다. 소유·장착 확인은 서버가 합니다([AVATAR_ECONOMY_DESIGN.md](AVATAR_ECONOMY_DESIGN.md)).
+리그가 없는 생성 캐릭터(SoldierHF 7종처럼)는 `rigid` 로 등록하고, 게임 코드가 포즈를 만듭니다.

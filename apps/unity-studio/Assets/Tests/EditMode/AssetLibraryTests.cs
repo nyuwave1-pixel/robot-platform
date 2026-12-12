@@ -16,20 +16,20 @@ namespace SpecialSoldier.Core.Tests
             return Path.GetFullPath(Path.Combine(UnityEngine.Application.dataPath, "..", "..", ".."));
 #else
             for (var d = new DirectoryInfo(AppContext.BaseDirectory); d != null; d = d.Parent)
-                if (Directory.Exists(Path.Combine(d.FullName, "tools", "asset-library"))) return d.FullName;
+                if (Directory.Exists(Path.Combine(d.FullName, "tools", "asset3d"))) return d.FullName;
             throw new DirectoryNotFoundException("repo root");
 #endif
         }
 
-        static AssetLibrary Catalog() => AssetLibrary.Parse(File.ReadAllText(Path.Combine(RepoRoot(), "assets3d", "catalog-all.json")));
-        static AssetProfiles Profiles() => AssetProfiles.Parse(File.ReadAllText(Path.Combine(RepoRoot(), "tools", "asset-library", "profiles.json")));
+        static AssetLibrary Catalog() => AssetLibrary.Parse(File.ReadAllText(Path.Combine(RepoRoot(), "asset-library", "catalog.json")));
+        static AssetProfiles Profiles() => AssetProfiles.Parse(File.ReadAllText(Path.Combine(RepoRoot(), "tools", "asset3d", "profiles.json")));
 
         [Test]
         public void CommittedCatalogParsesAndNothingIsImportableWithoutApproval()
         {
             var lib = Catalog();
             Assert.GreaterOrEqual(lib.Assets.Count, 25);
-            var crate = lib.Find("BP-PRP-000001");
+            var crate = lib.Find("BP-PRP-000007");
             Assert.AreEqual("Wooden Crate 01", crate.Name);
             Assert.AreEqual("CC0-1.0", crate.License);
             Assert.AreEqual(6576, crate.Tris);
@@ -37,7 +37,7 @@ namespace SpecialSoldier.Core.Tests
             Assert.IsTrue(crate.ImportFiles.Any(f => f.Format == "fbx"));
             foreach (var a in lib.Assets.Where(a => a.Approval != "approved"))
                 Assert.IsNotEmpty(AssetLibrary.ImportBlockers(a), a.Id);
-            var cesium = lib.Find("BP-CHR-000001");
+            var cesium = lib.Find("BP-CHR-000021");
             Assert.AreEqual("quarantine", cesium.Stage);
             Assert.IsTrue(AssetLibrary.ImportBlockers(cesium).Any(b => b.Contains("licence")));
         }
@@ -67,7 +67,7 @@ namespace SpecialSoldier.Core.Tests
             var p = Profiles();
             CollectionAssert.IsSubsetOf(new[] { "mmorpg", "fps", "casual", "idle", "prop" }, p.Profiles.ToArray());
             Assert.AreEqual("humanoid", p.Rig("mmorpg"));
-            // same expectations as tools/asset-library/test.mjs
+            // same expectations as tools/asset3d/test/asset3d.test.mjs
             CollectionAssert.AreEqual(new[] { "Skill", "Victory" },
                 p.MissingClips("mmorpg", new[] { "Idle_Loop", "Walk_Loop", "Sprint_Loop", "Sword_Attack", "Death01", "Jump_Start", "Hit_Chest" }));
             CollectionAssert.AreEqual(new[] { "Idle", "Jump", "Celebrate", "Emote" }, p.MissingClips("casual", new[] { "Run", "Survey", "Walk" }));

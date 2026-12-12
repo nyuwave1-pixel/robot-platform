@@ -1,44 +1,42 @@
-# Blender 작업 흐름
+# Blender 가공
 
-기존 파이프라인 `apps/unity-studio/BlenderPipeline~/run.py`(Blender 5.3 또는 `bpy`)를 그대로 씁니다. 라이브러리의 `process` 명령이 이를 호출합니다.
+`node tools/asset3d/cli.mjs process <ID> --profile <casual|idle|mmorpg|fps|prop> [--platform pc|mobile|web] [--height 1.8] [--fit-budget]`
 
-```bash
-node tools/asset-library/cli.mjs set <ID> profile=<mmorpg|fps|casual|idle|prop>
-node tools/asset-library/cli.mjs process <ID> [--height m] [--force]
-# 직접 실행
-python3 apps/unity-studio/BlenderPipeline~/run.py --source <파일> --category <character|weapon|prop|environment|hero|vfx> \
-  --name <이름> --out <폴더> --glb --previews <폴더>
-```
+Blender 찾는 순서: `--blender <exe>` → `BLENDER_EXE` → bpy가 깔린 python → PATH의 blender. PC 경로를 코드에 적지 않습니다.
 
-## 단계
+## 하는 일
 
-1. 가져오기(.blend/.fbx/.glb/.gltf/.obj) → 메시 합치기
-2. 검사: 비다양체·뒤집힌 면·빈 UV·과도한 재질
-3. 정리 → 피벗을 바닥 중앙으로 → 미터 단위 스케일(소품·환경)
-4. UV0 / 라이트맵 UV1, 재질 이름 규칙(`M_<이름>`)
-5. 텍스처 크기 한도(프로필의 `texture`)
-6. LOD(`*_LOD0..2`), UCX 충돌체
-7. 캐릭터: `rig_pipeline.py` — Mixamo·Rigify·Biped·CC 뼈 이름을 Humanoid로, 뼈 75개·영향 4개 한도, 클립 목록 기록
-8. FBX(Unity) + GLB(웹) + 미리보기 PNG + `pipeline-manifest.json`
+`tools/asset3d/blender/process.py` 가 기존 `apps/unity-studio/BlenderPipeline~/` 의 `pipeline.py`·`rig_pipeline.py` 를 그대로 불러 씁니다.
 
-## 프로필 (`tools/asset-library/profiles.json`)
+1. 가져오기(GLB/glTF/FBX/OBJ), 메시 합치기, 중복 정점·빈 면 정리
+2. 피벗을 바닥 중앙으로, `--height` 가 있으면 그 키(m)로 스케일(리그 캐릭터는 동작의 이동 키도 같은 비율로)
+3. UV가 없으면 Smart UV
+4. 리그가 있으면 `process_character`(Humanoid 본 이름 매핑, 정점 영향 4개 제한, 동작 테이크 유지) + 애니메이션 포함 GLB
+5. LOD(`_LOD0.._LOD2`), 충돌체(`UCX_`), 텍스처 크기 제한
+6. `--fit-budget`: LOD0이 예산을 넘으면 decimate로 예산 안으로
+7. 출력: `Processed/<ID>/<Name>.glb`, `.fbx`, `preview.png`, `report.json`(`bp-asset-process/1`)
 
-| 프로필 | 용도 | 리그 |
-|---|---|---|
-| mmorpg | MMORPG 캐릭터 | Humanoid |
-| fps | FPS 병사(3인칭) | Humanoid |
-| casual | 퍼즐·캐주얼 | Generic |
-| idle | 방치형 유닛·몬스터·펫 | Generic |
-| prop | 소품·건물·아이템 | 없음 |
+## 문제로 잡는 것 (report.json의 problems)
 
-## 알려진 한계 (미해결)
+- 메시가 없음
+- LOD0 삼각형이 프로필 예산의 2배 초과(`--fit-budget` 로 해결 가능)
+- 휴머노이드 프로필(mmorpg·fps)에서 CHR/NPC인데 필수 Humanoid 본이 없음
+- 캐릭터 키가 프로필 범위(`heightM`) 밖 (`--height` 로 맞춤)
 
-- **캐릭터 경로는 스케일을 맞추지 않습니다.** cm 단위 원본(예: Fox)은 높이 79 m로 기록되고, 라이브러리가 키 검사로 승인을 막습니다. 해결 전까지는 Blender에서 미터로 맞춘 뒤 다시 등록하세요.
-- 캐릭터 경로는 GLB를 내보내지 않습니다(FBX만). 웹 게임용 캐릭터는 원본 GLB를 쓰거나 이후 작업으로 추가.
-- 리타깃(다른 리그의 애니메이션 옮기기)은 자동화되어 있지 않습니다.
+경고(warnings): 프로필이 요구하는 동작이 없음(`clipsMissing`), 본 수 초과 등.
+
+## 프로필 (`tools/asset3d/profiles.json`, Unity와 같은 파일)
+
+캐릭터 예산은 플랫폼별입니다(`--platform`, 기본 `pc`). 캐릭터 외 분류는 `budgets.json` 에 프로필의 `budgetsByCategory` 를 덮어 씁니다.
+
+| 프로필 | 캐릭터 삼각형 pc / mobile / web | 텍스처 pc / mobile / web | LOD | 키(m) | 필수 동작 | 최대 본 |
+|---|---|---|---|---|---|---|
+| casual(퍼즐·캐주얼) | 8,000 / 4,000 / 5,000 | 1024 / 512 / 512 | 2 | 0.3–2.5 | Idle, Move, Jump, Celebrate, Emote | 40 |
+| idle(방치형) | 10,000 / 5,000 / 6,000 | 1024 / 512 / 512 | 2 | 0.3–3.0 | Idle, Attack, Hit, Death | 40 |
+| mmorpg | 30,000 / 12,000 / 15,000 | 2048 / 1024 / 1024 | 3 | 1.6–2.0 | Idle, Walk, Run, Attack, Skill, Hit, Death, Jump, Victory | 75, Humanoid |
+| fps | 40,000 / 15,000 / 20,000 (무기 12,000) | 2048 / 1024 / 1024 | 3 | 1.7–1.95 | Idle, Walk, Run, Fire, Aim, Reload, Hit, Death (+ 무기 Fire, Reload) | 75, Humanoid |
+| prop | `budgets.json` 그대로 (Unity 보고용 상한 10,000 / 3,000 / 5,000) | | | | | |
 
 ## 테스트
 
-```bash
-python3 apps/unity-studio/BlenderPipeline~/test_pipeline.py
-```
+`python3 tools/asset3d/blender/test_process.py` (9개: OBJ 소품, 리그 GLB, Humanoid 검사, 키 범위, 리그 스케일과 이동 키, 플랫폼 예산, FBX 왕복, 예산 맞춤, 메시 없음). 기존 `BlenderPipeline~/test_pipeline.py` 20개도 함께 돌립니다.

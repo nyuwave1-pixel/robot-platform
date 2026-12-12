@@ -1,78 +1,53 @@
 # BITPARK 3D 에셋 파이프라인
 
-`출처(무료 · Tripo · 직접 제작) → 라이선스 게이트 → 등록(BP ID) → Blender 처리 → 자동 검사 → 사람 승인 → 카탈로그 → Unity / 웹 게임`
+모든 게임이 같은 길로 3D 에셋을 들이고, 같은 대장에서 찾습니다.
 
-이 저장소 하나에서 모두 돌아갑니다. 명령은 저장소 루트에서 실행합니다.
-
-## 1. 등록
-
-```bash
-node tools/asset-library/cli.mjs add --file <경로.glb|.fbx|.gltf|.obj> --name "Wooden Crate" --category PRP \
-  --license CC0-1.0 --kind download --author "작가" --url <출처 페이지> --evidence <라이선스 페이지> \
-  [--attribution "표시 문구"] [--games special-soldier] [--profile prop]
+```
+찾기(find/get) → 등록(add, 라이선스 판정) → 가공(process, Blender) → 미리보기(preview)
+  → 사람 승인(approve --by) → 카탈로그(catalog.json) → 게임/Unity가 읽음
 ```
 
-- 라이선스 게이트가 먼저 돕니다([ASSET_LICENSE_POLICY.md](ASSET_LICENSE_POLICY.md)). NC·Tripo 무료·불명확한 것은 `quarantine` 폴더로 갑니다.
-- ID는 `BP-<분류>-000001`부터, 지운 번호는 다시 쓰지 않습니다. 같은 파일(sha256)은 두 번 등록되지 않습니다.
-- 파일은 `assets3d/source/<단계>/<ID>/`로 복사됩니다. 이미 저장소에 있는 에셋은 `library/sources.json`에 적고 `scan`으로 제자리 등록합니다.
+| 무엇 | 어디 |
+|---|---|
+| 대장(모든 에셋, 상태·라이선스·해시·측정값·버전) | `asset-library/registry.json` (`bp-asset-registry/1`) |
+| 게임·Unity가 읽는 목록(전체 + 차단 사유, `shippable: true` 만 사용) | `asset-library/catalog.json` (`bitpark-3d-catalog/1`) |
+| 크레딧 | `asset-library/CREDITS.md` (`cli.mjs credits --write`) |
+| 원본·가공 파일 | `asset-library/AssetSource/{Original,Licensed,Generated,Processed,Approved,Rejected}/<ID>/` — Approved만 커밋 |
+| 미리보기 | `asset-library/previews/<ID>.png` (커밋) |
+| 라이브러리 화면(검색·필터·3D 회전/확대·동작 재생) | `node tools/asset3d/serve.mjs` → http://127.0.0.1:5320/asset-library/ |
+| CLI | `node tools/asset3d/cli.mjs help` |
+| 라이선스 정책 코드 | `tools/asset3d/policy.mjs` ([ASSET_LICENSE_POLICY.md](ASSET_LICENSE_POLICY.md)) |
+| 프로필·예산(하나뿐) | `tools/asset3d/profiles.json` — Blender 가공기, CLI, Unity가 같이 읽음 |
+| Blender 가공 | `tools/asset3d/blender/process.py` ([BLENDER_WORKFLOW.md](BLENDER_WORKFLOW.md)) |
+| Unity 메뉴 | `BITPARK > Asset Manager / Import 3D Model / Character Setup / Animation Setup / Optimize Model / Build Asset Bundle` ([UNITY_INTEGRATION.md](UNITY_INTEGRATION.md)) |
+| Tripo 생성 | `cli.mjs tripo estimate`, `cli.mjs tripo text ... --plan paid\|free [--dry-run]` ([TRIPO_PLAN.md](TRIPO_PLAN.md)) |
 
-## 2. Tripo AI (공식 API만)
+## ID
 
-```bash
-node tools/asset-library/cli.mjs tripo estimate            # 비용 추정 (--image --rig --animations n)
-node tools/asset-library/cli.mjs tripo text --prompt "..." --name "Chest" --category PRP --plan paid
-```
+`BP-<분류>-<6자리>`. 분류: CHR 캐릭터, MON 몬스터, NPC, WPN 무기, ARM 방어구, PET, MNT 탈것(생물), VEH 차량, BLD 건물, ENV 환경, PRP 소품, ITM 아이템, FX 이펙트, ANM 애니메이션, MAT 재질, UI.
+번호는 다시 쓰지 않습니다(반려·삭제된 번호도 비워 둠).
 
-- 키는 **`TRIPO_API_KEY` 환경변수에서만** 읽습니다(서버나 PC의 비밀 저장소). 저장소·Unity 클라이언트·로그에 쓰지 않습니다. 키가 없으면 네트워크 호출 전에 멈춥니다.
-- `--plan free`로 만든 결과는 `Tripo-Free`로 기록되어 상업용 자동 적용에서 빠집니다. 유료 플랜 결과만 `Tripo-Paid`.
-- 결과는 `.incoming`에 받은 뒤 `add`와 같은 검사를 거칩니다(생성물도 사람 승인 필요).
+## 상태
 
-## 3. Blender 처리
+`candidate`(찾음) → `licensed`(라이선스 통과) → `processed`(가공 끝) → `approved`(사람 승인) / `rejected`.
+라이선스 근거가 없으면 `quarantine`. 승인은 반드시 사람 이름(`--by`)이 필요하고, 도구가 대신 승인하지 않습니다.
 
-```bash
-node tools/asset-library/cli.mjs process BP-PRP-000001 [--height 1.8] [--force]
-```
-
-기존 `apps/unity-studio/BlenderPipeline~/run.py`를 부릅니다(정리·피벗·UV·LOD·충돌체·FBX/GLB·미리보기). 결과는 `assets3d/processed/<ID>/`, 수치는 등록부 `stats`. 프로필은 등록할 때 `--profile` 또는 `set <id> profile=fps`로 정합니다. 자세한 단계는 [BLENDER_WORKFLOW.md](BLENDER_WORKFLOW.md).
-
-## 4. 자동 검사
-
-```bash
-node tools/asset-library/cli.mjs blockers          # 전체
-node tools/asset-library/cli.mjs show BP-PET-000001 # 한 개
-```
-
-라이선스·표시 문구·파일 해시·처리 여부·삼각형 예산·리그·필수 애니메이션·키(높이)·미리보기를 봅니다. 하나라도 걸리면 승인 명령이 거부됩니다.
-
-## 5. 사람 승인 (관리자 3D Asset Manager)
+## 검사
 
 ```bash
-node tools/asset-library/viewer/serve.mjs      # http://127.0.0.1:8173
+node tools/asset3d/cli.mjs validate
 ```
-
-뷰어(`tools/asset-library/viewer/`)에서 검색·분류·상태·게임·플랫폼으로 거르고, 모델을 돌려보고 확대해 확인합니다. 차단 사유가 없으면 화면에 승인 명령이 나옵니다.
 
 ```bash
-node tools/asset-library/cli.mjs approve BP-PRP-000001 --by "<승인자 이름>"
-node tools/asset-library/cli.mjs reject  BP-CHR-000001 --by "<이름>" --note "상표"
+node --test tools/asset3d/test/*.test.mjs
 ```
-
-**승인은 사람만 합니다.** Claude는 승인 명령을 실행하지 않습니다. 승인 전 에셋은 카탈로그(`catalog.json`)에 없으므로 Unity·게임이 가져갈 수 없습니다.
-
-![뷰어](img/viewer-crate.png)
-
-## 6. 카탈로그와 사용
 
 ```bash
-node tools/asset-library/cli.mjs catalog --all   # catalog.json(승인만) + catalog-all.json + CREDITS.txt
-node tools/asset-library/cli.mjs check           # 등록부·파일 일치 검사 (CI에서도 실행 가능)
+python3 tools/asset3d/blender/test_process.py
 ```
 
-- Unity: `BITPARK ▸ Asset Manager`에서 승인된 것만 들여오기([UNITY_WORKFLOW.md](UNITY_WORKFLOW.md)).
-- 웹 게임: `catalog.json`의 `processed-glb`를 three.js `GLTFLoader`로. 크레딧은 `CREDITS.txt`를 게임 크레딧 화면에 넣습니다.
+validate는 ID 형식·중복, 상태와 라이선스 판정의 모순, 승인자 누락, 크레딧 누락, 파일 존재와 SHA-256 변경을 검사하고 오류가 있으면 exit 1 입니다.
 
-## 테스트
+## 다른 문서
 
-```bash
-node --test tools/asset-library/test.mjs
-```
+[ASSET_LICENSE_POLICY](ASSET_LICENSE_POLICY.md) · [BLENDER_WORKFLOW](BLENDER_WORKFLOW.md) · [UNITY_WORKFLOW](UNITY_WORKFLOW.md) · [CHARACTER_STANDARD](CHARACTER_STANDARD.md) · [GAME_ASSET_GUIDE](GAME_ASSET_GUIDE.md) · [PERFORMANCE_STANDARD](PERFORMANCE_STANDARD.md) · [NEW_GAME_CHECKLIST](NEW_GAME_CHECKLIST.md) · [TRIPO_PLAN](TRIPO_PLAN.md) · [AVATAR_ECONOMY_DESIGN](AVATAR_ECONOMY_DESIGN.md)(제안, 미적용) · 조사: [EXISTING_ARCHITECTURE](EXISTING_ARCHITECTURE.md), [GAME_ASSET_INVENTORY](GAME_ASSET_INVENTORY.md), [UNITY_INTEGRATION](UNITY_INTEGRATION.md), [ASSET_MIGRATION_PLAN](ASSET_MIGRATION_PLAN.md)

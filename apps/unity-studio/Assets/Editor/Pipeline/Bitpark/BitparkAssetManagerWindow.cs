@@ -43,7 +43,7 @@ namespace SpecialSoldier.PipelineEditor.Bitpark
                 platform = EditorGUILayout.TextField(platform, GUILayout.Width(60));
                 approvedOnly = GUILayout.Toggle(approvedOnly, "approved only", EditorStyles.toolbarButton);
                 if (GUILayout.Button("Reload", EditorStyles.toolbarButton)) Reload();
-                if (GUILayout.Button("Regenerate catalog", EditorStyles.toolbarButton)) { BitparkLibrary.RunCli("catalog", "--all"); Reload(); }
+                if (GUILayout.Button("Regenerate catalog", EditorStyles.toolbarButton)) { BitparkLibrary.RunCli("catalog"); Reload(); }
             }
             if (lib == null) { EditorGUILayout.HelpBox(error ?? "no catalog", MessageType.Error); return; }
 
@@ -123,6 +123,7 @@ namespace SpecialSoldier.PipelineEditor.Bitpark
         int category = 9, kind;
         static readonly string[] Categories = { "CHR", "MON", "NPC", "PET", "WPN", "ARM", "VEH", "BLD", "ENV", "PRP", "ITM", "FX", "UI" };
         static readonly string[] Kinds = { "download", "in-house", "generated-tripo", "procedural" };
+        static readonly string[] Origins = { "free-library", "commissioned", "tripo", "procedural" };   // tools/asset3d registry origins
         static readonly string[] Profiles = { "prop", "mmorpg", "fps", "casual", "idle" };
 
         public static void Open() { var w = GetWindow<BitparkImportWindow>(true, "BITPARK Import 3D Model"); w.minSize = new Vector2(460, 380); }
@@ -148,12 +149,13 @@ namespace SpecialSoldier.PipelineEditor.Bitpark
             using (new EditorGUI.DisabledScope(!File.Exists(file) || assetName.Length == 0))
                 if (GUILayout.Button("Register in library + process with Blender", GUILayout.Height(28)))
                 {
-                    var args = new List<string> { "add", "--file", file, "--name", assetName, "--category", Categories[category], "--license", license,
-                        "--kind", Kinds[kind], "--profile", profile, "--by", "unity-editor" };
+                    var args = new List<string> { "add", file, "--name", assetName, "--category", Categories[category], "--license", license,
+                        "--origin", Origins[kind], "--profile", profile };
                     void Opt(string k, string v) { if (!string.IsNullOrWhiteSpace(v)) { args.Add(k); args.Add(v); } }
-                    Opt("--url", url); Opt("--author", author); Opt("--evidence", evidence); Opt("--attribution", credit); Opt("--games", games);
+                    Opt("--page-url", url); Opt("--author", author); Opt("--verified-from", evidence); Opt("--credit", credit); Opt("--games", games);
+                    if (kind == 0 && System.Uri.TryCreate(url, System.UriKind.Absolute, out var page)) Opt("--site", page.Host);
                     if (BitparkLibrary.RunCli(args.ToArray()) == 0)
-                        EditorUtility.DisplayDialog("BITPARK", "Registered. See the console for its id and licence verdict, then run\nnode tools/asset-library/cli.mjs process <id>\n(Blender must be installed) and approve it with a person's name.", "OK");
+                        EditorUtility.DisplayDialog("BITPARK", "Registered. See the console for its id and licence verdict, then run\nnode tools/asset3d/cli.mjs process <id>\n(Blender must be installed) and approve it with a person's name.", "OK");
                 }
         }
     }
