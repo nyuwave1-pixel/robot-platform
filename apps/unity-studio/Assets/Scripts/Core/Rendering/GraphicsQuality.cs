@@ -26,6 +26,17 @@ namespace SpecialSoldier.Core.Rendering
         public VfxQuality Vfx;
 
         public string Id => Tier.ToString().ToLowerInvariant();
+
+        /// <summary>One line for the Control Center's Rendering tab (and logs), e.g.
+        /// "LOW · scale 0.75 (0.50–0.85) · shadows 40 m × 1 · LOD bias 0.6, max LOD 1 · vegetation 180 m, no shadows · aniso off · MSAA off · VFX Low".</summary>
+        public string Describe()
+        {
+            var inv = System.Globalization.CultureInfo.InvariantCulture;
+            return string.Format(inv, "{0} · scale {1:0.00} ({2:0.00}–{3:0.00}) · shadows {4:0} m × {5} · LOD bias {6:0.0#}, max LOD {7} · " +
+                "vegetation {8:0} m, {9} · aniso {10} · MSAA {11} · VFX {12}",
+                Id.ToUpperInvariant(), RenderScale, MinRenderScale, MaxRenderScale, ShadowDistance, ShadowCascades, LodBias, MaxLodLevel,
+                VegetationDistance, VegetationShadows ? "shadows" : "no shadows", Anisotropic ? "on" : "off", Msaa > 1 ? Msaa + "×" : "off", Vfx);
+        }
     }
 
     /// <summary>

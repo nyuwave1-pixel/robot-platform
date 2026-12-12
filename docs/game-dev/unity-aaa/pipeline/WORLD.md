@@ -22,6 +22,7 @@ builder falls back to the web mesh too, so the scene always builds.
   - Fitted props may grow evenly (the web's 1.4 m crate is ×1.5), but their largest axis scale over the smallest stays ≤ 1.4.
 - `Editor/Pipeline/PipelineDressing.cs`: loads the FBX, instantiates the pieces, removes the colliders the FBX import added (LOD0 MeshCollider, UCX hulls), marks them static (not batching static, like the other props).
 - `Editor/Slice/SliceBuilder.cs`: `BuildProps` asks `PipelineDressing.Place` first; `BuildVegetation` plants `SM_BasaltRock` in place of the GLB rock. The log line `[Slice] props: … N pipeline pieces` counts them.
+- Control Center ▸ **World** tab: the import state of each mesh, and **Count what the next island build places** (`Core/World/DressingReport.cs`: pieces and props per zone and mesh, plus the rock count). There is also a Build Island Slice Scene button.
 - Tests: `Tests/EditMode/WorldDressingTests.cs` (13, dotnet). Mesh sizes are checked against the committed `pipeline-manifest.json`, the pieces fill each web box exactly (volume, bottom, top, centre), no prop on the island breaks the stretch limits, colliders are unchanged, and the rocks keep their place and footprint.
 
 ## PC checklist (PC 확인 전)

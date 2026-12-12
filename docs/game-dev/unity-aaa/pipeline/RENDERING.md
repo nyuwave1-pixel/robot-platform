@@ -55,6 +55,7 @@ UI Toolkit, so they stay sharp.
   - It puts the original values back when play mode ends, so the editor never saves a changed URP asset.
 - `Runtime/InstancedVegetation.cs`: draws no further than the tier's vegetation distance, and casts shadows only when
   the tier allows it.
+- Control Center ▸ **Rendering** tab (Editor): the same tier lines (`GraphicsPreset.Describe`), AUTO for this PC, tier buttons, and the live render scale and frame time in Play mode.
 - `Runtime/PauseMenu.cs`: the GRAPHICS row has AUTO / LOW / MEDIUM / HIGH / ULTRA and DYNAMIC RES. The note under it
   shows the running tier and the current render scale.
 
