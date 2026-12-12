@@ -1,7 +1,8 @@
 // ARENA TACTICS — browser side: DOM grid over the rules in ./logic.js. Every click becomes a command (apply), so a won
 // mission is a replay proof for BIT PARK (verify.js) and an RP grade for airobotphysical.com (portal.js).
 // Click a hero → blue squares to move, red foes to attack (medic: green allies to heal). Z undo (this turn) · E end turn.
-import { newGame, apply, canDo, decode, reach, canHit, damage, rangeOf, def, MISSIONS, UNITS, TURN_LIMIT, grade } from './logic.js';
+// G guard (경계: hit the first enemy that walks into range during the enemy phase) · T danger zone (all enemies' reach).
+import { newGame, apply, canDo, decode, reach, canHit, damage, rangeOf, def, dangerZone, MISSIONS, UNITS, TURN_LIMIT, grade } from './logic.js';
 import { LEVELS } from './levels.js';
 import { createPortal } from './portal.js';
 import { createShop } from './shop.js';
@@ -22,7 +23,7 @@ const shop = createShop({ portal, slug: SLUG, catalog: [
 
 const $ = (s) => document.querySelector(s), app = $('#app');
 const store = { get: (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private */ } } };
-let S = null, sel = null, started = 0, mi = 0;
+let S = null, sel = null, started = 0, mi = 0, showDanger = false;
 // Shared VFX engine (docs/game-dev/VFX_GUIDE.md): presentation only, called after a command is applied, never read back.
 // Shake moves the board only (render() re-points it at the new .board); the existing hurt/mend flashes and −n pops stay.
 const fx = createFx({ slug: SLUG, toggle: { css: 'right:8px;bottom:8px' } });
@@ -37,6 +38,7 @@ function title() {
     <div class="missions">${MISSIONS.map((m, i) => `<button data-m="${i}"><b>${i + 1}. ${missionName(m)}</b><span>${tr('기준 {par}턴 이내', { par: m.par })} · ${best[m.id] ? tr('최고 {g} ({t}턴)', { g: best[m.id].grade, t: best[m.id].turns }) : tr('기록 없음')}</span></button>`).join('')}</div>
     <div class="row"><button data-shop>${tr('🛒 PP 상점')}</button><button data-lang>${getLang() === 'en' ? '한국어' : 'English'}</button></div>
     <p class="dim">${tr('🛡️ 선봉 체력 14·근접 5 · 🏹 사수 체력 10·사거리 4·4 피해 · ✚ 의무병 체력 9·치료 4 — 상자(▣) 위는 원거리 피해 −2, 고지(▲)에서 쏘면 사거리·피해 +1')}<br>
+    ${tr('👁 경계(G): 공격 대신 지켜보다가 적 턴에 사거리 안으로 들어온 첫 적을 먼저 공격 · ⚠ 위험 범위(T): 모든 적이 다음 턴에 닿는 칸')}<br>
     ${tr('등급: 전원 생존 + 기준 턴 이내 S · 전원 생존 A · 2명 B · 1명 C')} · M ♪ · L ${getLang() === 'en' ? 'KO' : 'EN'}</p></section>`;
 }
 function start(i) { fx.clear(); mi = i; S = newGame(MISSIONS[i].id); sel = null; started = Date.now(); portal.levelStart(i + 1); render(); }
@@ -46,7 +48,8 @@ function command(c) {
   const before = c.a === 'end' ? structuredClone(S.units) : null;
   const pre = (c.a === 'attack' || c.a === 'heal') ? { c, hp: S.units[c.t].hp, x: S.units[c.t].x, y: S.units[c.t].y, at: centre(cellEl(S.units[c.t].x, S.units[c.t].y)), from: centre(cellEl(S.units[c.u].x, S.units[c.u].y)) } : null;
   apply(S, c);
-  sfx.play({ move: 'move', attack: 'hit', heal: 'heal', wait: 'click', end: 'click' }[c.a]);
+  sfx.play({ move: 'move', attack: 'hit', heal: 'heal', wait: 'click', guard: 'click', end: 'click' }[c.a]);
+  if (c.a === 'guard') flash(tr('경계 태세 — 적 턴에 사거리 안으로 들어오는 첫 적을 공격합니다'));
   if (c.a !== 'move') sel = null;
   if (before && S.events?.length) return playEnemyTurn(before);
   if (S.result) { finish(); return fxCommand(pre); }
@@ -71,6 +74,16 @@ async function playEnemyTurn(before) {
   playing = true; S.units = before;
   for (const ev of S.events) {
     const u = S.units[ev.u]; u.x = ev.to[0]; u.y = ev.to[1]; marks = { [`${ev.to[0]},${ev.to[1]}`]: 'act' };
+    if (ev.ow) {   // a guarding hero shoots first; a kill ends this enemy's step
+      const g = S.units[ev.ow.by], k = `${u.x},${u.y}`; render(); sfx.play('move'); await wait(260);
+      g.guard = false; u.hp = Math.max(0, u.hp - ev.ow.dmg); marks = { [k]: 'hurt', [`${g.x},${g.y}`]: 'watch', pop: { at: k, n: ev.ow.dmg } };
+      sfx.play('hit'); render();
+      fx.hit(unitEl(u.x, u.y) || cellEl(u.x, u.y), { type: u.hp <= 0 ? 'heavy' : 'normal', color: '#ff6a5a' });
+      if (u.hp <= 0) fx.death(cellEl(u.x, u.y), { type: 'enemy', color: '#ff6a5a' });
+      await wait(520);
+      if (u.hp <= 0) continue;
+      marks = { [k]: 'act' };
+    }
     if (ev.t != null) { const t = S.units[ev.t]; t.hp = Math.max(0, t.hp - ev.dmg); marks[`${t.x},${t.y}`] = 'hurt'; marks.pop = { at: `${t.x},${t.y}`, n: ev.dmg }; }
     if (ev.healed != null) { const t = S.units[ev.healed]; t.hp += ev.n; marks[`${t.x},${t.y}`] = 'mend'; marks.pop = { at: `${t.x},${t.y}`, n: ev.n, heal: true }; }
     sfx.play(ev.t != null ? 'hurt' : ev.healed != null ? 'heal' : 'move'); render();
@@ -111,21 +124,23 @@ function guide(me, mine) {
 function render() {
   const me = sel != null ? S.units[sel] : null, mine = me && me.side === 'p' && !me.acted;
   const moves = new Set(mine && !me.moved ? reach(S, me).map(([x, y]) => `${x},${y}`) : []);
+  const zone = showDanger ? dangerZone(S) : new Set();
   const foeReach = new Set(me && me.side === 'e' ? reach(S, me).flatMap(([x, y]) => { const out = []; for (let ty = 0; ty < 8; ty++) for (let tx = 0; tx < 8; tx++) if (Math.abs(tx - x) + Math.abs(ty - y) <= rangeOf(S, me, { x, y })) out.push(`${tx},${ty}`); return out; }) : []);
   let cells = '';
   for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
     const t = S.map[y][x], u = S.units.find((v) => v.hp > 0 && v.x === x && v.y === y), k = `${x},${y}`;
     const target = mine && u && u.side === 'e' && canHit(S, me, u), healable = mine && u && def(me).heal && !canDo(S, { a: 'heal', u: me.id, t: u.id });
-    cells += `<button class="cell t${t === '#' ? 'w' : t} ${moves.has(k) && !u ? 'mv' : ''} ${foeReach.has(k) ? 'danger' : ''} ${target ? 'tg' : ''} ${healable ? 'hl' : ''} ${u && u.id === sel ? 'sel' : ''} ${marks[k] || ''}" data-x="${x}" data-y="${y}">
+    cells += `<button class="cell t${t === '#' ? 'w' : t} ${moves.has(k) && !u ? 'mv' : ''} ${foeReach.has(k) ? 'danger' : ''} ${zone.has(k) ? 'zone' : ''} ${target ? 'tg' : ''} ${healable ? 'hl' : ''} ${u && u.id === sel ? 'sel' : ''} ${marks[k] || ''}" data-x="${x}" data-y="${y}">
       ${t === 'c' ? '<i class="deco">▣</i>' : t === 'h' ? '<i class="deco">▲</i>' : ''}
-      ${u ? `<span class="unit ${u.side} ${u.side === 'p' && u.acted ? 'done' : ''}" title="${unitName(u.kind)} ${u.hp}/${def(u).hp}">${def(u).icon}<em style="width:${(100 * u.hp) / def(u).hp}%"></em>${target ? `<b class="dmg">−${damage(S, me, u)}</b>` : ''}${marks.pop && marks.pop.at === k ? `<b class="dmg pop ${marks.pop.heal ? 'plus' : ''}">${marks.pop.heal ? '+' : '−'}${marks.pop.n}</b>` : ''}</span>` : ''}</button>`;
+      ${u ? `<span class="unit ${u.side} ${u.side === 'p' && u.acted ? 'done' : ''}" title="${unitName(u.kind)} ${u.hp}/${def(u).hp}">${def(u).icon}<em style="width:${(100 * u.hp) / def(u).hp}%"></em>${u.guard ? '<b class="eye">👁</b>' : ''}${target ? `<b class="dmg">−${damage(S, me, u)}</b>` : ''}${marks.pop && marks.pop.at === k ? `<b class="dmg pop ${marks.pop.heal ? 'plus' : ''}">${marks.pop.heal ? '+' : '−'}${marks.pop.n}</b>` : ''}</span>` : ''}</button>`;
   }
   const M = MISSIONS[mi], tip = guide(me, mine);
   app.innerHTML = `${tip ? `<div class="guide">💡 ${tip} <button data-noguide>${tr('안내 끄기')}</button></div>` : ''}<header class="bar"><b>${mi + 1}. ${missionName(M)}</b><span>${tr('턴 {t}/{n} · 기준 {par}', { t: S.turn, n: TURN_LIMIT, par: M.par })}</span>
       <span class="dim">${me ? `${def(me).icon} ${unitName(me.kind)} ${tr('체력')} ${me.hp}/${def(me).hp} · ${tr('이동')} ${def(me).move} · ${tr('사거리')} ${rangeOf(S, me)} · ${tr('피해')} ${def(me).dmg}${def(me).heal ? ` · ${tr('치료')} ${def(me).heal}` : ''}${me.side === 'e' ? tr(' — 붉은 칸: 다음 턴에 닿는 범위') : ''}` : tr('아군을 눌러 선택하세요')}</span></header>
     <main class="field"><div class="board">${cells}</div>
-      <aside><div class="roster">${S.units.filter((u) => u.side === 'p').map((u) => `<button data-u="${u.id}" class="${u.hp ? '' : 'dead'} ${u.id === sel ? 'on' : ''}">${def(u).icon} ${unitName(u.kind)} ${u.hp}/${def(u).hp}<small>${tr(u.hp ? (u.acted ? '행동 끝' : u.moved ? '이동함' : '대기') : '쓰러짐')}</small></button>`).join('')}</div>
-        <div class="row"><button data-wait ${mine ? '' : 'disabled'}>${tr('대기 ').trim()}</button><button data-undo>${tr('되돌리기 (Z)')}</button><button class="end" data-end>${tr('턴 종료 (E)')}</button></div>
+      <aside><div class="roster">${S.units.filter((u) => u.side === 'p').map((u) => `<button data-u="${u.id}" class="${u.hp ? '' : 'dead'} ${u.id === sel ? 'on' : ''}">${def(u).icon} ${unitName(u.kind)} ${u.hp}/${def(u).hp}<small>${tr(u.hp ? (u.guard ? '경계 중' : u.acted ? '행동 끝' : u.moved ? '이동함' : '대기') : '쓰러짐')}</small></button>`).join('')}</div>
+        <div class="row"><button data-guard ${mine ? '' : 'disabled'} title="${tr('공격 대신 지켜보다가 적 턴에 사거리 안으로 들어온 첫 적을 먼저 공격')}">${tr('👁 경계 (G)')}</button><button data-wait ${mine ? '' : 'disabled'}>${tr('대기 ').trim()}</button><button data-undo>${tr('되돌리기 (Z)')}</button><button class="end" data-end>${tr('턴 종료 (E)')}</button></div>
+        <button data-danger class="wide ${showDanger ? 'on' : ''}" aria-pressed="${showDanger}">${tr(showDanger ? '⚠ 위험 범위 끄기 (T)' : '⚠ 위험 범위 보기 (T)')}</button>
         <div class="log">${S.log.slice(-8).reverse().map((l) => `<div>${tr('{t}턴', { t: l.turn })} · ${logLine(l.msg)}</div>`).join('')}</div>
         <button data-title class="dim">${tr('임무 선택')}</button></aside></main><div id="flash"></div>`;
   fx.setShakeTarget(app.querySelector('.board'));
@@ -162,6 +177,8 @@ document.addEventListener('click', (e) => {
   if (d.x) return cellClick(+d.x, +d.y);
   if (d.u) { sel = +d.u; return render(); }
   if ('wait' in d && sel != null) return command({ a: 'wait', u: sel });
+  if ('guard' in d && sel != null) return command({ a: 'guard', u: sel });
+  if ('danger' in d) { showDanger = !showDanger; return render(); }
   if ('noguide' in d) { store.set(GUIDE_OFF, true); return render(); }
   if ('undo' in d) return undo();
   if ('end' in d) { sel = null; return command({ a: 'end' }); }
@@ -172,6 +189,8 @@ addEventListener('keydown', (e) => {
   if (!S || S.result || shop.isOpen || playing) return;
   if (e.code === 'KeyE') { sel = null; command({ a: 'end' }); }
   if (e.code === 'KeyZ') undo();
+  if (e.code === 'KeyT') { showDanger = !showDanger; render(); }
+  if (e.code === 'KeyG' && sel != null && S.units[sel].side === 'p') command({ a: 'guard', u: sel });
   const n = ['Digit1', 'Digit2', 'Digit3'].indexOf(e.code); if (n >= 0) { const h = S.units.filter((u) => u.side === 'p')[n]; if (h && h.hp) { sel = h.id; render(); } }
 });
 if (new URLSearchParams(location.search).get('debug')) window.__at = { S: () => S, command, start, busy: () => playing };

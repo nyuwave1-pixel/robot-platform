@@ -124,7 +124,7 @@ export function newGame(missionId = 'm1') {
   const units = [], map = [];
   M.map.forEach((row, y) => {
     let r = '';
-    [...row].forEach((ch, x) => { if (LETTER[ch]) { const D = UNITS[LETTER[ch]]; units.push({ id: units.length, kind: LETTER[ch], side: D.side, x, y, hp: D.hp, moved: false, acted: false }); r += '.'; } else r += ch; });
+    [...row].forEach((ch, x) => { if (LETTER[ch]) { const D = UNITS[LETTER[ch]]; units.push({ id: units.length, kind: LETTER[ch], side: D.side, x, y, hp: D.hp, moved: false, acted: false, guard: false }); r += '.'; } else r += ch; });
     map.push(r);
   });
   return { v: RULES_VERSION, mission: M.id, map, units, turn: 1, actions: [], log: [], result: null };
@@ -164,14 +164,17 @@ export function damage(S, u, t, at = u) {
 export const canHit = (S, u, t, at = u) => t.hp > 0 && t.side !== u.side && dist(at, t) <= rangeOf(S, u, at) && sight(S, at, t);
 
 // ------------------------------------------------------------ commands
-// { a: 'move', u, x, y } · { a: 'attack', u, t } · { a: 'heal', u, t } · { a: 'wait', u } · { a: 'end' }
+// { a: 'move', u, x, y } · { a: 'attack', u, t } · { a: 'heal', u, t } · { a: 'wait', u } · { a: 'guard', u } · { a: 'end' }
+// guard (경계): instead of attacking now, the hero watches. In the enemy phase the FIRST enemy that finishes its move inside
+// the hero's range and sight is hit (normal damage rules) before it can act; a kill cancels that enemy's action. One shot per
+// guard, and the stance ends with the enemy phase. Older proofs never contain the token, so they replay exactly as before.
 export function canDo(S, c) {
   if (S.result) return 'over';
   if (c.a === 'end') return '';
   const u = S.units[c.u];
   if (!u || u.side !== 'p' || u.hp <= 0) return 'unit';
   if (c.a === 'move') return u.moved || u.acted ? 'moved' : reach(S, u).some(([x, y]) => x === c.x && y === c.y) && (c.x !== u.x || c.y !== u.y) ? '' : 'far';
-  if (c.a === 'wait') return u.acted ? 'acted' : '';
+  if (c.a === 'wait' || c.a === 'guard') return u.acted ? 'acted' : '';
   const t = S.units[c.t]; if (!t || t.hp <= 0) return 'target';
   if (u.acted) return 'acted';
   if (c.a === 'attack') return canHit(S, u, t) ? '' : 'range';
@@ -184,6 +187,7 @@ export function apply(S, c) {
   const u = S.units[c.u];
   if (c.a === 'move') { u.x = c.x; u.y = c.y; u.moved = true; }
   else if (c.a === 'wait') { u.moved = true; u.acted = true; }
+  else if (c.a === 'guard') { u.moved = true; u.acted = true; u.guard = true; }
   else if (c.a === 'attack') { hit(S, u, S.units[c.t]); u.moved = true; u.acted = true; }
   else if (c.a === 'heal') { const t = S.units[c.t]; const n = Math.min(def(u).heal, def(t).hp - t.hp); t.hp += n; u.moved = true; u.acted = true; note(S, `${def(u).name} → ${def(t).name} +${n}`); }
   else if (c.a === 'end') { enemyPhase(S); }
@@ -238,30 +242,54 @@ function mendPlan(S, u) {
   }
   return null;
 }
+/** Guard reaction: the first guarding hero (by id) that can hit enemy `u` where it now stands shoots once → { by, dmg } or null. */
+function reaction(S, u) {
+  const g = S.units.find((h) => h.side === 'p' && h.hp > 0 && h.guard && canHit(S, h, u));
+  if (!g) return null;
+  const dmg = damage(S, g, u); g.guard = false; u.hp = Math.max(0, u.hp - dmg);
+  note(S, `${def(g).name} 👁 → ${def(u).name} −${dmg}${u.hp ? '' : ' (쓰러짐)'}`);
+  return { by: g.id, dmg };
+}
+/** Squares ("x,y") that at least one living unit of `side` could attack on its next turn (move + range + sight). Screen aid. */
+export function dangerZone(S, side = 'e') {
+  const out = new Set();
+  for (const u of S.units) if (u.side === side && u.hp > 0) for (const [x, y] of reach(S, u)) {
+    const at = { x, y }, r = rangeOf(S, u, at);
+    for (let ty = Math.max(0, y - r); ty <= Math.min(SIZE - 1, y + r); ty++) for (let tx = Math.max(0, x - r); tx <= Math.min(SIZE - 1, x + r); tx++) {
+      const t = { x: tx, y: ty }, k = `${tx},${ty}`;
+      if (!out.has(k) && (tx !== x || ty !== y) && dist(at, t) <= r && tile(S, tx, ty) !== '#' && sight(S, at, t)) out.add(k);
+    }
+  }
+  return out;
+}
 function enemyPhase(S) {
   S.events = [];   // what each enemy did, for the screen to replay step by step (not part of the proof)
   for (const u of S.units) if (u.side === 'e' && u.hp > 0 && alive(S, 'p').length) {
     const from = [u.x, u.y], fix = def(u).heal ? mendPlan(S, u) : null;
     if (fix) {   // enemy mender: walk next to the most hurt ally and patch it up
       const [x, y, t] = fix; u.x = x; u.y = y;
+      const ow = reaction(S, u);
+      if (ow && u.hp <= 0) { S.events.push({ u: u.id, from, to: [x, y], ow }); continue; }
       const n = Math.min(def(u).heal, def(t).hp - t.hp); t.hp += n; note(S, `${def(u).name} → ${def(t).name} +${n}`);
-      S.events.push({ u: u.id, from, to: [x, y], healed: t.id, n }); continue;
+      S.events.push({ u: u.id, from, to: [x, y], healed: t.id, n, ...(ow ? { ow } : {}) }); continue;
     }
     const [x, y, t] = plan(S, u);
     u.x = x; u.y = y;
-    const ev = { u: u.id, from, to: [x, y] };
-    if (t && canHit(S, u, t)) { ev.t = t.id; ev.dmg = damage(S, u, t); hit(S, u, t); }
+    const ev = { u: u.id, from, to: [x, y] }, ow = reaction(S, u);
+    if (ow) ev.ow = ow;
+    if (u.hp > 0 && t && canHit(S, u, t)) { ev.t = t.id; ev.dmg = damage(S, u, t); hit(S, u, t); }
     S.events.push(ev);
   }
   S.turn++;
-  for (const u of S.units) { u.moved = false; u.acted = false; }
+  for (const u of S.units) { u.moved = false; u.acted = false; u.guard = false; }
 }
 
-// ------------------------------------------------------------ tokens: m0.34 (move unit 0 to x3 y4) · a0.5 · h2.0 · w1 · e
+// ------------------------------------------------------------ tokens: m0.34 (move unit 0 to x3 y4) · a0.5 · h2.0 · w1 · g1 (guard) · e
 export function encode(c) {
   if (c.a === 'end') return 'e';
   if (c.a === 'move') return `m${c.u}.${c.x}${c.y}`;
   if (c.a === 'wait') return `w${c.u}`;
+  if (c.a === 'guard') return `g${c.u}`;
   return `${c.a === 'attack' ? 'a' : 'h'}${c.u}.${c.t}`;
 }
 export function decode(tok) {
@@ -269,6 +297,7 @@ export function decode(tok) {
   if (tok === 'e') return { a: 'end' };
   if ((m = /^m(\d{1,2})\.([0-7])([0-7])$/.exec(tok))) return { a: 'move', u: +m[1], x: +m[2], y: +m[3] };
   if ((m = /^w(\d{1,2})$/.exec(tok))) return { a: 'wait', u: +m[1] };
+  if ((m = /^g(\d{1,2})$/.exec(tok))) return { a: 'guard', u: +m[1] };
   if ((m = /^([ah])(\d{1,2})\.(\d{1,2})$/.exec(tok))) return { a: m[1] === 'a' ? 'attack' : 'heal', u: +m[2], t: +m[3] };
   return null;
 }
