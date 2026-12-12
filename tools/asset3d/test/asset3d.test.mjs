@@ -17,13 +17,14 @@ const V = 'https://example.org/licence-page';
 
 // ---------------------------------------------------------------- a tiny skinned + animated GLB, built in memory
 
-function makeGlb({ tris = 1, joints = 2, clip = 'Idle', png = true } = {}) {
+function makeGlb({ tris = 1, joints = 2, clip = 'Idle', png = true, ibmScale = 1, position = null, meshoptIbm = false } = {}) {
   const pos = [];
   for (let i = 0; i < tris; i++) pos.push(i, 0, 0, i + 1, 0, 0, i, 2, 0);
   const posBuf = Buffer.from(new Float32Array(pos).buffer);
   const times = Buffer.from(new Float32Array([0, 1.5]).buffer);
   const rots = Buffer.from(new Float32Array([0, 0, 0, 1, 0, 0.7071, 0, 0.7071]).buffer);
-  const ibm = Buffer.from(new Float32Array(Array.from({ length: joints }, () => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]).flat()).buffer);
+  const k = ibmScale;
+  const ibm = Buffer.from(new Float32Array(Array.from({ length: joints }, () => [k, 0, 0, 0, 0, k, 0, 0, 0, 0, k, 0, 0, 0, 0, 1]).flat()).buffer);
   // 1x1 PNG header is enough for the size reader (IHDR width/height at 16/20)
   const pngBytes = Buffer.alloc(33);
   pngBytes.writeUInt32BE(0x89504e47, 0); pngBytes.writeUInt32BE(64, 16); pngBytes.writeUInt32BE(32, 20);
@@ -32,6 +33,7 @@ function makeGlb({ tris = 1, joints = 2, clip = 'Idle', png = true } = {}) {
   for (const p of parts) { views.push({ buffer: 0, byteOffset: off, byteLength: p.length }); off += p.length; while (off % 4) off++; }
   const bin = Buffer.alloc(off);
   parts.forEach((p, i) => p.copy(bin, views[i].byteOffset));
+  if (meshoptIbm) views[3].extensions = { EXT_meshopt_compression: { buffer: 0, byteLength: 8, byteStride: 64, count: joints, mode: 'ATTRIBUTES' } };
   const nodes = [{ name: 'Body', mesh: 0, skin: 0 }, ...Array.from({ length: joints }, (_, i) => ({ name: `Bone${i}`, children: i + 1 < joints ? [i + 2] : [] }))];
   const json = {
     asset: { version: '2.0', generator: 'test' },
@@ -42,7 +44,7 @@ function makeGlb({ tris = 1, joints = 2, clip = 'Idle', png = true } = {}) {
     skins: [{ joints: Array.from({ length: joints }, (_, i) => i + 1), inverseBindMatrices: 3 }],
     animations: [{ name: clip, samplers: [{ input: 1, output: 2 }], channels: [{ sampler: 0, target: { node: 1, path: 'rotation' } }] }],
     accessors: [
-      { bufferView: 0, componentType: 5126, count: tris * 3, type: 'VEC3', min: [0, 0, 0], max: [tris, 2, 0] },
+      { bufferView: 0, componentType: 5126, count: tris * 3, type: 'VEC3', min: [0, 0, 0], max: [tris, 2, 0], ...(position || {}) },
       { bufferView: 1, componentType: 5126, count: 2, type: 'SCALAR', min: [0], max: [1.5] },
       { bufferView: 2, componentType: 5126, count: 2, type: 'VEC4' },
       { bufferView: 3, componentType: 5126, count: joints, type: 'MAT4' },
@@ -112,6 +114,22 @@ test('gltf: counts triangles, bones, clips, texture size and bounds', () => {
   assert.deepEqual(s.animations, [{ name: 'Walk', channels: 1, seconds: 1.5 }]);
   assert.equal(s.maxTextureSize, 64);
   assert.deepEqual(s.bbox.size, [5, 2, 0]);
+});
+
+test('gltf: quantized positions and skin bind matrices give the real size, not raw units', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bp3d-glb-'));
+  const f = path.join(dir, 'q.glb');
+  // KHR_mesh_quantization, normalized uint16: raw 0..65535 is 0..1
+  fs.writeFileSync(f, makeGlb({ tris: 1, position: { componentType: 5123, normalized: true, min: [0, 0, 0], max: [65535, 65535, 0] } }));
+  assert.deepEqual(inspect(f).bbox.size, [1, 1, 0]);
+  // non-normalized int16 with the dequantization scale baked into the inverse bind matrices (gltfpack, skinned)
+  fs.writeFileSync(f, makeGlb({ tris: 1, ibmScale: 1 / 1000, position: { componentType: 5122, min: [0, 0, 0], max: [500, 1800, 0] } }));
+  assert.deepEqual(inspect(f).bbox.size, [0.5, 1.8, 0]);
+  // a meshopt-compressed bind matrix cannot be read here: no size rather than a wrong one
+  fs.writeFileSync(f, makeGlb({ tris: 1, meshoptIbm: true, position: { componentType: 5122, min: [0, 0, 0], max: [500, 1800, 0] } }));
+  const s = inspect(f);
+  assert.equal(s.bbox, null);
+  assert.match(s.boundsNote, /not measured/);
 });
 
 test('gltf: reads a real file from the repo when it is there (TEAM UP Alien, Quaternius CC0)', (t) => {
