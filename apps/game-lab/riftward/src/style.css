@@ -13,3 +13,6 @@ button:disabled { opacity: .4; cursor: default; } small { display: block; font-s
 aside { width: min(280px, 100%); display: grid; gap: 8px; } aside p { margin: 4px 0; }
 .go { background: var(--go); border-color: var(--go); color: #fff; font-weight: 700; text-align: center; }
 #flash { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #000c; padding: 8px 14px; border-radius: 10px; opacity: 0; transition: opacity .2s; pointer-events: none; } #flash.on { opacity: 1; }
+.next { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; } .next ul { list-style: none; margin: 6px 0; padding: 0; display: grid; gap: 4px; }
+.next li { display: flex; gap: 8px; align-items: center; } .next .ico { font-size: 20px; width: 26px; text-align: center; } .next .tip { color: var(--gold); margin-top: 4px; }
+.aims, .pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; } .aims button { text-align: center; padding: 6px 4px; } .aims button.on { border-color: var(--gold); color: var(--gold); font-weight: 700; }
