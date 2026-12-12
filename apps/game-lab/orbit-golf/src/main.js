@@ -1,7 +1,7 @@
 // ORBIT GOLF — browser side: runs ./logic.js in real time (240 Hz ticks), slingshot / keyboard aiming, canvas drawing,
 // FX, portal. Each shot is two integers; the shot list is the BIT PARK proof (verify.js) and decides the
 // airobotphysical RP (portal.js). Effects (./fx.js) only draw on top — they read the tick's events and never feed back.
-import { newHole, shoot, tick, snapshot, mulligan, moverPos, shotDir, HOLES, COURSE_PAR, MAX_STROKES, TICK, BALL, CUP } from './logic.js';
+import { newHole, shoot, tick, snapshot, mulligan, moverPos, shotDir, newRound, roundRecord, roundUndo, scorecard, toParText, HOLES, COURSE_PAR, MAX_STROKES, TICK, BALL, CUP } from './logic.js';
 import { createPortal } from './portal.js';
 import { createShop } from './shop.js';
 import { createCloud } from './cloud.js';
@@ -22,12 +22,18 @@ const { tr, getLang, setLang } = createLang('orbit-golf', {
   '블랙홀! +1타': 'Black hole! +1 stroke', '웜홀': 'Wormhole', '소리 끔 (M)': 'Sound off (M)', '소리 켬 (M)': 'Sound on (M)', '세기': 'power', '타': 'strokes',
   '혜성 공': 'Comet ball', '공이 푸른 혜성처럼 빛납니다.': 'Your ball glows like a blue comet.', '오로라 꼬리': 'Aurora trail', '굴러가는 공 뒤로 오로라 꼬리가 남습니다.': 'An aurora trail follows the rolling ball.',
   '멀리건': 'Mulligan', '방금 친 샷 하나를 무릅니다 (그 홀은 순위·포인트 제외).': 'Take your last shot back (that hole is unranked, no points).',
+  '⛳ 9홀 라운드': '⛳ 9-hole round', '최고 라운드 {n}타 ({d})': 'Best round {n} ({d})', '라운드': 'Round', '라운드 {n}타 ({d})': 'round {n} ({d})', '라운드 완료': 'Round complete',
+  '합계 {n}타 · 코스 파 {p} · {d}': 'Total {n} · course par {p} · {d}', '새 최고 라운드!': 'New best round!', '새 라운드': 'New round', '라운드 그만두기': 'Quit round',
+  '홀': 'Hole', '합계': 'Total', '타수': 'Score', '{k}홀까지 {n}타 ({d})': 'Thru {k}: {n} ({d})',
+  '멀리건을 쓴 라운드 — 최고 기록에 들어가지 않습니다': 'Mulligan used — this round is not kept as a best', '못 넣은 홀이 있어 최고 기록에 들어가지 않습니다': 'A hole was not finished — this round is not kept as a best',
+  '9홀을 이어서 치고 합계 타수를 겨룹니다. 홀을 다시 칠 수 없습니다.': 'Play all 9 holes in a row for a total score. No retries.',
+  '게임패드 연결됨 — 스틱 조준 · A 샷': 'Gamepad connected — stick to aim · A to putt', '게임패드: 왼쪽 스틱/십자키 조준·세기 · LB/RB 미세 · A 샷 · B 홀 목록': 'Gamepad: left stick / d-pad aim and power · LB/RB fine · A putt · B holes',
 });
-const SLUG = 'orbit-golf', BEST = 'orbit-golf.best', MULL = 'orbit-golf-mulligan';
+const SLUG = 'orbit-golf', BEST = 'orbit-golf.best', ROUND = 'orbit-golf.round', MULL = 'orbit-golf-mulligan';
 const en = () => getLang() === 'en', hname = (h) => (en() ? h.en : h.name);
 const sfx = createSfx(SLUG);
 const portal = createPortal(SLUG); portal.ready(); portal.captureErrors(SLUG);
-const cloud = createCloud(portal, SLUG, [BEST]);
+const cloud = createCloud(portal, SLUG, [BEST, ROUND]);
 let comet = false, aurora = false;
 const shop = createShop({ portal, slug: SLUG, lang: getLang, catalog: [
   { id: 'orbit-golf-ball-comet', name: tr('혜성 공'), about: tr('공이 푸른 혜성처럼 빛납니다.'), price: 150 },
@@ -40,6 +46,9 @@ const store = { get: (k) => { try { return JSON.parse(localStorage.getItem(k)); 
 let S = null, hi = 0, canvas = null, ctx = null, dpr = 1, acc = 0, last = 0, started = 0, snap = null, trail = [], usedMull = false;
 let aim = { a: 540, p: 40 }, drag = null, view = { s: 1, ox: 0, oy: 0, rot: false, b: [0, 0, 400, 700] };
 const keys = new Set();
+let R = null, roundTxt = '';            // the 9-hole round in play (null = single hole) and its HUD text
+const ghost = new Map();               // last shot taken from each spot this session — drawn faintly so you can adjust from it
+const spot = () => `${S.hole}:${S.ball.x.toFixed(1)}:${S.ball.y.toFixed(1)}`;
 
 // ---- course ↔ screen (portrait: as drawn; landscape: turned so the tee is on the left) ----
 function fit() {
@@ -69,15 +78,27 @@ function eventFx(e) {
 // ---- screens ----
 const bestOf = () => store.get(BEST) || {};
 function title() {
-  fx.clear(); S = null; canvas = null; const best = bestOf();
+  fx.clear(); S = null; canvas = null; R = null; const best = bestOf(), br = bestRound();
   const total = HOLES.every((h) => best[h.id]) ? HOLES.reduce((a, h) => a + best[h.id].n, 0) : '—';
   app.innerHTML = `<section class="title"><h1>ORBIT GOLF</h1><p class="dim">${tr('우주에 떠 있는 작은 코스에서 퍼팅하세요. 행성은 공을 끌어당기고, 블랙홀은 1타 벌점, 웜홀은 공을 건너편으로 보냅니다. 확률 없음 — 같은 샷이면 언제나 같은 결과.')}</p>
     <div class="levels">${HOLES.map((h, i) => `<button data-h="${i}"><b>${i + 1}. ${hname(h)}</b><span>${tr('파 {p}', { p: h.par })} · ${best[h.id] ? tr('최고 {n}타 ({g})', { n: best[h.id].n, g: best[h.id].g }) : tr('기록 없음')}</span></button>`).join('')}</div>
     <p class="dim">${tr('코스 파 {p} · 내 최고 합계 {b}', { p: COURSE_PAR, b: total })}</p>
+    <div class="row"><button class="go" data-newround data-pad>${tr('⛳ 9홀 라운드')}<small>${br ? tr('최고 라운드 {n}타 ({d})', { n: br.n, d: toParText(br.n - COURSE_PAR) }) : tr('9홀을 이어서 치고 합계 타수를 겨룹니다. 홀을 다시 칠 수 없습니다.')}</small></button></div>
+    ${br ? cardHtml(br.s.map((n, i) => ({ strokes: n, diff: n - HOLES[i].par, holed: true }))) : ''}
     <div class="row"><button data-shop>${tr('🛒 PP 상점')}</button><button data-lang>${en() ? '한국어' : 'English'}</button></div>
-    <p class="dim">${tr('끌어서 조준 · 놓으면 샷 · ←→ 방향 · ↑↓ 세기 · Space 샷 · M 소리')}</p></section>`;
+    <p class="dim">${tr('끌어서 조준 · 놓으면 샷 · ←→ 방향 · ↑↓ 세기 · Space 샷 · M 소리')}<br>${tr('게임패드: 왼쪽 스틱/십자키 조준·세기 · LB/RB 미세 · A 샷 · B 홀 목록')}</p></section>`;
 }
-function start(i) {
+function bestRound() { const b = store.get(ROUND); return b && Number.isInteger(b.n) && Array.isArray(b.s) && b.s.length === HOLES.length && b.s.every(Number.isInteger) ? b : null; }
+// scorecard table: under par is circled, over par is boxed (as on a paper card); holes not played yet show a dot
+function cardHtml(rows, now = -1) {
+  const cell = (r, i) => (r ? `<td class="${i === now ? 'now' : ''}"><i class="${!r.holed ? 'x' : r.diff < 0 ? 'u' : r.diff > 0 ? 'o' : ''}">${r.strokes}</i></td>` : '<td class="dim">·</td>');
+  const sum = rows.reduce((a, r) => a + r.strokes, 0), par = rows.reduce((a, r, i) => a + HOLES[i].par, 0);
+  return `<div class="cardwrap"><table class="card"><tr><th>${tr('홀')}</th>${HOLES.map((h, i) => `<th>${i + 1}</th>`).join('')}<th>${tr('합계')}</th></tr>
+    <tr><th>${tr('파')}</th>${HOLES.map((h) => `<td>${h.par}</td>`).join('')}<td>${COURSE_PAR}</td></tr>
+    <tr><th>${tr('타수')}</th>${HOLES.map((h, i) => cell(rows[i], i)).join('')}<td><b>${rows.length ? `${sum} (${toParText(sum - par)})` : '·'}</b></td></tr></table></div>`;
+}
+function start(i, round = null) {
+  R = round; if (R) { const sc = scorecard(R); roundTxt = sc.played ? tr('라운드 {n}타 ({d})', { n: sc.strokes, d: toParText(sc.toPar) }) : tr('라운드'); }
   fx.clear(); hi = i; S = newHole(HOLES[i].id); acc = 0; started = Date.now(); snap = null; trail = []; usedMull = false; drag = null;
   aim = { a: aimAtCup(), p: 40 };
   portal.levelStart(i + 1);
@@ -104,15 +125,16 @@ function bindPointer() {
 const ready = () => S && !S.result && !S.moving && canvas;
 function fire() {
   if (!ready()) return;
-  snap = snapshot(S);
+  snap = snapshot(S); const at = spot();
   if (!shoot(S, aim.a, aim.p)) return;
+  ghost.set(at, { a: aim.a, p: aim.p });
   trail = []; sfx.play('click'); fx.burst(S.ball, 'spark', { count: 0.2 + aim.p / 250, speed: 0.4, color: '#e8f4ff' }); acts();
 }
 async function useMulligan() {
   if (!snap || S.moving || S.result?.holed) return;
   if (!(await shop.use(MULL, `${S.hole}:${S.shots.length}`))) return flash('—');
   if (!mulligan(S, snap)) return; snap = null; usedMull = true; trail = []; fx.clear(); acts();
-  if (!canvas) { start2(); }
+  if (!canvas) { if (R) roundUndo(R); start2(); }   // from the result screen: the hole is open again, so its card comes back off the round
 }
 function start2() {   // back to the hole after a mulligan from the result screen
   app.innerHTML = `<div class="play"><canvas id="game"></canvas><div class="hud"></div><div class="tip"></div><div class="acts"></div></div><div id="flash"></div>`;
@@ -212,6 +234,8 @@ function draw(t) {
   // aim arrow (direction and power only)
   const b = S.ball;
   if (ready()) {
+    const gh = ghost.get(spot());
+    if (gh) { const [gx, gy] = shotDir(gh.a), GL = 18 + gh.p * 0.9; ctx.strokeStyle = '#ffffff55'; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.setLineDash([2, 5]); ctx.beginPath(); ctx.moveTo(b.x + gx * 10, b.y + gy * 10); ctx.lineTo(b.x + gx * GL, b.y + gy * GL); ctx.stroke(); ctx.setLineDash([]); ctx.beginPath(); ctx.arc(b.x + gx * GL, b.y + gy * GL, 3, 0, 7); ctx.stroke(); }
     const [dx, dy] = shotDir(aim.a), L = 18 + aim.p * 0.9, col = `hsl(${120 - aim.p * 1.2},90%,60%)`;
     ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(b.x + dx * 10, b.y + dy * 10); ctx.lineTo(b.x + dx * L, b.y + dy * L); ctx.stroke();
     ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(b.x + dx * (L + 9), b.y + dy * (L + 9)); ctx.lineTo(b.x + dx * L - dy * 6, b.y + dy * L + dx * 6); ctx.lineTo(b.x + dx * L + dy * 6, b.y + dy * L - dx * 6); ctx.fill();
@@ -227,7 +251,7 @@ function draw(t) {
 }
 function hud() {
   const el = $('.hud'); if (!el) return; const h = HOLES[hi];
-  el.innerHTML = `<span><b>${hi + 1}. ${hname(h)}</b> · ${tr('파 {p}', { p: h.par })}</span><span>${S.strokes + S.penalties}${S.penalties ? ` (+${S.penalties})` : ''} / ${MAX_STROKES} ${tr('타')}${S.unranked ? ' ⓤ' : ''}</span>
+  el.innerHTML = `<span><b>${hi + 1}. ${hname(h)}</b> · ${tr('파 {p}', { p: h.par })}${R ? ` · ${roundTxt}` : ''}</span><span>${S.strokes + S.penalties}${S.penalties ? ` (+${S.penalties})` : ''} / ${MAX_STROKES} ${tr('타')}${S.unranked ? ' ⓤ' : ''}</span>
     <span class="pw">${tr('세기')} <i><u style="width:${aim.p}%"></u></i> ${aim.p}</span>`;
 }
 
@@ -241,25 +265,37 @@ function finish() {
   const r = S.result, H = HOLES[hi];
   sfx.play(r.holed ? 'win' : 'lose');
   if (r.holed) fx.victory({ text: label(r) }); else fx.vignette({ color: '#400', strength: 0.6, duration: 1200 });
-  let rp = 0;
+  let rp = 0, sc = null, newBest = false, dirty = false;
+  if (R) {
+    if (S.unranked) R.unranked = true;
+    if (roundRecord(R, S.shots)) {
+      sc = scorecard(R);
+      if (sc.ranked) { const b = bestRound(); if (!b || sc.strokes < b.n) { store.set(ROUND, { n: sc.strokes, s: sc.rows.map((x) => x.strokes) }); newBest = dirty = true; } }
+    } else R = null;   // should not happen (the card is the same replay the game just played) — fall back to a single hole
+  }
   if (!S.unranked && r.holed) {
     const score = Math.max(100, 1000 + (r.par - r.strokes) * 250);
     rp = portal.result({ level: hi + 1, score, grade: r.grade, mode: H.id, seconds: Math.round((Date.now() - started) / 1000), stars: { S: 3, A: 2, B: 1 }[r.grade] || 0, proof: { shots: S.shots }, clear: true });
-    const best = bestOf(); if (!best[H.id] || r.strokes < best[H.id].n) { best[H.id] = { n: r.strokes, g: r.grade }; store.set(BEST, best); cloud.push(); }
+    const best = bestOf(); if (!best[H.id] || r.strokes < best[H.id].n) { best[H.id] = { n: r.strokes, g: r.grade }; store.set(BEST, best); dirty = true; }
   }
+  if (dirty) cloud.push();
   const n = !r.holed && snap ? shop.count(MULL) : 0;
   canvas = null;
-  app.innerHTML = `<section class="title"><h1>${tr(r.holed ? '홀인!' : '홀아웃 실패')}</h1><p class="big">${label(r)}</p><p class="grade">${r.grade}</p>
+  app.innerHTML = `<section class="title"><h1>${sc?.done ? tr('라운드 완료') : tr(r.holed ? '홀인!' : '홀아웃 실패')}</h1><p class="big">${label(r)}</p><p class="grade">${r.grade}</p>
     <p>${S.penalties ? tr('{s}타 (벌점 {p}) · 파 {par}', { s: r.strokes, p: S.penalties, par: r.par }) : tr('{s}타 · 파 {par}', { s: r.strokes, par: r.par })}</p>
     <p class="dim">${S.unranked ? tr('연습 홀 — 기록 안 함') : portal.embedded ? `${r.holed ? tr('BIT PARK에 검증 기록을 보냈습니다. ') : ''}${tr('등급 RP {rp}', { rp })}` : tr('포털에서 플레이하면 기록과 포인트가 쌓입니다')}</p>
     <div class="row">${n ? `<button data-mull>↶ ${tr('멀리건 (남은 {n})', { n })}<small>${tr('멀리건을 쓴 홀은 순위·포인트에 들어가지 않습니다')}</small></button>` : ''}
-    <button data-h="${hi}">${tr('다시')}</button>${hi + 1 < HOLES.length ? `<button data-h="${hi + 1}">${tr('다음 홀')}</button>` : ''}<button data-title>${tr('처음으로')}</button></div></section>`;
+    ${sc ? (sc.done ? `<button class="go" data-newround data-pad>${tr('새 라운드')}</button><button data-title>${tr('처음으로')}</button>` : `<button class="go" data-h="${hi + 1}" data-round data-pad>${tr('다음 홀')}</button><button data-title>${tr('라운드 그만두기')}</button>`)
+    : `<button data-h="${hi}" ${hi + 1 < HOLES.length && r.holed ? '' : 'data-pad'}>${tr('다시')}</button>${hi + 1 < HOLES.length ? `<button data-h="${hi + 1}" ${r.holed ? 'data-pad' : ''}>${tr('다음 홀')}</button>` : ''}<button data-title>${tr('처음으로')}</button>`}</div>
+    ${sc ? `${cardHtml(sc.rows, hi)}<p class="${sc.done ? 'big2' : 'dim'}">${sc.done ? tr('합계 {n}타 · 코스 파 {p} · {d}', { n: sc.strokes, p: sc.par, d: toParText(sc.toPar) }) : tr('{k}홀까지 {n}타 ({d})', { k: sc.played, n: sc.strokes, d: toParText(sc.toPar) })}</p>
+    ${sc.done ? `<p class="dim">${newBest ? tr('새 최고 라운드!') : R.unranked ? tr('멀리건을 쓴 라운드 — 최고 기록에 들어가지 않습니다') : !sc.clean ? tr('못 넣은 홀이 있어 최고 기록에 들어가지 않습니다') : ''}</p>` : ''}` : ''}</section>`;
 }
 function flash(t) { const f = $('#flash'); if (!f) return; f.textContent = t; f.className = 'on'; clearTimeout(f._t); f._t = setTimeout(() => (f.className = ''), 1600); }
 
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-  if (d.h) return start(+d.h);
+  if (d.h) return start(+d.h, 'round' in d ? R : null);
+  if ('newround' in d) return start(0, newRound());
   if ('shop' in d) return shop.open();
   if ('lang' in d) { setLang(en() ? 'ko' : 'en'); return title(); }
   if ('title' in d) return title();
@@ -276,6 +312,36 @@ addEventListener('keydown', (e) => {
 });
 addEventListener('keyup', (e) => keys.delete(e.code));
 addEventListener('blur', () => { keys.clear(); drag = null; });
+
+// ---- gamepad (standard mapping): left stick / d-pad ←→ aim, ↑↓ power, LB/RB fine, A putt or the screen's main button, B / Start back to the holes ----
+const pad = { on: false, prev: [], t: 0, fa: 0, fp: 0 };
+const firstPad = () => { try { return [...(navigator.getGamepads?.() || [])].find((g) => g && g.connected) || null; } catch { return null; } };
+function padLoop(now) {
+  const g = firstPad(); if (!g) { pad.on = false; return; }
+  requestAnimationFrame(padLoop);
+  const dt = Math.min(0.1, (now - pad.t) / 1000); pad.t = now;
+  const down = (i) => (g.buttons[i]?.pressed ? 1 : 0), hit = (i) => down(i) && !pad.prev[i], dead = (v) => (Math.abs(v || 0) > 0.25 ? v : 0);
+  if (!shop.isOpen) {
+    if (canvas && S && !S.result) {
+      if (ready()) {
+        const fine = down(4) || down(5) ? 0.2 : 1;
+        pad.fa += (dead(g.axes[0]) * 200 + (down(15) - down(14)) * 120) * fine * dt;      // half degrees per second
+        pad.fp += (-dead(g.axes[1]) * 60 + (down(12) - down(13)) * 45) * fine * dt;       // power points per second
+        const da = Math.trunc(pad.fa), dp = Math.trunc(pad.fp); pad.fa -= da; pad.fp -= dp;
+        if (da) aim.a = (((aim.a + da) % 720) + 720) % 720;
+        if (dp) aim.p = Math.max(1, Math.min(100, aim.p + dp));
+        if (hit(0)) fire();
+      }
+      if (hit(1) || hit(9)) title();
+    } else if (!canvas) {
+      if (hit(0)) document.querySelector('#app [data-pad]')?.click();
+      else if (hit(1) && S) title();
+    }
+  }
+  pad.prev = g.buttons.map((b) => b.pressed);
+}
+function padStart() { if (pad.on || !firstPad()) return; pad.on = true; pad.t = performance.now(); pad.prev = firstPad().buttons.map((b) => b.pressed); requestAnimationFrame(padLoop); flash(tr('게임패드 연결됨 — 스틱 조준 · A 샷')); }
+addEventListener('gamepadconnected', padStart);
 cloud.pull().then((changed) => { if (changed && !S) title(); });
-if (new URLSearchParams(location.search).get('debug')) { window.__og = { S: () => S, start, fire, aim: (a, p) => { aim = { a, p }; } }; window.__fx = fx; }
+if (new URLSearchParams(location.search).get('debug')) { window.__og = { S: () => S, R: () => R, start, fire, aim: (a, p) => { aim = { a, p }; }, getAim: () => aim }; window.__fx = fx; }
 title();

@@ -1,6 +1,6 @@
 // Replay verifier (BIT PARK score server, airobotphysical RP check): replays the shots from the tee.
 // proof = { shots: [[angle 0..719, power 1..100], ...] }. metric = strokes incl. penalties — LOWER is better; only a holed ball counts.
-import { newHole, shoot, settle, HOLES, MAX_STROKES } from './logic.js';
+import { newHole, shoot, settle, replayRound, HOLES, MAX_STROKES } from './logic.js';
 import { LEVELS } from './levels.js';
 
 export function replay(holeId, shots) {
@@ -18,3 +18,11 @@ export function verify(levelIndex0, proof) {
   return { ok: true, metric: r.strokes, strokes: r.strokes, par: r.par, grade: r.grade };
 }
 export { HOLES };
+
+/** Round proof = { holes: [shots of hole 1, …, shots of hole 9] }: all 9 holes replayed from the tee, every ball holed.
+ *  metric = total strokes (LOWER is better). Not a BIT PARK level (levels.js is per hole) — used for the local best round. */
+export function verifyRound(proof) {
+  const sc = replayRound(proof);
+  if (!sc || !sc.done || !sc.clean) return { ok: false };
+  return { ok: true, metric: sc.strokes, strokes: sc.strokes, par: sc.par, toPar: sc.toPar, holes: sc.rows.map((r) => r.strokes) };
+}
