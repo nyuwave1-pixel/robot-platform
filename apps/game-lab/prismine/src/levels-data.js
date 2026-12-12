@@ -1,6 +1,6 @@
 // PRISMINE levels. Append only (BIT PARK level numbers are positions in this list).
-// layout: '.' gem · '#' hole · 'i' ice ×1 · 'I' ice ×2 · 'o' boulder (1 hit) · 'O' boulder (2 hits)
-// goals: score · gem [[colour, count]] · ice (clear all) · boulder (break all). stars: score for ★ / ★★ / ★★★ —
+// layout: '.' gem · '#' hole · 'i' ice ×1 · 'I' ice ×2 · 'o' boulder (1 hit) · 'O' boulder (2 hits) · 'r' relic
+// goals: score · gem [[colour, count]] · ice (clear all) · boulder (break all) · relic (how many to bring down and out). stars: score for ★ / ★★ / ★★★ —
 // set by tools/calibrate.mjs from the test bot (★ = any clear, ★★ ≈ bot, ★★★ ≈ bot + 25 %).
 // colours: 0 ruby · 1 sapphire · 2 emerald · 3 topaz · 4 amethyst · 5 diamond
 export const LEVELS = [
@@ -34,4 +34,12 @@ export const LEVELS = [
     layout: ['........', '........', 'o.o..o.o', '........', '.O.OO.O.', '........', '........', '........'] },
   { id: 'l12', name: '광산의 코어', en: 'Mine Core', seed: 1212, colors: 6, moves: 57, goals: { ice: true, boulder: true, score: 8000 }, stars: [1, 9900, 12100],
     layout: ['........', '.iiiiii.', '.io..oi.', '.i.OO.i.', '.i.OO.i.', '.io..oi.', '.iiiiii.', '........'] },
+  { id: 'l13', name: '유물 발굴', en: 'Relic Dig', seed: 1313, colors: 5, moves: 36, goals: { relic: 2 }, stars: [1, 9600, 15400],
+    tip: '유물 아래의 결정을 터뜨려 맨 아래 칸까지 내려보내세요', tipEn: 'Clear the crystals under a relic to drop it to the bottom cell',
+    layout: ['........', '........', '...r....', '........', '........', '........', '........', '........'] },
+  { id: 'l14', name: '막힌 수직갱', en: 'Blocked Shaft', seed: 1414, colors: 5, moves: 61, goals: { relic: 3 }, stars: [1, 10300, 18200],
+    tip: '유물 아래에 바위가 있으면 먼저 부숴야 합니다', tipEn: 'Break the boulders under a relic first',
+    layout: ['........', '.r....r.', '........', '.o.oo.o.', '........', '........', '#......#', '##....##'] },
+  { id: 'l15', name: '얼어붙은 유적', en: 'Frozen Ruins', seed: 1515, colors: 5, moves: 36, goals: { relic: 2, ice: true }, stars: [1, 8600, 13800],
+    layout: ['#......#', '..r..r..', '........', '..iiii..', '..iIIi..', '........', '........', '#......#'] },
 ];
