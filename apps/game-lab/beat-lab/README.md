@@ -28,3 +28,12 @@ node --test tests/*.test.mjs               # 게임 규칙 테스트 (설치 없
 - 오픈소스를 가져오기 전에 `docs/game-dev/genres/OPEN_SOURCE_CATALOG.md` 의 판정을 봅니다: **MIT·BSD·Zlib·Apache·CC0 만 코드 복사**(고지를 `THIRD_PARTY.md` 에), **GPL·AGPL 은 학습만**, NC·라이선스 없음은 읽기만.
 - 에셋은 `free-asset-pipeline` 스킬 절차(라이선스 확인 → 대장 → 게임에서 확인).
 - 상태 바꾸기: `game.json` 의 `status`(`prototype` → `playable` → `polished`) 후 `node tools/portal/export-bitpark-feed.mjs`.
+
+## 기능 (0.6.0)
+
+- **그루브 게이지·클리어 램프**: 20%에서 시작해 맞히면 오르고 놓치면 깎임. 곡이 끝났을 때 70% 이상이면 CLEAR. 난이도별로 가장 좋은 램프(FAILED·CLEAR·FULL COMBO·ALL PERFECT) 저장. 규칙은 `src/logic.js`(`GAUGE`, `Session.lamp`), 리플레이 검증도 같은 값을 돌려줌.
+- **타이밍 피드백**: FAST/SLOW 표시, 결과 화면에 평균 오차와 오프셋 추천(`O` 키로 적용).
+- **노트 속도** `↑` `↓` (×0.5~×3.0, 보이는 속도만) · **일시정지** `Esc` (계속 / `R` 다시 / `Q` 그만).
+- 장르 비교와 남은 과제: `BENCHMARK.md`.
+
+확인 방법: `node --test tests/*.test.mjs` (게이지·램프·타이밍·속도·검증은 `tests/gauge.test.mjs`). 브라우저에서 한 곡을 치며 오른쪽 게이지 막대와 결과 화면의 램프·FAST/SLOW 줄을 봅니다.

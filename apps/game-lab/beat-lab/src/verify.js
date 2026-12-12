@@ -31,5 +31,6 @@ export function verify(levelIndex0, proof) {
   s.update(chart.length + 1);
   if (!s.done) return { ok: false };
   // metric: misses + broken holds (lower is better; BIT PARK keeps metrics small)
-  return { ok: true, metric: s.counts.MISS + s.holds.BREAK, score: Math.round(s.score), accuracy: +s.accuracy.toFixed(2), rank: s.rank, maxCombo: s.maxCombo };
+  return { ok: true, metric: s.counts.MISS + s.holds.BREAK, score: Math.round(s.score), accuracy: +s.accuracy.toFixed(2), rank: s.rank, maxCombo: s.maxCombo,
+    cleared: s.cleared, lamp: s.lamp, gauge: +s.gauge.toFixed(2) };
 }
