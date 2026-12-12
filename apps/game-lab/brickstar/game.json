@@ -1,0 +1,57 @@
+{
+  "id": "brickstar",
+  "name": "BRICKSTAR",
+  "genre": "breakout",
+  "status": "playable",
+  "engine": "web (ES modules, Canvas 2D, Web Audio, shared FX engine)",
+  "created": "2026-12-11",
+  "summary": "오리지널 벽돌깨기 — 패들로 공을 튕겨 우주 정거장의 블록을 부숩니다. 단단한 블록·금속·폭발 블록, 캡슐 6종(넓은 패들·멀티볼·느린 공·레이저·붙잡기·생명), 스테이지 10개. 고정 틱 결정론, 입력 기록 리플레이 검증, 키보드·끌기·탭, 한국어/영어.",
+  "learnedFrom": [],
+  "portal": {
+    "airobotphysical": {
+      "message": "game_result",
+      "rpByGrade": {
+        "S": 30,
+        "A": 22,
+        "B": 15,
+        "C": 8
+      },
+      "rpReward": 30
+    },
+    "bitpark": {
+      "sdk": "1.0.0",
+      "verify": "src/verify.js",
+      "levels": "src/levels.js",
+      "status": "verify-ready (not registered)",
+      "metric": "score (higher is better)",
+      "proof": "{ inputs: run-length input codes per 1/120 s tick }"
+    }
+  },
+  "items": [
+    {
+      "id": "brickstar-ball-ember",
+      "name": "불꽃 공",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 150,
+      "effect": "cosmetic"
+    },
+    {
+      "id": "brickstar-paddle-neon",
+      "name": "네온 패들",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 120,
+      "effect": "cosmetic"
+    },
+    {
+      "id": "brickstar-continue",
+      "name": "이어하기",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 50,
+      "effect": "unranked",
+      "consumable": true
+    }
+  ]
+}

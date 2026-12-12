@@ -1,0 +1,75 @@
+{
+  "_note": "BITPARK character profiles and platform budgets (docs/3d/CHARACTER_STANDARD.md, PERFORMANCE_STANDARD.md). The asset library check, the Blender normalizer and the Unity package read this file; change numbers here only.",
+  "schema": "bitpark-3d-profiles/1",
+  "characterProfiles": {
+    "mmorpg": {
+      "label": "MMORPG character",
+      "rig": "humanoid",
+      "heightM": [1.6, 2.0],
+      "requiredClips": ["Idle", "Walk", "Run", "Attack", "Skill", "Hit", "Death", "Jump", "Victory"],
+      "triangles": { "pc": 30000, "mobile": 12000, "web": 15000 },
+      "texture": { "pc": 2048, "mobile": 1024, "web": 1024 }
+    },
+    "fps": {
+      "label": "FPS soldier (third person) + first-person arms",
+      "rig": "humanoid",
+      "heightM": [1.7, 1.95],
+      "requiredClips": ["Idle", "Walk", "Run", "Fire", "Aim", "Reload", "Hit", "Death"],
+      "optionalClips": ["Recoil", "WeaponSwitch", "CrouchIdle", "CrouchWalk", "ProneIdle", "Crawl"],
+      "triangles": { "pc": 40000, "mobile": 15000, "web": 20000 },
+      "texture": { "pc": 2048, "mobile": 1024, "web": 1024 }
+    },
+    "casual": {
+      "label": "Puzzle / casual stylized character",
+      "rig": "generic",
+      "heightM": [0.5, 1.8],
+      "requiredClips": ["Idle", "Move", "Jump", "Celebrate", "Emote"],
+      "triangles": { "pc": 8000, "mobile": 4000, "web": 5000 },
+      "texture": { "pc": 1024, "mobile": 512, "web": 512 }
+    },
+    "idle": {
+      "label": "Idle MMORPG unit (character, monster, pet)",
+      "rig": "generic",
+      "heightM": [0.3, 3.0],
+      "requiredClips": ["Idle", "Attack", "Hit", "Death"],
+      "optionalClips": ["Skill", "Victory", "Walk"],
+      "triangles": { "pc": 10000, "mobile": 5000, "web": 6000 },
+      "texture": { "pc": 1024, "mobile": 512, "web": 512 }
+    },
+    "prop": {
+      "label": "Static prop / item / building piece",
+      "rig": "none",
+      "heightM": [0.02, 60],
+      "requiredClips": [],
+      "triangles": { "pc": 10000, "mobile": 3000, "web": 5000 },
+      "texture": { "pc": 2048, "mobile": 1024, "web": 1024 }
+    }
+  },
+  "clipAliases": {
+    "Idle": ["idle", "breathing", "stand"],
+    "Walk": ["walk", "walking"],
+    "Run": ["run", "running", "sprint"],
+    "Move": ["move", "walk", "run", "hop"],
+    "Attack": ["attack", "slash", "punch", "sword", "melee", "swing"],
+    "Skill": ["skill", "cast", "spell", "magic"],
+    "Hit": ["hit", "hurt", "damage", "recieve", "receive"],
+    "Death": ["death", "die", "dead"],
+    "Jump": ["jump"],
+    "Victory": ["victory", "cheer", "celebrate", "win"],
+    "Celebrate": ["celebrate", "victory", "cheer", "dance", "win"],
+    "Emote": ["emote", "wave", "dance", "yes", "no", "clap"],
+    "Fire": ["fire", "shoot", "shot"],
+    "Aim": ["aim", "ads"],
+    "Reload": ["reload"]
+  },
+  "platforms": {
+    "pc": { "maxDrawCalls": 2500, "maxTextureMB": 1024, "lodScreenHeights": [0.5, 0.2, 0.05] },
+    "mobile": { "maxDrawCalls": 300, "maxTextureMB": 256, "lodScreenHeights": [0.6, 0.3, 0.1] },
+    "web": { "maxDrawCalls": 500, "maxTextureMB": 192, "maxGlbMB": 8, "lodScreenHeights": [0.6, 0.3, 0.1] }
+  },
+  "categories": {
+    "CHR": "Characters", "MON": "Monsters", "NPC": "NPC", "WPN": "Weapons", "ARM": "Armor", "PET": "Pets",
+    "VEH": "Vehicles", "BLD": "Buildings", "ENV": "Environment", "PRP": "Props", "ITM": "Items", "FX": "Effects",
+    "ANM": "Animations", "UI": "UI"
+  }
+}

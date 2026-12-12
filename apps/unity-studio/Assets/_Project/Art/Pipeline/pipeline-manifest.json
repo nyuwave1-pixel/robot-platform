@@ -1,0 +1,548 @@
+{
+  "schema": "ss-asset-manifest/1",
+  "generator": "apps/unity-studio/BlenderPipeline~/pipeline.py",
+  "blender": "5.3.0",
+  "assets": [
+    {
+      "name": "FX_DebrisMetal",
+      "category": "vfx",
+      "source": "vfx.py:DebrisMetal",
+      "sourceSha256": "procedural",
+      "fbx": "FX_DebrisMetal/FX_DebrisMetal.fbx",
+      "fbxSha256": "d87bb979901668a5bf89b81a24607f8d405b7281d44441fa31a991bc6c6cad1e",
+      "lods": [
+        {
+          "level": 0,
+          "tris": 16
+        }
+      ],
+      "lodScreenHeights": [
+        0.5
+      ],
+      "collision": "none",
+      "materials": [
+        "M_DebrisMetal"
+      ],
+      "size": [
+        0.16,
+        0.028,
+        0.11
+      ],
+      "scale": 1.0,
+      "pivot": "bottom-center",
+      "lightmapUV": true,
+      "warnings": [
+        "generated UVs: UV0+UV1"
+      ],
+      "recipeSha256": "6581ccd2c817581ac1fc6bb7bf0937dbb222ab6664c4e7d2b1d3babc03b533a4"
+    },
+    {
+      "name": "FX_DebrisRock",
+      "category": "vfx",
+      "source": "vfx.py:DebrisRock",
+      "sourceSha256": "procedural",
+      "fbx": "FX_DebrisRock/FX_DebrisRock.fbx",
+      "fbxSha256": "f17c193c3c0a1e0a8ed8ac83ab0492dadc3d56b773346e81ac09fd6f7ddae594",
+      "lods": [
+        {
+          "level": 0,
+          "tris": 20
+        }
+      ],
+      "lodScreenHeights": [
+        0.5
+      ],
+      "collision": "none",
+      "materials": [
+        "M_DebrisRock"
+      ],
+      "size": [
+        0.0984,
+        0.0768,
+        0.1085
+      ],
+      "scale": 1.0,
+      "pivot": "bottom-center",
+      "lightmapUV": true,
+      "warnings": [
+        "generated UVs: UV0+UV1"
+      ],
+      "recipeSha256": "8cb8243ca3345f6308faae5155de13c923a66c51c6b43c2eebeb10e238978c13"
+    },
+    {
+      "name": "FX_DebrisWood",
+      "category": "vfx",
+      "source": "vfx.py:DebrisWood",
+      "sourceSha256": "procedural",
+      "fbx": "FX_DebrisWood/FX_DebrisWood.fbx",
+      "fbxSha256": "2a7d8e261f3f71112e44b6f73b34b595935a7f097ba8bb549586d0feba97bb21",
+      "lods": [
+        {
+          "level": 0,
+          "tris": 12
+        }
+      ],
+      "lodScreenHeights": [
+        0.5
+      ],
+      "collision": "none",
+      "materials": [
+        "M_DebrisWood"
+      ],
+      "size": [
+        0.18,
+        0.012,
+        0.022
+      ],
+      "scale": 1.0,
+      "pivot": "bottom-center",
+      "lightmapUV": true,
+      "warnings": [
+        "generated UVs: UV0+UV1"
+      ],
+      "recipeSha256": "45ce220d150ea221e3507fe249d36a9540aae36d5842170b25b2e6f8d8ed3371"
+    },
+    {
+      "name": "FX_MuzzleCone",
+      "category": "vfx",
+      "source": "vfx.py:MuzzleCone",
+      "sourceSha256": "procedural",
+      "fbx": "FX_MuzzleCone/FX_MuzzleCone.fbx",
+      "fbxSha256": "7c9ca1465c3282e6aa44c384985e43fb2db377a9eadc80ed0d847b48f7f421b4",
+      "lods": [
+        {
+          "level": 0,
+          "tris": 6
+        }
+      ],
+      "lodScreenHeights": [
+        0.5
+      ],
+      "collision": "none",
+      "materials": [
+        "M_MuzzleCone"
+      ],
+      "size": [
+        0.18,
+        0.35,
+        0.1559
+      ],
+      "scale": 1.0,
+      "pivot": "bottom-center",
+      "lightmapUV": true,
+      "warnings": [
+        "generated UVs: UV1"
+      ],
+      "recipeSha256": "8ccce92b98ad90a52bd5548faeabbe5f55b17860bc96a1ac8bb194f3e881a590"
+    },
+    {
+      "name": "FX_ShellCasing",
+      "category": "vfx",
+      "source": "vfx.py:ShellCasing",
+      "sourceSha256": "procedural",
+      "fbx": "FX_ShellCasing/FX_ShellCasing.fbx",
+      "fbxSha256": "56efb939aaef52acda73f496fc77372691fc0d32eaefa359fc98694cfb7d66cd",
+      "lods": [
+        {
+          "level": 0,
+          "tris": 36
+        }
+      ],
+      "lodScreenHeights": [
+        0.5
+      ],
+      "collision": "none",
+      "materials": [
+        "M_ShellCasing"
+      ],
+      "size": [
+        0.0091,
+        0.045,
+        0.0096
+      ],
+      "scale": 1.0,
+      "pivot": "bottom-center",
+      "lightmapUV": true,
+      "warnings": [
+        "generated UVs: UV0+UV1"
+      ],
+      "recipeSha256": "0e142f6e5ad71dce155d7eb9776adc99e41df499c78d89f50f2863393092909f"
+    },
+    {
+      "name": "FX_ShockwaveRing",
+      "category": "vfx",
+      "source": "vfx.py:ShockwaveRing",
+      "sourceSha256": "procedural",
+      "fbx": "FX_ShockwaveRing/FX_ShockwaveRing.fbx",
+      "fbxSha256": "6e5a3c9ddd9f472a2609f909c1d0dc91bf5c3e8d3fa97bacfdfc55667d1dd3f3",
+      "lods": [
+        {
+          "level": 0,
+          "tris": 96
+        }
+      ],
+      "lodScreenHeights": [
+        0.5
+      ],
+      "collision": "none",
+      "materials": [
+        "M_ShockwaveRing"
+      ],
+      "size": [
+        2.0,
+        0.02,
+        2.0
+      ],
+      "scale": 1.0,
+      "pivot": "bottom-center",
+      "lightmapUV": true,
+      "warnings": [
+        "generated UVs: UV1"
+      ],
+      "recipeSha256": "8b887b9f9ea1a6e3f06d2299cc1c145884a1137ed789f95b85dc45ea533764fa"
+    },
+    {
+      "name": "SK_Operator",
+      "category": "character",
+      "source": "characters.py:Operator",
+      "sourceSha256": "procedural",
+      "fbx": "SK_Operator/SK_Operator.fbx",
+      "fbxSha256": "c304f49dc08cc1dd610327772ef9674b1d1d0f12ced321b84a496f3f1bd7a54d",
+      "lods": [
+        {
+          "level": 0,
+          "tris": 2176
+        },
+        {
+          "level": 1,
+          "tris": 1088
+        }
+      ],
+      "lodScreenHeights": [
+        0.5,
+        0.22
+      ],
+      "collision": "none",
+      "materials": [
+        "M_Operator_Cloth",
+        "M_Operator_Vest",
+        "M_Operator_Skin",
+        "M_Operator_Gear"
+      ],
+      "size": [
+        1.74,
+        1.8238,
+        0.38
+      ],
+      "scale": 1.0,
+      "pivot": "bottom-center",
+      "lightmapUV": false,
+      "rig": {
+        "type": "humanoid",
+        "bones": 21,
+        "maxInfluences": 2,
+        "humanoidMap": {
+          "Chest": "Chest",
+          "Head": "Head",
+          "Hips": "Hips",
+          "LeftFoot": "LeftFoot",
+          "LeftHand": "LeftHand",
+          "LeftLowerArm": "LeftLowerArm",
+          "LeftLowerLeg": "LeftLowerLeg",
+          "LeftShoulder": "LeftShoulder",
+          "LeftToes": "LeftToes",
+          "LeftUpperArm": "LeftUpperArm",
+          "LeftUpperLeg": "LeftUpperLeg",
+          "Neck": "Neck",
+          "RightFoot": "RightFoot",
+          "RightHand": "RightHand",
+          "RightLowerArm": "RightLowerArm",
+          "RightLowerLeg": "RightLowerLeg",
+          "RightShoulder": "RightShoulder",
+          "RightToes": "RightToes",
+          "RightUpperArm": "RightUpperArm",
+          "RightUpperLeg": "RightUpperLeg",
+          "Spine": "Spine"
+        },
+        "missing": []
+      },
+      "clips": [
+        {
+          "name": "Crawl",
+          "frames": 48,
+          "fps": 24,
+          "loop": true,
+          "speed": 0.45,
+          "take": "SK_Operator_Rig|Crawl"
+        },
+        {
+          "name": "CrouchIdle",
+          "frames": 48,
+          "fps": 24,
+          "loop": true,
+          "speed": 0.0,
+          "take": "SK_Operator_Rig|CrouchIdle"
+        },
+        {
+          "name": "CrouchWalk",
+          "frames": 36,
+          "fps": 24,
+          "loop": true,
+          "speed": 1.0,
+          "take": "SK_Operator_Rig|CrouchWalk"
+        },
+        {
+          "name": "Idle",
+          "frames": 48,
+          "fps": 24,
+          "loop": true,
+          "speed": 0.0,
+          "take": "SK_Operator_Rig|Idle"
+        },
+        {
+          "name": "ProneIdle",
+          "frames": 48,
+          "fps": 24,
+          "loop": true,
+          "speed": 0.0,
+          "take": "SK_Operator_Rig|ProneIdle"
+        },
+        {
+          "name": "Run",
+          "frames": 18,
+          "fps": 24,
+          "loop": true,
+          "speed": 4.2,
+          "take": "SK_Operator_Rig|Run"
+        },
+        {
+          "name": "Walk",
+          "frames": 32,
+          "fps": 24,
+          "loop": true,
+          "speed": 1.4,
+          "take": "SK_Operator_Rig|Walk"
+        }
+      ],
+      "warnings": [
+        "generated UVs: UV0+UV1"
+      ],
+      "recipeSha256": "ad5d521787bfce0494a960696893af20e2c60d82023ce5a6b5624da261eb51ce"
+    },
+    {
+      "name": "SM_BasaltRock",
+      "category": "environment",
+      "source": "samples.py:BasaltRock",
+      "sourceSha256": "procedural",
+      "fbx": "SM_BasaltRock/SM_BasaltRock.fbx",
+      "fbxSha256": "df7aa58fa75aa7b9cd96d5a773a1ad728b8840ad3608af42301c4441a26d241a",
+      "lods": [
+        {
+          "level": 0,
+          "tris": 1280
+        },
+        {
+          "level": 1,
+          "tris": 640
+        },
+        {
+          "level": 2,
+          "tris": 320
+        },
+        {
+          "level": 3,
+          "tris": 128
+        }
+      ],
+      "lodScreenHeights": [
+        0.5,
+        0.22,
+        0.08,
+        0.02
+      ],
+      "collision": "mesh",
+      "materials": [
+        "M_BasaltRock"
+      ],
+      "size": [
+        2.3244,
+        1.1,
+        1.8262
+      ],
+      "scale": 1.174315,
+      "pivot": "bottom-center",
+      "lightmapUV": true,
+      "warnings": [
+        "generated UVs: UV0+UV1"
+      ],
+      "recipeSha256": "ba828ab7927eecedda278765dddf36274717f959867002bad425bc7bd42c5a79"
+    },
+    {
+      "name": "SM_JerseyBarrier",
+      "category": "environment",
+      "source": "samples.py:JerseyBarrier",
+      "sourceSha256": "procedural",
+      "fbx": "SM_JerseyBarrier/SM_JerseyBarrier.fbx",
+      "fbxSha256": "a3f02bb39cb4bc9f49425c0c8bd0195ab83074f6dddf5a04aa846f84d393b21a",
+      "lods": [
+        {
+          "level": 0,
+          "tris": 28
+        }
+      ],
+      "lodScreenHeights": [
+        0.5
+      ],
+      "collision": "mesh",
+      "materials": [
+        "M_JerseyBarrier"
+      ],
+      "size": [
+        3.0,
+        0.81,
+        0.6
+      ],
+      "scale": 1.0,
+      "pivot": "bottom-center",
+      "lightmapUV": true,
+      "warnings": [
+        "generated UVs: UV0+UV1"
+      ],
+      "recipeSha256": "14bb415ee8fe7c17698b6a99b70b9545f0f6112fc173a56b5ee0bc431b88a318"
+    },
+    {
+      "name": "SM_SandbagWall",
+      "category": "environment",
+      "source": "samples.py:SandbagWall",
+      "sourceSha256": "procedural",
+      "fbx": "SM_SandbagWall/SM_SandbagWall.fbx",
+      "fbxSha256": "df527f9729782239301894584e921fbb1e645a39eb39c52f641534eeae749c1e",
+      "lods": [
+        {
+          "level": 0,
+          "tris": 1188
+        },
+        {
+          "level": 1,
+          "tris": 594
+        },
+        {
+          "level": 2,
+          "tris": 296
+        },
+        {
+          "level": 3,
+          "tris": 116
+        }
+      ],
+      "lodScreenHeights": [
+        0.5,
+        0.22,
+        0.08,
+        0.02
+      ],
+      "collision": "mesh",
+      "materials": [
+        "M_SandbagWall"
+      ],
+      "size": [
+        2.2176,
+        0.48,
+        0.34
+      ],
+      "scale": 1.0,
+      "pivot": "bottom-center",
+      "lightmapUV": true,
+      "warnings": [
+        "generated UVs: UV0+UV1"
+      ],
+      "recipeSha256": "d737e0b8bf603616c17ae99687a38db04d1cb4e453a47c6e00f4cc2b4107dc4c"
+    },
+    {
+      "name": "SM_SteelDrum",
+      "category": "prop",
+      "source": "samples.py:SteelDrum",
+      "sourceSha256": "procedural",
+      "fbx": "SM_SteelDrum/SM_SteelDrum.fbx",
+      "fbxSha256": "7d5c675456cc3e21a94920ac5a0442ee39c8171e716f2f389c168220eab8c146",
+      "lods": [
+        {
+          "level": 0,
+          "tris": 276
+        },
+        {
+          "level": 1,
+          "tris": 138
+        },
+        {
+          "level": 2,
+          "tris": 68
+        }
+      ],
+      "lodScreenHeights": [
+        0.5,
+        0.22,
+        0.08
+      ],
+      "collision": "convex",
+      "materials": [
+        "M_SteelDrum"
+      ],
+      "size": [
+        0.604,
+        0.88,
+        0.604
+      ],
+      "scale": 1.0,
+      "pivot": "bottom-center",
+      "lightmapUV": true,
+      "warnings": [
+        "generated UVs: UV0+UV1"
+      ],
+      "recipeSha256": "38ef1e493b8aa45972c6ed5516bb1bc25e7de8ce890bb1b5a2a91a21edfcda47"
+    },
+    {
+      "name": "SM_SupplyCrate",
+      "category": "prop",
+      "source": "samples.py:SupplyCrate",
+      "sourceSha256": "procedural",
+      "fbx": "SM_SupplyCrate/SM_SupplyCrate.fbx",
+      "fbxSha256": "e34e0a1b724ee61f56f1c56dad50dc1d6853a24ffe26ba1c74576c65ad93b033",
+      "lods": [
+        {
+          "level": 0,
+          "tris": 180
+        },
+        {
+          "level": 1,
+          "tris": 90
+        },
+        {
+          "level": 2,
+          "tris": 64
+        }
+      ],
+      "lodScreenHeights": [
+        0.5,
+        0.22,
+        0.08
+      ],
+      "collision": "convex",
+      "materials": [
+        "M_SupplyCrate"
+      ],
+      "size": [
+        0.912,
+        0.916,
+        0.94
+      ],
+      "scale": 1.0,
+      "pivot": "bottom-center",
+      "lightmapUV": true,
+      "warnings": [
+        "generated UVs: UV0+UV1"
+      ],
+      "recipeSha256": "07f795270a2bd6a5843bbafcfe8f8f22f81cadc0db55eb8d067056a592cf71ee"
+    }
+  ]
+}
