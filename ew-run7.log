@@ -1,0 +1,103 @@
+[EW] Unity build-win ... (로그: C:\ewu\apps\eternal-world\unity\Builds\logs\build-win.log)
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 35496)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 22884)
+VBCSCompiler prewarm took 83.22 ms
+[EW-BUILD] build StandaloneWindows64 ??C:\ewu\apps\eternal-world\unity\Builds\Win\EternalWorld.exe
+ 0.1 kb	 0.0% Packages/com.unity.services.core/Runtime/Core.Internal/Registry/DependencyTreeExceptions.cs
+ 0.1 kb	 0.0% Packages/com.unity.services.core/Runtime/Core.Internal/Registry/CircularDependencyException.cs
+ 0.1 kb	 0.0% Packages/com.unity.purchasing/Runtime/SecurityCore/IAPSecurityException.cs
+ 0.1 kb	 0.0% Packages/com.unity.services.core/Runtime/Core/Initialization/UnityProjectNotLinkedException.cs
+ 0.1 kb	 0.0% Packages/com.unity.services.core/Runtime/Core/Initialization/ServicesInitializationException.cs
+ 0.1 kb	 0.0% Packages/com.unity.purchasing/Runtime/Purchasing/Telemetry/IapTelemetryException.cs
+ 0.1 kb	 0.0% Packages/com.unity.services.core/Runtime/Core/Initialization/ServicesCreationException.cs
+ 0.1 kb	 0.0% Packages/com.unity.services.core/Runtime/Core/RequestFailedException.cs
+ 0.1 kb	 0.0% Packages/com.unity.services.core/Runtime/Core.Internal/Registry/HashExceptions.cs
+[EW-BUILD] build Succeeded · 168 MB · 361s · errors 0 · warnings 2
+[EW] ?�모 캡처: warrior
+[EW] shot C:\ewu\apps\eternal-world\unity\Builds\shots\warrior_1.png | zone aether_plains · hero warrior · foe Foe boar · node - · floats 0 | fx high · batches 7 · alive 0/1200 · spawned 113 · emits 30 · reused 23 · flushed 0 · culled 0 · throttled 0 · graph 0 (compute yes)
+[EW] shot C:\ewu\apps\eternal-world\unity\Builds\shots\warrior_2.png | zone aether_plains · hero warrior · foe Foe boar · node - · floats 0 | fx high · batches 7 · alive 0/1200 · spawned 168 · emits 46 · reused 39 · flushed 0 · culled 0 · throttled 0 · graph 0 (compute yes)
+[EW] shot C:\ewu\apps\eternal-world\unity\Builds\shots\warrior_3.png | zone aether_plains · hero warrior · foe Foe boar · node - · floats 0 | fx high · batches 10 · alive 6/1200 · spawned 213 · emits 54 · reused 44 · flushed 0 · culled 0 · throttled 0 · graph 0 (compute yes)
+[EW] shot C:\ewu\apps\eternal-world\unity\Builds\shots\warrior_levelup.png | fx high · batches 11 · alive 101/1200 · spawned 325 · emits 77 · reused 66 · flushed 0 · culled 0 · throttled 0 · graph 0 (compute yes)
+[EW] shots done
+[EW] ?�모 캡처: mage
+[EW] shot C:\ewu\apps\eternal-world\unity\Builds\shots\mage_1.png | zone aether_plains · hero mage · foe Foe boar · node - · floats 1 | fx high · batches 6 · alive 10/1200 · spawned 204 · emits 40 · reused 34 · flushed 0 · culled 0 · throttled 0 · graph 0 (compute yes)
+[EW] shot C:\ewu\apps\eternal-world\unity\Builds\shots\mage_2.png | zone aether_plains · hero mage · foe Foe boar · node - · floats 1 | fx high · batches 6 · alive 23/1200 · spawned 248 · emits 49 · reused 43 · flushed 0 · culled 0 · throttled 0 · graph 0 (compute yes)
+[EW] shot C:\ewu\apps\eternal-world\unity\Builds\shots\mage_3.png | zone aether_plains · hero mage · foe - · node - · floats 3 | fx high · batches 9 · alive 82/1200 · spawned 340 · emits 65 · reused 56 · flushed 0 · culled 0 · throttled 0 · graph 0 (compute yes)
+[EW] shot C:\ewu\apps\eternal-world\unity\Builds\shots\mage_levelup.png | fx high · batches 10 · alive 85/1200 · spawned 430 · emits 78 · reused 68 · flushed 0 · culled 0 · throttled 0 · graph 0 (compute yes)
+[EW] shots done
+[EW] ?�모 캡처: ranger
+[EW] shot C:\ewu\apps\eternal-world\unity\Builds\shots\ranger_1.png | zone aether_plains · hero ranger · foe Foe boar · node - · floats 2 | fx high · batches 7 · alive 6/1200 · spawned 198 · emits 42 · reused 35 · flushed 0 · culled 0 · throttled 0 · graph 0 (compute yes)
+[EW] shot C:\ewu\apps\eternal-world\unity\Builds\shots\ranger_2.png | zone aether_plains · hero ranger · foe Foe boar · node - · floats 0 | fx high · batches 7 · alive 2/1200 · spawned 226 · emits 49 · reused 42 · flushed 0 · culled 0 · throttled 0 · graph 0 (compute yes)
+[EW] shot C:\ewu\apps\eternal-world\unity\Builds\shots\ranger_3.png | zone aether_plains · hero ranger · foe Foe boar · node - · floats 0 | fx high · batches 10 · alive 6/1200 · spawned 284 · emits 59 · reused 49 · flushed 0 · culled 0 · throttled 0 · graph 0 (compute yes)
+[EW] shot C:\ewu\apps\eternal-world\unity\Builds\shots\ranger_levelup.png | fx high · batches 11 · alive 84/1200 · spawned 410 · emits 79 · reused 68 · flushed 0 · culled 0 · throttled 0 · graph 0 (compute yes)
+[EW] shots done
+[EW] ?�모 캡처: assassin
+[EW] shot C:\ewu\apps\eternal-world\unity\Builds\shots\assassin_1.png | zone aether_plains · hero assassin · foe - · node - · floats 2 | fx high · batches 10 · alive 32/1200 · spawned 260 · emits 45 · reused 35 · flushed 0 · culled 0 · throttled 0 · graph 0 (compute yes)
+[EW] shot C:\ewu\apps\eternal-world\unity\Builds\shots\assassin_2.png | zone aether_plains · hero assassin · foe Foe boar · node - · floats 1 | fx high · batches 10 · alive 6/1200 · spawned 271 · emits 48 · reused 38 · flushed 0 · culled 0 · throttled 0 · graph 0 (compute yes)
+[EW] shot C:\ewu\apps\eternal-world\unity\Builds\shots\assassin_3.png | zone aether_plains · hero assassin · foe Foe boar · node - · floats 3 | fx high · batches 10 · alive 25/1200 · spawned 369 · emits 63 · reused 53 · flushed 0 · culled 0 · throttled 0 · graph 0 (compute yes)
+[EW] shot C:\ewu\apps\eternal-world\unity\Builds\shots\assassin_levelup.png | fx high · batches 11 · alive 55/1200 · spawned 437 · emits 73 · reused 62 · flushed 0 · culled 0 · throttled 0 · graph 0 (compute yes)
+[EW] shots done
+[EW] ??
+[RUN] EXIT 0
+ M apps/eternal-world/unity/EternalWorld/Packages/manifest.json
+?? apps/eternal-world/unity/EternalWorld/Assets/Editor.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Editor/EternalWorld.Editor.asmdef.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Editor/EwBuild.cs.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Resources.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Resources/BillingMode.json
+?? apps/eternal-world/unity/EternalWorld/Assets/Resources/BillingMode.json.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Resources/Fonts.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Resources/Fonts/
+?? apps/eternal-world/unity/EternalWorld/Assets/Resources/Models.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Resources/Models/
+?? apps/eternal-world/unity/EternalWorld/Assets/Resources/Shaders.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Resources/Shaders/EwParticle.shader.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Resources/Shaders/EwToon.shader.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Resources/ew_data.json.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Scenes.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Scenes/
+?? apps/eternal-world/unity/EternalWorld/Assets/Scripts.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Scripts/Boot.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Scripts/Boot/GameBoot.cs.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Scripts/Data.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Scripts/Data/EwData.cs.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Scripts/EternalWorld.Runtime.asmdef.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Scripts/Net.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Scripts/Net/Dto.cs.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Scripts/Net/EwApi.cs.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Scripts/UI.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Scripts/UI/EwFont.cs.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Scripts/UI/Hud.cs.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Scripts/UI/Ui.cs.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Scripts/Vfx.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Scripts/Vfx/EwFxTextures.cs.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Scripts/Vfx/EwVfx.cs.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Scripts/Vfx/EwVfxSettings.cs.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Scripts/World.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Scripts/World/EwMaterials.cs.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Scripts/World/WorldView.cs.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Tests.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Tests/EditMode.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Tests/EditMode/EternalWorld.Tests.EditMode.asmdef.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Tests/EditMode/EwTests.cs.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Tests/EditMode/Fixtures.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Tests/EditMode/Fixtures/character_no_summary.json.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Tests/EditMode/Fixtures/character_with_summary.json.meta
+?? apps/eternal-world/unity/EternalWorld/Assets/Tests/EditMode/Fixtures/me.json.meta
+?? apps/eternal-world/unity/EternalWorld/Packages/packages-lock.json
+?? apps/eternal-world/unity/EternalWorld/ProjectSettings/
+?? apps/eternal-world/unity/Tools/run-blender.ps1
+?? apps/eternal-world/unity/Tools/run-steps.ps1
+?? ew-blender.log
+?? ew-run1.log
+?? ew-run2.log
+?? ew-run3.log
+?? ew-run4.log
+?? ew-run5.log
+?? ew-run6.log
+?? ew-run7.log
+?? ps-check.ps1
+?? ps-check.txt
+?? run2.ps1
+?? run3.ps1
+?? run4.ps1

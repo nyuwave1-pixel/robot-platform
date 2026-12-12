@@ -1,0 +1,56 @@
+[RUN] stop Unity 24436
+[RUN] stop runner 6120
+[RUN] stop runner 19460
+C:\ewu <<===>> C:\°³¹ß\eternal-world-unity¿¡ ´ëÇÑ ±³Â÷Á¡À» ¸¸µé¾ú½À´Ï´Ù.
+Already up to date.
+f376905 eternal-world: pin a minimal Unity package manifest
+[EW] Unity setup ... (ë¡œê·¸: C:\ewu\apps\eternal-world\unity\Builds\logs\setup.log)
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 25564)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 38120)
+VBCSCompiler prewarm took 789.19 ms
+      System.IO.IOException: The request stream was aborted.
+       ---> Microsoft.AspNetCore.Connections.ConnectionAbortedException: The HTTP/2 connection faulted.
+         --- End of inner exception stack trace ---
+Importing 'GUID: 203bedb65db239c4aa5d9cf073cd3b73 - Path: Packages/com.unity.ai.navigation/ValidationExceptions.json' with importer (TextScriptImporter)
+Importing 'GUID: 936a6ba0d359467693cebce7e793e6f3 - Path: Packages/com.unity.purchasing/ValidationExceptions.json' with importer (TextScriptImporter)
+Importing 'GUID: b6029123aa4ab4e0481a4b3ad8a15af9 - Path: Packages/com.unity.ide.rider/ValidationExceptions.json' with importer (TextScriptImporter)
+Importing 'GUID: f72d309edb0319e498233c3c2bb07a14 - Path: Packages/com.unity.services.core/ValidationExceptions.json' with importer (TextScriptImporter)
+Importing 'GUID: 4868e25630504a4488abbdd46803b46f - Path: Packages/com.unity.services.analytics/ValidationExceptions.json' with importer (TextScriptImporter)
+Importing 'GUID: 788fbcfc0abc6c54b9504cfee3176c22 - Path: Packages/com.unity.ide.visualstudio/ValidationExceptions.json' with importer (TextScriptImporter)
+Importing 'GUID: 9021ecdbba26e420baa115f09cb56091 - Path: Packages/com.unity.services.core/Editor/Core/UiHelpers/UXML/ExceptionVisual.uxml' with importer (ScriptedImporter : UnityEditor.UIElementsModule:UnityEditor.UIElements:UIElementsViewImporter)
+[EW-BUILD] setup start Â· Unity 6000.6.12f1
+[EW-BUILD] activeInputHandler = 0
+[EW-BUILD] ew_data.json: 7008 chars
+[EW-BUILD] models: 16 [hero_assassin, hero_mage, hero_ranger, hero_warrior, mon_boar, mon_cave_bat, mon_frost_wolf, mon_frost_wyrm, mon_goblin, mon_golem, mon_ice_troll, mon_kobold, mon_shade_archer, mon_slime, mon_treant, mon_wolf]
+[EW-BUILD] font NotoSansKR: ok
+[EW-BUILD] shader EW/Particle: ok
+[EW-BUILD] shader EW/Toon: ok
+[EW-BUILD] VFX Graph assets: 0 (?†ìœ¼ë©?Shuriken ?¼ë¡œ ?¬ìƒ)
+[EW-BUILD] WebGL module: NOT INSTALLED (Unity Hub ??Add modules ??WebGL Build Support)
+[EW-BUILD] setup done
+[EW] Unity test ... (ë¡œê·¸: C:\ewu\apps\eternal-world\unity\Builds\logs\test.log)
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 41164)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 17080)
+VBCSCompiler prewarm took 312.41 ms
+Unexpected error in Burst compilation: System.AggregateException: One or more errors occurred. (Can't find file \\.\pipe\unity-burst-47305032-d9f8-4ef2-857a-8fac652b61a8. Process output: ) ---> System.InvalidOperationException: Can't find file \\.\pipe\unity-burst-47305032-d9f8-4ef2-857a-8fac652b61a8. Process output: 
+--- End of stack trace from previous location where exception was thrown ---
+   --- End of inner exception stack trace ---
+---> (Inner Exception #0) System.InvalidOperationException: Can't find file \\.\pipe\unity-burst-47305032-d9f8-4ef2-857a-8fac652b61a8. Process output: 
+--- End of stack trace from previous location where exception was thrown ---
+Deferred Burst compiler server command failed: System.InvalidOperationException: Can't find file \\.\pipe\unity-burst-47305032-d9f8-4ef2-857a-8fac652b61a8. Process output: 
+--- End of stack trace from previous location where exception was thrown ---
+Deferred Burst compiler server command failed: System.InvalidOperationException: Can't find file \\.\pipe\unity-burst-47305032-d9f8-4ef2-857a-8fac652b61a8. Process output: 
+--- End of stack trace from previous location where exception was thrown ---
+Deferred Burst compiler server command failed: System.InvalidOperationException: Can't find file \\.\pipe\unity-burst-47305032-d9f8-4ef2-857a-8fac652b61a8. Process output: 
+--- End of stack trace from previous location where exception was thrown ---
+Deferred Burst compiler server command failed: System.InvalidOperationException: Can't find file \\.\pipe\unity-burst-47305032-d9f8-4ef2-857a-8fac652b61a8. Process output: 
+--- End of stack trace from previous location where exception was thrown ---
+Unexpected error in Burst compilation: System.AggregateException: One or more errors occurred. (Can't find file \\.\pipe\unity-burst-47305032-d9f8-4ef2-857a-8fac652b61a8. Process output: ) ---> System.InvalidOperationException: Can't find file \\.\pipe\unity-burst-47305032-d9f8-4ef2-857a-8fac652b61a8. Process output: 
+--- End of stack trace from previous location where exception was thrown ---
+   --- End of inner exception stack trace ---
+---> (Inner Exception #0) System.InvalidOperationException: Can't find file \\.\pipe\unity-burst-47305032-d9f8-4ef2-857a-8fac652b61a8. Process output: 
+--- End of stack trace from previous location where exception was thrown ---
+Test run completed. Exiting with code 0 (Ok). Run completed.
+[EW] EditMode ?ŒìŠ¤?? ?µê³¼ 13 / ?¤íŒ¨ 0 / ?„ì²´ 13
+[EW] ??
+[RUN] EXIT 0

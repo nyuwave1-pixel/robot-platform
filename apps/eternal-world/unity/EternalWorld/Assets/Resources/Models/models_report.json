@@ -1,0 +1,165 @@
+{
+  "blender": "5.3.0",
+  "models": [
+    {
+      "name": "hero_warrior",
+      "file": "hero_warrior.fbx",
+      "tris": 7190,
+      "size_m": [
+        1.09,
+        0.55,
+        1.5
+      ]
+    },
+    {
+      "name": "hero_mage",
+      "file": "hero_mage.fbx",
+      "tris": 7416,
+      "size_m": [
+        0.89,
+        0.85,
+        1.85
+      ]
+    },
+    {
+      "name": "hero_ranger",
+      "file": "hero_ranger.fbx",
+      "tris": 7404,
+      "size_m": [
+        0.8,
+        0.72,
+        1.58
+      ]
+    },
+    {
+      "name": "hero_assassin",
+      "file": "hero_assassin.fbx",
+      "tris": 7378,
+      "size_m": [
+        0.84,
+        0.57,
+        1.5
+      ]
+    },
+    {
+      "name": "mon_slime",
+      "file": "mon_slime.fbx",
+      "tris": 4080,
+      "size_m": [
+        0.92,
+        0.81,
+        0.81
+      ]
+    },
+    {
+      "name": "mon_boar",
+      "file": "mon_boar.fbx",
+      "tris": 4080,
+      "size_m": [
+        0.97,
+        0.85,
+        0.85
+      ]
+    },
+    {
+      "name": "mon_goblin",
+      "file": "mon_goblin.fbx",
+      "tris": 4080,
+      "size_m": [
+        1.03,
+        0.9,
+        0.9
+      ]
+    },
+    {
+      "name": "mon_wolf",
+      "file": "mon_wolf.fbx",
+      "tris": 4116,
+      "size_m": [
+        1.09,
+        0.96,
+        1.0
+      ]
+    },
+    {
+      "name": "mon_treant",
+      "file": "mon_treant.fbx",
+      "tris": 4116,
+      "size_m": [
+        1.13,
+        1.0,
+        1.04
+      ]
+    },
+    {
+      "name": "mon_shade_archer",
+      "file": "mon_shade_archer.fbx",
+      "tris": 4116,
+      "size_m": [
+        1.18,
+        1.04,
+        1.08
+      ]
+    },
+    {
+      "name": "mon_cave_bat",
+      "file": "mon_cave_bat.fbx",
+      "tris": 4116,
+      "size_m": [
+        1.22,
+        1.08,
+        1.12
+      ]
+    },
+    {
+      "name": "mon_kobold",
+      "file": "mon_kobold.fbx",
+      "tris": 4116,
+      "size_m": [
+        1.29,
+        1.13,
+        1.18
+      ]
+    },
+    {
+      "name": "mon_golem",
+      "file": "mon_golem.fbx",
+      "tris": 4116,
+      "size_m": [
+        1.35,
+        1.18,
+        1.24
+      ]
+    },
+    {
+      "name": "mon_frost_wolf",
+      "file": "mon_frost_wolf.fbx",
+      "tris": 4158,
+      "size_m": [
+        1.39,
+        1.22,
+        1.28
+      ]
+    },
+    {
+      "name": "mon_ice_troll",
+      "file": "mon_ice_troll.fbx",
+      "tris": 4158,
+      "size_m": [
+        1.47,
+        1.29,
+        1.35
+      ]
+    },
+    {
+      "name": "mon_frost_wyrm",
+      "file": "mon_frost_wyrm.fbx",
+      "tris": 4158,
+      "size_m": [
+        1.56,
+        1.37,
+        1.43
+      ]
+    }
+  ]
+}

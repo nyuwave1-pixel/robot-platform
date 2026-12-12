@@ -1,0 +1,25 @@
+[RUN2] git pull
+From https://github.com/nyuwave1-pixel/robot-platform
+   fdbbd7b..556d8c7  claude/intelligent-curie-zpqkfm -> origin/claude/intelligent-curie-zpqkfm
+   0acd3c5..1fa4e85  claude/loving-keller-3s6key -> origin/claude/loving-keller-3s6key
+   4228ccf..56390a1  claude/relaxed-ramanujan-83okpi -> origin/claude/relaxed-ramanujan-83okpi
+   d825e73..8e89a13  claude/sharp-heisenberg-bd7pxt -> origin/claude/sharp-heisenberg-bd7pxt
+   4acf48a..e0f4553  main       -> origin/main
+Updating fdbbd7b..556d8c7
+Fast-forward
+ apps/eternal-world/unity/Tools/setup-pc.ps1 | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+556d8c7 eternal-world: keep setup-pc.ps1 going when Blender writes warnings to stderr
+[EW] Unity setup ... (로그: C:\개발\eternal-world-unity\apps\eternal-world\unity\Builds\logs\setup.log)
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 34604)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 23108)
+VBCSCompiler prewarm took 724.17 ms
+Unity setup ?�패 (exit 1) ??C:\개발\eternal-world-unity\apps\eternal-world\unity\Builds\logs\setup.log ?�인
+?�치 C:\개발\eternal-world-unity\apps\eternal-world\unity\Tools\setup-pc.ps1:42 문자:28
++ ... de -ne 0) { throw "Unity $label ?�패 (exit $($p.ExitCode)) ??$log ?�인" } ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Unity setup ?�패 ...gs\setup.log ?�인:String) [], RuntimeException
+    + FullyQualifiedErrorId : Unity setup ?�패 (exit 1) ??C:\개발\eternal-world-unity\apps\eternal-world\unity\Builds\logs 
+   \setup.log ?�인
+ 
+[RUN2] EXIT 1

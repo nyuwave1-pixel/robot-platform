@@ -1,0 +1,12 @@
+[EW] manifest.json 작성 (44 패키지)
+[EW] Noto Sans KR 내려받기
+[EW] 글꼴: 9.9 MB
+[EW] Blender 모델 생성
+blender.exe : C:\개발\eternal-world-unity\apps\eternal-world\unity\Tools\blender\make_models.py:57: DeprecationWarning: '
+Material.use_nodes' is expected to be removed in Blender 6.0
+위치 C:\개발\eternal-world-unity\apps\eternal-world\unity\Tools\setup-pc.ps1:94 문자:3
++   & $Blender -b --factory-startup --python $py -- --data $data --out  ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\개발\eternal-w... in Blender 6.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

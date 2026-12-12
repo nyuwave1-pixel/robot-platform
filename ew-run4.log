@@ -1,0 +1,15 @@
+[RUN] git pull
+From https://github.com/nyuwave1-pixel/robot-platform
+   556d8c7..e20f03d  claude/intelligent-curie-zpqkfm -> origin/claude/intelligent-curie-zpqkfm
+   dd85f64..1c634df  claude/lucid-cerf-551j1k -> origin/claude/lucid-cerf-551j1k
+   e0f4553..404dd75  main       -> origin/main
+Updating 556d8c7..e20f03d
+Fast-forward
+ apps/eternal-world/unity/Tools/setup-pc.ps1 | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+e20f03d eternal-world: write Packages/manifest.json without BOM (Unity rejects it)
+[EW] manifest.json ??BOM ?�거
+[EW] Unity setup ... (로그: C:\개발\eternal-world-unity\apps\eternal-world\unity\Builds\logs\setup.log)
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 36820)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 20468)
+VBCSCompiler prewarm took 336.60 ms

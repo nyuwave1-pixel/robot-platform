@@ -1,0 +1,97 @@
+blender.exe : C:\개발\eternal-world-unity\apps\eternal-world\unity\Tools\blender\make_models.py:57: DeprecationWarnin
+g: 'Material.use_nodes' is expected to be removed in Blender 6.0
+��ġ C:\����\eternal-world-unity\apps\eternal-world\unity\Tools\run-blender.ps1:4 ����:1
++ & $b -b --factory-startup --python (Join-Path $PSScriptRoot "blender\ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\개발\eternal-... in Blender 6.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  m.use_nodes = True  # Blender 5 부?�는 ??�� ?�드 ?�용 (?�성???�을 ???�음)
+01:29.062  render           | Saved: 'C:\개발\eternal-world-unity\apps\eternal-world\unity\Builds\model-previews\hero_warrior.png'
+
+FBX export starting... 'C:\\개발\\eternal-world-unity\\apps\\eternal-world\\unity\\EternalWorld\\Assets\\Resources\\Models\\hero_warrior.fbx'
+export finished in 0.3667 sec.
+[EW] hero_warrior: 7190 tris, size (1.09, 0.55, 1.5)
+C:\개발\eternal-world-unity\apps\eternal-world\unity\Tools\blender\make_models.py:57: DeprecationWarning: 'Material.u
+se_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True  # Blender 5 부?�는 ??�� ?�드 ?�용 (?�성???�을 ???�음)
+01:30.343  render           | Saved: 'C:\개발\eternal-world-unity\apps\eternal-world\unity\Builds\model-previews\hero_mage.png'
+
+FBX export starting... 'C:\\개발\\eternal-world-unity\\apps\\eternal-world\\unity\\EternalWorld\\Assets\\Resources\\Models\\hero_mage.fbx'
+export finished in 0.1301 sec.
+[EW] hero_mage: 7416 tris, size (0.89, 0.85, 1.85)
+01:31.421  render           | Saved: 'C:\개발\eternal-world-unity\apps\eternal-world\unity\Builds\model-previews\hero_ranger.png'
+
+FBX export starting... 'C:\\개발\\eternal-world-unity\\apps\\eternal-world\\unity\\EternalWorld\\Assets\\Resources\\Models\\hero_ranger.fbx'
+export finished in 0.2078 sec.
+[EW] hero_ranger: 7404 tris, size (0.8, 0.72, 1.58)
+01:32.375  render           | Saved: 'C:\개발\eternal-world-unity\apps\eternal-world\unity\Builds\model-previews\hero_assassin.png'
+
+FBX export starting... 'C:\\개발\\eternal-world-unity\\apps\\eternal-world\\unity\\EternalWorld\\Assets\\Resources\\Models\\hero_assassin.fbx'
+export finished in 0.1570 sec.
+[EW] hero_assassin: 7378 tris, size (0.84, 0.57, 1.5)
+01:33.156  render           | Saved: 'C:\개발\eternal-world-unity\apps\eternal-world\unity\Builds\model-previews\mon_slime.png'
+
+FBX export starting... 'C:\\개발\\eternal-world-unity\\apps\\eternal-world\\unity\\EternalWorld\\Assets\\Resources\\Models\\mon_slime.fbx'
+export finished in 0.0459 sec.
+[EW] mon_slime: 4080 tris, size (0.92, 0.81, 0.81)
+01:33.671  render           | Saved: 'C:\개발\eternal-world-unity\apps\eternal-world\unity\Builds\model-previews\mon_boar.png'
+
+FBX export starting... 'C:\\개발\\eternal-world-unity\\apps\\eternal-world\\unity\\EternalWorld\\Assets\\Resources\\Models\\mon_boar.fbx'
+export finished in 0.0569 sec.
+[EW] mon_boar: 4080 tris, size (0.97, 0.85, 0.85)
+01:34.453  render           | Saved: 'C:\개발\eternal-world-unity\apps\eternal-world\unity\Builds\model-previews\mon_goblin.png'
+
+FBX export starting... 'C:\\개발\\eternal-world-unity\\apps\\eternal-world\\unity\\EternalWorld\\Assets\\Resources\\Models\\mon_goblin.fbx'
+export finished in 0.0503 sec.
+[EW] mon_goblin: 4080 tris, size (1.03, 0.9, 0.9)
+01:35.578  render           | Saved: 'C:\개발\eternal-world-unity\apps\eternal-world\unity\Builds\model-previews\mon_wolf.png'
+
+FBX export starting... 'C:\\개발\\eternal-world-unity\\apps\\eternal-world\\unity\\EternalWorld\\Assets\\Resources\\Models\\mon_wolf.fbx'
+export finished in 0.2704 sec.
+[EW] mon_wolf: 4116 tris, size (1.09, 0.96, 1.0)
+01:36.437  render           | Saved: 'C:\개발\eternal-world-unity\apps\eternal-world\unity\Builds\model-previews\mon_treant.png'
+
+FBX export starting... 'C:\\개발\\eternal-world-unity\\apps\\eternal-world\\unity\\EternalWorld\\Assets\\Resources\\Models\\mon_treant.fbx'
+export finished in 0.2138 sec.
+[EW] mon_treant: 4116 tris, size (1.13, 1.0, 1.04)
+01:37.156  render           | Saved: 'C:\개발\eternal-world-unity\apps\eternal-world\unity\Builds\model-previews\mon_shade_archer.png'
+
+FBX export starting... 'C:\\개발\\eternal-world-unity\\apps\\eternal-world\\unity\\EternalWorld\\Assets\\Resources\\Models\\mon_shade_archer.fbx'
+export finished in 0.1193 sec.
+[EW] mon_shade_archer: 4116 tris, size (1.18, 1.04, 1.08)
+01:38.312  render           | Saved: 'C:\개발\eternal-world-unity\apps\eternal-world\unity\Builds\model-previews\mon_cave_bat.png'
+
+FBX export starting... 'C:\\개발\\eternal-world-unity\\apps\\eternal-world\\unity\\EternalWorld\\Assets\\Resources\\Models\\mon_cave_bat.fbx'
+export finished in 0.2161 sec.
+[EW] mon_cave_bat: 4116 tris, size (1.22, 1.08, 1.12)
+01:39.250  render           | Saved: 'C:\개발\eternal-world-unity\apps\eternal-world\unity\Builds\model-previews\mon_kobold.png'
+
+FBX export starting... 'C:\\개발\\eternal-world-unity\\apps\\eternal-world\\unity\\EternalWorld\\Assets\\Resources\\Models\\mon_kobold.fbx'
+export finished in 0.2498 sec.
+[EW] mon_kobold: 4116 tris, size (1.29, 1.13, 1.18)
+01:41.140  render           | Saved: 'C:\개발\eternal-world-unity\apps\eternal-world\unity\Builds\model-previews\mon_golem.png'
+
+FBX export starting... 'C:\\개발\\eternal-world-unity\\apps\\eternal-world\\unity\\EternalWorld\\Assets\\Resources\\Models\\mon_golem.fbx'
+export finished in 0.1232 sec.
+[EW] mon_golem: 4116 tris, size (1.35, 1.18, 1.24)
+01:43.046  render           | Saved: 'C:\개발\eternal-world-unity\apps\eternal-world\unity\Builds\model-previews\mon_frost_wolf.png'
+
+FBX export starting... 'C:\\개발\\eternal-world-unity\\apps\\eternal-world\\unity\\EternalWorld\\Assets\\Resources\\Models\\mon_frost_wolf.fbx'
+export finished in 0.1932 sec.
+[EW] mon_frost_wolf: 4158 tris, size (1.39, 1.22, 1.28)
+01:44.265  render           | Saved: 'C:\개발\eternal-world-unity\apps\eternal-world\unity\Builds\model-previews\mon_ice_troll.png'
+
+FBX export starting... 'C:\\개발\\eternal-world-unity\\apps\\eternal-world\\unity\\EternalWorld\\Assets\\Resources\\Models\\mon_ice_troll.fbx'
+export finished in 0.1554 sec.
+[EW] mon_ice_troll: 4158 tris, size (1.47, 1.29, 1.35)
+01:45.218  render           | Saved: 'C:\개발\eternal-world-unity\apps\eternal-world\unity\Builds\model-previews\mon_frost_wyrm.png'
+
+FBX export starting... 'C:\\개발\\eternal-world-unity\\apps\\eternal-world\\unity\\EternalWorld\\Assets\\Resources\\Models\\mon_frost_wyrm.fbx'
+export finished in 0.0521 sec.
+[EW] mon_frost_wyrm: 4158 tris, size (1.56, 1.37, 1.43)
+[EW] done: 16 models (Blender 5.3.0)
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+EXIT 0

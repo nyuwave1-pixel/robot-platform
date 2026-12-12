@@ -1,0 +1,11 @@
+﻿19580 2026-12-11 오후 5:48:01 powershell.exe  -NoProfile -Command "irm -ErrorAction Stop https://raw.githubusercontent.com/wonderwhy-er/DesktopCommanderMCP/main/scripts/remote/remote-windows.ps1 | iex"
+25704 2026-12-11 오후 6:03:52 "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" 
+30684 2026-12-11 오후 6:04:10 "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" 
+28516 2026-12-11 오후 6:25:14 C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Users\유니앤코어\AppData\Local\Temp\claude\a3013d8747eb095d\1783a566-a639-4256-862b-897e8d8bc4cd\scratchpad\urp.ps1 -method EternalMyth.VfxGraph.VfxGraphBuilder.BuildAll -log vfxg-build.log -gfx
+32520 2026-12-11 오후 6:33:30 "C:\Program Files\Unity\Hub\Editor\6000.3.29f1\Editor\Unity.exe" -projectPath C:\TitanBuild\Client
+9276 2026-12-11 오후 6:45:07 "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" 
+27820 2026-12-11 오후 6:45:08 "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" 
+14696 2026-12-11 오후 6:45:15 "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" 
+29076 2026-12-11 오후 8:29:12 powershell  -NoProfile -ExecutionPolicy Bypass -File run2.ps1 
+5844 2026-12-11 오후 8:34:58 C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File Scripts/dugang-shots.ps1
+18852 2026-12-11 오후 8:39:44 powershell  -NoProfile -ExecutionPolicy Bypass -File C:\개발\eternal-world-unity\ps-check.ps1

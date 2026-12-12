@@ -1,0 +1,16 @@
+[RUN] stop Unity 15188
+[RUN] stop runner 36236
+[RUN] stop runner 35856
+[RUN] git pull
+From https://github.com/nyuwave1-pixel/robot-platform
+   e20f03d..f376905  claude/intelligent-curie-zpqkfm -> origin/claude/intelligent-curie-zpqkfm
+Updating e20f03d..f376905
+Fast-forward
+ .../unity/EternalWorld/Packages/manifest.json      | 49 ++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 apps/eternal-world/unity/EternalWorld/Packages/manifest.json
+f376905 eternal-world: pin a minimal Unity package manifest
+[EW] Unity setup ... (로그: C:\개발\eternal-world-unity\apps\eternal-world\unity\Builds\logs\setup.log)
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 8504)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 23828)
+VBCSCompiler prewarm took 2050.61 ms

@@ -1,0 +1,1 @@
+Get-CimInstance Win32_Process -Filter "Name='Unity.exe' or Name='powershell.exe'" | ForEach-Object { "{0} {1} {2}" -f $_.ProcessId, $_.CreationDate, $_.CommandLine } | Out-File -Encoding utf8 (Join-Path $PSScriptRoot "ps-check.txt")
