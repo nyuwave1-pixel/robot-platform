@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T02:22:32.386Z",
+  "generatedAt": "2026-12-12T02:29:11.348Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/relaxed-ramanujan-83okpi",
-    "commit": "40794db"
+    "commit": "db52344"
   },
   "section": {
     "id": "game-dev-lab",
@@ -83,6 +83,13 @@
         "docs/game-dev/screenshots/special-soldier-bitpark-fx.jpg",
         "docs/game-dev/screenshots/special-soldier-pp-shop-ko.jpg",
         "docs/game-dev/screenshots/special-soldier-pp-shop.jpg",
+        "docs/game-dev/screenshots/special-soldier-web-2026-12-12-firefight-beach.jpg",
+        "docs/game-dev/screenshots/special-soldier-web-2026-12-12-holdout.jpg",
+        "docs/game-dev/screenshots/special-soldier-web-2026-12-12-intro-boat.jpg",
+        "docs/game-dev/screenshots/special-soldier-web-2026-12-12-landing.jpg",
+        "docs/game-dev/screenshots/special-soldier-web-2026-12-12-menu.jpg",
+        "docs/game-dev/screenshots/special-soldier-web-2026-12-12-pp-shop.jpg",
+        "docs/game-dev/screenshots/special-soldier-web-2026-12-12-storm-base.jpg",
         "docs/game-dev/screenshots/unity-hud-webgl-dpr125-overflow.jpg",
         "docs/game-dev/screenshots/unity-hud.jpg",
         "docs/game-dev/screenshots/unity-island-slice-first-run.png",
@@ -928,6 +935,24 @@
   },
   "devlog": [
     {
+      "hash": "db52344",
+      "date": "2026-12-12",
+      "area": "general",
+      "subject": "hub: claim Control Center Gameplay/Characters tabs"
+    },
+    {
+      "hash": "1d91cc3",
+      "date": "2026-12-12",
+      "area": "general",
+      "subject": "Screenshots: SPECIAL SOLDIER web edition, 7 frames (2026-12-12)"
+    },
+    {
+      "hash": "5f323af",
+      "date": "2026-12-12",
+      "area": "general",
+      "subject": "Unity Control Center: Rendering and World tabs (roadmap 10)"
+    },
+    {
       "hash": "40794db",
       "date": "2026-12-12",
       "area": "general",
@@ -1148,24 +1173,6 @@
       "date": "2026-12-11",
       "area": "hub",
       "subject": "docs(hub): ORBIT GOLF deployed to airobotphysical.com, BIT PARK request sent"
-    },
-    {
-      "hash": "a97134b",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "SPECIAL SOLDIER HOLDOUT: wave medals per difficulty"
-    },
-    {
-      "hash": "5c4f7cb",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "ORBIT GOLF: original space mini-golf (9 holes, gravity, wormholes, black holes) with portal RP, replay verify and PP shop"
-    },
-    {
-      "hash": "148e8e3",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "Merge branch 'claude/relaxed-ramanujan-83okpi' of https://github.com/nyuwave1-pixel/robot-platform into claude/relaxed-ramanujan-83okpi"
     }
   ]
 }
