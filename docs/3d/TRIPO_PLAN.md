@@ -1,6 +1,6 @@
 # Tripo AI 연동 계획
 
-조사일 2026-12-12 (developers.tripo3d.ai, 가격·약관 페이지). **아직 연동하지 않았습니다**: API 키가 없습니다.
+조사일 2026-12-12 (developers.tripo3d.ai, 가격·약관 페이지). **클라이언트는 준비됐지만 실제 API는 한 번도 호출하지 않았습니다**: API 키가 없습니다.
 
 ## 사실
 
@@ -18,4 +18,8 @@
   채팅에 붙여넣지 말고, 클라우드 세션의 자격 증명 양식이나 서버 환경변수로 넣습니다.
 - 로그인·생성·다운로드는 공식 API로만. 웹사이트 자동 로그인·스크래핑은 하지 않습니다.
 - 생성 전 비용 견적을 보여주고 사용자 승인 후 실행. 결과는 `cli.mjs add --origin tripo --license Tripo-Generated --plan paid|free` 로 등록 → 일반 파이프라인(가공·승인).
-- 같은 브랜치에 다른 세션이 남긴 미완성 클라이언트 `tools/asset-library/lib/tripo.mjs`(dryRun 지원)가 있습니다. 테스트가 없어 아직 검증되지 않았습니다. 키가 생기면 이것을 검증해 `tools/asset3d` 에 붙일지 결정합니다.
+- 클라이언트: `tools/asset3d/tripo.mjs` (다른 세션이 만든 것을 2026-12-12 통합 때 옮김). 명령:
+  - `node tools/asset3d/cli.mjs tripo estimate [--image --rig --animations N --convert]` — 비용만 계산(네트워크 없음)
+  - `node tools/asset3d/cli.mjs tripo text --prompt "..." --name N --category C --plan paid|free [--dry-run]` — 생성 → 받기 → `Tripo-Generated` 로 등록
+- 테스트(모의 서버, 네트워크 없음): 키가 없으면 호출 전에 거부, `--dry-run` 은 아무것도 보내지 않음, 429 재시도와 작업 폴링, 무료 플랜 결과는 라이선스 정책에서 exclude, 유료는 allow.
+- 실제 키로 생성·리그·리타깃이 되는지는 **키를 받은 뒤 확인 전**입니다.

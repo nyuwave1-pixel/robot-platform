@@ -1,6 +1,6 @@
 # 성능 기준
 
-예산은 `tools/asset3d/blender/profiles.json`(장르) + `apps/unity-studio/BlenderPipeline~/budgets.json`(공통)에 있고, 가공 단계가 검사합니다.
+예산은 `tools/asset3d/profiles.json`(장르·플랫폼별 캐릭터 예산, 플랫폼 드로우콜·텍스처 한도, LOD 화면 높이) + `apps/unity-studio/BlenderPipeline~/budgets.json`(캐릭터 외 분류의 공통 예산)에 있고, 가공 단계와 Unity `Optimize Model` 이 같은 숫자로 검사합니다.
 
 | 대상 | 한 프레임 목표 |
 |---|---|

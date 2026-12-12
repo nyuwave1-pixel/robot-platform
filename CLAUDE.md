@@ -34,4 +34,7 @@ This repo holds several projects. Read the part that matches your task.
   → 7 engine (GLB web / FBX Unity) → 8 animations and VFX → 9 in-game screenshot + measured performance → 10 a named person runs
   `approve --by`, then `catalog`, `credits --write`, `validate`.
 - Never approve an asset on the user's behalf. Do not move existing game asset files; the registry points at them and checks their hash.
-- Tests: `node --test tools/asset3d/test/*.test.mjs`, `python3 tools/asset3d/blender/test_process.py`, `node tools/asset3d/cli.mjs validate`.
+- One profile file `tools/asset3d/profiles.json` (Blender, CLI and Unity read it); one catalog `asset-library/catalog.json` (games and the Unity
+  `BITPARK >` menu use only `"shippable": true`). Tripo: `cli.mjs tripo estimate` / `tripo text --plan paid|free [--dry-run]`.
+- Tests: `node --test tools/asset3d/test/*.test.mjs`, `python3 tools/asset3d/blender/test_process.py`, `node tools/asset3d/cli.mjs validate`,
+  `dotnet test "apps/unity-studio/CoreTests~"` (AssetLibraryTests).

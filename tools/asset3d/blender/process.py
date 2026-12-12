@@ -30,14 +30,26 @@ import rig_pipeline  # noqa: E402
 
 
 def load_profiles():
-    with open(os.path.join(HERE, "profiles.json"), encoding="utf-8") as f:
+    """The one profile file (tools/asset3d/profiles.json, bitpark-3d-profiles/1), shared with the CLI and Unity."""
+    with open(os.path.join(HERE, "..", "profiles.json"), encoding="utf-8") as f:
         return json.load(f)
 
 
-def budgets_for(profile_name, profiles):
+def budgets_for(profile_name, profiles, platform):
+    """Character budgets come from the profile's per-platform numbers; other categories from budgets.json
+    unless the profile overrides them (budgetsByCategory)."""
     budgets = pipeline.load_budgets()
-    prof = profiles["profiles"][profile_name]
-    for cat, over in prof.get("categories", {}).items():
+    prof = profiles["characterProfiles"][profile_name]
+    if profile_name != "prop":
+        ch = dict(budgets["categories"]["character"])
+        if platform in prof.get("triangles", {}):
+            ch["maxTrisLod0"] = prof["triangles"][platform]
+        if platform in prof.get("texture", {}):
+            ch["maxTexture"] = prof["texture"][platform]
+        if "lods" in prof:
+            ch["lods"] = prof["lods"]
+        budgets["categories"]["character"] = ch
+    for cat, over in prof.get("budgetsByCategory", {}).items():
         budgets["categories"].setdefault(cat, dict(budgets["categories"]["prop"]))
         budgets["categories"][cat] = {**budgets["categories"][cat], **over}
     if "maxBones" in prof:
@@ -98,15 +110,59 @@ def fit_to_budget(source, max_tris, tmp):
     return out, before, after
 
 
+def action_fcurves():
+    """Every F-curve of every action (Blender 5: layered actions, layers -> strips -> channelbags)."""
+    for act in bpy.data.actions:
+        for layer in getattr(act, "layers", []):
+            for strip in layer.strips:
+                for bag in getattr(strip, "channelbags", []):
+                    yield from bag.fcurves
+
+
+def scaled_rig_builder(source, height):
+    """rig_pipeline.process_character does not scale characters, so --height is done here: import, scale the top-level
+    objects so the skinned mesh is `height` metres tall, scale every translation key by the same factor (apply-scale
+    does not touch animation), apply."""
+    def build():
+        pipeline.reset_scene()
+        objs = pipeline.import_source(source)
+        bpy.context.view_layer.update()
+        arm = rig_pipeline.find_armature(objs)
+        zs = [(o.matrix_world @ v.co).z for o in rig_pipeline.skinned_meshes(objs, arm) for v in o.data.vertices]
+        h = (max(zs) - min(zs)) if zs else 0.0
+        if h <= 0:
+            return objs
+        k = height / h
+        for o in objs:
+            if o.parent is None:
+                o.scale = [c * k for c in o.scale]
+                o.location = [c * k for c in o.location]
+        for fc in action_fcurves():              # bone/object translation keys scale with the model
+            if fc.data_path.endswith("location"):
+                for kp in fc.keyframe_points:
+                    kp.co.y *= k
+                    kp.handle_left.y *= k
+                    kp.handle_right.y *= k
+        bpy.context.view_layer.update()
+        pipeline._select_only(objs)
+        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+        return objs
+    return build
+
+
 def lod0_objects():
     return [o for o in bpy.data.objects if o.type == "MESH" and o.name.endswith("_LOD0")]
 
 
 def run(args):
     profiles = load_profiles()
-    if args.profile not in profiles["profiles"]:
-        raise SystemExit(f"unknown profile {args.profile} ({', '.join(profiles['profiles'])})")
-    budgets, prof = budgets_for(args.profile, profiles)
+    if args.profile not in profiles["characterProfiles"]:
+        raise SystemExit(f"unknown profile {args.profile} ({', '.join(profiles['characterProfiles'])})")
+    platform = args.platform or profiles.get("defaultPlatform", "pc")
+    if platform not in profiles["platforms"]:
+        raise SystemExit(f"unknown platform {platform} ({', '.join(profiles['platforms'])})")
+    budgets, prof = budgets_for(args.profile, profiles, platform)
+    args.platform_used = platform
     cat = profiles["categoryMap"].get(args.category, "prop")
     n_arm, n_mesh = has_armature(args.source)
     problems, warnings = [], []
@@ -127,14 +183,17 @@ def run(args):
         spec["height"] = args.height
     clips = []
     if rigged:
-        entry = rig_pipeline.process_character(spec, tmp, budgets)
+        build = scaled_rig_builder(args.source, args.height) if args.height else None
+        if build:
+            spec["sourceHash"] = pipeline.sha256_file(args.source)
+        entry = rig_pipeline.process_character(spec, tmp, budgets, build=build)
         name = entry["name"]
         arm = next(o for o in bpy.data.objects if o.type == "ARMATURE")
         glb_tmp = export_glb_animated([arm] + lod0_objects(), os.path.join(tmp, name, name + ".glb"))
         rig = entry["rig"]
         clips = [c["name"] for c in entry["clips"]]
         rig_info = {"type": rig["type"], "bones": rig["bones"], "humanoidMissing": rig["missing"], "maxInfluences": rig["maxInfluences"]}
-        if prof.get("humanoid") and args.category in ("CHR", "NPC") and rig["missing"]:
+        if prof.get("rig") == "humanoid" and args.category in ("CHR", "NPC") and rig["missing"]:
             problems.append("profile needs a Unity Humanoid rig; missing bones: " + ", ".join(rig["missing"]))
     else:
         spec["glb"] = True
@@ -153,7 +212,13 @@ def run(args):
     if entry["lods"][0]["tris"] > rules["maxTrisLod0"] * 2:
         problems.append(f"LOD0 {entry['lods'][0]['tris']} tris is more than twice the {args.profile} budget {rules['maxTrisLod0']}")
 
-    wanted = prof.get("clips", []) if args.category in ("CHR", "MON", "NPC", "PET", "MNT") else prof.get("weaponClips", []) if args.category == "WPN" else []
+    hm = prof.get("heightM")
+    if hm and cat == "character" and entry.get("size"):
+        h = entry["size"][1]
+        if not (hm[0] <= h <= hm[1]):
+            problems.append(f"height {h:.2f} m is outside the {args.profile} range {hm[0]}-{hm[1]} m (scale it with --height)")
+
+    wanted = prof.get("requiredClips", []) if args.category in ("CHR", "MON", "NPC", "PET", "MNT") else prof.get("weaponClips", []) if args.category == "WPN" else []
     found, missing = match_clips(clips, wanted, profiles["clipAliases"])
     if missing:
         warnings.append(f"{args.profile} profile clips missing: {', '.join(missing)}")
@@ -179,6 +244,7 @@ def finish(args, name, glb, fbx, lods, rig, clips, problems, warnings, budgets, 
         "schema": "bp-asset-process/1",
         "id": args.id,
         "profile": args.profile,
+        "platform": getattr(args, "platform_used", None),
         "pipelineCategory": cat,
         "blender": bpy.app.version_string,
         "source": os.path.basename(args.source),
@@ -214,6 +280,7 @@ def main(argv=None):
     p.add_argument("--name", required=True)
     p.add_argument("--category", required=True)
     p.add_argument("--profile", default="prop")
+    p.add_argument("--platform", default=None, help="pc | mobile | web (default: profiles.json defaultPlatform)")
     p.add_argument("--height", type=float, default=None)
     p.add_argument("--no-preview", action="store_true")
     p.add_argument("--fit-budget", action="store_true", help="decimate static models that are over the triangle budget")

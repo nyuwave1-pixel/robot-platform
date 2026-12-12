@@ -2,11 +2,12 @@
   "schema": "bp-asset-registry/1",
   "_note": "Edit with tools/asset3d/cli.mjs; validate with `node tools/asset3d/cli.mjs validate`.",
   "counters": {
-    "PRP": 6,
+    "PRP": 7,
     "ENV": 3,
-    "CHR": 20,
+    "CHR": 21,
     "ANM": 1,
-    "ITM": 2
+    "ITM": 2,
+    "PET": 1
   },
   "assets": [
     {
@@ -2000,6 +2001,91 @@
       ]
     },
     {
+      "id": "BP-CHR-000021",
+      "name": "Cesium Man",
+      "category": "CHR",
+      "status": "quarantine",
+      "author": "Cesium",
+      "source": {
+        "origin": "free-library",
+        "site": "Khronos glTF-Sample-Assets",
+        "pageUrl": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CesiumMan",
+        "downloadUrl": null,
+        "originalFile": "CesiumMan.glb",
+        "version": null,
+        "remoteId": null,
+        "resolution": null,
+        "downloadedAt": "2026-12-12"
+      },
+      "license": {
+        "id": "LicenseRef-LegalMark-Cesium",
+        "verifiedFrom": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CesiumMan/metadata.json",
+        "verifiedAt": "2026-12-12",
+        "note": "Mesh CC-BY-4.0 but the texture carries the Cesium logo (trademark): not cleared for a commercial game"
+      },
+      "files": {
+        "source": {
+          "path": "asset-library/AssetSource/Original/BP-CHR-000021/CesiumMan.glb",
+          "sha256": "b7001eaeea8254bd44773bcd247e78696d94169388fbb2a1800fc69434e777d9",
+          "bytes": 438044,
+          "format": "glb",
+          "committed": false
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000021.png",
+          "sha256": "fe0d4ac8041f8c50922a68b8dd1bd249c4c440ef5dd762ab063ca4da90587a39",
+          "bytes": 53928,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 4672,
+        "vertices": 3273,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 1,
+        "maxTextureSize": 1024,
+        "textureBytes": 157013,
+        "bones": 19,
+        "animations": [
+          "clip0"
+        ],
+        "clipSeconds": {
+          "clip0": 2
+        },
+        "morphTargets": 0,
+        "bytes": 438044,
+        "sizeMeters": [
+          1.1383,
+          1.5065,
+          0.312
+        ],
+        "measuredFrom": "asset-library/AssetSource/Original/BP-CHR-000021/CesiumMan.glb"
+      },
+      "rig": {
+        "type": "generic"
+      },
+      "games": [],
+      "tags": [],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": null,
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "b7001eaeea8254bd44773bcd247e78696d94169388fbb2a1800fc69434e777d9",
+          "at": "2026-12-12",
+          "note": "registered"
+        }
+      ],
+      "profile": "mmorpg"
+    },
+    {
       "id": "BP-ENV-000001",
       "name": "SPECIAL SOLDIER world pack (53 procedural models)",
       "category": "ENV",
@@ -2430,6 +2516,158 @@
         }
       ],
       "note": "sold in the portal store (kind trophy3d) without a licence record: record the 3dj.app terms and account, then re-check"
+    },
+    {
+      "id": "BP-PET-000001",
+      "name": "Fox",
+      "category": "PET",
+      "status": "processed",
+      "author": "PixelMannen (model, CC0); tomkranis (rig and animation, CC-BY 4.0); @AsoboStudio and @scurest (glTF conversion, CC-BY 4.0)",
+      "source": {
+        "origin": "free-library",
+        "site": "Khronos glTF-Sample-Assets",
+        "pageUrl": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox",
+        "downloadUrl": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Fox/glTF-Binary/Fox.glb",
+        "originalFile": "Fox.glb",
+        "version": null,
+        "remoteId": null,
+        "resolution": null,
+        "downloadedAt": "2026-12-12"
+      },
+      "license": {
+        "id": "CC-BY-4.0",
+        "verifiedFrom": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Fox/metadata.json",
+        "verifiedAt": "2026-12-12",
+        "credit": "Fox: model by PixelMannen (CC0), rigging and animation by tomkranis (CC BY 4.0), glTF conversion by @AsoboStudio and @scurest (CC BY 4.0)"
+      },
+      "files": {
+        "source": {
+          "path": "asset-library/AssetSource/Licensed/BP-PET-000001/Fox.glb",
+          "sha256": "d97044e701822bac5a62696459b27d7b375aada5de8574ed4362edbba94771f7",
+          "bytes": 162852,
+          "format": "glb",
+          "committed": false
+        },
+        "glb": {
+          "path": "asset-library/AssetSource/Processed/BP-PET-000001/SK_Fox.glb",
+          "sha256": "dc0bedc52094e18b89a7b44369725ee3953bab17f9a55679c325895ec9c87838",
+          "bytes": 231076,
+          "format": "glb",
+          "committed": false
+        },
+        "fbx": {
+          "path": "asset-library/AssetSource/Processed/BP-PET-000001/SK_Fox.fbx",
+          "sha256": "adacfbaea0ff486deceac4120dccb7e73b659fded4b8b69e236eee4f2dd062dd",
+          "bytes": 870108,
+          "format": "fbx",
+          "committed": false
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PET-000001.png",
+          "sha256": "1775ec80d192e65b1a70912a90d91cff4d8322572ed0b99102de5ebedfd788d5",
+          "bytes": 51590,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 576,
+        "vertices": 1728,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 1,
+        "maxTextureSize": 1024,
+        "textureBytes": 26764,
+        "bones": 24,
+        "animations": [
+          "Run",
+          "Survey",
+          "Walk"
+        ],
+        "clipSeconds": {
+          "Run": 1.125,
+          "Survey": 3.417,
+          "Walk": 0.708
+        },
+        "morphTargets": 0,
+        "bytes": 231076,
+        "sizeMeters": [
+          0.1912,
+          0.6,
+          1.1747
+        ],
+        "measuredFrom": "asset-library/AssetSource/Processed/BP-PET-000001/SK_Fox.glb"
+      },
+      "rig": {
+        "type": "generic",
+        "bones": 24,
+        "humanoidMissing": [
+          "Hips",
+          "Spine",
+          "Head",
+          "LeftUpperLeg",
+          "LeftLowerLeg",
+          "LeftFoot",
+          "RightUpperLeg",
+          "RightLowerLeg",
+          "RightFoot",
+          "LeftUpperArm",
+          "LeftLowerArm",
+          "LeftHand",
+          "RightUpperArm",
+          "RightLowerArm",
+          "RightHand"
+        ]
+      },
+      "games": [
+        "team-up"
+      ],
+      "tags": [
+        "animal",
+        "quadruped",
+        "animated"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 2,
+      "approval": null,
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "d97044e701822bac5a62696459b27d7b375aada5de8574ed4362edbba94771f7",
+          "at": "2026-12-12",
+          "note": "registered"
+        }
+      ],
+      "profile": "casual",
+      "check": {
+        "at": "2026-12-12",
+        "platform": "pc",
+        "problems": [],
+        "warnings": [
+          "generated UVs: UV1",
+          "Humanoid bones not found: Hips, Spine, Head, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperLeg, RightLowerLeg, RightFoot, LeftUpperArm, LeftLowerArm, LeftHand, RightUpperArm, RightLowerArm, RightHand",
+          "casual profile clips missing: Idle, Jump, Celebrate, Emote"
+        ],
+        "budget": {
+          "maxTrisLod0": 8000,
+          "maxTexture": 1024,
+          "lods": 2
+        },
+        "lodTris": [
+          576,
+          288
+        ],
+        "clipsMissing": [
+          "Idle",
+          "Jump",
+          "Celebrate",
+          "Emote"
+        ]
+      }
     },
     {
       "id": "BP-PRP-000001",
@@ -2982,6 +3220,131 @@
           "note": "registered from the file already in use"
         }
       ]
+    },
+    {
+      "id": "BP-PRP-000007",
+      "name": "Wooden Crate 01",
+      "category": "PRP",
+      "status": "processed",
+      "author": "James Ray Cock",
+      "source": {
+        "origin": "free-library",
+        "site": "Poly Haven",
+        "pageUrl": "https://polyhaven.com/a/wooden_crate_01",
+        "downloadUrl": "https://api.polyhaven.com/files/wooden_crate_01",
+        "originalFile": "wooden_crate_01_1k.gltf",
+        "version": null,
+        "remoteId": null,
+        "resolution": null,
+        "downloadedAt": "2026-12-12"
+      },
+      "license": {
+        "id": "CC0-1.0",
+        "verifiedFrom": "https://polyhaven.com/license",
+        "verifiedAt": "2026-12-12",
+        "credit": "wooden_crate_01 by James Ray Cock, Poly Haven (CC0)"
+      },
+      "files": {
+        "source": {
+          "path": "asset-library/AssetSource/Licensed/BP-PRP-000007/wooden_crate_01_1k.gltf",
+          "sha256": "fd9c6073acfc671e12b64666053f2805ae33aff5d3dbbcfe5c97c08c06644927",
+          "bytes": 5612,
+          "format": "gltf",
+          "committed": false
+        },
+        "glb": {
+          "path": "asset-library/AssetSource/Processed/BP-PRP-000007/SM_WoodenCrate01.glb",
+          "sha256": "49e13707a6ea069b708938c5ebf051ab5d597c5b8063b2b56c478293679eb2c2",
+          "bytes": 501772,
+          "format": "glb",
+          "committed": false
+        },
+        "fbx": {
+          "path": "asset-library/AssetSource/Processed/BP-PRP-000007/SM_WoodenCrate01.fbx",
+          "sha256": "bad2e8dd3ce54d5584f11ff0c2248c974c99927dd3beacf27e25dcb48c95ee46",
+          "bytes": 1511148,
+          "format": "fbx",
+          "committed": false
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000007.png",
+          "sha256": "d5d0e3115d6be4f7cbbcb0ea74a4bfce386ad7f6a60140b02e2de3ff3730383d",
+          "bytes": 76043,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 6576,
+        "vertices": 6242,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 3,
+        "maxTextureSize": 1024,
+        "textureBytes": 210540,
+        "bones": 0,
+        "animations": [],
+        "clipSeconds": {},
+        "morphTargets": 0,
+        "bytes": 501772,
+        "sizeMeters": [
+          0.8253,
+          0.3496,
+          0.409
+        ],
+        "measuredFrom": "asset-library/AssetSource/Processed/BP-PRP-000007/SM_WoodenCrate01.glb"
+      },
+      "rig": {
+        "type": "none",
+        "bones": 0,
+        "humanoidMissing": []
+      },
+      "games": [
+        "survival-world",
+        "special-soldier"
+      ],
+      "tags": [
+        "wood",
+        "crate",
+        "container"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 3,
+      "approval": null,
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "fd9c6073acfc671e12b64666053f2805ae33aff5d3dbbcfe5c97c08c06644927",
+          "at": "2026-12-12",
+          "note": "registered"
+        }
+      ],
+      "profile": "prop",
+      "check": {
+        "at": "2026-12-12",
+        "platform": "pc",
+        "problems": [],
+        "warnings": [
+          "cleanup removed 184 vertices",
+          "LOD0 6576 tris over budget 5000",
+          "generated UVs: UV1"
+        ],
+        "budget": {
+          "maxTrisLod0": 5000,
+          "maxTexture": 1024,
+          "lods": 3
+        },
+        "lodTris": [
+          6576,
+          3288,
+          1643
+        ],
+        "clipsMissing": []
+      }
     }
   ]
 }

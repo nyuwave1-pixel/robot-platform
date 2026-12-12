@@ -9,15 +9,16 @@ import { inspect } from './gltf.mjs';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { searchPolyHaven, downloadPolyHaven, searchSketchfab } from './sources.mjs';
+import * as Tripo from './tripo.mjs';
 
 const HELP = `BIT PARK 3D asset library (asset-library/registry.json)
 
-  add <file> --category CHR --name "Knight" [--license CC0-1.0 --verified-from <licence page url>]
+  add <file> --category CHR --name "Knight" [--license CC0-1.0 --verified-from <licence page url>] [--profile casual --note "..."]
              [--author A --site "Poly Haven" --page-url U --download-url U --credit "..." --origin free-library|tripo|procedural|store|commissioned|ai-other]
              [--games team-up,special-soldier --tags a,b --rig humanoid|generic|rigid|none --platforms web,mobile,pc --plan paid|free]
         copies the file into asset-library/AssetSource/<stage>/<ID>/ and records hash, licence decision and stats
   inspect <file|ID>          measure a .glb/.gltf (triangles, textures, bones, clips, size); with an ID, stores the stats
-  process <ID> [--profile casual|mmorpg|fps|idle|prop] [--height M] [--fit-budget] [--blender <exe>]
+  process <ID> [--profile casual|mmorpg|fps|idle|prop] [--platform pc|mobile|web] [--height M] [--fit-budget] [--blender <exe>]
         runs tools/asset3d/blender/process.py (Blender 5.3 or bpy) -> Processed/<ID>/<Name>.glb + .fbx + report
   preview <ID> | --all [--missing]   thumbnail (asset-library/previews/<ID>.png, committed) + fill FBX measurements
   approve <ID> --by NAME [--license-note "..."]   copy the processed files to Approved/<ID>/ (licence gate enforced)
@@ -32,7 +33,13 @@ const HELP = `BIT PARK 3D asset library (asset-library/registry.json)
   decide --license ID [--verified-from U] [--plan paid]   show what the licence policy says
   validate                   check the registry (ids, licences vs status, file hashes) - exit 1 on errors
   credits [--write]          print / write asset-library/CREDITS.md
-  catalog                    write asset-library/catalog.json (what the library page and games read: approved assets only)
+  catalog                    write asset-library/catalog.json (bitpark-3d-catalog/1: every asset with its approval and
+                             blockers; games and the Unity BITPARK menu use only entries with "shippable": true)
+  blockers <ID>              why an asset may not ship yet (empty = it may)
+  tripo estimate [--image --rig --animations N --convert]       cost before spending anything (USD, credits)
+  tripo text --prompt "..." --name N --category C --plan paid|free [--profile p] [--dry-run]
+                             generate with the Tripo API (key only from TRIPO_API_KEY on this machine), then register
+                             the GLB as Tripo-Generated (free plan -> excluded by the licence policy)
 `;
 
 function parse(argv) {
@@ -110,6 +117,8 @@ function cmdAdd(o) {
     games: list(o.games), tags: list(o.tags), platforms: list(o.platforms).length ? list(o.platforms) : ['web', 'mobile', 'pc'],
     lods: 0, approval: null, versions: [{ v: 1, sha256: hash, at: license.verifiedAt, note: 'registered' }],
   };
+  if (typeof o.profile === 'string') asset.profile = o.profile;
+  if (typeof o.note === 'string') license.note = o.note;
   if (status === 'rejected') asset.rejection = { at: license.verifiedAt, reason: d.reasons.join('; ') };
   reg.assets.push(asset);
   save(reg);
@@ -159,11 +168,12 @@ function cmdProcess(o) {
   if (!fs.existsSync(src)) throw new Error(`source file missing (${a.files.source.path}); run: node tools/asset3d/cli.mjs fetch ${a.id}`);
   const out = stageDir('Processed', a.id);
   fs.mkdirSync(out, { recursive: true });
-  const profile = o.profile || defaultProfile(a);
+  const profile = (typeof o.profile === 'string' && o.profile) || a.profile || defaultProfile(a);
   const b = findBlender(o);
   const script = path.join(path.dirname(fileURLToPath(import.meta.url)), 'blender', 'process.py');
   const args = [...b.pre, script, ...b.post, '--source', src, '--out', out, '--id', a.id, '--name', a.name, '--category', a.category, '--profile', profile];
   if (o.height) args.push('--height', String(o.height));
+  if (typeof o.platform === 'string') args.push('--platform', o.platform);
   if (o['fit-budget']) args.push('--fit-budget');
   const r = spawnSync(b.cmd, args, { encoding: 'utf8' });
   const report = path.join(out, 'report.json');
@@ -179,7 +189,7 @@ function cmdProcess(o) {
   a.lods = rep.lods;
   a.rig = { type: rep.rig.type, bones: rep.rig.bones, humanoidMissing: rep.rig.humanoidMissing };
   a.profile = profile;
-  a.check = { at: new Date().toISOString().slice(0, 10), problems: rep.problems, warnings: rep.warnings, budget: rep.budget };
+  a.check = { at: new Date().toISOString().slice(0, 10), platform: rep.platform, problems: rep.problems, warnings: rep.warnings, budget: rep.budget, lodTris: rep.lodTris || [], clipsMissing: rep.clipsMissing || [] };
   if (a.status === 'licensed') a.status = 'processed';
   save(reg);
   console.log(`${a.id} processed with profile ${profile}: ${rep.glb} ${a.stats.triangles} tris, ${a.lods} LODs, rig ${a.rig.type}`);
@@ -337,19 +347,98 @@ function cmdValidate() {
   if (errors.length) process.exitCode = 1;
 }
 
+/** Why an asset may not ship (games, Unity import); empty = it may. */
+export function blockers(a) {
+  const r = [];
+  const d = decide(a.license || {});
+  if (a.status !== 'approved') r.push(`not approved (status ${a.status})`);
+  if (d.decision === 'exclude' || d.decision === 'quarantine') r.push(`licence ${a.license?.id || 'unknown'}: ${d.decision} (${d.reasons.join('; ')})`);
+  if (d.decision === 'review' && !a.approval?.licenseNote && a.approval?.by !== 'existing ledger') r.push(`licence ${a.license.id} needs a person's review note (approve --license-note)`);
+  if (d.decision === 'attribute' && !a.license.credit) r.push('credit text missing');
+  for (const p of a.check?.problems || []) r.push('pipeline: ' + p);
+  if (!a.files?.glb && !a.files?.fbx) r.push('no processed file');
+  return r;
+}
+
+const LIB_REL = (p) => path.relative(R.LIB, path.join(R.ROOT, p)).split(path.sep).join('/');
+
+function catalogEntry(a) {
+  const files = [];
+  for (const k of ['fbx', 'glb']) {
+    const f = a.files?.[k];
+    if (!f) continue;
+    let role;
+    if (f.repo) role = 'other-repo';                                   // e.g. bitpark-portal: not copied into Unity
+    else if (f.path.startsWith('asset-library/AssetSource/')) role = k === 'fbx' || !a.files.fbx ? 'processed' : 'web-glb';
+    else role = k === 'fbx' || !a.files.fbx ? 'in-place' : 'web-glb';  // an existing game file registered where it is
+    files.push({ role, repo: f.repo || 'robot-platform', path: f.repo ? f.path : LIB_REL(f.path), format: f.format, bytes: f.bytes ?? 0, sha256: f.sha256, committed: f.committed !== false });
+  }
+  const s = a.stats || {};
+  const bl = blockers(a);
+  const d = decide(a.license || {});
+  return {
+    id: a.id, name: a.name, category: a.category, profile: a.profile || '', stage: a.status, approval: a.status === 'approved' ? 'approved' : 'pending',
+    approvedBy: a.approval?.by || null, author: a.author || '', sourceUrl: a.source?.pageUrl || '', origin: a.source?.origin || '',
+    games: a.games || [], platforms: a.platforms || [], tags: a.tags || [],
+    license: { spdx: a.license?.id || 'UNKNOWN', decision: d.decision, attribution: d.decision === 'attribute', text: a.license?.credit || '' },
+    stats: {
+      tris: s.triangles ?? -1, textureMax: s.maxTextureSize ?? 0, rig: a.rig?.type || 'none', bones: s.bones ?? 0, clips: s.animations || [],
+      lods: a.check?.lodTris || [], size: s.sizeMeters || [],
+    },
+    files, previews: a.files?.preview ? [LIB_REL(a.files.preview.path)] : [],
+    version: a.versions?.at(-1)?.v ?? 1, blockers: bl, shippable: bl.length === 0,
+  };
+}
+
 function cmdCatalog() {
   const reg = R.load();
-  const assets = reg.assets.filter(shippable).map((a) => ({
-    id: a.id, name: a.name, category: a.category, games: a.games, tags: a.tags, platforms: a.platforms,
-    glb: a.files.glb ? { repo: a.files.glb.repo || 'robot-platform', path: a.files.glb.path } : null,
-    fbx: a.files.fbx ? { repo: a.files.fbx.repo || 'robot-platform', path: a.files.fbx.path } : null,
-    preview: a.files.preview ? { repo: a.files.preview.repo || 'robot-platform', path: a.files.preview.path } : null,
-    license: a.license.id, credit: a.license.credit || null, author: a.author, source: a.source.pageUrl,
-    stats: a.stats, rig: a.rig, lods: a.lods, profile: a.profile || null, version: a.versions.at(-1).v,
-  }));
-  const out = { schema: 'bp-asset-catalog/1', note: 'Approved assets only; file paths are relative to the named repo root. Generated from registry.json by `node tools/asset3d/cli.mjs catalog`.', assets };
+  const assets = reg.assets.map(catalogEntry);
+  const out = {
+    schema: 'bitpark-3d-catalog/1',
+    note: 'Generated from registry.json by `node tools/asset3d/cli.mjs catalog`. Every asset is listed; use only "shippable": true. File paths are relative to asset-library/ (repo robot-platform) or to the named repo root.',
+    assets,
+  };
   fs.writeFileSync(path.join(R.LIB, 'catalog.json'), JSON.stringify(out, null, 2) + '\n');
-  console.log(`catalog.json: ${assets.length} approved asset(s)`);
+  console.log(`catalog.json: ${assets.length} asset(s), ${assets.filter((a) => a.shippable).length} shippable`);
+}
+
+function cmdBlockers(o) {
+  const a = R.find(R.load(), o._[1]);
+  const b = blockers(a);
+  console.log(b.length ? `${a.id} may not ship:\n- ${b.join('\n- ')}` : `${a.id}: no blockers`);
+}
+
+async function cmdTripo(o) {
+  const sub = o._[1];
+  if (sub === 'estimate') {
+    const e = Tripo.estimate({ source: o.image ? 'image' : 'text', rig: !!o.rig, animations: Number(o.animations || 0), convert: !!o.convert });
+    for (const [k, v] of e.lines) console.log(`${k.padEnd(28)} $${v.toFixed(2)}`);
+    console.log(`total ${e.usd} USD = ${e.credits} credits (failed tasks are not charged)`);
+    return;
+  }
+  if (sub !== 'text') throw new Error('tripo: estimate | text');
+  for (const k of ['prompt', 'name', 'category', 'plan']) if (typeof o[k] !== 'string') throw new Error(`tripo text: --${k} is required`);
+  Tripo.licenseFor({ plan: o.plan, taskId: '(pending)' });   // refuses anything but paid | free before any call
+  const client = Tripo.createClient({ dryRun: !!o['dry-run'], log: (m) => console.error(m) });
+  const req = await client.textToModel(o.prompt, o['face-limit'] ? { face_limit: Number(o['face-limit']) } : {});
+  if (o['dry-run']) {
+    console.log(JSON.stringify({ request: req, estimate: Tripo.estimate({}), licence: decide(Tripo.licenseFor({ plan: o.plan, taskId: 'dry-run' })) }, null, 2));
+    return;
+  }
+  const taskId = req.task_id;
+  console.log(`tripo task ${taskId} queued`);
+  const t = await client.waitTask(taskId, { onProgress: (x) => console.error(`  ${x.status} ${x.progress ?? ''}`) });
+  const url = t.output?.pbr_model || t.output?.model_url || t.output?.model;
+  if (!url) throw new Error(`task ${taskId} has no model output`);
+  // signed output URLs expire (Tripo keeps outputs 7 days): register right away
+  const dir = path.join(R.LIB, 'AssetSource', 'Generated', '_incoming');
+  fs.mkdirSync(dir, { recursive: true });
+  const f = path.join(dir, `${taskId}.glb`);
+  fs.writeFileSync(f, await client.download(url));
+  const l = Tripo.licenseFor({ plan: o.plan, taskId });
+  cmdAdd({ ...o, _: ['add', f], origin: 'tripo', license: l.id, plan: l.plan, 'verified-from': l.verifiedFrom, note: l.note,
+    site: 'Tripo API', author: 'Tripo API (project account)', version: Tripo.DEFAULT_MODEL, remoteId: taskId });
+  fs.unlinkSync(f);
 }
 
 const o = parse(process.argv.slice(2));
@@ -372,6 +461,8 @@ try {
   else if (cmd === 'validate') cmdValidate();
   else if (cmd === 'credits') { const t = R.credits(R.load()); if (o.write) { fs.writeFileSync(path.join(R.LIB, 'CREDITS.md'), t); console.log('wrote asset-library/CREDITS.md'); } else console.log(t); }
   else if (cmd === 'catalog') cmdCatalog();
+  else if (cmd === 'blockers') cmdBlockers(o);
+  else if (cmd === 'tripo') await cmdTripo(o);
   else throw new Error(`unknown command ${cmd}\n${HELP}`);
 } catch (e) {
   console.error('error: ' + e.message);

@@ -67,8 +67,8 @@ def make_rigged_glb(path, clips=("Idle", "Walk")):
     return path
 
 
-def run(source, out, category, profile, name="TestAsset", fit=False):
-    argv = ["--source", source, "--out", out, "--name", name, "--category", category, "--profile", profile, "--no-preview"]
+def run(source, out, category, profile, name="TestAsset", fit=False, extra=()):
+    argv = ["--source", source, "--out", out, "--name", name, "--category", category, "--profile", profile, "--no-preview", *extra]
     if fit:
         argv.append("--fit-budget")
     return process.main(argv)
@@ -126,6 +126,55 @@ class ProcessTests(unittest.TestCase):
         self.assertTrue(any("Humanoid" in p for p in rep["problems"]))
         rep = run(src, self.out("slime"), "MON", "mmorpg", name="Slime")   # monsters may use a Generic rig
         self.assertFalse(any("Humanoid" in p for p in rep["problems"]))
+
+    def test_character_height_outside_profile_range_is_a_problem_until_scaled(self):
+        src = make_rigged_glb(self.out("tall.glb"))
+        rep = run(src, self.out("tall"), "CHR", "casual", name="Tall", extra=("--height", "40"))
+        self.assertTrue(any("outside the casual range" in p for p in rep["problems"]))
+        rep = run(src, self.out("tall2"), "CHR", "casual", name="Tall2", extra=("--height", "1.2"))
+        self.assertFalse(any("range" in p for p in rep["problems"]))
+
+    def test_height_scales_the_rig_and_its_translation_keys(self):
+        src = make_rigged_glb(self.out("move.glb"))
+        pipeline.reset_scene()
+        objs = pipeline.import_source(src)
+        arm = next(o for o in objs if o.type == "ARMATURE")
+        act = bpy.data.actions.new("Run")
+        arm.animation_data_create()
+        arm.animation_data.action = act
+        arm.pose.bones["Hips"].location = (0, 1.0, 0)
+        arm.pose.bones["Hips"].keyframe_insert("location", frame=1)
+        pipeline._select_only(objs)
+        moving = self.out("move2.glb")
+        bpy.ops.export_scene.gltf(filepath=moving, export_format="GLB", use_selection=True, export_animations=True, export_animation_mode="ACTIONS")
+
+        def hips_z(path, clip):
+            pipeline.reset_scene()
+            arm = next(o for o in pipeline.import_source(path) if o.type == "ARMATURE")
+            a = next(a for a in bpy.data.actions if a.name.endswith(clip))
+            arm.animation_data.action = a
+            if a.slots:
+                arm.animation_data.action_slot = a.slots[0]
+            bpy.context.scene.frame_set(1)
+            bpy.context.view_layer.update()
+            return (arm.matrix_world @ arm.pose.bones["Hips"].head).z
+
+        before = hips_z(moving, "Idle"), hips_z(moving, "Run")
+        rep = run(moving, self.out("move"), "CHR", "casual", name="Move", extra=("--height", "1.5"))   # 0.75 m -> 1.5 m
+        self.assertAlmostEqual(rep["sizeUnity"][1], 1.5, places=2)
+        after = hips_z(os.path.join(self.out("move"), rep["glb"]), "Idle"), hips_z(os.path.join(self.out("move"), rep["glb"]), "Run")
+        self.assertAlmostEqual(after[0], before[0] * 2, places=2)
+        self.assertAlmostEqual(after[1], before[1] * 2, places=2)
+
+    def test_platform_picks_the_profile_budget(self):
+        src = make_obj(self.out("ball4.obj"))
+        rep = run(src, self.out("ball4"), "CHR", "casual", name="Ball4", extra=("--platform", "mobile"))
+        self.assertEqual(rep["platform"], "mobile")
+        self.assertEqual(rep["pipelineCategory"], "hero")   # no armature: static fallback, shared budgets
+        rig = make_rigged_glb(self.out("mob.glb"))
+        rep = run(rig, self.out("mob"), "CHR", "casual", name="Mob", extra=("--platform", "mobile"))
+        self.assertEqual(rep["budget"]["maxTrisLod0"], 4000)
+        self.assertEqual(rep["budget"]["maxTexture"], 512)
 
     def test_fbx_source_round_trip(self):
         src = make_obj(self.out("ball2.obj"))

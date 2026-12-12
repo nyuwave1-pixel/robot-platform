@@ -9,22 +9,22 @@ using UnityEngine;
 
 namespace SpecialSoldier.PipelineEditor.Bitpark
 {
-    /// <summary>Paths and file I/O for the BIT PARK 3D library (repo-level <c>assets3d/</c> + <c>tools/asset-library/</c>).
+    /// <summary>Paths and file I/O for the BIT PARK 3D library (repo-level <c>asset-library/</c> + <c>tools/asset3d/</c>).
     /// The registry is owned by the node CLI; Unity only reads the catalog and copies approved files in.</summary>
     public static class BitparkLibrary
     {
         public static string ProjectDir => Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
         public static string RepoRoot => Path.GetFullPath(Path.Combine(ProjectDir, "..", ".."));
-        public static string DataDir => Path.Combine(RepoRoot, "assets3d");
-        public static string CatalogPath => Path.Combine(DataDir, "catalog-all.json");
-        public static string ProfilesPath => Path.Combine(RepoRoot, "tools", "asset-library", "profiles.json");
-        public static string CliPath => Path.Combine(RepoRoot, "tools", "asset-library", "cli.mjs");
+        public static string DataDir => Path.Combine(RepoRoot, "asset-library");
+        public static string CatalogPath => Path.Combine(DataDir, "catalog.json");
+        public static string ProfilesPath => Path.Combine(RepoRoot, "tools", "asset3d", "profiles.json");
+        public static string CliPath => Path.Combine(RepoRoot, "tools", "asset3d", "cli.mjs");
 
         public static AssetLibrary LoadCatalog(out string error)
         {
             error = null;
             try { return AssetLibrary.Parse(File.ReadAllText(CatalogPath)); }
-            catch (Exception e) { error = $"{CatalogPath}: {e.Message}\nRun: node tools/asset-library/cli.mjs catalog --all"; return null; }
+            catch (Exception e) { error = $"{CatalogPath}: {e.Message}\nRun: node tools/asset3d/cli.mjs catalog"; return null; }
         }
 
         public static AssetProfiles LoadProfiles()

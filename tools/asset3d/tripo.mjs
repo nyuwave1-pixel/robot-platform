@@ -5,8 +5,8 @@
 //   put in a URL, or shipped to Unity/web clients. Unity calls our tool/server, never Tripo directly.
 // - API credits are prepaid on platform.tripo3d.ai and are separate from what a Studio subscription page
 //   shows; this client never assumes Studio credits pay for API calls.
-// - Licence: a model made with a paid API account is `Tripo-Paid`; made on a free plan it is `Tripo-Free`
-//   (Tripo keeps the rights, so the library will refuse to approve it). The caller states the plan.
+// - Licence: a model made with a paid API account is registered as Tripo-Generated with plan paid; on a free plan, plan free
+//   (Tripo keeps the rights, so policy.mjs excludes it). The caller states the plan.
 // - dryRun: true returns the exact request instead of sending it (no network, no credits).
 
 export const BASE = 'https://openapi.tripo3d.ai/v3';
@@ -137,11 +137,8 @@ export function createClient({ apiKey = process.env.TRIPO_API_KEY, fetchImpl = g
   function getTaskInner(id) { return call('GET', `/tasks/${encodeURIComponent(id)}`); }
 }
 
-/** Library record fields for a Tripo output. plan: 'paid' | 'free' (from the account that ran it). */
-export function provenance({ taskId, prompt, plan, model = DEFAULT_MODEL, cost }) {
-  return {
-    source: { kind: 'tripo', author: 'Tripo API (project account)', url: 'https://platform.tripo3d.ai', taskId, prompt, model, cost, retrievedAt: new Date().toISOString().slice(0, 10) },
-    license: plan === 'paid' ? 'Tripo-Paid' : plan === 'free' ? 'Tripo-Free' : 'Unknown',
-    stage: 'Generated',
-  };
+/** Licence record for a Tripo output in the library (policy.mjs: plan paid -> allow, free -> exclude, none -> review). */
+export function licenseFor({ plan, taskId }) {
+  if (plan !== 'paid' && plan !== 'free') throw new TripoError('plan must be paid or free (the plan of the account that owns TRIPO_API_KEY)');
+  return { id: 'Tripo-Generated', plan, verifiedFrom: 'https://developers.tripo3d.ai', note: `Tripo API task ${taskId}; Developer Terms 5.2: paid users own outputs, free users do not` };
 }

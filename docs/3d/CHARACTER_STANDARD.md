@@ -8,6 +8,7 @@
 | 리그 | 사람형은 Humanoid(엉덩이·척추·가슴·목·머리·양팔 3마디·양다리 3마디 필수). 동물·몬스터는 Generic |
 | 정점 영향 | 최대 4본 |
 | 본 수 | casual·idle 40, mmorpg·fps 75 이하 |
+| 키 범위 | 프로필 `heightM` (mmorpg 1.6–2.0, fps 1.7–1.95, casual 0.3–2.5, idle 0.3–3.0). 벗어나면 가공 문제로 막음 |
 | 동작 이름 | Idle, Walk, Run, Move, Jump, Attack, Skill, Hit, Death, Victory, Celebrate, Emote, Fire, Reload. 다른 이름은 `profiles.json` 의 `clipAliases` 로 매핑 |
 | 재질 | PBR(Base Color, Normal, ORM). 캐릭터 1~2개 재질 |
 | LOD | 프로필 LOD 수(2~3), LOD1은 약 50%, LOD2는 약 25% |

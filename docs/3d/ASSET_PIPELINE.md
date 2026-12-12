@@ -10,14 +10,17 @@
 | 무엇 | 어디 |
 |---|---|
 | 대장(모든 에셋, 상태·라이선스·해시·측정값·버전) | `asset-library/registry.json` (`bp-asset-registry/1`) |
-| 게임이 읽는 목록(승인 에셋만) | `asset-library/catalog.json` (`bp-asset-catalog/1`) |
+| 게임·Unity가 읽는 목록(전체 + 차단 사유, `shippable: true` 만 사용) | `asset-library/catalog.json` (`bitpark-3d-catalog/1`) |
 | 크레딧 | `asset-library/CREDITS.md` (`cli.mjs credits --write`) |
 | 원본·가공 파일 | `asset-library/AssetSource/{Original,Licensed,Generated,Processed,Approved,Rejected}/<ID>/` — Approved만 커밋 |
 | 미리보기 | `asset-library/previews/<ID>.png` (커밋) |
 | 라이브러리 화면(검색·필터·3D 회전/확대·동작 재생) | `node tools/asset3d/serve.mjs` → http://127.0.0.1:5320/asset-library/ |
 | CLI | `node tools/asset3d/cli.mjs help` |
 | 라이선스 정책 코드 | `tools/asset3d/policy.mjs` ([ASSET_LICENSE_POLICY.md](ASSET_LICENSE_POLICY.md)) |
-| Blender 가공 | `tools/asset3d/blender/process.py` + `profiles.json` ([BLENDER_WORKFLOW.md](BLENDER_WORKFLOW.md)) |
+| 프로필·예산(하나뿐) | `tools/asset3d/profiles.json` — Blender 가공기, CLI, Unity가 같이 읽음 |
+| Blender 가공 | `tools/asset3d/blender/process.py` ([BLENDER_WORKFLOW.md](BLENDER_WORKFLOW.md)) |
+| Unity 메뉴 | `BITPARK > Asset Manager / Import 3D Model / Character Setup / Animation Setup / Optimize Model / Build Asset Bundle` ([UNITY_INTEGRATION.md](UNITY_INTEGRATION.md)) |
+| Tripo 생성 | `cli.mjs tripo estimate`, `cli.mjs tripo text ... --plan paid\|free [--dry-run]` ([TRIPO_PLAN.md](TRIPO_PLAN.md)) |
 
 ## ID
 

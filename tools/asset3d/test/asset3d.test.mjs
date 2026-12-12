@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { decide, shippable } from '../policy.mjs';
 import { inspect } from '../gltf.mjs';
 import * as R from '../registry.mjs';
+import * as Tripo from '../tripo.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const CLI = path.join(HERE, '..', 'cli.mjs');
@@ -173,7 +174,7 @@ test('cli: approve is refused before processing and for an unclear licence', () 
   assert.match(r.out, /--by NAME/);
 });
 
-test('cli: approve copies processed files to Approved and adds a version; catalog lists only approved', () => {
+test('cli: approve copies processed files to Approved and adds a version; catalog marks it shippable', () => {
   const root = scratch();
   const glb = path.join(root, 'a.glb');
   fs.writeFileSync(glb, makeGlb());
@@ -202,8 +203,19 @@ test('cli: approve copies processed files to Approved and adds a version; catalo
   assert.equal(r.code, 0, r.out);
   r = cli(root, 'catalog');
   const cat = JSON.parse(fs.readFileSync(path.join(root, 'asset-library/catalog.json'), 'utf8'));
+  assert.equal(cat.schema, 'bitpark-3d-catalog/1');            // the format Unity's Core/Pipeline/AssetLibrary.cs parses
   assert.equal(cat.assets.length, 1);
-  assert.equal(cat.assets[0].credit, 'Crate by Someone (CC-BY 4.0)');
+  const c = cat.assets[0];
+  assert.equal(c.shippable, true);
+  assert.deepEqual(c.blockers, []);
+  assert.equal(c.approval, 'approved');
+  assert.deepEqual(c.license, { spdx: 'CC-BY-4.0', decision: 'attribute', attribution: true, text: 'Crate by Someone (CC-BY 4.0)' });
+  assert.deepEqual(c.files.map((f) => [f.role, f.path]), [
+    ['processed', 'AssetSource/Approved/BP-PRP-000001/SM_Crate.fbx'],      // Unity imports the FBX
+    ['web-glb', 'AssetSource/Approved/BP-PRP-000001/SM_Crate.glb'],        // web games use the GLB
+  ]);
+  r = cli(root, 'blockers', 'BP-PRP-000001');
+  assert.match(r.out, /no blockers/);
   r = cli(root, 'credits');
   assert.match(r.out, /## CC-BY-4.0/);
   // a changed approved file is caught
@@ -225,6 +237,82 @@ test('registry: validate rejects an approved asset whose licence is excluded or 
   const { errors } = R.validate(reg, { checkFiles: false });
   assert.ok(errors.some((e) => e.startsWith('BP-WPN-000001') && e.includes('approved but licence decision is exclude')));
   assert.ok(errors.some((e) => e.startsWith('BP-WPN-000002') && e.includes('credit')));
+});
+
+test('catalog: unapproved, quarantined and other-repo assets are listed with blockers and never shippable', () => {
+  const root = scratch();
+  const glb = path.join(root, 'b.glb');
+  fs.writeFileSync(glb, makeGlb());
+  cli(root, 'add', glb, '--category', 'CHR', '--name', 'Mystery', '--license', 'LicenseRef-Trademark');
+  let r = cli(root, 'catalog');
+  assert.equal(r.code, 0, r.out);
+  const a = JSON.parse(fs.readFileSync(path.join(root, 'asset-library/catalog.json'), 'utf8')).assets[0];
+  assert.equal(a.shippable, false);
+  assert.equal(a.stage, 'quarantine');
+  assert.ok(a.blockers.some((b) => b.includes('licence')));
+  assert.ok(a.blockers.some((b) => b.includes('no processed file')));
+  r = cli(root, 'blockers', a.id);
+  assert.match(r.out, /may not ship/);
+});
+
+test('tripo: no key refuses before any network call; dry run sends nothing; mock run polls and retries', async () => {
+  await assert.rejects(() => Tripo.createClient({ apiKey: '' }).textToModel('a crate'), /TRIPO_API_KEY/);
+  const dry = await Tripo.createClient({ apiKey: '', dryRun: true }).textToModel('a crate');
+  assert.equal(dry.url, 'https://openapi.tripo3d.ai/v3/generation/text-to-model');
+  assert.equal(dry.body.prompt, 'a crate');
+  const calls = [];
+  const replies = [
+    { status: 429, body: { code: 2000, message: 'busy' } },
+    { status: 200, body: { code: 0, data: { task_id: 't1' } } },
+    { status: 200, body: { code: 0, data: { status: 'running', progress: 50 } } },
+    { status: 200, body: { code: 0, data: { status: 'success', output: { model_url: 'https://x/m.glb' } } } },
+  ];
+  const fetchImpl = async (url, init) => {
+    calls.push({ url, auth: init?.headers?.Authorization });
+    const r = replies.shift();
+    return { ok: r.status < 400, status: r.status, json: async () => r.body, headers: { get: () => null } };
+  };
+  const c = Tripo.createClient({ apiKey: 'test-key', fetchImpl, sleep: async () => {} });
+  assert.equal((await c.textToModel('a crate')).task_id, 't1');
+  assert.equal((await c.waitTask('t1', { intervalMs: 0 })).output.model_url, 'https://x/m.glb');
+  assert.equal(calls.length, 4);
+  assert.ok(calls.every((x) => x.auth === 'Bearer test-key'));
+  // the library licence for its output follows the plan of the account
+  assert.equal(decide(Tripo.licenseFor({ plan: 'paid', taskId: 't1' })).decision, 'allow');
+  assert.equal(decide(Tripo.licenseFor({ plan: 'free', taskId: 't1' })).decision, 'exclude');
+  assert.throws(() => Tripo.licenseFor({ plan: 'studio', taskId: 't1' }), /paid or free/);
+  const e = Tripo.estimate({ rig: true, animations: 2 });
+  assert.equal(e.usd, 0.65);
+  assert.equal(e.credits, 65);
+});
+
+test('cli: tripo text without TRIPO_API_KEY fails without a network call; --dry-run shows request, cost and licence', () => {
+  const root = scratch();
+  let r = cli(root, 'tripo', 'text', '--prompt', 'a crate', '--name', 'Crate', '--category', 'PRP', '--plan', 'paid');
+  assert.notEqual(r.code, 0);
+  assert.match(r.out, /TRIPO_API_KEY/);
+  r = cli(root, 'tripo', 'text', '--prompt', 'a crate', '--name', 'Crate', '--category', 'PRP', '--plan', 'free', '--dry-run');
+  assert.equal(r.code, 0, r.out);
+  const j = JSON.parse(r.out);
+  assert.equal(j.request.dryRun, true);
+  assert.equal(j.licence.decision, 'exclude');
+  assert.equal(R.load(path.join(root, 'asset-library/registry.json')).assets.length, 0);
+});
+
+test('profiles.json: one file for Blender, the CLI and Unity', () => {
+  const p = JSON.parse(fs.readFileSync(path.join(HERE, '..', 'profiles.json'), 'utf8'));
+  assert.equal(p.schema, 'bitpark-3d-profiles/1');
+  for (const k of ['mmorpg', 'fps', 'casual', 'idle', 'prop']) {
+    const c = p.characterProfiles[k];
+    assert.ok(c, k);
+    for (const pl of Object.keys(p.platforms)) assert.ok(c.triangles[pl] > 0 && c.texture[pl] > 0, `${k} ${pl}`);
+    assert.ok(c.heightM[0] < c.heightM[1], k);
+  }
+  for (const cat of Object.keys(R.CATEGORIES)) {
+    assert.ok(p.categories[cat], `Unity folder for ${cat}`);
+    assert.ok(p.categoryMap[cat], `Blender category for ${cat}`);
+  }
+  for (const c of Object.values(p.characterProfiles)) for (const clip of c.requiredClips) assert.ok(p.clipAliases[clip], clip);
 });
 
 test('the committed library registry is valid', () => {
