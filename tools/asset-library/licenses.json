@@ -1,0 +1,38 @@
+{
+  "_note": "BIT PARK 3D asset licence policy. Read by tools/asset-library/lib.mjs and Unity Core/Library/AssetCatalog.cs. A licence that is not listed here is 'unknown' and its asset is quarantined.",
+  "schema": "bitpark-3d-licenses/1",
+  "classes": {
+    "ship": "May be modified and shipped in commercial games. Attribution only where 'attribution' is true.",
+    "share-alike": "Commercial and modification allowed, but derived models must be released under the same licence. Needs a person's review (license.shareAlikeReviewed) before approval.",
+    "no-derivatives": "Unmodified use only. The pipeline always modifies (scale, pivot, LOD), so these are never processed.",
+    "non-commercial": "BIT PARK games are commercial (PP shop). Never used.",
+    "store": "A marketplace or platform licence. Needs a person's review of that store's terms (license.storeTermsReviewed) before approval.",
+    "unity-only": "Only inside Unity builds (Unity Companion License).",
+    "never": "Never used (copyleft code licences on art, or rights kept by the platform)."
+  },
+  "licenses": {
+    "CC0-1.0":          { "class": "ship",           "commercial": true,  "modify": true,  "attribution": false },
+    "Unlicense":        { "class": "ship",           "commercial": true,  "modify": true,  "attribution": false },
+    "MIT":              { "class": "ship",           "commercial": true,  "modify": true,  "attribution": true },
+    "Apache-2.0":       { "class": "ship",           "commercial": true,  "modify": true,  "attribution": true },
+    "BSD-3-Clause":     { "class": "ship",           "commercial": true,  "modify": true,  "attribution": true },
+    "Zlib":             { "class": "ship",           "commercial": true,  "modify": true,  "attribution": false },
+    "CC-BY-3.0":        { "class": "ship",           "commercial": true,  "modify": true,  "attribution": true },
+    "CC-BY-4.0":        { "class": "ship",           "commercial": true,  "modify": true,  "attribution": true },
+    "CC-BY-SA-3.0":     { "class": "share-alike",    "commercial": true,  "modify": true,  "attribution": true },
+    "CC-BY-SA-4.0":     { "class": "share-alike",    "commercial": true,  "modify": true,  "attribution": true },
+    "CC-BY-ND-4.0":     { "class": "no-derivatives", "commercial": true,  "modify": false, "attribution": true },
+    "CC-BY-NC-4.0":     { "class": "non-commercial", "commercial": false, "modify": true,  "attribution": true },
+    "CC-BY-NC-SA-4.0":  { "class": "non-commercial", "commercial": false, "modify": true,  "attribution": true },
+    "CC-BY-NC-ND-4.0":  { "class": "non-commercial", "commercial": false, "modify": false, "attribution": true },
+    "Sketchfab-Standard": { "class": "store",        "commercial": true,  "modify": true,  "attribution": false },
+    "Unity-Companion":  { "class": "unity-only",     "commercial": true,  "modify": true,  "attribution": false },
+    "Tripo-Paid":       { "class": "ship",           "commercial": true,  "modify": true,  "attribution": false,
+                          "evidence": "https://developers.tripo3d.ai/en/terms section 5.2.2 (paid users have all rights in Outputs; read 2026-12-12)" },
+    "Tripo-Free":       { "class": "never",          "commercial": false, "modify": false, "attribution": false,
+                          "evidence": "https://developers.tripo3d.ai/en/terms section 5.2.1 (Tripo retains all rights to free users' Outputs; read 2026-12-12)" },
+    "BITPARK-Original": { "class": "ship",           "commercial": true,  "modify": true,  "attribution": false,
+                          "evidence": "Made by BIT PARK (procedural code or our own modelling)." },
+    "GPL-3.0":          { "class": "never",          "commercial": true,  "modify": true,  "attribution": true }
+  }
+}

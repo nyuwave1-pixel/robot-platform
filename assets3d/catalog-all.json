@@ -1,0 +1,232 @@
+{
+  "schema": "bitpark-3d-catalog/1",
+  "count": 3,
+  "assets": [
+    {
+      "id": "BP-CHR-000001",
+      "name": "Cesium Man",
+      "category": "CHR",
+      "profile": "mmorpg",
+      "stage": "quarantine",
+      "approval": "pending",
+      "games": [],
+      "platforms": [],
+      "tags": [],
+      "license": {
+        "spdx": "LicenseRef-LegalMark-Cesium",
+        "attribution": false,
+        "text": ""
+      },
+      "author": "Cesium",
+      "sourceUrl": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CesiumMan",
+      "stats": {},
+      "files": [
+        {
+          "role": "original",
+          "path": "source/quarantine/BP-CHR-000001/CesiumMan.glb",
+          "format": "glb",
+          "bytes": 438044,
+          "sha256": "b7001eaeea8254bd44773bcd247e78696d94169388fbb2a1800fc69434e777d9"
+        }
+      ],
+      "previews": [],
+      "version": 1
+    },
+    {
+      "id": "BP-PET-000001",
+      "name": "Fox",
+      "category": "PET",
+      "profile": "casual",
+      "stage": "processed",
+      "approval": "pending",
+      "games": [
+        "team-up"
+      ],
+      "platforms": [
+        "pc",
+        "mobile",
+        "web"
+      ],
+      "tags": [
+        "animal",
+        "quadruped",
+        "animated"
+      ],
+      "license": {
+        "spdx": "CC-BY-4.0",
+        "attribution": true,
+        "text": "Fox: model by PixelMannen (CC0), rigging and animation by tomkranis (CC BY 4.0), glTF conversion by @AsoboStudio and @scurest (CC BY 4.0)"
+      },
+      "author": "PixelMannen (model, CC0); tomkranis (rig & animation, CC-BY 4.0); @AsoboStudio and @scurest (glTF conversion, CC-BY 4.0)",
+      "sourceUrl": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox",
+      "stats": {
+        "tris": 576,
+        "lods": [
+          576,
+          288
+        ],
+        "size": [
+          25.1854,
+          79.0289,
+          154.7199
+        ],
+        "materials": 1,
+        "textureMax": 0,
+        "rig": "generic",
+        "bones": 24,
+        "clips": [
+          "Run",
+          "Survey",
+          "Walk"
+        ],
+        "collision": "none",
+        "warnings": [
+          "generated UVs: UV1",
+          "Humanoid bones not found: Hips, Spine, Head, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperLeg, RightLowerLeg, RightFoot, LeftUpperArm, LeftLowerArm, LeftHand, RightUpperArm, RightLowerArm, RightHand",
+          "feet are -0.122 m from the origin (pivot should be at the feet)"
+        ]
+      },
+      "files": [
+        {
+          "role": "original",
+          "path": "source/licensed/BP-PET-000001/Fox.glb",
+          "format": "glb",
+          "bytes": 162852,
+          "sha256": "d97044e701822bac5a62696459b27d7b375aada5de8574ed4362edbba94771f7"
+        },
+        {
+          "role": "processed",
+          "path": "processed/BP-PET-000001/SK_Fox/SK_Fox.fbx",
+          "format": "fbx",
+          "bytes": 870860,
+          "sha256": "4f4ed3ddc894b9d75d9416696deb1d46b81e061f60518cc9432c993342b527be"
+        },
+        {
+          "role": "manifest",
+          "path": "processed/BP-PET-000001/pipeline-manifest.json",
+          "format": "json",
+          "bytes": 2468,
+          "sha256": "97227172e08423bfa3d2fe2013f538631e2de94a94506783f5ad2e94de98807c"
+        }
+      ],
+      "previews": [
+        "previews/SK_Fox.png"
+      ],
+      "version": 1
+    },
+    {
+      "id": "BP-PRP-000001",
+      "name": "Wooden Crate 01",
+      "category": "PRP",
+      "profile": "static",
+      "stage": "processed",
+      "approval": "pending",
+      "games": [
+        "survival-world",
+        "special-soldier"
+      ],
+      "platforms": [
+        "pc",
+        "web"
+      ],
+      "tags": [
+        "wood",
+        "crate",
+        "container"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "attribution": false,
+        "text": ""
+      },
+      "author": "James Ray Cock",
+      "sourceUrl": "https://polyhaven.com/a/wooden_crate_01",
+      "stats": {
+        "tris": 6576,
+        "lods": [
+          6576,
+          3288,
+          1643
+        ],
+        "size": [
+          1.0622,
+          0.45,
+          0.5264
+        ],
+        "materials": 1,
+        "textureMax": 1024,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "collision": "convex",
+        "warnings": [
+          "cleanup removed 184 vertices",
+          "LOD0 6576 tris over budget 5000",
+          "generated UVs: UV1"
+        ]
+      },
+      "files": [
+        {
+          "role": "original",
+          "path": "source/licensed/BP-PRP-000001/wooden_crate_01_1k.gltf",
+          "format": "gltf",
+          "bytes": 5612,
+          "sha256": "fd9c6073acfc671e12b64666053f2805ae33aff5d3dbbcfe5c97c08c06644927"
+        },
+        {
+          "role": "original-part",
+          "path": "source/licensed/BP-PRP-000001/wooden_crate_01.bin",
+          "format": "bin",
+          "bytes": 189408,
+          "sha256": "85f381f8035f7a6f2f3b848640894c6d3333b261946dd8a338c0fe19e0bea21e"
+        },
+        {
+          "role": "original-part",
+          "path": "source/licensed/BP-PRP-000001/textures/wooden_crate_01_nor_gl_1k.jpg",
+          "format": "jpg",
+          "bytes": 594076,
+          "sha256": "f4ea44c7dc1686123d337039cb713d74e8a2dbc6d1bd2beeac276d06f5df3fab"
+        },
+        {
+          "role": "original-part",
+          "path": "source/licensed/BP-PRP-000001/textures/wooden_crate_01_diff_1k.jpg",
+          "format": "jpg",
+          "bytes": 711292,
+          "sha256": "16653f4abaf4c1d9bca94bde3bd8c54d0ea9a5298d1648abcf57de1f7ecc34cc"
+        },
+        {
+          "role": "original-part",
+          "path": "source/licensed/BP-PRP-000001/textures/wooden_crate_01_arm_1k.jpg",
+          "format": "jpg",
+          "bytes": 776699,
+          "sha256": "cd0b031c3924905e16ffd78ead062c2cc274148c4104d09635310097738b4679"
+        },
+        {
+          "role": "processed",
+          "path": "processed/BP-PRP-000001/SM_WoodenCrate01/SM_WoodenCrate01.fbx",
+          "format": "fbx",
+          "bytes": 1513212,
+          "sha256": "195a712b78918c04c6b261d87e1b98b93cca999776a432b58969e91de802d0a3"
+        },
+        {
+          "role": "processed-glb",
+          "path": "processed/BP-PRP-000001/SM_WoodenCrate01/SM_WoodenCrate01.glb",
+          "format": "glb",
+          "bytes": 501772,
+          "sha256": "6f4d8bd35694348f62116bb3614e445e80cce154fb12b0e205162f50eed9e2bc"
+        },
+        {
+          "role": "manifest",
+          "path": "processed/BP-PRP-000001/pipeline-manifest.json",
+          "format": "json",
+          "bytes": 1464,
+          "sha256": "3f1e9ab1e275a4c0f34aad12cf5bfb13e149453416f2d33c6490624bd6c4f41e"
+        }
+      ],
+      "previews": [
+        "previews/SM_WoodenCrate01.png"
+      ],
+      "version": 1
+    }
+  ]
+}

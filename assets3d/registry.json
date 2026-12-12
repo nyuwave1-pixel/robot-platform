@@ -1,0 +1,341 @@
+{
+  "schema": "bitpark-3d-library/1",
+  "counters": {
+    "PRP": 1,
+    "PET": 1,
+    "CHR": 1
+  },
+  "assets": [
+    {
+      "id": "BP-CHR-000001",
+      "name": "Cesium Man",
+      "category": "CHR",
+      "stage": "quarantine",
+      "approval": "pending",
+      "tags": [],
+      "games": [],
+      "profile": "mmorpg",
+      "platforms": [],
+      "source": {
+        "kind": "download",
+        "site": "Khronos glTF-Sample-Assets",
+        "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CesiumMan",
+        "downloadUrl": "",
+        "author": "Cesium",
+        "originalFile": "CesiumMan.glb",
+        "format": "glb",
+        "version": "",
+        "downloaded": "2026-12-12",
+        "sha256": "b7001eaeea8254bd44773bcd247e78696d94169388fbb2a1800fc69434e777d9"
+      },
+      "license": {
+        "spdx": "LicenseRef-LegalMark-Cesium",
+        "commercial": false,
+        "modify": false,
+        "attribution": false,
+        "attributionText": "",
+        "notes": "Mesh CC-BY-4.0 but the texture carries the Cesium logo (trademark, LicenseRef-LegalMark-Cesium): not cleared for a commercial game",
+        "evidenceUrl": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CesiumMan/metadata.json",
+        "verifiedBy": "claude-session",
+        "verifiedOn": "2026-12-12"
+      },
+      "files": [
+        {
+          "role": "original",
+          "path": "source/quarantine/BP-CHR-000001/CesiumMan.glb",
+          "format": "glb",
+          "bytes": 438044,
+          "sha256": "b7001eaeea8254bd44773bcd247e78696d94169388fbb2a1800fc69434e777d9"
+        }
+      ],
+      "stats": {},
+      "previews": [],
+      "versions": [
+        {
+          "v": 1,
+          "date": "2026-12-12",
+          "note": "added",
+          "sha256": "b7001eaeea8254bd44773bcd247e78696d94169388fbb2a1800fc69434e777d9"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-12",
+          "action": "add",
+          "by": "claude-session",
+          "note": "licence 'LicenseRef-LegalMark-Cesium' is not in the policy — quarantined until verified"
+        }
+      ]
+    },
+    {
+      "id": "BP-PET-000001",
+      "name": "Fox",
+      "category": "PET",
+      "stage": "processed",
+      "approval": "pending",
+      "tags": [
+        "animal",
+        "quadruped",
+        "animated"
+      ],
+      "games": [
+        "team-up"
+      ],
+      "profile": "casual",
+      "platforms": [
+        "pc",
+        "mobile",
+        "web"
+      ],
+      "source": {
+        "kind": "download",
+        "site": "Khronos glTF-Sample-Assets",
+        "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox",
+        "downloadUrl": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Fox/glTF-Binary/Fox.glb",
+        "author": "PixelMannen (model, CC0); tomkranis (rig & animation, CC-BY 4.0); @AsoboStudio and @scurest (glTF conversion, CC-BY 4.0)",
+        "originalFile": "Fox.glb",
+        "format": "glb",
+        "version": "",
+        "downloaded": "2026-12-12",
+        "sha256": "d97044e701822bac5a62696459b27d7b375aada5de8574ed4362edbba94771f7"
+      },
+      "license": {
+        "spdx": "CC-BY-4.0",
+        "commercial": true,
+        "modify": true,
+        "attribution": true,
+        "attributionText": "Fox: model by PixelMannen (CC0), rigging and animation by tomkranis (CC BY 4.0), glTF conversion by @AsoboStudio and @scurest (CC BY 4.0)",
+        "notes": "",
+        "evidenceUrl": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Fox/metadata.json",
+        "verifiedBy": "claude-session",
+        "verifiedOn": "2026-12-12"
+      },
+      "files": [
+        {
+          "role": "original",
+          "path": "source/licensed/BP-PET-000001/Fox.glb",
+          "format": "glb",
+          "bytes": 162852,
+          "sha256": "d97044e701822bac5a62696459b27d7b375aada5de8574ed4362edbba94771f7"
+        },
+        {
+          "role": "processed",
+          "path": "processed/BP-PET-000001/SK_Fox/SK_Fox.fbx",
+          "format": "fbx",
+          "bytes": 870860,
+          "sha256": "4f4ed3ddc894b9d75d9416696deb1d46b81e061f60518cc9432c993342b527be"
+        },
+        {
+          "role": "manifest",
+          "path": "processed/BP-PET-000001/pipeline-manifest.json",
+          "format": "json",
+          "bytes": 2468,
+          "sha256": "97227172e08423bfa3d2fe2013f538631e2de94a94506783f5ad2e94de98807c"
+        }
+      ],
+      "stats": {
+        "tris": 576,
+        "lods": [
+          576,
+          288
+        ],
+        "size": [
+          25.1854,
+          79.0289,
+          154.7199
+        ],
+        "materials": 1,
+        "textureMax": 0,
+        "rig": "generic",
+        "bones": 24,
+        "clips": [
+          "Run",
+          "Survey",
+          "Walk"
+        ],
+        "collision": "none",
+        "warnings": [
+          "generated UVs: UV1",
+          "Humanoid bones not found: Hips, Spine, Head, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperLeg, RightLowerLeg, RightFoot, LeftUpperArm, LeftLowerArm, LeftHand, RightUpperArm, RightLowerArm, RightHand",
+          "feet are -0.122 m from the origin (pivot should be at the feet)"
+        ]
+      },
+      "previews": [
+        "previews/SK_Fox.png"
+      ],
+      "versions": [
+        {
+          "v": 1,
+          "date": "2026-12-12",
+          "note": "added",
+          "sha256": "d97044e701822bac5a62696459b27d7b375aada5de8574ed4362edbba94771f7"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-12",
+          "action": "add",
+          "by": "claude-session",
+          "note": "-> licensed"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "process",
+          "by": "claude-session",
+          "note": "LOD 576/288 tris; 3 warnings"
+        }
+      ]
+    },
+    {
+      "id": "BP-PRP-000001",
+      "name": "Wooden Crate 01",
+      "category": "PRP",
+      "stage": "processed",
+      "approval": "pending",
+      "tags": [
+        "wood",
+        "crate",
+        "container"
+      ],
+      "games": [
+        "survival-world",
+        "special-soldier"
+      ],
+      "profile": "static",
+      "platforms": [
+        "pc",
+        "web"
+      ],
+      "source": {
+        "kind": "download",
+        "site": "Poly Haven",
+        "url": "https://polyhaven.com/a/wooden_crate_01",
+        "downloadUrl": "https://api.polyhaven.com/files/wooden_crate_01",
+        "author": "James Ray Cock",
+        "originalFile": "wooden_crate_01_1k.gltf",
+        "format": "gltf",
+        "version": "1k-gltf",
+        "downloaded": "2026-12-12",
+        "sha256": "fd9c6073acfc671e12b64666053f2805ae33aff5d3dbbcfe5c97c08c06644927"
+      },
+      "license": {
+        "spdx": "CC0-1.0",
+        "commercial": true,
+        "modify": true,
+        "attribution": false,
+        "attributionText": "",
+        "notes": "",
+        "evidenceUrl": "https://polyhaven.com/license",
+        "verifiedBy": "claude-session",
+        "verifiedOn": "2026-12-12"
+      },
+      "files": [
+        {
+          "role": "original",
+          "path": "source/licensed/BP-PRP-000001/wooden_crate_01_1k.gltf",
+          "format": "gltf",
+          "bytes": 5612,
+          "sha256": "fd9c6073acfc671e12b64666053f2805ae33aff5d3dbbcfe5c97c08c06644927"
+        },
+        {
+          "role": "original-part",
+          "path": "source/licensed/BP-PRP-000001/wooden_crate_01.bin",
+          "format": "bin",
+          "bytes": 189408,
+          "sha256": "85f381f8035f7a6f2f3b848640894c6d3333b261946dd8a338c0fe19e0bea21e"
+        },
+        {
+          "role": "original-part",
+          "path": "source/licensed/BP-PRP-000001/textures/wooden_crate_01_nor_gl_1k.jpg",
+          "format": "jpg",
+          "bytes": 594076,
+          "sha256": "f4ea44c7dc1686123d337039cb713d74e8a2dbc6d1bd2beeac276d06f5df3fab"
+        },
+        {
+          "role": "original-part",
+          "path": "source/licensed/BP-PRP-000001/textures/wooden_crate_01_diff_1k.jpg",
+          "format": "jpg",
+          "bytes": 711292,
+          "sha256": "16653f4abaf4c1d9bca94bde3bd8c54d0ea9a5298d1648abcf57de1f7ecc34cc"
+        },
+        {
+          "role": "original-part",
+          "path": "source/licensed/BP-PRP-000001/textures/wooden_crate_01_arm_1k.jpg",
+          "format": "jpg",
+          "bytes": 776699,
+          "sha256": "cd0b031c3924905e16ffd78ead062c2cc274148c4104d09635310097738b4679"
+        },
+        {
+          "role": "processed",
+          "path": "processed/BP-PRP-000001/SM_WoodenCrate01/SM_WoodenCrate01.fbx",
+          "format": "fbx",
+          "bytes": 1513212,
+          "sha256": "195a712b78918c04c6b261d87e1b98b93cca999776a432b58969e91de802d0a3"
+        },
+        {
+          "role": "processed-glb",
+          "path": "processed/BP-PRP-000001/SM_WoodenCrate01/SM_WoodenCrate01.glb",
+          "format": "glb",
+          "bytes": 501772,
+          "sha256": "6f4d8bd35694348f62116bb3614e445e80cce154fb12b0e205162f50eed9e2bc"
+        },
+        {
+          "role": "manifest",
+          "path": "processed/BP-PRP-000001/pipeline-manifest.json",
+          "format": "json",
+          "bytes": 1464,
+          "sha256": "3f1e9ab1e275a4c0f34aad12cf5bfb13e149453416f2d33c6490624bd6c4f41e"
+        }
+      ],
+      "stats": {
+        "tris": 6576,
+        "lods": [
+          6576,
+          3288,
+          1643
+        ],
+        "size": [
+          1.0622,
+          0.45,
+          0.5264
+        ],
+        "materials": 1,
+        "textureMax": 1024,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "collision": "convex",
+        "warnings": [
+          "cleanup removed 184 vertices",
+          "LOD0 6576 tris over budget 5000",
+          "generated UVs: UV1"
+        ]
+      },
+      "previews": [
+        "previews/SM_WoodenCrate01.png"
+      ],
+      "versions": [
+        {
+          "v": 1,
+          "date": "2026-12-12",
+          "note": "added",
+          "sha256": "fd9c6073acfc671e12b64666053f2805ae33aff5d3dbbcfe5c97c08c06644927"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-12",
+          "action": "add",
+          "by": "claude-session",
+          "note": "-> licensed"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "process",
+          "by": "claude-session",
+          "note": "LOD 6576/3288/1643 tris; 3 warnings"
+        }
+      ]
+    }
+  ]
+}
