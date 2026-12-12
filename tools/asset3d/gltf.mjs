@@ -92,6 +92,26 @@ function nodeMatrix(n) {
 }
 const I = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
 
+// normalized integer accessors store min/max in raw integer units (KHR_mesh_quantization)
+const NORM = { 5120: 127, 5121: 255, 5122: 32767, 5123: 65535 };
+function dequant(a, v) {
+  if (!a.normalized || !NORM[a.componentType]) return v;
+  return v.map((x) => Math.max(x / NORM[a.componentType], a.componentType === 5120 || a.componentType === 5122 ? -1 : 0));
+}
+// one MAT4 of a float accessor, or null when it cannot be read here (no buffer, meshopt-compressed, sparse)
+function readMat4(g, idx, k) {
+  const a = g.json.accessors[idx];
+  if (!a || a.sparse || a.componentType !== 5126 || a.bufferView === undefined) return null;
+  const bv = g.json.bufferViews[a.bufferView];
+  if (bv.extensions?.EXT_meshopt_compression) return null;
+  const b = g.buffers[bv.buffer];
+  if (!b) return null;
+  const stride = bv.byteStride || 64;
+  const off = (bv.byteOffset || 0) + (a.byteOffset || 0) + k * stride;
+  if (off + 64 > b.length) return null;
+  return Array.from({ length: 16 }, (_, i) => b.readFloatLE(off + i * 4));
+}
+
 function accessorTimes(g, idx) {
   const a = g.json.accessors[idx];
   return a?.max ? a.max[0] : 0;
@@ -119,31 +139,50 @@ export function inspect(file) {
   const sceneIdx = j.scene ?? 0;
   const roots = j.scenes?.[sceneIdx]?.nodes ?? (j.nodes || []).map((_, i) => i);
   const seen = new Set();
+  const world = new Map();
+  const meshNodes = [];
   const walk = (ni, parent) => {
     if (seen.has(ni + ':' + parent.join())) return;
     const n = j.nodes[ni];
     const m = mul(parent, nodeMatrix(n));
+    if (!world.has(ni)) world.set(ni, m);
     if (n.mesh !== undefined) {
       const mesh = j.meshes[n.mesh];
       triangles += meshTris[n.mesh];
       vertices += meshVerts[n.mesh];
       primitives += mesh.primitives.length;
-      for (const p of mesh.primitives) {
-        const a = j.accessors[p.attributes.POSITION];
-        if (!a.min || !a.max) continue;
-        for (let c = 0; c < 8; c++) {
-          const v = [c & 1 ? a.max[0] : a.min[0], c & 2 ? a.max[1] : a.min[1], c & 4 ? a.max[2] : a.min[2]];
-          for (let r = 0; r < 3; r++) {
-            const w = m[r] * v[0] + m[4 + r] * v[1] + m[8 + r] * v[2] + m[12 + r];
-            if (w < min[r]) min[r] = w;
-            if (w > max[r]) max[r] = w;
-          }
-        }
-      }
+      meshNodes.push({ n, m });
     }
     for (const c of n.children || []) walk(c, m);
   };
   for (const r of roots) walk(r, I);
+
+  // bounds: a skinned mesh ignores its node's transform and is placed by joint x inverse bind matrix
+  // (gltfpack bakes the quantization scale in there); joint 0 is used, which is exact in the bind pose
+  let boundsUnknown = false;
+  for (const { n, m: nodeM } of meshNodes) {
+    let m = nodeM;
+    if (n.skin !== undefined) {
+      const skin = j.skins[n.skin];
+      const jw = world.get(skin.joints[0]);
+      const ibm = skin.inverseBindMatrices === undefined ? I : readMat4(g, skin.inverseBindMatrices, 0);
+      if (!jw || !ibm) { boundsUnknown = true; continue; }
+      m = mul(jw, ibm);
+    }
+    for (const p of j.meshes[n.mesh].primitives) {
+      const a = j.accessors[p.attributes.POSITION];
+      if (!a.min || !a.max) continue;
+      const lo = dequant(a, a.min), hi = dequant(a, a.max);
+      for (let c = 0; c < 8; c++) {
+        const v = [c & 1 ? hi[0] : lo[0], c & 2 ? hi[1] : lo[1], c & 4 ? hi[2] : lo[2]];
+        for (let r = 0; r < 3; r++) {
+          const w = m[r] * v[0] + m[4 + r] * v[1] + m[8 + r] * v[2] + m[12 + r];
+          if (w < min[r]) min[r] = w;
+          if (w > max[r]) max[r] = w;
+        }
+      }
+    }
+  }
 
   const images = (j.images || []).map((img, i) => {
     const bytes = imageBytes(g, img);
@@ -157,7 +196,7 @@ export function inspect(file) {
     channels: a.channels.length,
     seconds: +Math.max(0, ...a.samplers.map((s) => accessorTimes(g, s.input))).toFixed(3),
   }));
-  const size = min[0] === Infinity ? null : [0, 1, 2].map((k) => +(max[k] - min[k]).toFixed(4));
+  const size = boundsUnknown || min[0] === Infinity ? null : [0, 1, 2].map((k) => +(max[k] - min[k]).toFixed(4));
   return {
     format: g.bytes && fs.readFileSync(file).readUInt32LE(0) === GLB_MAGIC ? 'glb' : 'gltf',
     generator: j.asset.generator || null,
@@ -179,6 +218,7 @@ export function inspect(file) {
     morphTargets,
     extensionsUsed: j.extensionsUsed || [],
     extensionsRequired: j.extensionsRequired || [],
+    boundsNote: boundsUnknown ? 'skinned mesh with a compressed or missing inverse bind matrix: size not measured' : null,
     bbox: size ? { min: min.map((v) => +v.toFixed(4)), max: max.map((v) => +v.toFixed(4)), size } : null,
   };
 }
