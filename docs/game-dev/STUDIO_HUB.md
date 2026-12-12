@@ -33,6 +33,7 @@ UE5 전용 항목(Lyra, GAS, Nanite, Lumen)은 `.uproject` 가 있는 프로젝�
 
 | 세션 | 대상 파일/폴더 | 시작일 |
 |---|---|---|
+| 클라우드(벤치마크) | **GENRE LAB 12종 장르 벤치마크 + 기능 보강**(브랜치 `claude/pensive-edison-ikjwtp`): `apps/game-lab/{arena-tactics,beat-lab,brickstar,lumen,nightbloom,orbit-golf,prismine,riftward,rogue-legends,starfall,turbo-lap,volthop}/`(각 게임 `BENCHMARK.md`·`game.json` version/controls/benchmark·규칙·테스트), `tools/portal/export-bitpark-feed.mjs`(피드에 version·controls·benchmark), `docs/game-dev/bitpark/README.md` | 2026-12-12 |
 | 허브(클라우드) | **BITPARK 3D 에셋 파이프라인(라이선스 게이트·라이브러리·Tripo API·Unity BITPARK 메뉴)**: 새 `tools/asset-library/`, 새 `assets3d/`, 새 `docs/3d/`, 새 `apps/unity-studio/Assets/Editor/Bitpark/`, 새 `Assets/Scripts/Core/Library/`, 새 `Tests/EditMode/AssetCatalogTests.cs`, `UnityCompileCheck~/*.csproj`(포함 한 줄), `CLAUDE.md`(3D 절 추가) | 2026-12-12 |
 | 허브(클라우드) | **BITPARK 3D 에셋 파이프라인(조사·설계·공통 도구)**: 새 `tools/asset-library/`, 새 `docs/3d/`, 새 `apps/unity-studio/Assets/Editor/BITPARK/`·`Assets/Scripts/Core/Pipeline/AssetLibrary.cs`(+테스트), `apps/unity-studio/BlenderPipeline~/normalize_asset.py`(새 파일, 기존 pipeline.py 재사용만), `CLAUDE.md`(3D 체크리스트 절 추가), `.gitignore`(assets-3d 원본 폴더) | 2026-12-12 |
 | 허브(클라우드) | **Control Center Gameplay·Characters 탭(로드맵 10단계 이어서)** (푸시 완료, 창 모습은 PC 확인 전): `apps/unity-studio/Assets/Editor/Pipeline/ControlCenterWindow.cs`, 새 `Assets/Scripts/Core/GameplayReport.cs`, 새 `Core/Pipeline/CharacterReport.cs`, 새 `Tests/EditMode/GameplayReportTests.cs`·`CharacterReportTests.cs`, `DEVELOPMENT_ROADMAP.md`(10·12단계 줄) | 2026-12-12 |
