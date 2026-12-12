@@ -1,0 +1,47 @@
+{
+  "name": "eternal-world",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "BITPARK ETERNAL WORLD — 방치형 브라우저 MMORPG (서버 권한 기반 성장 · GP/SP 원장)",
+  "scripts": {
+    "dev": "concurrently -n server,client \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "tsx watch server/main.ts",
+    "dev:client": "vite --port 3300",
+    "build": "tsc --noEmit && vite build",
+    "start": "tsx server/main.ts",
+    "migrate": "tsx server/migrate.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "export:unity": "tsx tools/export-unity-data.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@fastify/static": "^8.3.0",
+    "fastify": "^5.12.8",
+    "pg": "^8.23.1",
+    "phaser": "^3.90.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "ws": "^8.23.2",
+    "zustand": "^4.5.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^4.7.0",
+    "autoprefixer": "^10.7.1",
+    "concurrently": "^9.2.5",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^3.4.19",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vitest": "^2.1.9"
+  }
+}

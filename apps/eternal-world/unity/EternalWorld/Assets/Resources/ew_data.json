@@ -1,0 +1,369 @@
+{
+  "version": 1,
+  "classes": [
+    {
+      "id": "warrior",
+      "name": "워리어",
+      "desc": "단단한 방어와 묵직한 근접 공격",
+      "color": "#d9534f",
+      "interval": 1.2
+    },
+    {
+      "id": "mage",
+      "name": "메이지",
+      "desc": "느리지만 강력한 원거리 마법",
+      "color": "#7b6cf6",
+      "interval": 1.5
+    },
+    {
+      "id": "ranger",
+      "name": "레인저",
+      "desc": "빠른 사격과 높은 치명타",
+      "color": "#3fb37f",
+      "interval": 1
+    },
+    {
+      "id": "assassin",
+      "name": "어쌔신",
+      "desc": "연속 공격과 치명적인 일격",
+      "color": "#e0a526",
+      "interval": 0.75
+    }
+  ],
+  "zones": [
+    {
+      "id": "aether_plains",
+      "name": "에테르 왕국 외곽 초원",
+      "desc": "모험이 시작되는 평화로운 들판",
+      "minLevel": 1,
+      "maxLevel": 10,
+      "monsters": [
+        "slime",
+        "boar",
+        "goblin"
+      ],
+      "nodes": [
+        "oak",
+        "copper",
+        "pond",
+        "meadow"
+      ],
+      "ground": "#6fae5a",
+      "accent": "#9ad07a"
+    },
+    {
+      "id": "ancient_forest",
+      "name": "고대 숲",
+      "desc": "오래된 나무정령이 잠든 깊은 숲",
+      "minLevel": 10,
+      "maxLevel": 20,
+      "monsters": [
+        "wolf",
+        "treant",
+        "shade_archer"
+      ],
+      "nodes": [
+        "elder",
+        "stream",
+        "moon_glade"
+      ],
+      "ground": "#3f7a45",
+      "accent": "#5f9c5a"
+    },
+    {
+      "id": "deep_mine",
+      "name": "지하 광산",
+      "desc": "코볼트와 골렘이 지키는 광맥",
+      "minLevel": 20,
+      "maxLevel": 30,
+      "monsters": [
+        "cave_bat",
+        "kobold",
+        "golem"
+      ],
+      "nodes": [
+        "iron",
+        "silver"
+      ],
+      "ground": "#5b5148",
+      "accent": "#7d6f60"
+    },
+    {
+      "id": "frost_canyon",
+      "name": "얼음 협곡",
+      "desc": "서리 비룡이 둥지를 튼 차가운 협곡",
+      "minLevel": 30,
+      "maxLevel": 45,
+      "monsters": [
+        "frost_wolf",
+        "ice_troll",
+        "frost_wyrm"
+      ],
+      "nodes": [
+        "frost_pine",
+        "mithril",
+        "ice_lake",
+        "lotus_pool"
+      ],
+      "ground": "#aecde0",
+      "accent": "#d8ecf7"
+    }
+  ],
+  "monsters": [
+    {
+      "id": "slime",
+      "name": "초록 슬라임",
+      "level": 1,
+      "hp": 105,
+      "atk": 5,
+      "def": 2,
+      "exp": 11,
+      "color": "#6fdc6f",
+      "boss": false
+    },
+    {
+      "id": "boar",
+      "name": "들판 멧돼지",
+      "level": 4,
+      "hp": 370,
+      "atk": 13,
+      "def": 6,
+      "exp": 43,
+      "color": "#9b6a43",
+      "boss": false
+    },
+    {
+      "id": "goblin",
+      "name": "고블린 척후병",
+      "level": 8,
+      "hp": 949,
+      "atk": 22,
+      "def": 13,
+      "exp": 108,
+      "color": "#7fa34a",
+      "boss": false
+    },
+    {
+      "id": "wolf",
+      "name": "숲 늑대",
+      "level": 12,
+      "hp": 1717,
+      "atk": 32,
+      "def": 19,
+      "exp": 190,
+      "color": "#8d8f99",
+      "boss": false
+    },
+    {
+      "id": "treant",
+      "name": "어린 나무정령",
+      "level": 15,
+      "hp": 2398,
+      "atk": 39,
+      "def": 24,
+      "exp": 260,
+      "color": "#4f7d3a",
+      "boss": false
+    },
+    {
+      "id": "shade_archer",
+      "name": "그림자 궁수",
+      "level": 18,
+      "hp": 3158,
+      "atk": 46,
+      "def": 29,
+      "exp": 336,
+      "color": "#5a4a7a",
+      "boss": false
+    },
+    {
+      "id": "cave_bat",
+      "name": "동굴 박쥐",
+      "level": 21,
+      "hp": 3992,
+      "atk": 53,
+      "def": 34,
+      "exp": 419,
+      "color": "#5c4b5f",
+      "boss": false
+    },
+    {
+      "id": "kobold",
+      "name": "코볼트 광부",
+      "level": 25,
+      "hp": 5209,
+      "atk": 63,
+      "def": 40,
+      "exp": 538,
+      "color": "#b08a4a",
+      "boss": false
+    },
+    {
+      "id": "golem",
+      "name": "바위 골렘",
+      "level": 29,
+      "hp": 6538,
+      "atk": 73,
+      "def": 46,
+      "exp": 666,
+      "color": "#8a8a7a",
+      "boss": false
+    },
+    {
+      "id": "frost_wolf",
+      "name": "서리 늑대",
+      "level": 32,
+      "hp": 7604,
+      "atk": 80,
+      "def": 51,
+      "exp": 767,
+      "color": "#bfe3ff",
+      "boss": false
+    },
+    {
+      "id": "ice_troll",
+      "name": "얼음 트롤",
+      "level": 37,
+      "hp": 9506,
+      "atk": 92,
+      "def": 59,
+      "exp": 945,
+      "color": "#8fc3e0",
+      "boss": false
+    },
+    {
+      "id": "frost_wyrm",
+      "name": "서리 비룡 새끼",
+      "level": 43,
+      "hp": 11981,
+      "atk": 106,
+      "def": 69,
+      "exp": 1174,
+      "color": "#6fa8dc",
+      "boss": false
+    }
+  ],
+  "nodes": [
+    {
+      "id": "oak",
+      "name": "참나무",
+      "skill": "woodcutting",
+      "reqLevel": 1,
+      "actionSec": 6
+    },
+    {
+      "id": "elder",
+      "name": "고목",
+      "skill": "woodcutting",
+      "reqLevel": 10,
+      "actionSec": 9
+    },
+    {
+      "id": "frost_pine",
+      "name": "서리 소나무",
+      "skill": "woodcutting",
+      "reqLevel": 25,
+      "actionSec": 12
+    },
+    {
+      "id": "copper",
+      "name": "구리 광맥",
+      "skill": "mining",
+      "reqLevel": 1,
+      "actionSec": 6
+    },
+    {
+      "id": "iron",
+      "name": "철 광맥",
+      "skill": "mining",
+      "reqLevel": 15,
+      "actionSec": 9
+    },
+    {
+      "id": "silver",
+      "name": "은 광맥",
+      "skill": "mining",
+      "reqLevel": 25,
+      "actionSec": 11
+    },
+    {
+      "id": "mithril",
+      "name": "미스릴 광맥",
+      "skill": "mining",
+      "reqLevel": 35,
+      "actionSec": 14
+    },
+    {
+      "id": "pond",
+      "name": "초원 연못",
+      "skill": "fishing",
+      "reqLevel": 1,
+      "actionSec": 7
+    },
+    {
+      "id": "stream",
+      "name": "숲 시냇물",
+      "skill": "fishing",
+      "reqLevel": 10,
+      "actionSec": 10
+    },
+    {
+      "id": "ice_lake",
+      "name": "얼음 호수",
+      "skill": "fishing",
+      "reqLevel": 25,
+      "actionSec": 13
+    },
+    {
+      "id": "meadow",
+      "name": "초원 풀숲",
+      "skill": "herbalism",
+      "reqLevel": 1,
+      "actionSec": 5
+    },
+    {
+      "id": "moon_glade",
+      "name": "달빛 숲속 빈터",
+      "skill": "herbalism",
+      "reqLevel": 10,
+      "actionSec": 8
+    },
+    {
+      "id": "lotus_pool",
+      "name": "서리 연못",
+      "skill": "herbalism",
+      "reqLevel": 30,
+      "actionSec": 12
+    }
+  ],
+  "strikes": [
+    {
+      "id": "w_smash",
+      "classId": "warrior",
+      "name": "강타",
+      "icon": "🔨",
+      "cooldown": 6
+    },
+    {
+      "id": "m_fireball",
+      "classId": "mage",
+      "name": "화염구",
+      "icon": "☄️",
+      "cooldown": 6
+    },
+    {
+      "id": "r_pierce",
+      "classId": "ranger",
+      "name": "관통 사격",
+      "icon": "🏹",
+      "cooldown": 5
+    },
+    {
+      "id": "a_assassinate",
+      "classId": "assassin",
+      "name": "암살",
+      "icon": "🗡️",
+      "cooldown": 6
+    }
+  ]
+}

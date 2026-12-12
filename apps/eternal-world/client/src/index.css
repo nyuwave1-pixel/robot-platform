@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+body { margin: 0; background: #0b0d14; color: #e8eaf2; font-family: "Noto Sans KR", system-ui, sans-serif; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+.panel { background: linear-gradient(180deg, rgba(30,34,56,.94), rgba(16,18,30,.96)); border: 1px solid rgba(247,199,91,.28); box-shadow: 0 0 0 1px rgba(0,0,0,.6) inset, 0 10px 30px rgba(0,0,0,.45); border-radius: 14px; }
+.panel-title { font-family: Cinzel, serif; letter-spacing: .08em; color: #f7c75b; }
+.btn { border-radius: 10px; padding: .45rem .8rem; font-weight: 700; font-size: .85rem; transition: transform .08s, filter .15s; }
+.btn:active { transform: translateY(1px) scale(.98); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-gold { background: linear-gradient(180deg, #ffd977, #d99a1c); color: #2a1b00; box-shadow: 0 2px 0 #8a5d08, 0 0 14px rgba(247,199,91,.35); }
+.btn-dark { background: #252a42; color: #e8eaf2; border: 1px solid #3b4266; }
+.btn-blue { background: linear-gradient(180deg, #6fc3ff, #2f7fd0); color: #041526; box-shadow: 0 2px 0 #1b4f86; }
+.bar { height: 8px; border-radius: 9999px; background: rgba(255,255,255,.08); overflow: hidden; }
+.bar > i { display: block; height: 100%; border-radius: 9999px; transition: width .4s; }
+.scroll-thin::-webkit-scrollbar { width: 6px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #3b4266; border-radius: 6px; }
+.tag { font-size: .68rem; padding: .05rem .4rem; border-radius: 6px; font-weight: 700; }
+@keyframes pop { 0% { transform: scale(.85); opacity: 0 } 100% { transform: scale(1); opacity: 1 } }
+.pop { animation: pop .18s ease-out; }
+
+/* 아레나 대결 연출: 맞으면 흔들리고 숫자가 튀어 오른다 */
+@keyframes fx-shake { 0%,100% { transform: translateX(0) } 20% { transform: translateX(-5px) } 40% { transform: translateX(4px) } 60% { transform: translateX(-3px) } 80% { transform: translateX(2px) } }
+@keyframes fx-rise { 0% { transform: translate(-50%, 6px) scale(.7); opacity: 0 } 20% { transform: translate(-50%, -6px) scale(1.15); opacity: 1 } 100% { transform: translate(-50%, -30px) scale(1); opacity: 0 } }
+@keyframes fx-flash { 0% { opacity: .55 } 100% { opacity: 0 } }
+.fx-shake { animation: fx-shake .28s ease-out; }
+.fx-rise { position: absolute; left: 50%; top: 38%; pointer-events: none; font-weight: 800; text-shadow: 0 2px 0 #000, 0 0 10px rgba(0,0,0,.6); animation: fx-rise .7s ease-out forwards; }
+.fx-flash { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; animation: fx-flash .35s ease-out forwards; }
+@media (prefers-reduced-motion: reduce) { .fx-shake { animation: none; } .fx-flash { animation: none; opacity: 0; } }
