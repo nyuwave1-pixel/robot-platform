@@ -39,3 +39,6 @@ crashlytics-build.properties
 /UnityCompileCheck~/bin/
 /UnityCompileCheck~/obj/
 !/UnityCompileCheck~/UnityCompileCheck.csproj
+
+# BITPARK ▸ Build Asset Bundle output
+/AssetBundles/
