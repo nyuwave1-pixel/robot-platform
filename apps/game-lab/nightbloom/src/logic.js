@@ -31,6 +31,22 @@ export const CHARMS = {
   hands:  { name: '빠른 손', en: 'Quick Hands',     icon: '✋', about: '재사용 대기 −8%', aboutEn: 'Cooldowns −8%' },
 };
 export const MAX_LV = 5, MAX_WEAPONS = 4, MAX_CHARMS = 4;
+// ---- evolutions: a weapon at max level whose paired charm is owned can bloom into its final form. The form is always
+// offered first at the next level-up (never left to luck) and replaces the weapon's numbers with the ones below. ----
+export const EVOLVES = {
+  spark:  { charm: 'hands',  name: '새벽별 지팡이', en: 'Daystar Wand',   icon: '✹', about: '불티 5발, 적 3마리를 꿰뚫습니다', aboutEn: '5 sparks that pierce 3 foes', dmg: 24, cd: 0.45, n: 5, pierce: 3 },
+  aura:   { charm: 'heart',  name: '해맞이 후광', en: 'Sunrise Halo',     icon: '❂', about: '더 넓고 뜨겁게 — 적을 태울 때마다 체력 +0.5', aboutEn: 'Wider and hotter — heals 0.5 HP each time it burns foes', dmg: 16, cd: 0.4, r: 132, heal: 0.5 },
+  moths:  { charm: 'boots',  name: '은하 나방', en: 'Galaxy Moths',       icon: '✺', about: '나방 8마리가 더 넓게, 더 자주 부딪칩니다', aboutEn: '8 moths on a wider orbit that strike more often', dmg: 26, n: 8, r: 112, hitCd: 0.35 },
+  thorns: { charm: 'ember',  name: '불가시 폭풍', en: 'Emberthorn Storm', icon: '❉', about: '가시 20개가 멀리 날아가 6마리를 꿰뚫습니다', aboutEn: '20 thorns that fly far and pierce 6 foes', dmg: 30, cd: 1.7, n: 20, pierce: 6, life: 1.3 },
+  comet:  { charm: 'magnet', name: '유성우', en: 'Meteor Shower',         icon: '☼', about: '혜성 3개가 한꺼번에 떨어집니다', aboutEn: 'Three comets fall at once', dmg: 70, cd: 1.6, r: 110, n: 3 },
+};
+/** A weapon can bloom when it is at max level, not evolved yet, and its paired charm is owned (any level). */
+export const canEvolve = (S, k) => !!EVOLVES[k] && S.weapons[k] === MAX_LV && !S.evolved[k] && (S.charms[EVOLVES[k].charm] || 0) > 0;
+/** The numbers a weapon uses right now (its level row, or the evolved form). */
+export function weaponStats(S, k) {
+  const W = WEAPONS[k], L = (S.weapons[k] || 1) - 1, E = S.evolved[k] ? EVOLVES[k] : null, at = (f, d) => (E && E[f] != null ? E[f] : W[f] ? W[f][L] : d);
+  return { dmg: at('dmg', 0), cd: at('cd', 0), n: at('n', 1), r: at('r', 0), pierce: E && E.pierce ? E.pierce : k === 'thorns' ? 3 : 1, life: E && E.life ? E.life : k === 'thorns' ? 0.9 : 1.4, hitCd: E && E.hitCd ? E.hitCd : 0.5, heal: E && E.heal ? E.heal : 0, evo: !!E };
+}
 
 // ---- creatures ----
 export const FOES = {
@@ -58,7 +74,7 @@ export function newGame(nightId) {
     weapons: { spark: 1 }, charms: {}, cd: { spark: 0.5, aura: 0, thorns: 0, comet: 0 }, orbitA: 0,
     foes: [], shots: [], gems: [], blasts: [], bolts: [], bossCd: 3,
     level: 1, xp: 0, need: 5, offer: null, queue: 0,
-    kills: 0, dmgDealt: 0, boss: null, events: [], result: null,
+    evolved: {}, dmgBy: {}, kills: 0, dmgDealt: 0, boss: null, events: [], result: null,
   };
 }
 
@@ -77,9 +93,10 @@ export function stats(S) {
   const c = S.charms;
   return { speed: 120 * (1 + 0.1 * (c.boots || 0)), pickup: 72 * (1 + 0.4 * (c.magnet || 0)), dmg: 1 + 0.1 * (c.ember || 0), cd: 1 - 0.08 * (c.hands || 0), regen: 0.3 * (c.heart || 0) };
 }
-/** The upgrades that can still be taken: weapons/charms below max, new ones while there are free slots. */
+/** The upgrades that can still be taken: ready evolutions first, weapons/charms below max, new ones while there are free slots. */
 export function upgradePool(S) {
   const out = [];
+  for (const k of Object.keys(S.weapons)) if (canEvolve(S, k)) out.push({ kind: 'e', k });
   for (const k of Object.keys(WEAPONS)) if (lv(S, k) ? lv(S, k) < MAX_LV : Object.keys(S.weapons).length < MAX_WEAPONS) out.push({ kind: 'w', k });
   for (const k of Object.keys(CHARMS)) if ((S.charms[k] || 0) ? S.charms[k] < MAX_LV : Object.keys(S.charms).length < MAX_CHARMS) out.push({ kind: 'c', k });
   return out;
@@ -88,11 +105,13 @@ function openLevelUp(S) {
   const pool = upgradePool(S);
   if (!pool.length) { S.p.hp = Math.min(S.p.max, S.p.hp + 30); return; }
   const pick = [];
+  while (pick.length < 3 && pool.length && pool[0].kind === 'e') pick.push(pool.shift());   // a ready evolution is always on the table
   while (pick.length < 3 && pool.length) pick.push(pool.splice(Math.floor(S.rand() * pool.length), 1)[0]);
   S.offer = pick; S.events.push({ levelUp: S.level });
 }
 function take(S, o) {
-  if (o.kind === 'w') { S.weapons[o.k] = lv(S, o.k) + 1; if (S.cd[o.k] == null) S.cd[o.k] = 0; }
+  if (o.kind === 'e') { if (!canEvolve(S, o.k)) return; S.evolved[o.k] = true; S.cd[o.k] = 0; S.events.push({ evolve: o.k, x: S.p.x, y: S.p.y }); }
+  else if (o.kind === 'w') { S.weapons[o.k] = lv(S, o.k) + 1; if (S.cd[o.k] == null) S.cd[o.k] = 0; }
   else { S.charms[o.k] = (S.charms[o.k] || 0) + 1; if (o.k === 'heart') { S.p.max += 20; S.p.hp += 20; } }
   S.events.push({ took: o });
 }
@@ -119,7 +138,7 @@ function spawnTick(S) {
 
 // ---- damage ----
 function hurt(S, f, dmg, from) {
-  if (f.hp <= 0) return; const d = Math.round(dmg * stats(S).dmg); f.hp -= d; S.dmgDealt += d;
+  if (f.hp <= 0) return; const d = Math.round(dmg * stats(S).dmg); f.hp -= d; S.dmgDealt += d; S.dmgBy[from] = (S.dmgBy[from] || 0) + d;
   S.events.push({ hit: from, x: f.x, y: f.y, d, foe: f.kind });
   if (f.hp <= 0) {
     S.kills++; S.events.push({ kill: f.kind, x: f.x, y: f.y });
@@ -134,31 +153,32 @@ function nearest(S, x, y, maxD = 1e9) { let best = null, bd = maxD * maxD; for (
 function fireWeapons(S) {
   const p = S.p, st = stats(S);
   for (const k of Object.keys(S.weapons)) {
-    const L = S.weapons[k] - 1, W = WEAPONS[k];
+    const W = weaponStats(S, k);
     if (k === 'moths') continue;
-    S.cd[k] -= TICK; if (S.cd[k] > 0) continue; S.cd[k] = W.cd[L] * st.cd;
+    S.cd[k] -= TICK; if (S.cd[k] > 0) continue; S.cd[k] = W.cd * st.cd;
     if (k === 'spark') {
       const f = nearest(S, p.x, p.y, 420); if (!f) { S.cd[k] = 0.1; continue; }
       const dx = f.x - p.x, dy = f.y - p.y, l = Math.sqrt(dx * dx + dy * dy) || 1;
-      for (let i = 0; i < W.n[L]; i++) { const a = (i - (W.n[L] - 1) / 2) * 0.18, c = cs(a), s = sn(a), ux = dx / l, uy = dy / l; if (S.shots.length < SHOT_CAP) S.shots.push({ k, x: p.x, y: p.y, vx: (ux * c - uy * s) * 360, vy: (ux * s + uy * c) * 360, life: 1.4, dmg: W.dmg[L], pierce: 1 }); }
+      for (let i = 0; i < W.n; i++) { const a = (i - (W.n - 1) / 2) * 0.18, c = cs(a), s = sn(a), ux = dx / l, uy = dy / l; if (S.shots.length < SHOT_CAP) S.shots.push({ k, x: p.x, y: p.y, vx: (ux * c - uy * s) * 360, vy: (ux * s + uy * c) * 360, life: W.life, dmg: W.dmg, pierce: W.pierce, evo: W.evo }); }
       S.events.push({ fire: k });
     } else if (k === 'aura') {
-      const r = W.r[L]; for (const f of S.foes) { const dx = f.x - p.x, dy = f.y - p.y; if (dx * dx + dy * dy < (r + FOES[f.kind].r) ** 2) hurt(S, f, W.dmg[L], k); }
+      const r = W.r; let burned = false; for (const f of S.foes) { const dx = f.x - p.x, dy = f.y - p.y; if (dx * dx + dy * dy < (r + FOES[f.kind].r) ** 2) { hurt(S, f, W.dmg, k); burned = true; } }
+      if (burned && W.heal) p.hp = Math.min(p.max, p.hp + W.heal);
     } else if (k === 'thorns') {
-      const n = W.n[L], off = S.t * 0.07; for (let i = 0; i < n; i++) { const a = off + (TAU * i) / n; if (S.shots.length < SHOT_CAP) S.shots.push({ k, x: p.x, y: p.y, vx: cs(a) * 300, vy: sn(a) * 300, life: 0.9, dmg: W.dmg[L], pierce: 3 }); }
+      const n = W.n, off = S.t * 0.07; for (let i = 0; i < n; i++) { const a = off + (TAU * i) / n; if (S.shots.length < SHOT_CAP) S.shots.push({ k, x: p.x, y: p.y, vx: cs(a) * 300, vy: sn(a) * 300, life: W.life, dmg: W.dmg, pierce: W.pierce, evo: W.evo }); }
       S.events.push({ fire: k });
     } else if (k === 'comet') {
       const near = S.foes.filter((f) => f.hp > 0 && Math.abs(f.x - p.x) < 300 && Math.abs(f.y - p.y) < 240);
       if (!near.length) { S.cd[k] = 0.2; continue; }
-      const f = near[Math.floor(S.rand() * near.length)]; S.blasts.push({ x: f.x, y: f.y, t: 0.35, r: W.r[L], dmg: W.dmg[L] }); S.events.push({ comet: true, x: f.x, y: f.y });
+      for (let i = 0; i < W.n; i++) { const f = near[Math.floor(S.rand() * near.length)]; S.blasts.push({ x: f.x, y: f.y, t: 0.35 + i * 0.12, r: W.r, dmg: W.dmg }); S.events.push({ comet: true, x: f.x, y: f.y }); }
     }
   }
   // moths: fixed orbit, each foe can be struck by moths every 0.5 s
   if (S.weapons.moths) {
-    const L = S.weapons.moths - 1, W = WEAPONS.moths; S.orbitA += 3.2 * TICK;
-    for (let i = 0; i < W.n[L]; i++) {
-      const a = S.orbitA + (TAU * i) / W.n[L], mx = p.x + cs(a) * W.r[L], my = p.y + sn(a) * W.r[L];
-      for (const f of S.foes) { const R = FOES[f.kind].r + 9; if (f.hitCd <= 0 && Math.abs(f.x - mx) < R && Math.abs(f.y - my) < R) { hurt(S, f, W.dmg[L], 'moths'); f.hitCd = 0.5; } }
+    const W = weaponStats(S, 'moths'); S.orbitA += 3.2 * TICK;
+    for (let i = 0; i < W.n; i++) {
+      const a = S.orbitA + (TAU * i) / W.n, mx = p.x + cs(a) * W.r, my = p.y + sn(a) * W.r;
+      for (const f of S.foes) { const R = FOES[f.kind].r + 9; if (f.hitCd <= 0 && Math.abs(f.x - mx) < R && Math.abs(f.y - my) < R) { hurt(S, f, W.dmg, 'moths'); f.hitCd = W.hitCd; } }
     }
   }
 }
@@ -169,7 +189,7 @@ function end(S, won) {
   const fast = won && S.bossAt != null ? Math.max(0, 120 - Math.floor((S.t - S.bossAt) / 30)) * 20 : 0;   // a quick boss kill is worth up to 2400
   const score = S.kills * 10 + Math.round(S.dmgDealt / 20) + (S.level - 1) * 100 + (won ? 2500 + hp * 15 + fast : 0);
   const G = S.N.grade;
-  S.result = { won, score, grade: !won ? 'C' : score >= G.S ? 'S' : score >= G.A ? 'A' : score >= G.B ? 'B' : 'C', kills: S.kills, level: S.level, seconds: sec, hp };
+  S.result = { won, score, grade: !won ? 'C' : score >= G.S ? 'S' : score >= G.A ? 'A' : score >= G.B ? 'B' : 'C', kills: S.kills, level: S.level, seconds: sec, hp, evolved: Object.keys(S.evolved).length, dmgBy: { ...S.dmgBy } };
 }
 
 /** One tick. Returns false once the night has ended. While a level-up is open only the pick codes 9..11 count. */

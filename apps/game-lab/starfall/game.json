@@ -8,12 +8,97 @@
   "summary": "오리지널 세로 슈팅 — 3개 스테이지·보스 3종(다단 페이즈), 그레이즈·폭탄·파워업, 아이템 회수선. 결정적 시뮬레이션(자체 sin/cos), 틱 입력 기록 리플레이 검증, 키보드·터치(끌어서 이동), 한국어/영어.",
   "learnedFrom": [],
   "portal": {
-    "airobotphysical": { "message": "game_result", "rpByGrade": { "S": 30, "A": 22, "B": 15, "C": 8 }, "rpReward": 30 },
-    "bitpark": { "sdk": "1.0.0", "verify": "src/verify.js", "levels": "src/levels.js", "status": "verify-ready (not registered)", "metric": "score (higher is better)", "proof": "{ inputs: run-length per-tick input codes }" }
+    "airobotphysical": {
+      "message": "game_result",
+      "rpByGrade": {
+        "S": 30,
+        "A": 22,
+        "B": 15,
+        "C": 8
+      },
+      "rpReward": 30
+    },
+    "bitpark": {
+      "sdk": "1.0.0",
+      "verify": "src/verify.js",
+      "levels": "src/levels.js",
+      "status": "verify-ready (not registered)",
+      "metric": "score (higher is better)",
+      "proof": "{ inputs: run-length per-tick input codes }"
+    }
   },
   "items": [
-    { "id": "starfall-ship-aurora", "name": "오로라 기체", "kind": "game_item", "currency": "PP", "price": 200, "effect": "cosmetic" },
-    { "id": "starfall-shots-plasma", "name": "플라즈마 탄", "kind": "game_item", "currency": "PP", "price": 150, "effect": "cosmetic" },
-    { "id": "starfall-continue", "name": "이어하기 토큰", "kind": "game_item", "currency": "PP", "price": 60, "effect": "unranked", "consumable": true }
-  ]
+    {
+      "id": "starfall-ship-aurora",
+      "name": "오로라 기체",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 200,
+      "effect": "cosmetic"
+    },
+    {
+      "id": "starfall-shots-plasma",
+      "name": "플라즈마 탄",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 150,
+      "effect": "cosmetic"
+    },
+    {
+      "id": "starfall-continue",
+      "name": "이어하기 토큰",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 60,
+      "effect": "unranked",
+      "consumable": true
+    }
+  ],
+  "version": "0.8.0",
+  "controls": {
+    "keyboard": [
+      "←↑→↓ / WASD 이동",
+      "Shift 집중(느리게, 판정점 표시)",
+      "X 폭탄",
+      "P / Esc 일시정지",
+      "M 소리 켬·끔"
+    ],
+    "touch": [
+      "화면을 끌어서 이동",
+      "집중 버튼(누를 때마다 켬·끔)",
+      "폭탄 버튼"
+    ],
+    "gamepad": [
+      "왼쪽 스틱 / 십자키 이동",
+      "A · RB · RT 집중(누르는 동안)",
+      "X · B 폭탄",
+      "Start 일시정지",
+      "메뉴 선택은 미지원(키보드·터치로 선택)"
+    ]
+  },
+  "benchmark": {
+    "file": "BENCHMARK.md",
+    "references": [
+      "동방 프로젝트 시리즈(탄막 슈팅)",
+      "도돈파치 시리즈(아케이드 탄막)",
+      "이카루가(패턴형 슈팅)"
+    ],
+    "implemented": [
+      "아케이드 런: 세 스테이지 연속 진행(목숨·파워·폭탄·점수 이월, 스테이지 클리어 보너스)",
+      "점수 익스텐드(런에서 12만·26만 점에 목숨 +1)",
+      "게임패드 조작",
+      "보스 이름·페이즈·남은 시간 HUD",
+      "런 결과 화면의 스테이지별 기록"
+    ],
+    "remaining": [
+      "난이도 선택(쉬움/보통/어려움)",
+      "점수 배율·체인 시스템",
+      "리플레이 다시 보기",
+      "연습 모드(보스·페이즈 선택)",
+      "첫 플레이 튜토리얼",
+      "게임패드 메뉴 조작·키 설정",
+      "기체(샷 타입) 선택",
+      "접근성 옵션(탄 색·대비, 화면 흔들림 세부 조절)"
+    ]
+  }
 }

@@ -80,6 +80,13 @@ export const stTip = (k) => ((lang === 'en' ? ST : ST_KO)[k] || [k, ''])[1];
 
 // interface lines: Korean original → English
 const UI = {
+  '비약': 'Flasks', '불꽃 비약': 'Blaze Flask', '적 하나에게 피해 20': 'Deal 20 to one foe', '철갑 비약': 'Ironhide Flask', '방어 12': 'Block 12',
+  '활력 비약': 'Vigor Flask', '에너지 +2': 'Energy +2', '치유 비약': 'Mending Flask', '체력 15 회복': 'Heal 15', '안개 비약': 'Haze Flask', '모든 적 약화 3': 'All foes Weak 3',
+  '통찰 비약': 'Insight Flask', '카드 3장 뽑기': 'Draw 3 cards', '빈 비약 칸': 'Empty flask slot', '에너지 없이 사용 · 키 {k}': 'Costs no Energy · key {k}',
+  '비약 획득: ': 'Flask found: ', '비약 칸이 가득 차서 두고 갑니다: ': 'Your belt is full, so you leave it behind: ', '비약 칸 가득': 'belt full', '마신 비약': 'Flasks used',
+  '비약(🧪)은 전투 중 에너지 없이 마십니다: Z · X · C · 뽑을 카드 A · 버린 카드 S 로 더미 확인': 'Flasks (🧪) are drunk in combat at no Energy cost: Z · X · C · view the draw pile with A and the discard pile with S',
+  '지금 턴을 끝내면: 적의 공격 합계 {t}, 방어로 {b} 막고 체력 {l} 잃음': 'If you end the turn now: foes attack for {t}, your Block stops {b}, you lose {l} HP',
+  '치명상': 'lethal', '모두 막음': 'all blocked', '소멸한 카드': 'Exhausted cards', '이름순으로 보여 줍니다 — 뽑히는 순서는 알 수 없습니다.': 'Shown by name — the draw order stays hidden.', '비어 있습니다': 'Empty',
   '부활의 깃털': 'Phoenix feather', '원정에서 쓰러졌을 때 체력 절반으로 다시 일어섭니다. 쓴 원정은 순위·포인트에서 빠집니다 (연습용).': 'Stand up again at half health after a defeat. The run then leaves rankings and points (practice).',
   '깃털을 쓰지 못했습니다': 'Could not use a feather', '다시 일어섰다! 이 원정은 연습 기록이 됩니다': 'Back on your feet! This run is now practice',
   '부활의 깃털을 쓴 연습 원정이라 순위·포인트에 들어가지 않습니다.': 'A feather was used, so this practice run does not count for rankings or points.',

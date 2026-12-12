@@ -1,6 +1,6 @@
 // Test bot: tries every legal swap on a copy of the run and keeps the one with the best score + goal progress.
 // Used by the tests (every level must be winnable) and tools/calibrate.mjs (star scores).
-import { listMoves, move, goalState } from './logic.js';
+import { listMoves, move, goalState, RELIC } from './logic.js';
 const clone = (S) => { const c = structuredClone({ ...S, L: null, phases: [] }); c.L = S.L; return c; };
 function value(S) {
   if (S.result) return S.result.won ? 1e6 + S.score : -1e6;
@@ -9,6 +9,7 @@ function value(S) {
     if (g.kind === 'ice' || g.kind === 'boulder') v -= g.have * 400;
     else if (g.kind === 'gem') v += g.have * 120;
     else if (g.kind === 'score') v += Math.min(g.have, g.need) * 0.5;
+    else if (g.kind === 'relic') { v -= g.have * 1500; S.cell.forEach((c, i) => { if (c && c.c === RELIC) v += ((i / S.w) | 0) * 150; }); }
   }
   return v;
 }

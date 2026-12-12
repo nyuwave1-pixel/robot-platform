@@ -19,6 +19,6 @@ export function verify(levelIndex0, proof) {
   const S = replay(L.level, codes);
   if (!S.result) return { ok: false };
   const r = S.result;
-  return { ok: r.won, metric: r.won ? r.score : 0, won: r.won, score: r.score, grade: r.grade, kills: r.kills, level: r.level, seconds: r.seconds, hp: r.hp };
+  return { ok: r.won, metric: r.won ? r.score : 0, won: r.won, score: r.score, grade: r.grade, kills: r.kills, level: r.level, seconds: r.seconds, hp: r.hp, evolved: r.evolved };
 }
 export { NIGHTS };

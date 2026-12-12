@@ -1,7 +1,7 @@
 // PRISMINE — browser side: board drawing, swap input (drag, two taps, keyboard), phase animation, HUD, FX, portal and shop.
 // The rules live in logic.js; each swap returns phase snapshots that are animated here. The swap list is the BIT PARK proof
 // (verify.js) and decides the airobotphysical RP (portal.js). Effects (./fx.js) only draw on top.
-import { newRun, move, canSwap, listMoves, goalState, starsFor, encodeLog, addMoves, LEVELS, BOULDER, PRISM } from './logic.js';
+import { newRun, move, canSwap, listMoves, goalState, starsFor, encodeLog, addMoves, isUnlocked, totalStars, LEVELS, BOULDER, PRISM, RELIC } from './logic.js';
 import { createPortal } from './portal.js';
 import { createShop } from './shop.js';
 import { createCloud } from './cloud.js';
@@ -22,6 +22,8 @@ const { tr, getLang, setLang } = createLang('prismine', {
   '오로라 결정': 'Aurora crystals', '결정에 오로라 빛과 반짝임이 돕니다.': 'Crystals shimmer with aurora light.', '심층 광산 보드': 'Deep-core board', '보드가 용암빛 심층 광산으로 바뀝니다.': 'The board becomes a lava-lit deep mine.',
   '이동 +5': '+5 moves', '이동이 다 떨어졌을 때 5번 더 (그 판은 순위·포인트 제외).': 'Five more swaps when you run out (that run is unranked, no points).',
   '점수 {n}': 'score {n}', '이동': 'moves', '한 번 더 맞추면 클리어!': 'One more and it is cleared!',
+  '유물 {n}': '{n} relics', '유물': 'Relics', '유물 발굴!': 'Relic out!', '연쇄 ×{n}!': 'Chain ×{n}!', '별 {n} / {m}': '{n} / {m} stars', '🔒 앞 단계를 먼저 클리어': '🔒 clear the level before',
+  '잠긴 단계입니다': 'This level is locked',
 });
 const SLUG = 'prismine', BEST = 'prismine.best', EXTRA = 'prismine-moves5';
 const en = () => getLang() === 'en', lname = (l) => (en() ? l.en : l.name);
@@ -47,19 +49,25 @@ let disp = new Map(), ice = [], queue = [], phase = null, phaseT0 = 0, shownScor
 function title() {
   fx.clear(); S = null; canvas = null; const best = store.get(BEST) || {};
   app.innerHTML = `<section class="title"><h1>PRISMINE</h1><p class="dim">${tr('광부 로봇과 함께 결정을 캐세요. 이웃한 두 결정을 바꿔 같은 색 3개 이상을 한 줄로 맞춥니다. 4개는 광선, ㄱ·ㅗ 모양은 폭탄, 5개는 프리즘 — 특수 결정끼리 바꾸면 더 크게 터집니다.')}</p>
-    <div class="levels">${LEVELS.map((l, i) => { const b = best[l.id]; return `<button data-l="${i}" class="${b ? 'done' : ''}"><b>${i + 1}. ${lname(l)}</b><span>${goalText(l)} · ${tr('이동 {n}', { n: l.moves })}</span><span>${b ? tr('최고 {n}점 {s}', { n: b.n, s: '★'.repeat(b.st) }) : tr('기록 없음')}</span></button>`; }).join('')}</div>
+    <div class="levels">${LEVELS.map((l, i) => { const b = best[l.id]; const open = canPlay(i, best);
+      return `<button data-l="${i}" class="${b ? 'done' : ''}${open ? '' : ' locked'}"${open ? '' : ' disabled'}><b>${i + 1}. ${lname(l)}</b><span>${goalText(l)} · ${tr('이동 {n}', { n: l.moves })}</span><span>${!open ? tr('🔒 앞 단계를 먼저 클리어') : b ? tr('최고 {n}점 {s}', { n: b.n, s: '★'.repeat(b.st) }) : tr('기록 없음')}</span></button>`; }).join('')}</div>
+    <p class="total">★ ${tr('별 {n} / {m}', { n: totalStars(best), m: LEVELS.length * 3 })}</p>
     <div class="row"><button data-shop>${tr('🛒 PP 상점')}</button><button data-lang>${en() ? '한국어' : 'English'}</button></div>
     <p class="dim">${tr('끌거나 두 번 눌러 바꾸기 · 키보드: 방향키로 고르고 Space 후 방향키 · H 힌트 · R 다시 · M 소리 · Esc 처음')}</p></section>`;
 }
+const DEBUG = !!new URLSearchParams(location.search).get('debug');
+const canPlay = (i, best = store.get(BEST) || {}) => DEBUG || isUnlocked(i, best);
 function goalText(l) {
   const g = l.goals, out = [];
   if (g.score) out.push(tr('점수 {n}', { n: g.score }));
   if (g.gem) for (const [c, n] of g.gem) out.push(`${(en() ? NAMES_EN : NAMES)[c]} ${n}`);
+  if (g.relic) out.push(tr('유물 {n}', { n: g.relic }));
   if (g.ice) out.push(tr('얼음'));
   if (g.boulder) out.push(tr('바위'));
   return out.join(' · ');
 }
 function start(i) {
+  if (!canPlay(i)) { flash(tr('잠긴 단계입니다')); return; }
   fx.clear(); li = i; S = newRun(LEVELS[i].id); finishing = false; sel = -1; cursor = -1; drag = null; banner = null; queue = []; phase = null;
   portal.levelStart(i + 1);
   const n = shop.count(EXTRA), L = LEVELS[i];
@@ -128,7 +136,12 @@ function startPhase(p) {
     const gain = p.score - shownScore;
     if (gain > 0 && n) { const mid = p.hit[(n / 2) | 0]; fx.text({ x: mid % S.w, y: (mid / S.w) | 0 }, `+${gain}${p.mult > 1 ? ` ×${p.mult}` : ''}`, { color: p.mult > 2 ? '#ffd35a' : '#fff', size: p.mult > 2 ? 1.3 : 1 }); }
     if (p.mult >= 4) fx.shake({ intensity: 0.15 });
+    if (p.mult >= 3 && !p.finale && n) banner = { text: tr('연쇄 ×{n}!', { n: p.mult }), t0: performance.now(), small: true };
     shownScore = p.score;
+  }
+  if (p.kind === 'fall' && p.relics) {
+    for (const i of p.relics) { const at = { x: i % S.w, y: (i / S.w) | 0 }; fx.burst(at, 'energy', { count: 0.8, color: '#ffb84d' }); fx.text(at, '+200', { color: '#ffb84d', size: 1.3 }); }
+    banner = { text: tr('유물 발굴!'), t0: performance.now(), small: true }; sfx.play('harvest'); shownScore = p.score;
   }
   if (p.kind === 'finale') { banner = { text: tr('보너스!'), t0: performance.now() }; sfx.play('win'); }
   if (p.kind === 'shuffle') { banner = { text: tr('섞는 중…'), t0: performance.now() }; sfx.play('move'); }
@@ -228,6 +241,17 @@ function drawGem(d, t) {
     else { ctx.strokeStyle = '#1d1f28'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(-r * 0.2, -r * 0.7); ctx.lineTo(0, -r * 0.1); ctx.lineTo(-r * 0.3, r * 0.3); ctx.lineTo(r * 0.1, r * 0.8); ctx.stroke(); }
     ctx.restore(); return;
   }
+  if (d.c === RELIC) {
+    // an amber tablet with a carved spiral: reads as "not a crystal" by shape as well as colour
+    const bob = Math.sin(t / 300 + d.tx) * 0.04;
+    ctx.rotate(bob); ctx.shadowColor = '#ffb84d'; ctx.shadowBlur = 10;
+    const g = ctx.createLinearGradient(0, -r, 0, r); g.addColorStop(0, '#ffe2a8'); g.addColorStop(0.5, '#e09a3a'); g.addColorStop(1, '#8a4f12');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(-r * 0.8, -r, r * 1.6, r * 2, r * 0.35); ctx.fill(); ctx.shadowBlur = 0;
+    ctx.strokeStyle = '#4a2a08'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.beginPath(); for (let k = 0; k <= 26; k++) { const a = k * 0.5, q = r * 0.045 * k * 0.5; ctx.lineTo(Math.cos(a) * q, Math.sin(a) * q); } ctx.stroke();
+    ctx.fillStyle = '#4a2a08'; tri(0, r * 0.72, 0, 1);
+    ctx.restore(); return;
+  }
   if (d.c === PRISM || d.sp === 'p') {
     const g = ctx.createConicGradient ? ctx.createConicGradient(t / 600, 0, 0) : null;
     if (g) { ['#ff4d6d', '#ffc93d', '#3ddc84', '#4d8dff', '#b46bff', '#ff4d6d'].forEach((c, k) => g.addColorStop(k / 5, c)); ctx.fillStyle = g; } else ctx.fillStyle = '#fff';
@@ -268,6 +292,13 @@ function draw(t) {
     }
   }
   if (deep) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(W0 / 2, geo.y + S.h * cs, 10, W0 / 2, geo.y + S.h * cs, S.h * cs); g.addColorStop(0, `rgba(255,90,30,${0.16 + 0.05 * Math.sin(t / 500)})`); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(geo.x, geo.y, S.w * cs, S.h * cs); ctx.restore(); }
+  // relic levels: the lowest cell of every column is an exit
+  if (S.L.goals.relic) for (let x = 0; x < S.w; x++) {
+    let y = S.h - 1; while (y >= 0 && S.hole[y * S.w + x]) y--; if (y < 0) continue;
+    const px = geo.x + x * cs, py = geo.y + y * cs, k = 0.5 + 0.5 * Math.sin(t / 400 + x);
+    ctx.fillStyle = `rgba(255,184,77,${0.1 + 0.08 * k})`; ctx.fillRect(px + 2, py + cs * 0.72, cs - 4, cs * 0.28 - 2);
+    ctx.fillStyle = `rgba(255,184,77,${0.45 + 0.3 * k})`; tri(px + cs / 2, py + cs - 9, 0, 1);
+  }
   // board frame (clips the gems that drop in from above)
   ctx.save(); ctx.beginPath(); ctx.rect(geo.x, geo.y, S.w * cs, S.h * cs); ctx.clip();
   // wobble for refused swaps
@@ -288,7 +319,7 @@ function draw(t) {
   if (sel >= 0) ring(sel, '#ffffff', 3);
   if (cursor >= 0) ring(cursor, '#ffd35a', 2);
   if (!busy() && !S.result && t - idleT > 6000) { const m = listMoves(S)[0]; if (m) { const p = 0.5 + 0.5 * Math.sin(t / 180); ctx.globalAlpha = p; ring(m[0], '#4affb4', 2); ring(m[1], '#4affb4', 2); ctx.globalAlpha = 1; } }
-  if (banner) { const e = (t - banner.t0) / 1100; if (e >= 1) banner = null; else { ctx.globalAlpha = Math.min(1, (1 - e) * 2); ctx.fillStyle = '#ffd35a'; ctx.font = `800 ${Math.round(cs * 0.8)}px system-ui`; ctx.textAlign = 'center'; ctx.fillText(banner.text, geo.x + S.w * cs / 2, geo.y + S.h * cs / 2); ctx.globalAlpha = 1; } }
+  if (banner) { const e = (t - banner.t0) / 1100; if (e >= 1) banner = null; else { ctx.globalAlpha = Math.min(1, (1 - e) * 2); ctx.fillStyle = '#ffd35a'; ctx.font = `800 ${Math.round(cs * (banner.small ? 0.55 : 0.8))}px system-ui`; ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.strokeStyle = '#000a'; ctx.lineJoin = 'round'; ctx.strokeText(banner.text, geo.x + S.w * cs / 2, geo.y + S.h * cs / 2); ctx.textAlign = 'center'; ctx.fillText(banner.text, geo.x + S.w * cs / 2, geo.y + S.h * cs / 2); ctx.globalAlpha = 1; } }
 }
 function ring(i, color, w) { const cs = geo.cs, x = geo.x + (i % S.w) * cs, y = geo.y + ((i / S.w) | 0) * cs; ctx.strokeStyle = color; ctx.lineWidth = w; ctx.beginPath(); ctx.roundRect(x + 3, y + 3, cs - 6, cs - 6, 8); ctx.stroke(); }
 
@@ -297,7 +328,7 @@ function hud() {
   const h = $('.hud'); if (!h) return;
   const L = LEVELS[li], score = busy() ? shownScore : S.score, st = starsFor(L, score);
   const goals = goalState(S).map((g) => {
-    const icon = g.kind === 'score' ? '◎' : g.kind === 'ice' ? '❄' : g.kind === 'boulder' ? '⛰' : `<i class="gem" style="background:${COLORS[g.c]}"></i>`;
+    const icon = g.kind === 'score' ? '◎' : g.kind === 'ice' ? '❄' : g.kind === 'boulder' ? '⛰' : g.kind === 'relic' ? '<i class="relic"></i>' : `<i class="gem" style="background:${COLORS[g.c]}"></i>`;
     const val = g.kind === 'score' ? `${Math.min(score, g.need)}/${g.need}` : g.kind === 'gem' ? `${g.have}/${g.need}` : `${g.have}`;
     return `<span class="goal ${g.done ? 'done' : ''}">${icon} ${g.done ? '✓' : val}</span>`;
   }).join('');
@@ -367,5 +398,5 @@ addEventListener('keydown', (e) => {
   e.preventDefault();
 });
 cloud.pull().then((changed) => { if (changed && !S) title(); });
-if (new URLSearchParams(location.search).get('debug')) { window.__pm = { S: () => S, busy, start, trySwap, geo: () => geo }; window.__fx = fx; }
+if (DEBUG) { window.__pm = { S: () => S, busy, start, trySwap, geo: () => geo }; window.__fx = fx; }
 title();

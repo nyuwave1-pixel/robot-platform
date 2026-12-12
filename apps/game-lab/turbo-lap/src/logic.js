@@ -114,6 +114,11 @@ export const CIRCUIT = [
   { x: 100, y: 210 }, { x: 10, y: 250 }, { x: -90, y: 200 }, { x: -110, y: 90 },
 ];
 
+/** Two more circuits (own layouts). HARBOR ≈ 1.5 km: fast sweepers and a double chicane. SUMMIT ≈ 1.8 km: a long run of hairpins. */
+const xy = (list) => list.map(([x, y]) => ({ x, y }));
+export const HARBOR = xy([[0, 0], [170, 0], [270, -30], [350, 40], [320, 130], [230, 150], [200, 230], [270, 300], [200, 370], [90, 340], [60, 250], [-40, 220], [-120, 140], [-100, 40]]);
+export const SUMMIT = xy([[0, 0], [150, 0], [240, 30], [250, 110], [170, 130], [150, 200], [230, 240], [300, 200], [370, 250], [350, 350], [250, 380], [150, 330], [60, 360], [-40, 320], [-30, 230], [50, 180], [20, 110], [-70, 100], [-90, 30]]);
+
 // ---- the whole race, one fixed step at a time (the browser and verify.js run exactly this, so a race replays bit for bit)
 export const TICK = 1 / 60;
 export const RIVALS = [{ name: 'VIPER', skill: 0.93 }, { name: 'NOMAD', skill: 0.9 }, { name: 'ATLAS', skill: 0.87 }];
@@ -123,11 +128,12 @@ export const COUNTDOWN_TICKS = 180;   // 3 s on the grid
 export const maskOf = (i) => (i.throttle ? 1 : 0) | (i.brake ? 2 : 0) | (i.left ? 4 : 0) | (i.right ? 8 : 0) | (i.drift ? 16 : 0);
 export const inputOf = (m) => ({ throttle: m & 1 ? 1 : 0, brake: m & 2 ? 1 : 0, steer: (m & 8 ? 1 : 0) - (m & 4 ? 1 : 0), drift: !!(m & 16) });
 
-export function createRace({ control = CIRCUIT, laps = 3 } = {}) {
-  const track = makeTrack(control), a = track.pts[0], b = track.pts[1], h = Math.atan2(b.y - a.y, b.x - a.x);
+/** createRace options beyond the first circuit: `width` (metres of asphalt) and `rivalSkill` (added to every rival's skill). */
+export function createRace({ control = CIRCUIT, laps = 3, width = 14, rivalSkill = 0 } = {}) {
+  const track = makeTrack(control, { width }), a = track.pts[0], b = track.pts[1], h = Math.atan2(b.y - a.y, b.x - a.x);
   const grid = (i) => { const back = 8 + i * 9, side = i % 2 ? 3.5 : -3.5; return newCar(a.x - Math.cos(h) * back - Math.sin(h) * side, a.y - Math.sin(h) * back + Math.cos(h) * side, h); };
   const cars = [0, 1, 2, 3].map((i) => {
-    const c = grid(i); c.name = i === 0 ? 'YOU' : RIVALS[i - 1].name; c.skill = i === 0 ? 1 : RIVALS[i - 1].skill;
+    const c = grid(i); c.name = i === 0 ? 'YOU' : RIVALS[i - 1].name; c.skill = i === 0 ? 1 : RIVALS[i - 1].skill + rivalSkill;
     const l = locate(track, c.x, c.y); c.lastS = l.s; c.progress = l.s - track.length; c.finishTick = null; return c;
   });
   return { track, laps, cars, player: cars[0], tick: 0, time: 0 };
@@ -156,3 +162,45 @@ export function finishOrder(race) {
 }
 /** Grade for the portals: P1 S, P2 A, P3 B, P4 C. */
 export const gradeFor = (position) => ['S', 'A', 'B', 'C'][position - 1] || 'D';
+
+// ---- career: three circuits played in order. A podium (P1–P3) on a circuit opens the next one; each keeps its own
+// stars (P1 ★★★, P2 ★★, P3 ★) and best race time. Pure bookkeeping — the browser only stores what these return.
+export const starsFor = (position) => Math.max(0, Math.min(3, 4 - position));
+export const UNLOCK_STARS = 1;
+/** A clean save for `count` circuits; `from` may be anything read back from storage (bad entries become 0 / null). */
+export function careerSave(count, from) {
+  const stars = [], best = [];
+  for (let i = 0; i < count; i++) {
+    const s = Math.floor(Number(from?.stars?.[i])), b = Number(from?.best?.[i]);
+    stars.push(s >= 1 && s <= 3 ? s : 0); best.push(Number.isFinite(b) && b > 0 ? b : null);
+  }
+  return { stars, best };
+}
+/** The first circuit is always open; circuit i needs a podium on circuit i − 1. */
+export const trackUnlocked = (save, index) => index === 0 || (index > 0 && index < save.stars.length && save.stars[index - 1] >= UNLOCK_STARS);
+/** Book one finished race. Stars and best time only ever improve. Returns the new save and what changed. */
+export function recordRace(save, index, position, seconds) {
+  const next = { stars: [...save.stars], best: [...save.best] };
+  if (!(index >= 0 && index < next.stars.length) || !trackUnlocked(save, index)) return { save: next, stars: 0, newBest: false, moreStars: false, unlocked: null };
+  const stars = starsFor(position), couldNext = trackUnlocked(save, index + 1);
+  const newBest = seconds > 0 && (next.best[index] == null || seconds < next.best[index]), moreStars = stars > next.stars[index];
+  if (newBest) next.best[index] = seconds;
+  if (moreStars) next.stars[index] = stars;
+  return { save: next, stars, newBest, moreStars, unlocked: !couldNext && trackUnlocked(next, index + 1) ? index + 1 : null };
+}
+
+// ---- minimap: fit the whole circuit into a w × h box (aspect kept, centred, `pad` px margin)
+export function mapFit(track, w, h, pad = 6) {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const p of track.pts) { x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y); }
+  const k = Math.min((w - pad * 2) / ((x1 - x0) || 1), (h - pad * 2) / ((y1 - y0) || 1));
+  return { k, ox: (w - (x1 - x0) * k) / 2 - x0 * k, oy: (h - (y1 - y0) * k) / 2 - y0 * k };
+}
+export const mapPoint = (fit, x, y) => ({ x: fit.ox + x * fit.k, y: fit.oy + y * fit.k });
+/** True when the car is rolling against the lap direction (shown as a WRONG WAY warning). */
+export function wrongWay(car, track) {
+  if (Math.abs(car.speed) < 4) return false;
+  const s = locate(track, car.x, car.y).s, a = pointAt(track, s), b = pointAt(track, s + 6);
+  const travel = car.heading - car.slip;
+  return (Math.cos(travel) * (b.x - a.x) + Math.sin(travel) * (b.y - a.y)) * Math.sign(car.speed) < -2;
+}

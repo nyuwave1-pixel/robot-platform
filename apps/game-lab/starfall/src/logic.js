@@ -57,13 +57,27 @@ export const STAGES = [
   ], bossAt: 50 },
 ];
 
-export function newGame(stageId) {
-  const ST = STAGES.find((s) => s.id === stageId); if (!ST) throw new Error('stage ' + stageId);
+// Arcade run: the three stages back to back on one set of lives. Power, lives, bombs and score carry over; clearing a
+// stage pays a bonus and tops bombs up to 3; reaching the scores in `extends` gives an extra life (max `maxLives`).
+// Only the run has these rules — a single stage plays exactly as before.
+export const RUN = { id: 'run', name: '아케이드 런', en: 'Arcade Run', stages: ['s1', 's2', 's3'], grade: { S: 300000, A: 230000, B: 160000 },
+  extends: [120000, 260000], maxLives: 5, stageBonus: 5000, noMissStage: 10000, bombFloor: 3 };
+/** Everything that can be started with newGame(id): the single stages, then the arcade run. Append only (see levels.js). */
+export const MODES = [...STAGES.map((s) => s.id), RUN.id];
+
+function stageSpawns(ST) {
   const spawns = [];
   for (const [t, kind, x, n, gap, o] of ST.waves) for (let i = 0; i < n; i++) spawns.push({ tick: Math.round((t + i * gap) * 60), kind, x, i, o });
   spawns.sort((a, b) => a.tick - b.tick);
+  return spawns;
+}
+const stageSeed = (ST) => rng(ST.id.charCodeAt(1) * 7919);
+
+export function newGame(stageId) {
+  const run = stageId === RUN.id ? { index: 0, ext: 0, splits: [], missAt: 0, scoreAt: 0 } : null;
+  const ST = STAGES.find((s) => s.id === (run ? RUN.stages[0] : stageId)); if (!ST) throw new Error('stage ' + stageId);
   return {
-    stage: ST.id, ST, t: 0, rand: rng(ST.id.charCodeAt(1) * 7919), spawns, si: 0, nextId: 1,
+    stage: stageId, ST, run, t: 0, st: 0, rand: stageSeed(ST), spawns: stageSpawns(ST), si: 0, nextId: 1,
     p: { x: W / 2, y: H - 80, power: 1, lives: 3, bombs: 3, inv: 120, dead: 0, cool: 0 },
     shots: [], foes: [], bullets: [], items: [], boss: null,
     score: 0, graze: 0, kills: 0, misses: 0, bombsUsed: 0, phaseBonus: 0, prevBomb: false, bombT: 0,
@@ -186,14 +200,40 @@ function end(S, won) {
   if (S.result) return;
   const p = S.p, lives = Math.max(0, p.lives);
   if (won) S.score += lives * 8000 + p.bombs * 2500 + (S.misses === 0 ? 15000 : 0);
-  const G = S.ST.grade, score = S.score;
-  S.result = { won, score, grade: !won ? 'C' : score >= G.S ? 'S' : score >= G.A ? 'A' : score >= G.B ? 'B' : 'C', lives, bombs: p.bombs, misses: S.misses, graze: S.graze, kills: S.kills, phaseBonus: S.phaseBonus, ticks: S.t };
+  const G = S.run ? RUN.grade : S.ST.grade, score = S.score;
+  if (S.run && !won) S.run.splits.push({ stage: S.ST.id, score: score - S.run.scoreAt, misses: S.misses - S.run.missAt, cleared: false });
+  S.result = { won, score, ...(S.run ? { stages: S.run.index + (won ? 1 : 0), splits: S.run.splits.slice(), extends: S.run.ext } : {}), grade: !won ? 'C' : score >= G.S ? 'S' : score >= G.A ? 'A' : score >= G.B ? 'B' : 'C', lives, bombs: p.bombs, misses: S.misses, graze: S.graze, kills: S.kills, phaseBonus: S.phaseBonus, ticks: S.t };
+}
+
+/** The boss of the current stage is down and its items have settled. A single stage ends here; a run moves on. */
+function stageDone(S) {
+  const R = S.run;
+  if (!R) return end(S, true);
+  const noMiss = S.misses === R.missAt, bonus = RUN.stageBonus + (noMiss ? RUN.noMissStage : 0);
+  S.score += bonus;
+  R.splits.push({ stage: S.ST.id, score: S.score - R.scoreAt, misses: S.misses - R.missAt, cleared: true });
+  if (R.index + 1 >= RUN.stages.length) return end(S, true);
+  R.index++; R.missAt = S.misses; R.scoreAt = S.score;
+  const ST = STAGES.find((s) => s.id === RUN.stages[R.index]);
+  S.ST = ST; S.st = 0; S.rand = stageSeed(ST); S.spawns = stageSpawns(ST); S.si = 0; S.boss = null;
+  S.foes.length = 0; S.bullets.length = 0; S.bombT = 0;
+  S.p.bombs = Math.max(S.p.bombs, RUN.bombFloor); S.p.inv = Math.max(S.p.inv, 120);
+  S.events.push({ stage: R.index, bonus, noMiss });
+}
+/** Run only: an extra life each time the score passes the next mark (2,000 points instead when lives are full). */
+function checkExtend(S) {
+  const R = S.run;
+  while (R && R.ext < RUN.extends.length && S.score >= RUN.extends[R.ext]) {
+    R.ext++;
+    if (S.p.lives < RUN.maxLives) S.p.lives++; else S.score += 2000;
+    S.events.push({ extend: true, x: S.p.x, y: S.p.y });
+  }
 }
 
 /** Advance one tick with this tick's input code. Returns false once the run has ended. */
 export function step(S, code) {
   if (S.result) return false;
-  S.events.length = 0; S.t++;
+  S.events.length = 0; S.t++; S.st++;
   const { dir, focus, bomb } = decodeInput(code), p = S.p;
   // player
   const [dx, dy] = DIRS[dir] || DIRS[0], diag = dx && dy ? D : 1, sp = (focus ? PLAYER.focus : PLAYER.speed) * TICK * diag;
@@ -209,8 +249,8 @@ export function step(S, code) {
   if (p.cool > 0) p.cool--; else { p.cool = 4; for (const s of shotPattern(p, focus)) S.shots.push({ x: s[0], y: s[1], vx: s[2], vy: s[3] }); }
   for (const s of S.shots) { s.x += s.vx * TICK; s.y += s.vy * TICK; }
   // spawns
-  while (S.si < S.spawns.length && S.spawns[S.si].tick <= S.t) spawnFoe(S, S.spawns[S.si++]);
-  if (!S.boss && S.t >= S.ST.bossAt * 60) spawnBoss(S);
+  while (S.si < S.spawns.length && S.spawns[S.si].tick <= S.st) spawnFoe(S, S.spawns[S.si++]);
+  if (!S.boss && S.st >= S.ST.bossAt * 60) spawnBoss(S);
   // foes
   for (const f of S.foes) { moveFoe(S, f); fireFoe(S, f); }
   const b = S.boss;
@@ -263,13 +303,15 @@ export function step(S, code) {
   }
   S.items = S.items.filter((it) => !it.got);
   // stage end: boss down and its items settled (or 4 s), the run ends as a win
-  if (b && b.dead) { b.after = (b.after || 0) + 1; if (b.after > 240 || (b.after > 60 && !S.items.length)) end(S, true); }
+  if (b && b.dead) { b.after = (b.after || 0) + 1; if (b.after > 240 || (b.after > 60 && !S.items.length)) stageDone(S); }
+  if (S.run && !S.result) checkExtend(S);
   return !S.result;
 }
 
 /** Continue after game over (paid continue): the run is marked unranked and never reported. */
 export function continueRun(S) {
   if (!S.result || S.result.won) return false;
+  if (S.run) S.run.splits.pop();   // the unfinished stage's split is written again when the run ends
   S.result = null; S.unranked = true; S.p.lives = 2; S.p.bombs = 3; S.p.inv = 180; S.bullets.length = 0;
   return true;
 }

@@ -8,12 +8,89 @@
   "summary": "오리지널 레이저 퍼즐 — 거울·반거울·발사기를 눌러 돌려 빨강·초록·파랑 빛을 과녁에 보내고, 두 빛을 섞어 노랑·자홍·청록을 만듭니다. 색 문, 벽, 퍼즐 12개(풀이기가 잰 최소 횟수 = 파). 되돌리기, 탭 기록 리플레이 검증, 터치·키보드, 한국어/영어.",
   "learnedFrom": [],
   "portal": {
-    "airobotphysical": { "message": "game_result", "rpByGrade": { "S": 30, "A": 22, "B": 15, "C": 8 }, "rpReward": 30 },
-    "bitpark": { "sdk": "1.0.0", "verify": "src/verify.js", "levels": "src/levels.js", "status": "verify-ready (not registered)", "metric": "taps (lower is better)", "proof": "{ taps: [cell index, ...] }" }
+    "airobotphysical": {
+      "message": "game_result",
+      "rpByGrade": {
+        "S": 30,
+        "A": 22,
+        "B": 15,
+        "C": 8
+      },
+      "rpReward": 30
+    },
+    "bitpark": {
+      "sdk": "1.0.0",
+      "verify": "src/verify.js",
+      "levels": "src/levels.js",
+      "status": "verify-ready (not registered)",
+      "metric": "taps (lower is better)",
+      "proof": "{ taps: [cell index, ...] }"
+    }
   },
   "items": [
-    { "id": "lumen-beam-prism", "name": "프리즘 빛줄기", "kind": "game_item", "currency": "PP", "price": 150, "effect": "cosmetic" },
-    { "id": "lumen-board-gold", "name": "황금 테", "kind": "game_item", "currency": "PP", "price": 120, "effect": "cosmetic" },
-    { "id": "lumen-hint", "name": "힌트", "kind": "game_item", "currency": "PP", "price": 30, "effect": "unranked", "consumable": true }
-  ]
+    {
+      "id": "lumen-beam-prism",
+      "name": "프리즘 빛줄기",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 150,
+      "effect": "cosmetic"
+    },
+    {
+      "id": "lumen-board-gold",
+      "name": "황금 테",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 120,
+      "effect": "cosmetic"
+    },
+    {
+      "id": "lumen-hint",
+      "name": "힌트",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 30,
+      "effect": "unranked",
+      "consumable": true
+    }
+  ],
+  "version": "0.6.0",
+  "controls": {
+    "keyboard": [
+      "방향키: 칸 고르기",
+      "Space / Enter: 고른 칸 누르기(돌리기)",
+      "Z / Backspace: 되돌리기",
+      "Y / Shift+Z: 다시 하기",
+      "R: 처음부터",
+      "C: 색 글자 표시 켜기·끄기",
+      "M: 소리 켜기·끄기",
+      "Esc: 퍼즐 목록으로"
+    ],
+    "touch": [
+      "칸 누르기: 거울·반거울 뒤집기, 발사기 돌리기",
+      "아래 단추: 되돌리기 · 다시 하기 · 처음부터 · 색 글자 · 처음으로"
+    ],
+    "gamepad": []
+  },
+  "benchmark": {
+    "file": "BENCHMARK.md",
+    "references": [
+      "Lazors",
+      "Laser Maze (ThinkFun)",
+      "Chromatron"
+    ],
+    "implemented": [
+      "별·진행 막대·이어하기와 순서대로 열리는 퍼즐(2개까지 건너뛰기)",
+      "색 글자 표시(색 구별 보조: 글자 + 빛줄기 무늬)",
+      "다시 하기(redo)"
+    ],
+    "remaining": [
+      "퍼즐 30개 이상과 챕터 묶음",
+      "따라 하기 방식의 처음 배우기",
+      "오늘의 퍼즐과 연속 기록",
+      "새 조각(색 필터·프리즘·옮기는 거울)",
+      "게임패드 조작",
+      "설정 화면"
+    ]
+  }
 }

@@ -59,6 +59,7 @@ node tools/portal/export-bitpark-feed.mjs
 |---|---|
 | `genreLab.catalog` | 오픈소스 조사 문서 경로와 GitHub 항목 수 (없으면 null) |
 | `genreLab.subsections[]` | `slug`, `name`, `genre`(rhythm·racing·…), `status`(prototype·playable·polished), `engine`, `summary`, `created`, `learnedFrom`(참고한 오픈소스), `tests`(규칙 테스트 수), `path`, `screenshot`(없으면 null), `portal`(아래) |
+| `subsections[].version` · `controls` · `benchmark` | (2026-12-12 추가, 없으면 null) `version`: game.json 의 릴리스 번호(semver) · `controls`: `{keyboard[], touch[], gamepad[]}` 실제 조작 설명 · `benchmark`: `{file, references[], implemented[], remaining[]}` — 같은 장르 상용 게임과 비교한 문서(`BENCHMARK.md`)와 구현·남은 과제 |
 | `subsections[].portal` | `airobotphysical`: `{message:"game_result", rpByGrade:{S,A,B,C}, rpReward}` · `bitpark`: `{sdk, verify, levels, status}` — 게임이 두 포털에 보내는 것과 BIT PARK 검증 함수 위치 |
 
 포털 반영: BIT PARK는 `scripts/collect-lab.mjs`(또는 `npm run content`)가 스크린샷과 게임(`public/lab-games/<slug>/`)을 복사하고, airobotphysical.com은

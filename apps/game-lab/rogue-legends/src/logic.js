@@ -34,9 +34,9 @@ function shuffle(S, arr) { for (let i = arr.length - 1; i > 0; i--) { const j = 
 // turn: burn n on all foes) · insight (draw +n each turn) · bastion (your block no longer fades) · surge (+n energy each turn).
 export const HEROES = {
   warden: { name: 'WARDEN', title: '성벽의 수호자', hp: 80, color: '#e0a24a',
-    deck: ['strike', 'strike', 'strike', 'strike', 'strike', 'guard', 'guard', 'guard', 'guard', 'shieldbash'], relic: 'ironBadge' },
+    deck: ['strike', 'strike', 'strike', 'strike', 'strike', 'guard', 'guard', 'guard', 'guard', 'shieldbash'], relic: 'ironBadge', flask: 'iron' },
   arcanist: { name: 'ARCANIST', title: '잿불의 마도사', hp: 74, color: '#ff7a59',
-    deck: ['bolt', 'bolt', 'bolt', 'bolt', 'ward', 'ward', 'ward', 'ward', 'kindle', 'focus'], relic: 'emberCoal' },
+    deck: ['bolt', 'bolt', 'bolt', 'bolt', 'ward', 'ward', 'ward', 'ward', 'kindle', 'focus'], relic: 'emberCoal', flask: 'fire' },
 };
 
 const C = (name, cost, type, target, text, fx, up, extra = {}) => ({ name, cost, type, target, text, fx, up, ...extra });
@@ -103,6 +103,30 @@ export const RELICS = {
   thornseed: { name: '가시 씨앗', text: '전투 시작 시 가시 2' },
   hourglass: { name: '모래시계', text: '매 턴 시작 시 손이 비면 카드 2장 더' },
 };
+/** Flasks (비약): one-shot consumables carried on a belt of FLASK_SLOTS. Drinking one in combat costs no energy and no card.
+ *  A flask is NOT a card: it does not count for echo, the cog or the hand. Which flask drops is decided by flaskRoll(), a hash
+ *  of the seed and the progress so far — it never touches S.rng, so a run that ignores its belt replays exactly as before. */
+export const FLASK_SLOTS = 3;
+export const FLASKS = {
+  fire: { name: '불꽃 비약', text: '적 하나에게 피해 20', target: 'enemy' },
+  iron: { name: '철갑 비약', text: '방어 12', target: 'self' },
+  vigor: { name: '활력 비약', text: '에너지 +2', target: 'self' },
+  mend: { name: '치유 비약', text: '체력 15 회복', target: 'self' },
+  haze: { name: '안개 비약', text: '모든 적 약화 3', target: 'all' },
+  sight: { name: '통찰 비약', text: '카드 3장 뽑기', target: 'self' },
+};
+const FLASK_POOL = Object.keys(FLASKS);
+export const FLASK_DROP = 35;      // % chance after a normal fight (elites, bosses and treasure always give one)
+export const FLASK_PRICE = [30, 45];
+function flaskRoll(S, salt) {      // uint32 from (seed, act, floor, kills, salt) — independent of S.rng
+  let h = (S.seed ^ Math.imul(salt + 1, 0x9e3779b1) ^ Math.imul(depth(S) + 2, 0x85ebca6b) ^ Math.imul(S.kills + 3, 0xc2b2ae35)) >>> 0;
+  h = Math.imul(h ^ (h >>> 16), 0x7feb352d); h = Math.imul(h ^ (h >>> 15), 0x846ca68b);
+  return (h ^ (h >>> 16)) >>> 0;
+}
+/** Put a flask on the belt; returns { id, kept } (kept = false when the belt was full and the flask was left behind). */
+function gainFlask(S, id) { const kept = S.flasks.length < FLASK_SLOTS; if (kept) S.flasks.push(id); return { id, kept }; }
+const flaskDrop = (S, salt) => gainFlask(S, FLASK_POOL[flaskRoll(S, salt) % FLASK_POOL.length]);
+
 const RELIC_POOL = ['lantern', 'cog', 'fieldkit', 'whetstone', 'mossstone', 'coinpurse', 'thornseed', 'hourglass'];
 
 // Enemy moves: { t:'atk', n, hits } · { t:'def', n } · { t:'buff', st, n } · { t:'debuff', st, n } (on hero) · { t:'atkdeb', n, st, k }
@@ -152,7 +176,7 @@ export function newRun({ seed = 1, hero = 'warden', level = 0, variant = 'classi
   if (!VARIANTS.includes(variant)) throw new Error('unknown variant ' + variant);
   const H = HEROES[hero]; if (!H) throw new Error('unknown hero ' + hero);
   const S = { v: RULES_VERSION, seed: seed >>> 0, hero, level, variant, rng: (seed * 2654435761) >>> 0, phase: 'map', act: 0, floor: -1, node: null, path: [],
-    hp: H.hp, maxHp: H.hp, gold: 99, deck: H.deck.slice(), relics: [H.relic], turns: 0, kills: 0, elites: 0, log: [],
+    hp: H.hp, maxHp: H.hp, gold: 99, deck: H.deck.slice(), relics: [H.relic], flasks: [H.flask], turns: 0, kills: 0, elites: 0, log: [],
     map: null, combat: null, reward: null, shop: null, event: null, pickFor: null, result: null, actions: 0 };
   S.map = makeMap(S);
   return S;
@@ -207,6 +231,32 @@ function gainBlock(o, n) { o.block += Math.max(0, n + st(o, 'dex')); }
 
 /** Extra damage on every enemy hit: +1 per difficulty level and +1 every 4 floors (act 2 restarts the count at +1). */
 export const enemyBonus = (S) => S.level + (S.act ? 1 + (Math.max(0, S.floor) >> 2) : Math.max(0, S.floor) >> 2);
+
+/** What the foes' shown intents will do to you if you end the turn now — the same steps as enemyTurn(), without changing S.
+ *  Returns { total (damage aimed at you), blocked, loss (health you lose), lethal, per: [{ hit, hits } | null per enemy] }.
+ *  Counts: your vulnerable wearing off first, burn / rot killing a foe before it acts, a foe's weak and strength,
+ *  vulnerable put on you by an earlier foe, and your thorns stopping a multi-hit attacker. */
+export function incoming(S) {
+  const c = S.combat; if (!c) return null;
+  const P = c.P, bonus = enemyBonus(S), thorns = st(P, 'thorns');
+  let vuln = Math.max(0, st(P, 'vuln') - 1), block = P.block, hp = P.hp, total = 0, blocked = 0;
+  const per = c.enemies.map(() => null);
+  c.enemies.forEach((e, i) => {
+    if (e.hp <= 0 || !e.intent || hp <= 0) return;
+    let ehp = e.hp - st(e, 'burn'); if (ehp <= 0) return;
+    ehp -= st(e, 'rot'); if (ehp <= 0) return;
+    const m = e.intent;
+    if (m.t === 'atk' || m.t === 'atkdeb' || m.t === 'drain') {
+      let d = m.n + bonus + st(e, 'str'); if (st(e, 'weak')) d = Math.floor(d * 0.75); if (vuln) d = Math.floor(d * 1.5); d = Math.max(0, d);
+      const hits = m.t === 'drain' ? 1 : m.hits || 1; per[i] = { hit: d, hits };
+      for (let h = 0; h < hits && hp > 0 && ehp > 0; h++) {
+        const a = Math.min(block, d); block -= a; blocked += a; hp -= d - a; total += d; ehp -= thorns;
+      }
+    }
+    if ((m.t === 'atkdeb' || m.t === 'debuff') && m.st === 'vuln') vuln += m.k || m.n;
+  });
+  return { total, blocked, loss: P.hp - hp, lethal: hp <= 0, per };
+}
 
 function rollIntent(S, e) {
   const D = ENEMIES[e.kind]; e.intent = D.moves[e.step % D.moves.length]; e.step++;
@@ -320,7 +370,7 @@ function winCombat(S) {
     S.act++; S.hp = Math.min(S.maxHp, S.hp + Math.round((S.maxHp - S.hp) * 0.6)); S.gold += 100;
     S.map = makeMap(S); S.node = null; S.floor = -1; S.path = [];
     const cards = cardOffer(S, 3, true); cards[1] = cards[1].endsWith('+') ? cards[1] : cards[1] + '+';
-    S.reward = { gold: 100, cards, relic: relicOffer(S), actClear: S.act };
+    S.reward = { gold: 100, cards, relic: relicOffer(S), actClear: S.act, flask: flaskDrop(S, 1) };
     if (S.reward.relic) gainRelic(S, S.reward.relic);
     S.phase = 'reward'; return;
   }
@@ -328,6 +378,7 @@ function winCombat(S) {
   if (S.relics.includes('coinpurse')) gold = Math.floor(gold * 1.5);
   S.gold += gold;
   S.reward = { gold, cards: cardOffer(S, 3, kind === 'elite'), relic: kind === 'elite' ? relicOffer(S) : null };
+  if (kind === 'elite' || flaskRoll(S, 2) % 100 < FLASK_DROP) S.reward.flask = flaskDrop(S, 3);
   if (S.reward.relic) gainRelic(S, S.reward.relic);
   S.phase = 'reward';
 }
@@ -364,7 +415,7 @@ function enterNode(S, k) {
   else if (n.type === 'elite') startCombat(S, pick(S, S.act ? ELITES2 : ELITES), 'elite');
   else if (n.type === 'boss') startCombat(S, [BOSSES[S.act]], 'boss');
   else if (n.type === 'rest') S.phase = 'rest';
-  else if (n.type === 'treasure') { const r = relicOffer(S); if (r) gainRelic(S, r); S.reward = { gold: 0, cards: [], relic: r }; S.phase = 'reward'; }
+  else if (n.type === 'treasure') { const r = relicOffer(S); if (r) gainRelic(S, r); S.reward = { gold: 0, cards: [], relic: r, flask: flaskDrop(S, 4) }; S.phase = 'reward'; }
   else if (n.type === 'shop') { S.shop = makeShop(S); S.phase = 'shop'; }
   else if (n.type === 'event') { S.event = pick(S, EVENTS); S.phase = 'event'; }
 }
@@ -372,7 +423,9 @@ function enterNode(S, k) {
 function makeShop(S) {
   const cards = cardOffer(S, 4, false).map((id) => ({ id, price: 45 + rint(S, 30) }));
   const r = relicOffer(S);
-  return { cards, relic: r ? { id: r, price: 140 + rint(S, 40) } : null, removePrice: 60, removed: false };
+  const fr = flaskRoll(S, 5);   // the flask shelf is rolled without S.rng (see flaskRoll)
+  return { cards, relic: r ? { id: r, price: 140 + rint(S, 40) } : null, removePrice: 60, removed: false,
+    flask: { id: FLASK_POOL[fr % FLASK_POOL.length], price: FLASK_PRICE[0] + (fr >>> 8) % (FLASK_PRICE[1] - FLASK_PRICE[0] + 1) } };
 }
 
 // ---------------------------------------------------------------- the one entry point
@@ -398,6 +451,27 @@ export function legal(S) {
   } else if (S.phase === 'event') EVENT_TEXT[S.event].options.forEach((_, i) => A.push({ a: 'opt', i }));
   else if (S.phase === 'pick') { S.deck.forEach((id, i) => { if (S.pickFor !== 'upgrade' || !id.endsWith('+')) A.push({ a: 'pick', i }); }); A.push({ a: 'cancel' }); }
   return A;
+}
+
+/** Flask actions open now. Kept apart from legal() so callers written before flasks (the bot, older tools) see the same list
+ *  as before: in combat { a:'flask', s: belt slot, t: enemy index or -1 }, in a shop { a:'buyflask' }. apply() accepts them. */
+export function flaskActions(S) {
+  const A = [];
+  if (S.phase === 'combat') S.flasks.forEach((id, s) => {
+    if (FLASKS[id].target === 'enemy') S.combat.enemies.forEach((e, t) => { if (e.hp > 0) A.push({ a: 'flask', s, t }); });
+    else A.push({ a: 'flask', s, t: -1 });
+  });
+  else if (S.phase === 'shop' && S.shop.flask && S.gold >= S.shop.flask.price && S.flasks.length < FLASK_SLOTS) A.push({ a: 'buyflask' });
+  return A;
+}
+function drinkFlask(S, id, target) {
+  const c = S.combat, P = c.P;
+  if (id === 'fire') dealDamage(S, null, target, 20);
+  else if (id === 'iron') gainBlock(P, 12);
+  else if (id === 'vigor') c.energy += 2;
+  else if (id === 'mend') { const n = Math.min(S.maxHp, P.hp + 15) - P.hp; P.hp += n; c.fx.push({ who: 'p', heal: n }); }
+  else if (id === 'haze') for (const e of alive(c)) addSt(e, 'weak', 3);
+  else if (id === 'sight') draw(S, 3);
 }
 
 /** Apply one action; throws on an illegal one (verify turns that into a rejected proof). Returns S. */
@@ -426,6 +500,13 @@ export function apply(S, act) {
       if (S.variant === 'tide') c.swell = c.hand.map((_, i) => Math.min(SWELL_MAX, (c.swell[i] || 0) + 1));   // tide: the hand stays and swells
       else { for (const id of c.hand) c.discard.push(id); c.hand = []; c.swell = []; }
       enemyTurn(S);
+    } else if (act.a === 'flask') {
+      const id = S.flasks[act.s], F = FLASKS[id]; if (!F) bad('no flask');
+      let target = null;
+      if (F.target === 'enemy') { target = c.enemies[act.t]; if (!target || target.hp <= 0) bad('target'); } else if (act.t !== -1) bad('target');
+      S.flasks.splice(act.s, 1); S.flasksUsed = (S.flasksUsed || 0) + 1;
+      drinkFlask(S, id, target);
+      checkEnd(S);
     } else if (act.a === 'play') {
       const id = c.hand[act.i]; if (id == null) bad('no card');
       const d = cardDef(id); if (d.cost > c.energy) bad('energy');
@@ -459,6 +540,7 @@ export function apply(S, act) {
     if (act.a === 'buy' && act.i >= 0) { const c = sh.cards[act.i]; if (!c || S.gold < c.price) bad('buy'); S.gold -= c.price; S.deck.push(c.id); sh.cards[act.i] = null; }
     else if (act.a === 'buy') { if (!sh.relic || S.gold < sh.relic.price) bad('buy relic'); S.gold -= sh.relic.price; gainRelic(S, sh.relic.id); sh.relic = null; }
     else if (act.a === 'remove') { if (sh.removed || S.gold < sh.removePrice) bad('remove'); S.pickFor = 'removePaid'; S.back = 'shop'; S.phase = 'pick'; }
+    else if (act.a === 'buyflask') { const f = sh.flask; if (!f || S.gold < f.price) bad('buy flask'); if (S.flasks.length >= FLASK_SLOTS) bad('belt full'); S.gold -= f.price; S.flasks.push(f.id); sh.flask = null; }
     else if (act.a === 'leave') { S.shop = null; S.phase = 'map'; }
     else bad('shop action');
   } else if (S.phase === 'event') {
@@ -486,6 +568,7 @@ export function encode(act) {
     case 'take': return 't' + act.i; case 'skip': return 's'; case 'rest': return act.o === 'heal' ? 'rh' : 'rs';
     case 'buy': return 'b' + act.i; case 'remove': return 'r'; case 'leave': return 'l';
     case 'opt': return 'o' + act.i; case 'pick': return 'k' + act.i; case 'cancel': return 'c'; case 'revive': return 'rv';
+    case 'flask': return `f${act.s}.${act.t}`; case 'buyflask': return 'bf';
     default: throw new Error('cannot encode ' + JSON.stringify(act));
   }
 }
@@ -495,7 +578,8 @@ export function decode(tok) {
   if ((m = /^p(\d+)\.(-?\d+)$/.exec(tok))) return { a: 'play', i: +m[1], t: +m[2] };
   if (tok === 'e') return { a: 'end' }; if (tok === 's') return { a: 'skip' };
   if (tok === 'rh') return { a: 'rest', o: 'heal' }; if (tok === 'rs') return { a: 'rest', o: 'smith' };
-  if (tok === 'rv') return { a: 'revive' };
+  if (tok === 'rv') return { a: 'revive' }; if (tok === 'bf') return { a: 'buyflask' };
+  if ((m = /^f(\d+)\.(-?\d+)$/.exec(tok))) return { a: 'flask', s: +m[1], t: +m[2] };
   if (tok === 'r') return { a: 'remove' }; if (tok === 'l') return { a: 'leave' }; if (tok === 'c') return { a: 'cancel' };
   if ((m = /^([tbok])(-?\d+)$/.exec(tok))) return { a: { t: 'take', b: 'buy', o: 'opt', k: 'pick' }[m[1]], i: +m[2] };
   return null;

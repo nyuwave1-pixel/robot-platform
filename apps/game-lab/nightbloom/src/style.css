@@ -29,8 +29,18 @@ button:disabled { opacity: .4; cursor: default; } small { display: block; font-s
 .lvl .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
 @media (max-width: 560px) { .lvl .cards { grid-template-columns: 1fr; } }
 .lvl button { position: relative; display: grid; gap: 4px; text-align: left; padding: 12px; background: var(--panel); border-color: #4a6a60; }
-.lvl button:hover, .lvl button:focus-visible { border-color: var(--gold); outline: none; }
+.lvl button:hover, .lvl button:focus-visible, .lvl button.focus { border-color: var(--gold); outline: none; }
 .lvl i { font-style: normal; font-size: 26px; color: var(--gold); } .lvl em { font-style: normal; font-size: 12px; color: var(--go); } .lvl span { font-size: 13px; color: var(--dim); }
 .lvl kbd { position: absolute; right: 8px; top: 8px; font: 11px ui-monospace, monospace; color: var(--dim); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
 @media (hover: none) { .lvl kbd { display: none; } }
 @media (max-height: 480px) { .lvl .cards { grid-template-columns: repeat(3, 1fr); } .lvl span { display: none; } .lvl h2 { margin-bottom: 6px; font-size: 18px; } }
+.lvl button.evo { border-color: var(--gold); background: linear-gradient(160deg, #2a2410, var(--panel) 70%); box-shadow: 0 0 18px #ffd35a44; } .lvl button.evo em { color: var(--gold); }
+.lvl small.pair { color: var(--gold); opacity: .85; }
+.hud .weps .e { color: var(--gold); text-shadow: 0 0 8px #ffd35a; } .hud .weps .r { color: var(--go); }
+.evo-book { text-align: left; margin: 14px auto 0; max-width: 520px; font-size: 13px; } .evo-book h3, .dmg h3 { margin: 0 0 4px; font-size: 14px; color: var(--gold); } .evo-book p { margin: 0 0 6px; font-size: 12px; }
+.evo-book ul, .dmg ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; } .evo-book li { color: var(--dim); } .evo-book li b { color: var(--ink); font-weight: 600; }
+.evo-book .ok { color: var(--go); } .evo-book li.ready b, .evo-book li.done b { color: var(--gold); }
+.pause > div { max-width: min(560px, 94vw); max-height: 92vh; overflow: auto; }
+.dmg { max-width: 460px; margin: 12px auto; text-align: left; font-size: 13px; }
+.dmg li { display: grid; grid-template-columns: 9.5em 1fr 4.5em; gap: 8px; align-items: center; } .dmg li i { height: 8px; background: #0009; border-radius: 4px; overflow: hidden; }
+.dmg li u { display: block; height: 100%; background: linear-gradient(90deg, #ffb35a, var(--gold)); } .dmg li b { text-align: right; font: 600 12px ui-monospace, monospace; }
