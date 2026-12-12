@@ -72,6 +72,9 @@ node "apps/unity-studio/Tools~/gen-core-data.mjs"
 | 8 | PlayMode 테스트 | 씬을 띄워 플레이어 이동·사격 자동 검증 | Unity Test Framework |
 | 9 | Claude Code 에디터 실시간 제어 | Unity CLI `unity command eval` | `UNITY_CLAUDE_INTEGRATION.md` |
 
+> 함께 읽기: 입문 스터디 대화에서 나온 실제 문제(복제·역분석, MCP 토큰 비용, AI 3D 폴리곤, 런타임 AI 비용 등)와 대응은
+> `UNITY_COMMUNITY_LESSONS.md`.
+
 ## 4. 현재 검증 상태 (정직하게)
 
 | 부분 | 상태 |

@@ -10,7 +10,8 @@ import { createPortal } from './portal.js';
 import { createShop } from './shop.js';
 import { createCloud } from './cloud.js';
 import { createLang } from './lang.js';
-import { createFx } from './fx.js';
+import { createGameFx } from './game-fx.js';
+const gfx = createGameFx();   // visual effects only (no hit stop: timing is the gameplay)
 const { tr, getLang } = createLang('beat-lab', { '네온 노트': 'Neon notes', '노트가 분홍·보라 네온 색으로 바뀝니다.': 'Notes glow in pink and violet neon.',
   '황금 판정선': 'Golden judge line', '판정선이 금빛으로 빛나고 누를 때 더 밝게 번집니다.': 'The judge line shines gold and flares brighter when you hit.', '[P] PP 상점': '[P] PP shop',
   '일시정지': 'PAUSED', '[Esc] 계속   [R] 다시 시작   [Q] 그만두기': '[Esc] resume   [R] restart   [Q] quit', '계속': 'Resume', '다시': 'Restart', '그만': 'Quit',
@@ -49,29 +50,10 @@ function pause() {
 }
 function resume() { if (!paused) return; paused = false; actx.resume(); lastFrame = performance.now(); }
 /** Leave the song: closing the AudioContext drops the music that was already scheduled. */
-function quit() { paused = false; session = null; chart = null; if (actx) { actx.close(); actx = null; } clock.time = null; fx.clear(); }
+function quit() { paused = false; session = null; chart = null; if (actx) { actx.close(); actx = null; } clock.time = null; gfx.fx.clear(); }
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
 const clock = new SmoothClock(); let lastFrame = performance.now(), drawT = 0;
 const best = () => JSON.parse(store.get('beat-lab.best.' + level, 'null'));
-// FX (presentation only, on its own overlay canvas): sparks at the judge line, combo milestones, miss dust, clear confetti.
-// No hit-stop and no shake in a rhythm game. Hits are queued in laneDown (one push, after judgement) and drawn in draw().
-const fx = createFx({ slug: 'beat-lab', toggle: { css: 'right:8px;bottom:8px' } });
-if (new URLSearchParams(location.search).has('debug')) window.__fx = fx;
-const fxHits = [], fxAt = { x: 0, y: 0 };
-let fxMiss = 0, fxCombo = 0;
-function playFx(W, H) {
-  const laneW = Math.min(110, W / 6), x0 = (W - laneW * LANES) / 2, hitY = H - 120;
-  const lanePt = (l) => { fxAt.x = x0 + l * laneW + laneW / 2; fxAt.y = hitY; return fxAt; };
-  for (const r of fxHits) {
-    if (r.grade === 'PERFECT') { fx.burst(lanePt(r.lane), 'spark', { count: 0.5, color: COLORS[r.lane] }); fx.shockwave(lanePt(r.lane), { radius: 34, ms: 220, width: 2, color: COLORS[r.lane] }); }
-    else if (r.grade === 'GREAT') fx.burst(lanePt(r.lane), 'spark', { count: 0.3, color: COLORS[r.lane] });
-  }
-  fxHits.length = 0;
-  if (session.counts.MISS > fxMiss) { const L = session.last; if (L && L.grade === 'MISS') fx.burst(lanePt(L.lane), 'dust', { count: 0.25 }); }
-  fxMiss = session.counts.MISS;
-  if (session.combo >= 25 && Math.floor(session.combo / 25) > Math.floor(fxCombo / 25)) { fxAt.x = W / 2; fxAt.y = hitY - 210; fx.text(fxAt, `${session.combo} COMBO`, { color: '#ffd35a', size: 1.5, life: 0.9, rise: 40, big: true }); }
-  fxCombo = session.combo;
-}
 
 function resize() { canvas.width = innerWidth * devicePixelRatio; canvas.height = innerHeight * devicePixelRatio; ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); }
 addEventListener('resize', resize); resize();
@@ -101,7 +83,6 @@ function begin() {
   seed = Math.floor(Math.random() * 1e6); events = [];
   chart = makeChart({ ...L, bars: 16, seed });
   session = new Session(chart, { difficulty: L.difficulty }); saved = false; clock.time = null;
-  fx.clear(); fxHits.length = 0; fxMiss = 0; fxCombo = 0;
   portal.levelStart(LEVEL_IDS.indexOf(level) + 1);
   start = actx.currentTime + 0.3;
   scheduleMusic(chart);
@@ -113,7 +94,8 @@ addEventListener('keydown', (e) => {
   if (paused) { if (e.code === 'KeyQ') quit(); else if (e.code === 'KeyR') { quit(); begin(); } return; }
   if (e.code === 'ArrowUp' || e.code === 'ArrowDown') { e.preventDefault(); setSpeed(e.code === 'ArrowUp' ? 1 : -1); return; }
   if (e.code === 'KeyO' && advice() != null) { applyAdvice(); return; }
-  if (e.code === 'KeyP' && (!session || session.done)) { fx.clear(); shop.open(); return; }
+  if (e.code === 'KeyP' && (!session || session.done)) { shop.open(); return; }
+  if (e.code === 'KeyV' && (!session || session.done)) { gfx.fx.cycleQuality(); return; }
   const pick = { Digit1: 'EASY', Digit2: 'NORMAL', Digit3: 'HARD' }[e.code];
   if (pick && (!session || session.done)) { level = pick; store.set('beat-lab.level', level); return; }
   if (e.code === 'Minus' || e.code === 'Equal') { offset += e.code === 'Minus' ? -0.005 : 0.005; store.set('beat-lab.offset', offset); return; }
@@ -126,8 +108,7 @@ function laneDown(lane) {
   if (!session || session.done || paused) return;
   pressed[lane] = now();
   const ms = songMs(); if (ms == null) return;
-  events.push({ lane, ms }); session.update(ms / 1000); const r = session.hit(lane, ms / 1000);
-  if (r) fxHits.push(r);   // FX are drawn on the next frame, never here
+  events.push({ lane, ms }); session.update(ms / 1000); session.hit(lane, ms / 1000);
 }
 function laneUp(lane) {
   if (!session || session.done || paused) return;
@@ -167,7 +148,7 @@ function draw() {
   }
   if (!session) { ctx.fillStyle = '#e8ecef'; ctx.font = '600 22px system-ui'; ctx.textAlign = 'center'; ctx.fillText('PRESS ANY KEY / CLICK TO START', W / 2, H / 2); ctx.font = '500 16px system-ui'; ctx.fillText(levelLine(), W / 2, H / 2 + 34); drawChips(W, H); hud.textContent = 'BEAT LAB'; return; }
   session.update(now() - offset);   // judge on the real audio clock; draw on the smooth one
-  playFx(W, H);
+  gfx.frame(session, x0, laneW, hitY);
   for (const n of session.notes) {
     const head = hitY - (n.t - (t - offset)) * SCROLL, x = x0 + n.lane * laneW;
     if (n.len && n.tail !== 'OK') {   // hold body: from the head (or the judge line while held) up to the tail
@@ -188,8 +169,6 @@ function draw() {
     if (!b || r.score > b.score) { store.set('beat-lab.best.' + level, JSON.stringify(r)); session.newBest = true; }
     else if (r.lamp !== b.lamp) store.set('beat-lab.best.' + level, JSON.stringify({ ...b, lamp: r.lamp }));   // a better lamp is kept even without a new high score
     cloud.push();
-    if (session.cleared && r.rank !== 'D') fx.victory({ text: `${lamp} ${r.rank}` }); else { fxAt.x = W / 2; fxAt.y = H * 0.4; fx.text(fxAt, lamp, { size: 1.8, life: 1.2 }); }
-    if (session.newBest) { fxAt.x = W / 2; fxAt.y = H * 0.52; fx.reward(fxAt, 'NEW BEST'); }
     session.rp = portal.result({ level: LEVEL_IDS.indexOf(level) + 1, score: r.score, grade: r.rank, mode: level, seconds: chart.length,
       stars: { S: 3, A: 2, B: 1 }[r.rank] || 0, proof: { seed, events: encodeEvents(events) } });
   }
@@ -234,3 +213,4 @@ function drawChips(W, H) {
 }
 function levelLine() { const b = best(); return `[1] EASY  [2] NORMAL  [3] HARD  —  ${level}` + (b ? `   BEST ${b.score} (${b.rank}, ${b.acc}%${b.lamp ? ', ' + b.lamp : ''})` : ''); }
 draw();
+if (new URLSearchParams(location.search).get('debug')) window.__bl = { fx: gfx.fx, session: () => session, t: () => now() - offset };

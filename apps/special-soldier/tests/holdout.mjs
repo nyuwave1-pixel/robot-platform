@@ -1,5 +1,5 @@
 // HOLDOUT in a real browser: menu entry → briefing → waves fought by the QA bot (real gunfire) → supply break with
-// free ammo / med kit / mortar bought at the crate (hold E) → the strike lands on the next entry → death ends the run
+// free ammo / med kit / mortar / field mods bought at the crate (hold E) → the strike lands on the next entry → death ends the run
 // with the record saved. Screens at 1280×720 and a phone landscape 844×390.
 //   npm run build && node tests/holdout.mjs
 import { createRequire } from 'node:module';
@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { preview } from 'vite';
 import { HELPERS } from './plans.mjs';
 import { holdPrice } from '../src/config/holdout.js';
+import { modPrice } from '../src/config/fieldmods.js';
 const MED = holdPrice('medkit', 1), MOR = holdPrice('mortar', 1); // prices in the break after wave 1
 const { chromium } = createRequire(import.meta.url)('playwright');
 const OUT = fileURLToPath(new URL('./out/', import.meta.url)); mkdirSync(OUT, { recursive: true });
@@ -67,6 +68,15 @@ await ev(() => { SS.skipRender = false; }); await ev(([c]) => { QA.tp(c.x - 1.3,
 await use(-1.3, 1.2); const mort = await ev(() => ({ on: SS.mission.hold.mortar, spent: SS.mission.hold.spent, line: SS.mission.objText() }));
 check(`mortar bought for ${MOR} pts; HUD shows the points left`, mort.on && mort.spent === MED + MOR && mort.line.includes(`${2600 - MED - MOR} PTS`), JSON.stringify(mort));
 await use(-1.3, 1.2); check('mortar cannot be bought twice for one wave', await ev((n) => SS.mission.hold.spent === n, MED + MOR));
+// field mods behind the crate: two offers, each bought once, prices climb, stats change (config/fieldmods.js)
+const useMod = async (slot) => { await ev(([c, k]) => { QA.tp(c.x + (k ? 0.65 : -0.65), c.z - 2.1); SS.player.yaw = Math.PI; }, [crate, slot]); await run(0.2); await ev(() => SS.input.keys.add('KeyE')); await run(1.1); await ev(() => SS.input.keys.delete('KeyE')); await run(0.1); };
+await ev(() => { SS.mission.stats.score += 1500; });
+const offer = await ev(() => [...SS.mission.hold.offer]);
+await useMod(0); const m1 = await ev(() => ({ mods: [...SS.mission.hold.mods], spent: SS.mission.hold.spent, offer: [...SS.mission.hold.offer], label: SS.player.interact && SS.player.interact.label, g: SS.mods }));
+check(`field mod bought for ${modPrice(0)} pts; the offer refreshes without it`, m1.mods.length === 1 && m1.mods[0] === offer[0] && m1.spent === MED + MOR + modPrice(0) && !m1.offer.includes(offer[0]), JSON.stringify({ offer, ...m1, g: undefined }));
+check('the mod changes the run stats (and only them)', m1.g && Object.entries(m1.g).some(([k, v]) => k !== 'combos' && v !== { dmg: 1, vehicleDmg: 1, reload: 1, reserve: 1, grenades: 0, blast: 1, taken: 1, regenCap: 40, regenDelay: 7, speed: 1, bonus: 1 }[k]), JSON.stringify(m1.g));
+await useMod(1); const m2 = await ev(() => ({ mods: [...SS.mission.hold.mods], spent: SS.mission.hold.spent }));
+check(`second mod costs ${modPrice(1)} pts`, m2.mods.length === 2 && m2.spent === MED + MOR + modPrice(0) + modPrice(1), JSON.stringify(m2));
 
 // ---------- wave 2 + the strike ----------
 const t2 = await ev(() => SS.mission.hold.t); await run(t2 + 0.2);
@@ -79,6 +89,17 @@ await ev(() => QA.fight('hold', 90)); await run(0.5);
 check('wave 2 cleared', await ev(() => SS.mission.hold.cleared === 2));
 const log = await ev(() => SS.audio.recLog || []), cnt = (n) => log.filter((x) => x === n).length;
 check('supply + strike sounds: ammo clicks, crate, 5 fire-base reports, no fallbacks', cnt('ammo_pick') === 1 && cnt('crate_open') === 1 && cnt('mortar_fire') === 5 && cnt('hold_horn') === 2 && !log.some((x) => x.includes(':fallback')), log.join(','));
+
+// ---------- a combo: the crate offers the missing half of a pair you own; buying it switches the combo on ----------
+const pre = await ev(() => ({ mods: [...SS.mission.hold.mods], offer: [...SS.mission.hold.offer], score: Math.round(SS.mission.stats.score), spent: SS.mission.hold.spent }));
+const PAIRS = { hollow: 'speedload', pouch: 'speedload', ap: 'grenadier' }; // partners of the two mods bought in wave 1's break
+const partner = pre.offer.find((id) => PAIRS[id] && pre.mods.includes(PAIRS[id]));
+check('after the break the crate offers the missing half of a combo', !!partner, JSON.stringify(pre));
+const price3 = modPrice(pre.mods.length);
+if (pre.score - pre.spent < price3) await ev((n) => { SS.mission.stats.score += n; }, price3 - (pre.score - pre.spent)); // test top-up only if the run scored less
+await useMod(pre.offer.indexOf(partner));
+const cb = await ev(() => ({ mods: [...SS.mission.hold.mods], combos: [...SS.mods.combos], banner: document.querySelector('#banner h2').textContent, dmg: SS.mods.dmg, reload: SS.mods.reload, vehicleDmg: SS.mods.vehicleDmg }));
+check('buying it switches the combo on: COMBO banner + combo stats', cb.mods.length === 3 && cb.combos.length >= 1 && /COMBO/.test(cb.banner), JSON.stringify(cb));
 
 // ---------- wave 3 rule change, then the run ends on death ----------
 const t3 = await ev(() => SS.mission.hold.t); await run(t3 + 0.2);

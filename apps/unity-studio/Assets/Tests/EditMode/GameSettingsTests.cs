@@ -68,5 +68,19 @@ namespace SpecialSoldier.Core.Tests
             Assert.That(GameSettings.FromJson(null).Fov, Is.EqualTo(78f));
             Assert.That(GameSettings.FromJson("garbage").Volume, Is.EqualTo(0.7f).Within(1e-5));
         }
+
+        [Test]
+        public void EffectsQualityRoundTripsAndUnknownIsHigh()
+        {
+            Assert.That(new GameSettings().EffectsQuality, Is.EqualTo(Vfx.VfxQuality.High), "default = levels tuned on the PC");
+            var s = new GameSettings { EffectsId = "low" };
+            Assert.That(GameSettings.FromJson(s.ToJson()).EffectsQuality, Is.EqualTo(Vfx.VfxQuality.Low));
+            StringAssert.Contains("\"effects\":\"low\"", s.ToJson());
+            Assert.That(GameSettings.FromJson("{\"effects\":\"CINEMATIC\"}").EffectsQuality, Is.EqualTo(Vfx.VfxQuality.Cinematic));
+            Assert.That(GameSettings.FromJson("{\"effects\":\"insane\"}").EffectsQuality, Is.EqualTo(Vfx.VfxQuality.High));
+            Assert.That(GameSettings.FromJson("{\"fov\":80}").EffectsQuality, Is.EqualTo(Vfx.VfxQuality.High), "old saves");
+            s.EffectsQuality = (Vfx.VfxQuality)99;
+            Assert.That(s.EffectsQuality, Is.EqualTo(Vfx.VfxQuality.High));
+        }
     }
 }
