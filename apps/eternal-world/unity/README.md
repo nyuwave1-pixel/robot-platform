@@ -12,7 +12,7 @@
 | Blender 캐릭터 · 몬스터 생성 스크립트 (`Tools/blender/make_models.py`) | 작업 PC(Blender 5.3)에서 실행 확인 — 영웅 4 · 몬스터 12 FBX + 미리보기 |
 | C# 코드 (서버 연결 · 3D 월드 · 이펙트 · UI · 빌드 · 테스트) | Unity 6000.6.12f1 에서 컴파일 오류 0 · 프로젝트 설정(`EwBuild.Setup`) 통과 |
 | EditMode 테스트 | 작업 PC 에서 **13/13 통과** |
-| Windows 빌드 · 데모 화면 캡처 | 진행 중 |
+| Windows 빌드 · 데모 화면 캡처 | 작업 PC 에서 **성공** (168 MB · 오류 0) · 4 직업 × (전투 3장 + 레벨업 1장) = 16장 캡처 확인 — 한글 글꼴 · Blender 모델 · 툰 셰이딩 · 스킬/피해 숫자 · 레벨업 이펙트 표시 |
 | WebGL 빌드 | **아직 못 함** — 작업 PC Unity 에 WebGL Build Support 모듈이 없음 (Unity Hub → 설치 → 모듈 추가) |
 | 서버 `/3d/` 정적 제공 (`UNITY_WEBGL_DIR`) | 완료 · 테스트 통과 |
 | VFX Graph 에셋 | 없음 — 코드는 `Resources/VFX/<이름>` 에셋이 있고 컴퓨트 셰이더를 지원할 때만 사용. 지금은 Shuriken 파티클로 재생 |

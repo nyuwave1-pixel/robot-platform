@@ -381,7 +381,8 @@ namespace EternalWorld.World
             vfx.Kill(pos, col, m != null && m.boss);
             Destroy(foe);
             foe = null;
-            Float(pos + Vector3.up * 0.8f, "+EXP", new Color(0.6f, 0.85f, 1f), 0.9f);
+            // 마지막 피해 숫자와 겹치지 않도록 화면 오른쪽 · 위로 비켜 띄운다
+            Float(pos + Vector3.up * 1.3f + cam.transform.right * 0.9f, "+EXP", new Color(0.6f, 0.85f, 1f), 0.9f);
             yield return new WaitForSeconds(0.7f);
             if (m != null && ch?.activity?.type == "hunt") SpawnFoe(m);
         }
