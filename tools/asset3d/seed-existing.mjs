@@ -66,6 +66,40 @@ const seeds = [
   })),
 ];
 
+// BEAUTY LIFE (apps/mediderma-lounge) lives on main, checked out next to this repo as robot-platform-main (bitpark-portal
+// content/workspace.json). Licences are read from its own ledger, one row per file; a model the ledger does not list is
+// built by the app's tools/blender/build_assets.py (the ledger says so). Skipped when that folder is not there.
+const LOUNGE_REPO = 'robot-platform-main', LOUNGE = 'apps/mediderma-lounge';
+const LOUNGE_LEDGER = `${LOUNGE_REPO}:${LOUNGE}/docs/ASSET_LICENSES.md`;
+function loungeSeeds() {
+  const root = R.fileAbs({ repo: LOUNGE_REPO, path: LOUNGE });
+  if (!fs.existsSync(path.join(root, 'docs/ASSET_LICENSES.md'))) return [];
+  const rows = {}; let prev = [];
+  for (const line of fs.readFileSync(path.join(root, 'docs/ASSET_LICENSES.md'), 'utf8').split('\n')) {
+    const c = line.split('|').slice(1, -1).map((x) => x.trim()), m = /^`public\/models\/([^`]+\.glb)`$/.exec(c[0] || '');
+    if (!m || c.length < 7) continue;
+    const row = c.map((x, i) => (x.startsWith('〃') && prev[i] ? (x.length > 1 ? `${prev[i].split(' — ')[0]} — ${x.slice(1).trim()}` : prev[i]) : x)); prev = row;   // 〃 = same as the row above
+    rows[m[1]] = { original: row[1], author: row[2], lic: row[3], src: row[4], use: row[5] };
+  }
+  const common = { repo: LOUNGE_REPO, games: ['beauty-life'], ledger: LOUNGE_LEDGER };
+  return fs.readdirSync(path.join(root, 'public/models')).filter((f) => f.endsWith('.glb')).sort().map((f) => {
+    const n = f.slice(0, -4), l = rows[f], person = /^(guest_|real_(fe)?male|signature)/.test(n);
+    const category = n === 'real_anims' ? 'ANM' : person || /^char_/.test(n) ? 'CHR' : /^pet_/.test(n) ? 'PET' : /^qn_/.test(n) ? 'ENV' : 'PRP';
+    const base = { ...common, file: `${LOUNGE}/public/models/${f}`, category, rig: person || category === 'ANM' ? 'humanoid' : category === 'PET' ? 'generic' : 'none' };
+    if (!l) return { ...base, name: `BEAUTY LIFE ${n}`, license: { id: 'BITPARK-Original', verifiedFrom: LOUNGE_LEDGER }, origin: 'procedural',
+      author: 'BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)', tags: ['lounge', 'stylized'], status: 'approved' };
+    const pack = l.original.split(' — ')[0].replace(/^〃\s*/, '');
+    if (/CC0/.test(l.lic)) { const url = /\((https?:[^)]+)\)/.exec(l.src)?.[1];
+      return { ...base, name: `BEAUTY LIFE ${n} (${pack})`, license: { id: 'CC0-1.0', verifiedFrom: url, credit: `${pack} by ${l.author} (CC0)` }, origin: 'free-library',
+        site: l.author, pageUrl: url, author: l.author, tags: ['lounge', l.author.toLowerCase()], status: 'approved' }; }
+    if (/Higgsfield/.test(l.lic)) return { ...base, name: `BEAUTY LIFE ${n} (Higgsfield)`, origin: 'ai-other', author: 'Higgsfield / Meshy image-to-3D (project account)',
+      license: { id: 'Higgsfield-Generated', verifiedFrom: LOUNGE_LEDGER, note: `ledger: ${l.src}` }, tags: ['lounge', 'human', 'ai-generated'], status: 'processed',
+      note: 'in use by BEAUTY LIFE; its ledger says paid plan, commercial use allowed, but the terms text is not recorded: needs a person to record it (licence review)' };
+    return { ...base, name: `BEAUTY LIFE ${n}`, license: { id: 'UNKNOWN', verifiedFrom: '', note: `ledger licence not recognised: ${l.lic}` }, origin: 'ai-other', author: l.author, tags: ['lounge'], status: 'quarantine' };
+  });
+}
+seeds.push(...loungeSeeds());
+
 const reg = R.load();
 let added = 0, skipped = 0, missing = 0;
 for (const s of seeds) {
