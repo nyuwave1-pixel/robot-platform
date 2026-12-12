@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T10:01:50.643Z",
+  "generatedAt": "2026-12-12T02:36:45.112Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/sharp-heisenberg-bd7pxt",
-    "commit": "e85f5e1"
+    "commit": "4118735"
   },
   "section": {
     "id": "game-dev-lab",
@@ -84,6 +84,13 @@
         "docs/game-dev/screenshots/special-soldier-bitpark-fx.jpg",
         "docs/game-dev/screenshots/special-soldier-pp-shop-ko.jpg",
         "docs/game-dev/screenshots/special-soldier-pp-shop.jpg",
+        "docs/game-dev/screenshots/special-soldier-web-2026-12-12-firefight-beach.jpg",
+        "docs/game-dev/screenshots/special-soldier-web-2026-12-12-holdout.jpg",
+        "docs/game-dev/screenshots/special-soldier-web-2026-12-12-intro-boat.jpg",
+        "docs/game-dev/screenshots/special-soldier-web-2026-12-12-landing.jpg",
+        "docs/game-dev/screenshots/special-soldier-web-2026-12-12-menu.jpg",
+        "docs/game-dev/screenshots/special-soldier-web-2026-12-12-pp-shop.jpg",
+        "docs/game-dev/screenshots/special-soldier-web-2026-12-12-storm-base.jpg",
         "docs/game-dev/screenshots/unity-hud-webgl-dpr125-overflow.jpg",
         "docs/game-dev/screenshots/unity-hud.jpg",
         "docs/game-dev/screenshots/unity-island-slice-first-run.png",
@@ -963,6 +970,24 @@
   },
   "devlog": [
     {
+      "hash": "8e89a13",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge remote-tracking branch 'origin/claude/relaxed-ramanujan-83okpi' into claude/sharp-heisenberg-bd7pxt"
+    },
+    {
+      "hash": "56390a1",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge remote branch; regenerate lab index and BIT PARK feed"
+    },
+    {
+      "hash": "e4e20a2",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "PRISMINE: original match-3 lab game (12 levels, specials, replay proofs, PP items)"
+    },
+    {
       "hash": "e85f5e1",
       "date": "2026-12-11",
       "area": "general",
@@ -1183,24 +1208,6 @@
       "date": "2026-12-11",
       "area": "general",
       "subject": "BRICKSTAR: original brick breaker in the game lab, portal points and PP items"
-    },
-    {
-      "hash": "bf3bb41",
-      "date": "2026-12-11",
-      "area": "hub",
-      "subject": "docs(hub): LUMEN deployed to airobotphysical.com"
-    },
-    {
-      "hash": "77ff9ce",
-      "date": "2026-12-11",
-      "area": "hub",
-      "subject": "docs(hub): LUMEN BIT PARK request sent, airobotverse PR open"
-    },
-    {
-      "hash": "9fd909a",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "Merge claude/relaxed-ramanujan-83okpi into PR branch; regenerate feed.json"
     }
   ]
 }

@@ -8,22 +8,28 @@ using SpecialSoldier.Audio;
 using SpecialSoldier.Core.Audio;
 using SpecialSoldier.Core.Net;
 using SpecialSoldier.Core.Pipeline;
+using SpecialSoldier.Core;
 using SpecialSoldier.Core.Vfx;
+using SpecialSoldier.Core.World;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Debug = UnityEngine.Debug;
+using GraphicsQuality = SpecialSoldier.Core.Rendering.GraphicsQuality;   // UnityEngine.Rendering has a GraphicsTier too
+using GraphicsDirector = SpecialSoldier.Rendering.GraphicsDirector;
 
 namespace SpecialSoldier.PipelineEditor
 {
     /// <summary>
     /// ULTIMATE GAME DEVELOPMENT CONTROL CENTER (Tools ▸ Special Soldier ▸ Control Center).
     /// Every button runs a real action; areas that are not built yet are listed under Roadmap with no button.
+    /// Tabs: Overview, Asset Pipeline, Licenses, Audio, Performance, Tests, Build, Rendering (tiers), World (dressing), Gameplay (data checks),
+    /// Characters (locomotion clips and prefab speeds), Roadmap.
     /// </summary>
     public sealed class ControlCenterWindow : EditorWindow
     {
-        static readonly string[] Tabs = { "Overview", "Asset Pipeline", "Licenses", "Audio", "Performance", "Tests", "Build", "Roadmap" };
+        static readonly string[] Tabs = { "Overview", "Asset Pipeline", "Licenses", "Audio", "Performance", "Tests", "Build", "Rendering", "World", "Gameplay", "Characters", "Roadmap" };
         static readonly string[] Recommended =
         {
             "com.unity.visualeffectgraph", "com.unity.animation.rigging", "com.unity.cinemachine", "com.unity.addressables", "com.unity.timeline",
@@ -39,6 +45,10 @@ namespace SpecialSoldier.PipelineEditor
         Dictionary<string, string> _packages = new Dictionary<string, string>();
         string _sceneReport = "";
         string _buildReport = "";
+        List<DressingRow> _dressing;
+        int _rocks;
+        string _dressingError = "";
+        List<string> _gameplayProblems;
 
         // one external process at a time (Blender or dotnet), output shown live
         Process _proc;
@@ -98,6 +108,10 @@ namespace SpecialSoldier.PipelineEditor
                 case 4: Performance(); break;
                 case 5: Tests(); break;
                 case 6: Build(); break;
+                case 7: RenderingTab(); break;
+                case 8: WorldTab(); break;
+                case 9: GameplayTab(); break;
+                case 10: CharactersTab(); break;
                 default: Roadmap(); break;
             }
             if (_procOut.Length > 0)
@@ -329,16 +343,201 @@ namespace SpecialSoldier.PipelineEditor
             EditorGUILayout.HelpBox("Batch builds and tests for CI: run-batch.ps1 (Windows).", MessageType.None);
         }
 
+        // Roadmap phase 9/10: graphics tiers and dynamic resolution (Core/Rendering/GraphicsQuality.cs, Runtime/Rendering/GraphicsDirector.cs)
+        static void RenderingTab()
+        {
+            var rp = GraphicsSettings.defaultRenderPipeline;
+            EditorGUILayout.LabelField("Pipeline asset", rp ? rp.name : "none (Built-in): tiers only change QualitySettings, vegetation and VFX");
+            if (rp)
+                EditorGUILayout.LabelField("Asset now", $"render scale {Prop(rp, "renderScale")}, shadows {Prop(rp, "shadowDistance")} m × " +
+                                                         $"{Prop(rp, "shadowCascadeCount")}, MSAA {Prop(rp, "msaaSampleCount")}");
+            var device = GraphicsDirector.Device();
+            EditorGUILayout.LabelField("AUTO on this machine", $"{GraphicsQuality.Resolve("auto", device).ToString().ToUpperInvariant()} " +
+                                       $"(GPU {SystemInfo.graphicsMemorySize} MB, {SystemInfo.processorCount} cores, Editor platform)");
+            var s = SettingsStore.Current;
+            EditorGUILayout.LabelField("Saved choice", $"{s.GraphicsId.ToUpperInvariant()}, dynamic resolution {(s.DynamicResolution ? "on" : "off")}");
+
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField("Tiers", EditorStyles.boldLabel);
+            var running = Application.isPlaying && GraphicsDirector.I ? GraphicsDirector.I.Preset : null;
+            foreach (var p in GraphicsQuality.All)
+                EditorGUILayout.LabelField((running != null && running.Tier == p.Tier ? "▶ " : "   ") + p.Describe(), EditorStyles.miniLabel);
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                foreach (var id in GraphicsQuality.Ids)
+                    using (new EditorGUI.DisabledScope(id == s.GraphicsId))
+                        if (GUILayout.Button(id.ToUpperInvariant())) SettingsStore.Edit(x => x.GraphicsId = id);
+                if (GUILayout.Button(s.DynamicResolution ? "Dynamic res: ON" : "Dynamic res: OFF")) SettingsStore.Edit(x => x.DynamicResolution = !x.DynamicResolution);
+            }
+            EditorGUILayout.LabelField("The buttons save the player setting (same as the pause menu); in Play mode they apply at once.", EditorStyles.miniLabel);
+
+            EditorGUILayout.Space();
+            var gd = Application.isPlaying ? GraphicsDirector.I : null;
+            if (gd && gd.Governor != null)
+            {
+                var g = gd.Governor;
+                EditorGUILayout.HelpBox($"Running {gd.Preset.Id.ToUpperInvariant()} (asked: {gd.SourceId}). Render scale {g.Scale * 100:0}% " +
+                                        $"(range {gd.Preset.MinRenderScale * 100:0}–{gd.Preset.MaxRenderScale * 100:0}%), dynamic {(g.Enabled ? "on" : "off")}, " +
+                                        $"{gd.ScaleChanges} scale changes. Frame {g.AverageMs:0.0} ms average, target {g.TargetMs:0.0} ms.", MessageType.Info);
+            }
+            else if (Application.isPlaying) EditorGUILayout.HelpBox("GraphicsDirector is not running (it starts after the first scene load; skipped in batch mode).", MessageType.Warning);
+            else EditorGUILayout.LabelField("Enter Play mode to see the running tier and the dynamic render scale. Stopping play restores the asset values.");
+        }
+
+        static string Prop(object o, string name)
+        {
+            var v = o.GetType().GetProperty(name)?.GetValue(o);
+            return v is IFormattable f ? f.ToString(null, System.Globalization.CultureInfo.InvariantCulture) : v?.ToString() ?? "?";
+        }
+
+        // Roadmap phase 7/10: the Blender props that replace web props (Core/World/WorldDressing.cs, PipelineDressing.cs)
+        void WorldTab()
+        {
+            EditorGUILayout.LabelField("Pipeline meshes", EditorStyles.boldLabel);
+            foreach (var m in WorldDressing.All)
+                EditorGUILayout.LabelField(m.Name, PipelineDressing.Load(m.Name)
+                    ? $"imported ({m.Sx:0.##} × {m.Sy:0.##} × {m.Sz:0.##} m)"
+                    : "not imported: the scene builder keeps the web mesh");
+
+            EditorGUILayout.Space();
+            if (GUILayout.Button("Count what the next island build places"))
+            {
+                try
+                {
+                    _dressing = DressingReport.Count(DressingReport.Island());
+                    _rocks = DressingReport.Rocks(IslandVegetation.Build());
+                    _dressingError = "";
+                }
+                catch (Exception e) { _dressing = null; _dressingError = e.Message; }
+            }
+            if (_dressingError.Length > 0) EditorGUILayout.HelpBox(_dressingError, MessageType.Error);
+            if (_dressing != null)
+            {
+                foreach (var r in _dressing) EditorGUILayout.LabelField("   " + r, EditorStyles.miniLabel);
+                EditorGUILayout.LabelField($"Total: {_dressing.Sum(r => r.Pieces)} pieces for {_dressing.Sum(r => r.Props)} web props, " +
+                                           $"plus {_rocks} instanced {WorldDressing.BasaltRock.Name} rocks. Colliders stay the web boxes.");
+            }
+
+            EditorGUILayout.Space();
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                using (new EditorGUI.DisabledScope(EditorApplication.isPlaying))
+                    if (GUILayout.Button("Build Island Slice Scene") && !EditorApplication.ExecuteMenuItem("Special Soldier/Build Island Slice Scene"))
+                        Debug.LogWarning("[ControlCenter] menu 'Special Soldier/Build Island Slice Scene' not found (the Slice editor assembly needs URP and AI Navigation)");
+                if (GUILayout.Button("Open WORLD.md"))
+                    EditorUtility.OpenWithDefaultApp(Path.GetFullPath(Path.Combine(PipelineData.ProjectDir, "..", "..", "docs", "game-dev", "unity-aaa", "pipeline", "WORLD.md")));
+            }
+        }
+
+        // Roadmap phase 10: gameplay data, read-only (Core/GameplayReport.cs over WeaponTable, Campaign, Shop, EnemyType)
+        void GameplayTab()
+        {
+            if (_gameplayProblems == null || GUILayout.Button("Check gameplay data again", GUILayout.Width(220)))
+                _gameplayProblems = GameplayReport.Problems();
+            if (_gameplayProblems.Count == 0) EditorGUILayout.HelpBox("No data problems: weapons, missions, enemies and shop items are consistent.", MessageType.Info);
+            foreach (var p in _gameplayProblems) EditorGUILayout.HelpBox(p, MessageType.Error);
+
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField($"Weapons ({WeaponTable.All.Count}) — generated from apps/special-soldier/src/config/weapons.js (Tools~/gen-core-data.mjs)", EditorStyles.boldLabel);
+            foreach (var w in GameplayReport.Weapons()) EditorGUILayout.LabelField("   " + w, EditorStyles.miniLabel);
+
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField($"Campaign ({Campaign.All.Length} missions)", EditorStyles.boldLabel);
+            foreach (var m in GameplayReport.Missions()) EditorGUILayout.LabelField("   " + m, EditorStyles.miniLabel);
+
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField("Enemies", EditorStyles.boldLabel);
+            foreach (var e in EnemyType.All)
+                EditorGUILayout.LabelField("   " + string.Format(System.Globalization.CultureInfo.InvariantCulture,
+                    "{0} ({1}) · {2:0} hp + {3:0} armour · {4:0} rpm, bursts {5}–{6} · sees {7:0} m · score {8}{9}",
+                    e.Name, e.Id, e.Hp, e.Armor, e.Rpm, e.BurstMin, e.BurstMax, e.Vision, e.Score,
+                    (e.Grenades ? " · grenades" : "") + (e.Vehicle ? " · vehicle" : "") + (e.Boss ? " · boss" : "")), EditorStyles.miniLabel);
+
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField("Difficulty", EditorStyles.boldLabel);
+            foreach (var d in Difficulty.All)
+                EditorGUILayout.LabelField("   " + string.Format(System.Globalization.CultureInfo.InvariantCulture,
+                    "{0} · detect ×{1:0.##} · reaction ×{2:0.##} · enemy spread ×{3:0.##} · damage taken ×{4:0.##}", d.Label, d.Detect, d.React, d.Acc, d.Dmg), EditorStyles.miniLabel);
+
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField("Portal shop (PP; switched off in ranked play)", EditorStyles.boldLabel);
+            foreach (var i in Shop.Items) EditorGUILayout.LabelField($"   {i.Name} / {i.Ko} · {i.Kind} · {i.Price} PP", EditorStyles.miniLabel);
+            EditorGUILayout.LabelField("Read-only: change the web source (weapons.js, missions) and regenerate, so both editions stay the same.", EditorStyles.miniLabel);
+        }
+
+        // Roadmap phase 6/10: pipeline characters (Core/Pipeline/CharacterReport.cs, CharacterAnimatorBuilder, CharacterLocomotion)
+        void CharactersTab()
+        {
+            var chars = _manifest?.Assets.Where(a => a.IsCharacter).ToList();
+            if (chars == null) { EditorGUILayout.HelpBox("No manifest: " + _manifestError, MessageType.Warning); return; }
+            if (chars.Count == 0) EditorGUILayout.HelpBox("The manifest has no characters. Run the Blender pipeline with --characters.", MessageType.Info);
+            foreach (var a in chars)
+            {
+                EditorGUILayout.LabelField(a.Name, EditorStyles.boldLabel);
+                EditorGUILayout.LabelField("   " + $"rig {a.Rig.Type}, {a.Rig.Bones} bones, ≤{a.Rig.MaxInfluences} influences, {a.Clips.Count} clips, tris {string.Join("/", a.LodTris)}", EditorStyles.miniLabel);
+                foreach (var line in CharacterReport.StanceLines(a)) EditorGUILayout.LabelField("   " + line, EditorStyles.miniLabel);
+                foreach (var p in CharacterReport.Problems(a)) EditorGUILayout.HelpBox(p, MessageType.Warning);
+
+                bool fbx = AssetDatabase.LoadAssetAtPath<GameObject>($"{PipelineData.ArtRoot}/{a.Fbx}");
+                bool controller = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(CharacterAnimatorBuilder.ControllerPath(a));
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(CharacterAnimatorBuilder.PrefabPath(a));
+                EditorGUILayout.LabelField("   " + $"FBX {(fbx ? "imported" : "not imported")} · Animator {(controller ? "built" : "not built")} · prefab {(prefab ? "built" : "not built")}", EditorStyles.miniLabel);
+                var loco = prefab ? prefab.GetComponentInChildren<Characters.CharacterLocomotion>(true) : null;
+                if (prefab && !loco) EditorGUILayout.HelpBox("The prefab has no CharacterLocomotion: press Build Animator.", MessageType.Warning);
+                if (loco)
+                {
+                    var drift = new[]
+                    {
+                        CharacterReport.SpeedMismatch(a, LocoStance.Stand, loco.standSpeeds),
+                        CharacterReport.SpeedMismatch(a, LocoStance.Crouch, loco.crouchSpeeds),
+                        CharacterReport.SpeedMismatch(a, LocoStance.Prone, loco.proneSpeeds),
+                    }.Where(x => x != null).ToList();
+                    if (drift.Count == 0) EditorGUILayout.LabelField("   prefab speeds match the manifest", EditorStyles.miniLabel);
+                    foreach (var d in drift) EditorGUILayout.HelpBox(d, MessageType.Warning);
+                }
+                using (new EditorGUILayout.HorizontalScope())
+                {
+                    using (new EditorGUI.DisabledScope(!fbx))
+                        if (GUILayout.Button("Build Animator", GUILayout.Width(130)))
+                        {
+                            bool ok = CharacterAnimatorBuilder.Build(a, out var msg);
+                            if (ok) Debug.Log("[Pipeline] " + msg); else Debug.LogWarning("[Pipeline] " + msg);
+                        }
+                    using (new EditorGUI.DisabledScope(!prefab))
+                        if (GUILayout.Button("Place prefab", GUILayout.Width(110)))
+                        {
+                            var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+                            var view = SceneView.lastActiveSceneView;
+                            if (view) go.transform.position = view.pivot;
+                            Undo.RegisterCreatedObjectUndo(go, "Place " + a.Name);
+                            Selection.activeGameObject = go;
+                        }
+                }
+                if (!fbx) EditorGUILayout.LabelField("   Import it first: Asset Pipeline ▸ Import changed.", EditorStyles.miniLabel);
+            }
+
+            EditorGUILayout.Space();
+            if (Application.isPlaying)
+            {
+                var live = FindObjectsByType<Characters.CharacterLocomotion>(FindObjectsInactive.Exclude);
+                EditorGUILayout.LabelField($"In play: {live.Length} CharacterLocomotion", EditorStyles.boldLabel);
+                foreach (var l in live.Take(20))
+                    EditorGUILayout.LabelField("   " + $"{l.name}: {l.stance}, {l.MeasuredSpeed:0.00} m/s", EditorStyles.miniLabel);
+                Repaint();
+            }
+            else EditorGUILayout.LabelField("Enter Play mode to see each CharacterLocomotion's stance and measured speed.");
+        }
+
         static void Roadmap()
         {
             EditorGUILayout.HelpBox(
                 "Not built yet (no buttons until they do something real):\n" +
                 "• VFX — needs com.unity.visualeffectgraph (Core rules: Core/Vfx/VfxRules.cs)\n" +
                 "• Shaders — Shader Graph library\n" +
-                "• Characters & animation — Animation Rigging, viewmodel\n" +
-                "• World / environment CGI — terrain & foliage tools\n" +
-                "• Gameplay data — ScriptableObject browser\n" +
-                "• Rendering presets — quality tiers\n" +
+                "• Characters & animation — Animation Rigging, viewmodel (locomotion check: Characters tab)\n" +
+                "• World / environment CGI — terrain & foliage painting tools (dressing counts: World tab)\n" +
+                "• Gameplay data — editing (read-only checks: Gameplay tab; the data comes from the web source)\n" +
+                "• Rendering — Shader Graph library, post-processing volumes (quality tiers: Rendering tab)\n" +
                 "• Multiplayer — Core/Net session exists; Runtime client not yet\n" +
                 "Plan and status: docs/game-dev/unity-aaa/pipeline/DEVELOPMENT_ROADMAP.md", MessageType.Info);
         }
