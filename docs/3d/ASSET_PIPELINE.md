@@ -1,0 +1,50 @@
+# BITPARK 3D 에셋 파이프라인
+
+모든 게임이 같은 길로 3D 에셋을 들이고, 같은 대장에서 찾습니다.
+
+```
+찾기(find/get) → 등록(add, 라이선스 판정) → 가공(process, Blender) → 미리보기(preview)
+  → 사람 승인(approve --by) → 카탈로그(catalog.json) → 게임/Unity가 읽음
+```
+
+| 무엇 | 어디 |
+|---|---|
+| 대장(모든 에셋, 상태·라이선스·해시·측정값·버전) | `asset-library/registry.json` (`bp-asset-registry/1`) |
+| 게임이 읽는 목록(승인 에셋만) | `asset-library/catalog.json` (`bp-asset-catalog/1`) |
+| 크레딧 | `asset-library/CREDITS.md` (`cli.mjs credits --write`) |
+| 원본·가공 파일 | `asset-library/AssetSource/{Original,Licensed,Generated,Processed,Approved,Rejected}/<ID>/` — Approved만 커밋 |
+| 미리보기 | `asset-library/previews/<ID>.png` (커밋) |
+| 라이브러리 화면(검색·필터·3D 회전/확대·동작 재생) | `node tools/asset3d/serve.mjs` → http://127.0.0.1:5320/asset-library/ |
+| CLI | `node tools/asset3d/cli.mjs help` |
+| 라이선스 정책 코드 | `tools/asset3d/policy.mjs` ([ASSET_LICENSE_POLICY.md](ASSET_LICENSE_POLICY.md)) |
+| Blender 가공 | `tools/asset3d/blender/process.py` + `profiles.json` ([BLENDER_WORKFLOW.md](BLENDER_WORKFLOW.md)) |
+
+## ID
+
+`BP-<분류>-<6자리>`. 분류: CHR 캐릭터, MON 몬스터, NPC, WPN 무기, ARM 방어구, PET, MNT 탈것(생물), VEH 차량, BLD 건물, ENV 환경, PRP 소품, ITM 아이템, FX 이펙트, ANM 애니메이션, MAT 재질, UI.
+번호는 다시 쓰지 않습니다(반려·삭제된 번호도 비워 둠).
+
+## 상태
+
+`candidate`(찾음) → `licensed`(라이선스 통과) → `processed`(가공 끝) → `approved`(사람 승인) / `rejected`.
+라이선스 근거가 없으면 `quarantine`. 승인은 반드시 사람 이름(`--by`)이 필요하고, 도구가 대신 승인하지 않습니다.
+
+## 검사
+
+```bash
+node tools/asset3d/cli.mjs validate
+```
+
+```bash
+node --test tools/asset3d/test/*.test.mjs
+```
+
+```bash
+python3 tools/asset3d/blender/test_process.py
+```
+
+validate는 ID 형식·중복, 상태와 라이선스 판정의 모순, 승인자 누락, 크레딧 누락, 파일 존재와 SHA-256 변경을 검사하고 오류가 있으면 exit 1 입니다.
+
+## 다른 문서
+
+[ASSET_LICENSE_POLICY](ASSET_LICENSE_POLICY.md) · [BLENDER_WORKFLOW](BLENDER_WORKFLOW.md) · [UNITY_WORKFLOW](UNITY_WORKFLOW.md) · [CHARACTER_STANDARD](CHARACTER_STANDARD.md) · [GAME_ASSET_GUIDE](GAME_ASSET_GUIDE.md) · [PERFORMANCE_STANDARD](PERFORMANCE_STANDARD.md) · [NEW_GAME_CHECKLIST](NEW_GAME_CHECKLIST.md) · [TRIPO_PLAN](TRIPO_PLAN.md) · 조사: [EXISTING_ARCHITECTURE](EXISTING_ARCHITECTURE.md), [GAME_ASSET_INVENTORY](GAME_ASSET_INVENTORY.md), [UNITY_INTEGRATION](UNITY_INTEGRATION.md), [ASSET_MIGRATION_PLAN](ASSET_MIGRATION_PLAN.md)

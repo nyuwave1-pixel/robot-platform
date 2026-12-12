@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIT PARK 3D 에셋 라이브러리</title>
+<link rel="stylesheet" href="viewer/style.css">
+<script type="importmap">
+{ "imports": { "three": "./viewer/vendor/three/build/three.module.min.js", "three/addons/": "./viewer/vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>BIT PARK</b> 3D 에셋 라이브러리</div>
+  <div id="summary" class="summary" aria-live="polite">불러오는 중…</div>
+</header>
+<main class="layout">
+  <aside class="filters" aria-label="필터">
+    <label>검색<input id="f-q" type="search" placeholder="이름·ID·태그·작가"></label>
+    <label>분류<select id="f-category"><option value="">전체</option></select></label>
+    <label>상태<select id="f-status"><option value="">전체</option></select></label>
+    <label>라이선스 판정<select id="f-decision"><option value="">전체</option></select></label>
+    <label>게임<select id="f-game"><option value="">전체</option></select></label>
+    <label>리그<select id="f-rig"><option value="">전체</option></select></label>
+    <label class="check"><input id="f-ship" type="checkbox"> 게임에 쓸 수 있는 것만(승인 + 라이선스 통과)</label>
+    <p class="hint">명령: <code>node tools/asset3d/cli.mjs help</code><br>대장: <code>asset-library/registry.json</code></p>
+  </aside>
+  <section class="grid-wrap">
+    <div id="grid" class="grid" role="list"></div>
+  </section>
+  <section id="detail" class="detail" hidden>
+    <div class="stage">
+      <canvas id="view"></canvas>
+      <div id="view-msg" class="view-msg"></div>
+      <div class="view-tools">
+        <button id="btn-wire" type="button">와이어프레임</button>
+        <button id="btn-reset" type="button">시점 초기화</button>
+        <span id="live" class="live"></span>
+      </div>
+      <div id="clips" class="clips"></div>
+    </div>
+    <div id="info" class="info"></div>
+  </section>
+</main>
+<script type="module" src="viewer/app.js"></script>
+</body>
+</html>

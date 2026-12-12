@@ -1,0 +1,78 @@
+{
+  "_note": "Game-type profiles for tools/asset3d/blender/process.py. Each profile overrides the shared budgets (apps/unity-studio/BlenderPipeline~/budgets.json) per pipeline category and lists the animation clips a character of that game type needs. Clip names are matched case-insensitively against the aliases. docs/3d/CHARACTER_STANDARD.md explains the numbers.",
+  "schema": "bp-asset-profiles/1",
+  "categoryMap": {
+    "CHR": "character", "MON": "character", "NPC": "character", "PET": "character", "MNT": "character",
+    "WPN": "weapon", "ARM": "prop", "VEH": "hero", "BLD": "environment", "ENV": "environment",
+    "PRP": "prop", "ITM": "prop", "UI": "prop", "FX": "vfx", "ANM": "character", "MAT": "prop"
+  },
+  "staticFallback": { "character": "hero" },
+  "clipAliases": {
+    "Idle": ["idle", "stand", "breath"],
+    "Walk": ["walk"],
+    "Run": ["run", "jog", "sprint"],
+    "Move": ["walk", "run", "jog", "move", "fly", "swim"],
+    "Jump": ["jump", "leap", "hop"],
+    "Attack": ["attack", "punch", "slash", "swing", "bite", "hit_", "melee", "strike"],
+    "Skill": ["skill", "cast", "spell", "special"],
+    "Hit": ["hit", "damage", "hurt", "recieve", "receive"],
+    "Death": ["death", "die", "dead"],
+    "Victory": ["victory", "win", "dance", "yes", "cheer", "celebrate"],
+    "Celebrate": ["celebrate", "dance", "cheer", "yes", "victory", "wave"],
+    "Emote": ["emote", "wave", "dance", "yes", "no", "cheer"],
+    "Reload": ["reload"],
+    "Fire": ["fire", "shoot"],
+    "Aim": ["aim", "ads"]
+  },
+  "profiles": {
+    "casual": {
+      "label": "Puzzle and casual (low poly, stylized, simple rig)",
+      "categories": {
+        "character": { "maxTrisLod0": 8000, "maxTexture": 512, "lods": 2 },
+        "hero": { "maxTrisLod0": 8000, "maxTexture": 512, "lods": 2 },
+        "prop": { "maxTrisLod0": 2000, "maxTexture": 512, "lods": 2 },
+        "environment": { "maxTrisLod0": 8000, "maxTexture": 1024, "lods": 3 }
+      },
+      "clips": ["Idle", "Move", "Jump", "Celebrate", "Emote"],
+      "maxBones": 40
+    },
+    "idle": {
+      "label": "Idle / auto-battle RPG (many units on screen)",
+      "categories": {
+        "character": { "maxTrisLod0": 6000, "maxTexture": 512, "lods": 2 },
+        "hero": { "maxTrisLod0": 6000, "maxTexture": 512, "lods": 2 },
+        "prop": { "maxTrisLod0": 1500, "maxTexture": 512, "lods": 2 },
+        "weapon": { "maxTrisLod0": 1500, "maxTexture": 512, "lods": 2 }
+      },
+      "clips": ["Idle", "Move", "Attack", "Hit", "Death"],
+      "maxBones": 40
+    },
+    "mmorpg": {
+      "label": "MMORPG (Humanoid rig, class characters)",
+      "categories": {
+        "character": { "maxTrisLod0": 25000, "maxTexture": 2048, "lods": 3 },
+        "hero": { "maxTrisLod0": 25000, "maxTexture": 2048, "lods": 3 },
+        "weapon": { "maxTrisLod0": 6000, "maxTexture": 1024, "lods": 3 }
+      },
+      "clips": ["Idle", "Walk", "Run", "Attack", "Skill", "Hit", "Death", "Jump", "Victory"],
+      "humanoid": true,
+      "maxBones": 75
+    },
+    "fps": {
+      "label": "FPS (third-person soldier, weapons with a rig)",
+      "categories": {
+        "character": { "maxTrisLod0": 30000, "maxTexture": 2048, "lods": 3 },
+        "weapon": { "maxTrisLod0": 12000, "maxTexture": 2048, "lods": 3 }
+      },
+      "clips": ["Idle", "Walk", "Run", "Hit", "Death"],
+      "weaponClips": ["Fire", "Reload"],
+      "humanoid": true,
+      "maxBones": 75
+    },
+    "prop": {
+      "label": "Static props, items, buildings (shared budgets unchanged)",
+      "categories": {},
+      "clips": []
+    }
+  }
+}

@@ -1,0 +1,1288 @@
+{
+  "schema": "bp-asset-catalog/1",
+  "note": "Approved assets only; file paths are relative to the named repo root. Generated from registry.json by `node tools/asset3d/cli.mjs catalog`.",
+  "assets": [
+    {
+      "id": "BP-ANM-000001",
+      "name": "Universal Animation Library [Standard] (43 clips)",
+      "category": "ANM",
+      "games": [
+        "unity-island-slice"
+      ],
+      "tags": [
+        "animation",
+        "humanoid",
+        "locomotion"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "glb": null,
+      "fbx": {
+        "repo": "robot-platform",
+        "path": "apps/unity-studio/Assets/ThirdParty/Quaternius/UAL/UAL1_Standard.fbx"
+      },
+      "preview": {
+        "repo": "robot-platform",
+        "path": "asset-library/previews/BP-ANM-000001.png"
+      },
+      "license": "CC0-1.0",
+      "credit": "Universal Animation Library by Quaternius (CC0)",
+      "author": "Quaternius",
+      "source": "https://quaternius.com/packs/universalanimationlibrary.html",
+      "stats": {
+        "bytes": 23754684,
+        "triangles": 13744,
+        "measuredBy": "blender",
+        "vertices": 6994,
+        "materials": 2,
+        "bones": 65,
+        "sizeMeters": [
+          1.9445,
+          1.8287,
+          0.3696
+        ],
+        "animations": [
+          "A_TPose",
+          "Crouch_Fwd_Loop",
+          "Crouch_Idle_Loop",
+          "Dance_Loop",
+          "Death01",
+          "Driving_Loop",
+          "Fixing_Kneeling",
+          "Hit_Chest",
+          "Hit_Head",
+          "Idle_Loop",
+          "Idle_Talking_Loop",
+          "Idle_Torch_Loop",
+          "Interact",
+          "Jog_Fwd_Loop",
+          "Jump_Land",
+          "Jump_Loop",
+          "Jump_Start",
+          "PickUp_Table",
+          "Pistol_Aim_Down",
+          "Pistol_Aim_Neutral",
+          "Pistol_Aim_Up",
+          "Pistol_Idle_Loop",
+          "Pistol_Reload",
+          "Pistol_Shoot",
+          "Punch_Cross",
+          "Punch_Jab",
+          "Push_Loop",
+          "Roll",
+          "Sitting_Enter",
+          "Sitting_Exit",
+          "Sitting_Idle_Loop",
+          "Sitting_Talking_Loop",
+          "Spell_Simple_Enter",
+          "Spell_Simple_Exit",
+          "Spell_Simple_Idle_Loop",
+          "Spell_Simple_Shoot",
+          "Sprint_Loop",
+          "Swim_Fwd_Loop",
+          "Swim_Idle_Loop",
+          "Sword_Attack",
+          "Sword_Idle",
+          "Walk_Formal_Loop",
+          "Walk_Loop"
+        ]
+      },
+      "rig": {
+        "type": "humanoid"
+      },
+      "lods": 0,
+      "profile": null,
+      "version": 1
+    },
+    {
+      "id": "BP-CHR-000008",
+      "name": "SK_Operator (procedural Humanoid soldier)",
+      "category": "CHR",
+      "games": [
+        "unity-island-slice"
+      ],
+      "tags": [
+        "soldier",
+        "humanoid",
+        "placeholder"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "glb": null,
+      "fbx": {
+        "repo": "robot-platform",
+        "path": "apps/unity-studio/Assets/_Project/Art/Pipeline/SK_Operator/SK_Operator.fbx"
+      },
+      "preview": {
+        "repo": "robot-platform",
+        "path": "asset-library/previews/BP-CHR-000008.png"
+      },
+      "license": "BITPARK-Original",
+      "credit": null,
+      "author": "BIT PARK (BlenderPipeline~/characters.py)",
+      "source": null,
+      "stats": {
+        "animations": [
+          "Idle",
+          "Walk",
+          "Run",
+          "CrouchIdle",
+          "CrouchWalk",
+          "ProneIdle",
+          "Crawl"
+        ],
+        "bytes": 1601340,
+        "triangles": 2176,
+        "measuredBy": "blender",
+        "vertices": 1145,
+        "materials": 4,
+        "bones": 21,
+        "sizeMeters": [
+          0.6401,
+          0.5175,
+          2.0115
+        ]
+      },
+      "rig": {
+        "type": "humanoid"
+      },
+      "lods": 0,
+      "profile": null,
+      "version": 1
+    },
+    {
+      "id": "BP-CHR-000009",
+      "name": "Alien (Cute Animated Monsters)",
+      "category": "CHR",
+      "games": [
+        "team-up"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "avatar-candidate"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "glb": {
+        "repo": "bitpark-portal",
+        "path": "public/team-up/assets/chars/Alien.glb"
+      },
+      "fbx": null,
+      "preview": {
+        "repo": "robot-platform",
+        "path": "asset-library/previews/BP-CHR-000009.png"
+      },
+      "license": "CC0-1.0",
+      "credit": "Cute Animated Monsters by Quaternius (CC0)",
+      "author": "Quaternius",
+      "source": "https://quaternius.com/packs/cutemonsters.html",
+      "stats": {
+        "triangles": 1720,
+        "vertices": 1159,
+        "drawCalls": 2,
+        "materials": 1,
+        "textures": 1,
+        "maxTextureSize": 128,
+        "textureBytes": 22654,
+        "bones": 7,
+        "animations": [
+          "Dance",
+          "HitRecieve",
+          "Idle",
+          "Jump",
+          "Walk",
+          "Yes"
+        ],
+        "morphTargets": 0,
+        "bytes": 130920,
+        "sizeMeters": [
+          2.1894,
+          2.0573,
+          1.417
+        ],
+        "measuredFrom": "bitpark-portal:public/team-up/assets/chars/Alien.glb"
+      },
+      "rig": {
+        "type": "generic"
+      },
+      "lods": 0,
+      "profile": null,
+      "version": 1
+    },
+    {
+      "id": "BP-CHR-000010",
+      "name": "Cactus (Cute Animated Monsters)",
+      "category": "CHR",
+      "games": [
+        "team-up"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "avatar-candidate"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "glb": {
+        "repo": "bitpark-portal",
+        "path": "public/team-up/assets/chars/Cactus.glb"
+      },
+      "fbx": null,
+      "preview": {
+        "repo": "robot-platform",
+        "path": "asset-library/previews/BP-CHR-000010.png"
+      },
+      "license": "CC0-1.0",
+      "credit": "Cute Animated Monsters by Quaternius (CC0)",
+      "author": "Quaternius",
+      "source": "https://quaternius.com/packs/cutemonsters.html",
+      "stats": {
+        "triangles": 1500,
+        "vertices": 1160,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 1,
+        "maxTextureSize": 128,
+        "textureBytes": 23632,
+        "bones": 7,
+        "animations": [
+          "Dance",
+          "HitRecieve",
+          "Idle",
+          "Jump",
+          "Walk",
+          "Yes"
+        ],
+        "morphTargets": 0,
+        "bytes": 129048,
+        "sizeMeters": [
+          2.3671,
+          2.2244,
+          1.4584
+        ],
+        "measuredFrom": "bitpark-portal:public/team-up/assets/chars/Cactus.glb"
+      },
+      "rig": {
+        "type": "generic"
+      },
+      "lods": 0,
+      "profile": null,
+      "version": 1
+    },
+    {
+      "id": "BP-CHR-000011",
+      "name": "Chicken (Cute Animated Monsters)",
+      "category": "CHR",
+      "games": [
+        "team-up"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "avatar-candidate"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "glb": {
+        "repo": "bitpark-portal",
+        "path": "public/team-up/assets/chars/Chicken.glb"
+      },
+      "fbx": null,
+      "preview": {
+        "repo": "robot-platform",
+        "path": "asset-library/previews/BP-CHR-000011.png"
+      },
+      "license": "CC0-1.0",
+      "credit": "Cute Animated Monsters by Quaternius (CC0)",
+      "author": "Quaternius",
+      "source": "https://quaternius.com/packs/cutemonsters.html",
+      "stats": {
+        "triangles": 1040,
+        "vertices": 842,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 1,
+        "maxTextureSize": 128,
+        "textureBytes": 20859,
+        "bones": 6,
+        "animations": [
+          "Dance",
+          "HitRecieve",
+          "Idle",
+          "Jump",
+          "Walk",
+          "Yes"
+        ],
+        "morphTargets": 0,
+        "bytes": 103408,
+        "sizeMeters": [
+          2.2691,
+          1.6133,
+          1.5549
+        ],
+        "measuredFrom": "bitpark-portal:public/team-up/assets/chars/Chicken.glb"
+      },
+      "rig": {
+        "type": "generic"
+      },
+      "lods": 0,
+      "profile": null,
+      "version": 1
+    },
+    {
+      "id": "BP-CHR-000012",
+      "name": "Crab (Cute Animated Monsters)",
+      "category": "CHR",
+      "games": [
+        "team-up"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "avatar-candidate"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "glb": {
+        "repo": "bitpark-portal",
+        "path": "public/team-up/assets/chars/Crab.glb"
+      },
+      "fbx": null,
+      "preview": {
+        "repo": "robot-platform",
+        "path": "asset-library/previews/BP-CHR-000012.png"
+      },
+      "license": "CC0-1.0",
+      "credit": "Cute Animated Monsters by Quaternius (CC0)",
+      "author": "Quaternius",
+      "source": "https://quaternius.com/packs/cutemonsters.html",
+      "stats": {
+        "triangles": 1820,
+        "vertices": 1337,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 1,
+        "maxTextureSize": 128,
+        "textureBytes": 21311,
+        "bones": 8,
+        "animations": [
+          "Dance",
+          "HitRecieve",
+          "Idle",
+          "Jump",
+          "Walk",
+          "Yes"
+        ],
+        "morphTargets": 0,
+        "bytes": 138484,
+        "sizeMeters": [
+          2.5668,
+          1.5668,
+          1.417
+        ],
+        "measuredFrom": "bitpark-portal:public/team-up/assets/chars/Crab.glb"
+      },
+      "rig": {
+        "type": "generic"
+      },
+      "lods": 0,
+      "profile": null,
+      "version": 1
+    },
+    {
+      "id": "BP-CHR-000013",
+      "name": "Cyclops (Cute Animated Monsters)",
+      "category": "CHR",
+      "games": [
+        "team-up"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "avatar-candidate"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "glb": {
+        "repo": "bitpark-portal",
+        "path": "public/team-up/assets/chars/Cyclops.glb"
+      },
+      "fbx": null,
+      "preview": {
+        "repo": "robot-platform",
+        "path": "asset-library/previews/BP-CHR-000013.png"
+      },
+      "license": "CC0-1.0",
+      "credit": "Cute Animated Monsters by Quaternius (CC0)",
+      "author": "Quaternius",
+      "source": "https://quaternius.com/packs/cutemonsters.html",
+      "stats": {
+        "triangles": 972,
+        "vertices": 696,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 1,
+        "maxTextureSize": 128,
+        "textureBytes": 21856,
+        "bones": 7,
+        "animations": [
+          "Dance",
+          "HitRecieve",
+          "Idle",
+          "Jump",
+          "Walk",
+          "Yes"
+        ],
+        "morphTargets": 0,
+        "bytes": 100388,
+        "sizeMeters": [
+          1.6367,
+          1.6674,
+          1.4727
+        ],
+        "measuredFrom": "bitpark-portal:public/team-up/assets/chars/Cyclops.glb"
+      },
+      "rig": {
+        "type": "generic"
+      },
+      "lods": 0,
+      "profile": null,
+      "version": 1
+    },
+    {
+      "id": "BP-CHR-000014",
+      "name": "Deer (Cute Animated Monsters)",
+      "category": "CHR",
+      "games": [
+        "team-up"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "avatar-candidate"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "glb": {
+        "repo": "bitpark-portal",
+        "path": "public/team-up/assets/chars/Deer.glb"
+      },
+      "fbx": null,
+      "preview": {
+        "repo": "robot-platform",
+        "path": "asset-library/previews/BP-CHR-000014.png"
+      },
+      "license": "CC0-1.0",
+      "credit": "Cute Animated Monsters by Quaternius (CC0)",
+      "author": "Quaternius",
+      "source": "https://quaternius.com/packs/cutemonsters.html",
+      "stats": {
+        "triangles": 1180,
+        "vertices": 1088,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 1,
+        "maxTextureSize": 128,
+        "textureBytes": 24021,
+        "bones": 5,
+        "animations": [
+          "Dance",
+          "HitRecieve",
+          "Idle",
+          "Jump",
+          "Walk",
+          "Yes"
+        ],
+        "morphTargets": 0,
+        "bytes": 113224,
+        "sizeMeters": [
+          1.8915,
+          1.8976,
+          1.4457
+        ],
+        "measuredFrom": "bitpark-portal:public/team-up/assets/chars/Deer.glb"
+      },
+      "rig": {
+        "type": "generic"
+      },
+      "lods": 0,
+      "profile": null,
+      "version": 1
+    },
+    {
+      "id": "BP-CHR-000015",
+      "name": "Ghost (Cute Animated Monsters)",
+      "category": "CHR",
+      "games": [
+        "team-up"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "avatar-candidate"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "glb": {
+        "repo": "bitpark-portal",
+        "path": "public/team-up/assets/chars/Ghost.glb"
+      },
+      "fbx": null,
+      "preview": {
+        "repo": "robot-platform",
+        "path": "asset-library/previews/BP-CHR-000015.png"
+      },
+      "license": "CC0-1.0",
+      "credit": "Cute Animated Monsters by Quaternius (CC0)",
+      "author": "Quaternius",
+      "source": "https://quaternius.com/packs/cutemonsters.html",
+      "stats": {
+        "triangles": 1000,
+        "vertices": 877,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 1,
+        "maxTextureSize": 128,
+        "textureBytes": 16199,
+        "bones": 7,
+        "animations": [
+          "Dance",
+          "HitRecieve",
+          "Idle",
+          "Jump",
+          "Walk",
+          "Yes"
+        ],
+        "morphTargets": 0,
+        "bytes": 104180,
+        "sizeMeters": [
+          1.4517,
+          1.3976,
+          1.4623
+        ],
+        "measuredFrom": "bitpark-portal:public/team-up/assets/chars/Ghost.glb"
+      },
+      "rig": {
+        "type": "generic"
+      },
+      "lods": 0,
+      "profile": null,
+      "version": 1
+    },
+    {
+      "id": "BP-CHR-000016",
+      "name": "Mushroom (Cute Animated Monsters)",
+      "category": "CHR",
+      "games": [
+        "team-up"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "avatar-candidate"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "glb": {
+        "repo": "bitpark-portal",
+        "path": "public/team-up/assets/chars/Mushroom.glb"
+      },
+      "fbx": null,
+      "preview": {
+        "repo": "robot-platform",
+        "path": "asset-library/previews/BP-CHR-000016.png"
+      },
+      "license": "CC0-1.0",
+      "credit": "Cute Animated Monsters by Quaternius (CC0)",
+      "author": "Quaternius",
+      "source": "https://quaternius.com/packs/cutemonsters.html",
+      "stats": {
+        "triangles": 868,
+        "vertices": 662,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 1,
+        "maxTextureSize": 128,
+        "textureBytes": 21543,
+        "bones": 5,
+        "animations": [
+          "Dance",
+          "HitRecieve",
+          "Idle",
+          "Jump",
+          "Walk",
+          "Yes"
+        ],
+        "morphTargets": 0,
+        "bytes": 86720,
+        "sizeMeters": [
+          1.9229,
+          2.0708,
+          1.9253
+        ],
+        "measuredFrom": "bitpark-portal:public/team-up/assets/chars/Mushroom.glb"
+      },
+      "rig": {
+        "type": "generic"
+      },
+      "lods": 0,
+      "profile": null,
+      "version": 1
+    },
+    {
+      "id": "BP-CHR-000017",
+      "name": "Panda (Cute Animated Monsters)",
+      "category": "CHR",
+      "games": [
+        "team-up"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "avatar-candidate"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "glb": {
+        "repo": "bitpark-portal",
+        "path": "public/team-up/assets/chars/Panda.glb"
+      },
+      "fbx": null,
+      "preview": {
+        "repo": "robot-platform",
+        "path": "asset-library/previews/BP-CHR-000017.png"
+      },
+      "license": "CC0-1.0",
+      "credit": "Cute Animated Monsters by Quaternius (CC0)",
+      "author": "Quaternius",
+      "source": "https://quaternius.com/packs/cutemonsters.html",
+      "stats": {
+        "triangles": 1428,
+        "vertices": 1313,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 1,
+        "maxTextureSize": 128,
+        "textureBytes": 17942,
+        "bones": 7,
+        "animations": [
+          "Dance",
+          "HitRecieve",
+          "Idle",
+          "Jump",
+          "Walk",
+          "Yes"
+        ],
+        "morphTargets": 0,
+        "bytes": 131336,
+        "sizeMeters": [
+          1.8297,
+          1.6412,
+          1.4729
+        ],
+        "measuredFrom": "bitpark-portal:public/team-up/assets/chars/Panda.glb"
+      },
+      "rig": {
+        "type": "generic"
+      },
+      "lods": 0,
+      "profile": null,
+      "version": 1
+    },
+    {
+      "id": "BP-CHR-000018",
+      "name": "Penguin (Cute Animated Monsters)",
+      "category": "CHR",
+      "games": [
+        "team-up"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "avatar-candidate"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "glb": {
+        "repo": "bitpark-portal",
+        "path": "public/team-up/assets/chars/Penguin.glb"
+      },
+      "fbx": null,
+      "preview": {
+        "repo": "robot-platform",
+        "path": "asset-library/previews/BP-CHR-000018.png"
+      },
+      "license": "CC0-1.0",
+      "credit": "Cute Animated Monsters by Quaternius (CC0)",
+      "author": "Quaternius",
+      "source": "https://quaternius.com/packs/cutemonsters.html",
+      "stats": {
+        "triangles": 1040,
+        "vertices": 842,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 1,
+        "maxTextureSize": 128,
+        "textureBytes": 15381,
+        "bones": 6,
+        "animations": [
+          "Dance",
+          "HitRecieve",
+          "Idle",
+          "Jump",
+          "Walk",
+          "Yes"
+        ],
+        "morphTargets": 0,
+        "bytes": 97932,
+        "sizeMeters": [
+          2.2691,
+          1.6133,
+          1.5549
+        ],
+        "measuredFrom": "bitpark-portal:public/team-up/assets/chars/Penguin.glb"
+      },
+      "rig": {
+        "type": "generic"
+      },
+      "lods": 0,
+      "profile": null,
+      "version": 1
+    },
+    {
+      "id": "BP-CHR-000019",
+      "name": "Pig (Cute Animated Monsters)",
+      "category": "CHR",
+      "games": [
+        "team-up"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "avatar-candidate"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "glb": {
+        "repo": "bitpark-portal",
+        "path": "public/team-up/assets/chars/Pig.glb"
+      },
+      "fbx": null,
+      "preview": {
+        "repo": "robot-platform",
+        "path": "asset-library/previews/BP-CHR-000019.png"
+      },
+      "license": "CC0-1.0",
+      "credit": "Cute Animated Monsters by Quaternius (CC0)",
+      "author": "Quaternius",
+      "source": "https://quaternius.com/packs/cutemonsters.html",
+      "stats": {
+        "triangles": 1316,
+        "vertices": 1168,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 1,
+        "maxTextureSize": 128,
+        "textureBytes": 19873,
+        "bones": 5,
+        "animations": [
+          "Dance",
+          "HitRecieve",
+          "Idle",
+          "Jump",
+          "Walk",
+          "Yes"
+        ],
+        "morphTargets": 0,
+        "bytes": 114048,
+        "sizeMeters": [
+          1.9019,
+          1.6424,
+          1.8909
+        ],
+        "measuredFrom": "bitpark-portal:public/team-up/assets/chars/Pig.glb"
+      },
+      "rig": {
+        "type": "generic"
+      },
+      "lods": 0,
+      "profile": null,
+      "version": 1
+    },
+    {
+      "id": "BP-CHR-000020",
+      "name": "Yeti (Cute Animated Monsters)",
+      "category": "CHR",
+      "games": [
+        "team-up"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "avatar-candidate"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "glb": {
+        "repo": "bitpark-portal",
+        "path": "public/team-up/assets/chars/Yeti.glb"
+      },
+      "fbx": null,
+      "preview": {
+        "repo": "robot-platform",
+        "path": "asset-library/previews/BP-CHR-000020.png"
+      },
+      "license": "CC0-1.0",
+      "credit": "Cute Animated Monsters by Quaternius (CC0)",
+      "author": "Quaternius",
+      "source": "https://quaternius.com/packs/cutemonsters.html",
+      "stats": {
+        "triangles": 1292,
+        "vertices": 1113,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 1,
+        "maxTextureSize": 128,
+        "textureBytes": 20509,
+        "bones": 7,
+        "animations": [
+          "Dance",
+          "HitRecieve",
+          "Idle",
+          "Jump",
+          "Walk",
+          "Yes"
+        ],
+        "morphTargets": 0,
+        "bytes": 122656,
+        "sizeMeters": [
+          1.6843,
+          1.6668,
+          1.4409
+        ],
+        "measuredFrom": "bitpark-portal:public/team-up/assets/chars/Yeti.glb"
+      },
+      "rig": {
+        "type": "generic"
+      },
+      "lods": 0,
+      "profile": null,
+      "version": 1
+    },
+    {
+      "id": "BP-ENV-000001",
+      "name": "SPECIAL SOLDIER world pack (53 procedural models)",
+      "category": "ENV",
+      "games": [
+        "special-soldier"
+      ],
+      "tags": [
+        "pack",
+        "military",
+        "island",
+        "weapons",
+        "vehicles"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "glb": {
+        "repo": "robot-platform",
+        "path": "apps/special-soldier/src/assets/assets.glb"
+      },
+      "fbx": null,
+      "preview": {
+        "repo": "robot-platform",
+        "path": "asset-library/previews/BP-ENV-000001.png"
+      },
+      "license": "BITPARK-Original",
+      "credit": null,
+      "author": "BIT PARK (tools/blender/build.py)",
+      "source": null,
+      "stats": {
+        "triangles": 104528,
+        "vertices": 154311,
+        "drawCalls": 358,
+        "materials": 150,
+        "textures": 0,
+        "maxTextureSize": null,
+        "textureBytes": 0,
+        "bones": 0,
+        "animations": [],
+        "morphTargets": 0,
+        "bytes": 7115696,
+        "sizeMeters": [
+          419.28,
+          48.6,
+          96.1566
+        ],
+        "measuredFrom": "apps/special-soldier/src/assets/assets.glb"
+      },
+      "rig": {
+        "type": "rigid"
+      },
+      "lods": 0,
+      "profile": null,
+      "version": 1
+    },
+    {
+      "id": "BP-ENV-000002",
+      "name": "SURVIVAL WORLD pack (procedural)",
+      "category": "ENV",
+      "games": [
+        "survival-world",
+        "unity-island-slice"
+      ],
+      "tags": [
+        "pack",
+        "survival",
+        "nature"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "glb": {
+        "repo": "robot-platform",
+        "path": "apps/game-lab/survival-world/assets/survival.glb"
+      },
+      "fbx": null,
+      "preview": {
+        "repo": "robot-platform",
+        "path": "asset-library/previews/BP-ENV-000002.png"
+      },
+      "license": "BITPARK-Original",
+      "credit": null,
+      "author": "BIT PARK (apps/game-lab/survival-world/blender/build_assets.py)",
+      "source": null,
+      "stats": {
+        "triangles": 1262,
+        "vertices": 2972,
+        "drawCalls": 72,
+        "materials": 15,
+        "textures": 0,
+        "maxTextureSize": null,
+        "textureBytes": 0,
+        "bones": 0,
+        "animations": [],
+        "morphTargets": 0,
+        "bytes": 124364,
+        "sizeMeters": [
+          26.769,
+          7.2919,
+          3.3243
+        ],
+        "measuredFrom": "apps/game-lab/survival-world/assets/survival.glb"
+      },
+      "rig": {
+        "type": "none"
+      },
+      "lods": 0,
+      "profile": null,
+      "version": 1
+    },
+    {
+      "id": "BP-ENV-000003",
+      "name": "SM_BasaltRock",
+      "category": "ENV",
+      "games": [
+        "unity-island-slice"
+      ],
+      "tags": [
+        "military",
+        "island"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "glb": null,
+      "fbx": {
+        "repo": "robot-platform",
+        "path": "apps/unity-studio/Assets/_Project/Art/Pipeline/SM_BasaltRock/SM_BasaltRock.fbx"
+      },
+      "preview": {
+        "repo": "robot-platform",
+        "path": "asset-library/previews/BP-ENV-000003.png"
+      },
+      "license": "BITPARK-Original",
+      "credit": null,
+      "author": "BIT PARK (BlenderPipeline~/samples.py)",
+      "source": null,
+      "stats": {
+        "bytes": 380268,
+        "triangles": 1280,
+        "measuredBy": "blender",
+        "vertices": 642,
+        "materials": 1,
+        "bones": 0,
+        "sizeMeters": [
+          2.3244,
+          1.1,
+          1.8262
+        ]
+      },
+      "rig": {
+        "type": "none"
+      },
+      "lods": 0,
+      "profile": null,
+      "version": 1
+    },
+    {
+      "id": "BP-PRP-000003",
+      "name": "SM_SandbagWall",
+      "category": "PRP",
+      "games": [
+        "unity-island-slice"
+      ],
+      "tags": [
+        "military",
+        "island"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "glb": null,
+      "fbx": {
+        "repo": "robot-platform",
+        "path": "apps/unity-studio/Assets/_Project/Art/Pipeline/SM_SandbagWall/SM_SandbagWall.fbx"
+      },
+      "preview": {
+        "repo": "robot-platform",
+        "path": "asset-library/previews/BP-PRP-000003.png"
+      },
+      "license": "BITPARK-Original",
+      "credit": null,
+      "author": "BIT PARK (BlenderPipeline~/samples.py)",
+      "source": null,
+      "stats": {
+        "bytes": 241404,
+        "triangles": 1188,
+        "measuredBy": "blender",
+        "vertices": 616,
+        "materials": 1,
+        "bones": 0,
+        "sizeMeters": [
+          2.2176,
+          0.48,
+          0.34
+        ]
+      },
+      "rig": {
+        "type": "none"
+      },
+      "lods": 0,
+      "profile": null,
+      "version": 1
+    },
+    {
+      "id": "BP-PRP-000004",
+      "name": "SM_SteelDrum",
+      "category": "PRP",
+      "games": [
+        "unity-island-slice"
+      ],
+      "tags": [
+        "military",
+        "island"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "glb": null,
+      "fbx": {
+        "repo": "robot-platform",
+        "path": "apps/unity-studio/Assets/_Project/Art/Pipeline/SM_SteelDrum/SM_SteelDrum.fbx"
+      },
+      "preview": {
+        "repo": "robot-platform",
+        "path": "asset-library/previews/BP-PRP-000004.png"
+      },
+      "license": "BITPARK-Original",
+      "credit": null,
+      "author": "BIT PARK (BlenderPipeline~/samples.py)",
+      "source": null,
+      "stats": {
+        "bytes": 103132,
+        "triangles": 276,
+        "measuredBy": "blender",
+        "vertices": 144,
+        "materials": 1,
+        "bones": 0,
+        "sizeMeters": [
+          0.604,
+          0.88,
+          0.604
+        ]
+      },
+      "rig": {
+        "type": "none"
+      },
+      "lods": 0,
+      "profile": null,
+      "version": 1
+    },
+    {
+      "id": "BP-PRP-000005",
+      "name": "SM_SupplyCrate",
+      "category": "PRP",
+      "games": [
+        "unity-island-slice"
+      ],
+      "tags": [
+        "military",
+        "island"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "glb": null,
+      "fbx": {
+        "repo": "robot-platform",
+        "path": "apps/unity-studio/Assets/_Project/Art/Pipeline/SM_SupplyCrate/SM_SupplyCrate.fbx"
+      },
+      "preview": {
+        "repo": "robot-platform",
+        "path": "asset-library/previews/BP-PRP-000005.png"
+      },
+      "license": "BITPARK-Original",
+      "credit": null,
+      "author": "BIT PARK (BlenderPipeline~/samples.py)",
+      "source": null,
+      "stats": {
+        "bytes": 56092,
+        "triangles": 180,
+        "measuredBy": "blender",
+        "vertices": 120,
+        "materials": 1,
+        "bones": 0,
+        "sizeMeters": [
+          0.912,
+          0.916,
+          0.94
+        ]
+      },
+      "rig": {
+        "type": "none"
+      },
+      "lods": 0,
+      "profile": null,
+      "version": 1
+    },
+    {
+      "id": "BP-PRP-000006",
+      "name": "SM_JerseyBarrier",
+      "category": "PRP",
+      "games": [
+        "unity-island-slice"
+      ],
+      "tags": [
+        "military",
+        "island"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "glb": null,
+      "fbx": {
+        "repo": "robot-platform",
+        "path": "apps/unity-studio/Assets/_Project/Art/Pipeline/SM_JerseyBarrier/SM_JerseyBarrier.fbx"
+      },
+      "preview": {
+        "repo": "robot-platform",
+        "path": "asset-library/previews/BP-PRP-000006.png"
+      },
+      "license": "BITPARK-Original",
+      "credit": null,
+      "author": "BIT PARK (BlenderPipeline~/samples.py)",
+      "source": null,
+      "stats": {
+        "bytes": 19068,
+        "triangles": 28,
+        "measuredBy": "blender",
+        "vertices": 16,
+        "materials": 1,
+        "bones": 0,
+        "sizeMeters": [
+          3,
+          0.81,
+          0.6
+        ]
+      },
+      "rig": {
+        "type": "none"
+      },
+      "lods": 0,
+      "profile": null,
+      "version": 1
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+// node --test tools/asset3d/test   (no network, no Blender: the Blender side is tools/asset3d/blender/test_process.py)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { decide, shippable } from '../policy.mjs';
+import { inspect } from '../gltf.mjs';
+import * as R from '../registry.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const CLI = path.join(HERE, '..', 'cli.mjs');
+const V = 'https://example.org/licence-page';
+
+// ---------------------------------------------------------------- a tiny skinned + animated GLB, built in memory
+
+function makeGlb({ tris = 1, joints = 2, clip = 'Idle', png = true } = {}) {
+  const pos = [];
+  for (let i = 0; i < tris; i++) pos.push(i, 0, 0, i + 1, 0, 0, i, 2, 0);
+  const posBuf = Buffer.from(new Float32Array(pos).buffer);
+  const times = Buffer.from(new Float32Array([0, 1.5]).buffer);
+  const rots = Buffer.from(new Float32Array([0, 0, 0, 1, 0, 0.7071, 0, 0.7071]).buffer);
+  const ibm = Buffer.from(new Float32Array(Array.from({ length: joints }, () => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]).flat()).buffer);
+  // 1x1 PNG header is enough for the size reader (IHDR width/height at 16/20)
+  const pngBytes = Buffer.alloc(33);
+  pngBytes.writeUInt32BE(0x89504e47, 0); pngBytes.writeUInt32BE(64, 16); pngBytes.writeUInt32BE(32, 20);
+  const parts = [posBuf, times, rots, ibm, ...(png ? [pngBytes] : [])];
+  const views = []; let off = 0;
+  for (const p of parts) { views.push({ buffer: 0, byteOffset: off, byteLength: p.length }); off += p.length; while (off % 4) off++; }
+  const bin = Buffer.alloc(off);
+  parts.forEach((p, i) => p.copy(bin, views[i].byteOffset));
+  const nodes = [{ name: 'Body', mesh: 0, skin: 0 }, ...Array.from({ length: joints }, (_, i) => ({ name: `Bone${i}`, children: i + 1 < joints ? [i + 2] : [] }))];
+  const json = {
+    asset: { version: '2.0', generator: 'test' },
+    scene: 0, scenes: [{ nodes: [0, 1] }], nodes,
+    meshes: [{ primitives: [{ attributes: { POSITION: 0 }, material: 0 }] }],
+    materials: [{ pbrMetallicRoughness: png ? { baseColorTexture: { index: 0 } } : {} }],
+    ...(png ? { textures: [{ source: 0 }], images: [{ bufferView: 4, mimeType: 'image/png', name: 'Albedo' }] } : {}),
+    skins: [{ joints: Array.from({ length: joints }, (_, i) => i + 1), inverseBindMatrices: 3 }],
+    animations: [{ name: clip, samplers: [{ input: 1, output: 2 }], channels: [{ sampler: 0, target: { node: 1, path: 'rotation' } }] }],
+    accessors: [
+      { bufferView: 0, componentType: 5126, count: tris * 3, type: 'VEC3', min: [0, 0, 0], max: [tris, 2, 0] },
+      { bufferView: 1, componentType: 5126, count: 2, type: 'SCALAR', min: [0], max: [1.5] },
+      { bufferView: 2, componentType: 5126, count: 2, type: 'VEC4' },
+      { bufferView: 3, componentType: 5126, count: joints, type: 'MAT4' },
+    ],
+    bufferViews: views,
+    buffers: [{ byteLength: bin.length }],
+  };
+  let js = Buffer.from(JSON.stringify(json));
+  if (js.length % 4) js = Buffer.concat([js, Buffer.alloc(4 - (js.length % 4), 0x20)]);
+  const head = Buffer.alloc(12); head.writeUInt32LE(0x46546c67, 0); head.writeUInt32LE(2, 4); head.writeUInt32LE(12 + 8 + js.length + 8 + bin.length, 8);
+  const jh = Buffer.alloc(8); jh.writeUInt32LE(js.length, 0); jh.writeUInt32LE(0x4e4f534a, 4);
+  const bh = Buffer.alloc(8); bh.writeUInt32LE(bin.length, 0); bh.writeUInt32LE(0x004e4942, 4);
+  return Buffer.concat([head, jh, js, bh, bin]);
+}
+
+function scratch() {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'bp3d-test-'));
+  fs.mkdirSync(path.join(root, 'asset-library'), { recursive: true });
+  return root;
+}
+function cli(root, ...args) {
+  const r = spawnSync(process.execPath, [CLI, ...args], { encoding: 'utf8', env: { ...process.env, BP_ASSET_ROOT: root } });
+  return { code: r.status, out: r.stdout + r.stderr };
+}
+
+// ---------------------------------------------------------------- licence policy
+
+test('policy: CC0 ships, CC-BY needs credit, unknown is quarantined', () => {
+  assert.equal(decide({ id: 'CC0-1.0', verifiedFrom: V }).decision, 'allow');
+  assert.equal(decide({ id: 'CC-BY-4.0', verifiedFrom: V }).decision, 'attribute');
+  assert.equal(decide({ id: 'UNKNOWN' }).decision, 'quarantine');
+  assert.equal(decide({ id: 'Some-New-Licence', verifiedFrom: V }).decision, 'quarantine');
+  assert.equal(decide({ id: 'CC0-1.0', verifiedFrom: '' }).decision, 'quarantine', 'licence must be read from the asset page');
+});
+
+test('policy: NC, ND, GPL and Sketchfab Editorial are excluded from commercial games', () => {
+  for (const id of ['CC-BY-NC-4.0', 'CC-BY-NC-SA-4.0', 'CC-BY-ND-4.0', 'GPL-3.0', 'Sketchfab-Editorial']) {
+    assert.equal(decide({ id, verifiedFrom: V }).decision, 'exclude', id);
+  }
+  // ND is fine only when nobody modifies it - the pipeline always does
+  assert.equal(decide({ id: 'CC-BY-ND-4.0', verifiedFrom: V }, { modify: false }).decision, 'attribute');
+});
+
+test('policy: share-alike and store licences need a person; Tripo depends on the plan', () => {
+  assert.equal(decide({ id: 'CC-BY-SA-4.0', verifiedFrom: V }).decision, 'review');
+  assert.equal(decide({ id: 'Sketchfab-Standard', verifiedFrom: V }).decision, 'review');
+  assert.equal(decide({ id: 'Tripo-Generated', verifiedFrom: V, plan: 'paid' }).decision, 'allow');
+  assert.equal(decide({ id: 'Tripo-Generated', verifiedFrom: V, plan: 'free' }).decision, 'exclude');
+  assert.equal(decide({ id: 'Tripo-Generated', verifiedFrom: V }).decision, 'review');
+  const reviewed = { status: 'approved', license: { id: 'CC-BY-SA-4.0', verifiedFrom: V }, approval: { by: 'A' } };
+  assert.equal(shippable(reviewed), false, 'review licence without a licence note does not ship');
+  reviewed.approval.licenseNote = 'checked: model stays CC-BY-SA, credited';
+  assert.equal(shippable(reviewed), true);
+});
+
+// ---------------------------------------------------------------- glTF inspector
+
+test('gltf: counts triangles, bones, clips, texture size and bounds', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bp3d-glb-'));
+  const f = path.join(dir, 't.glb');
+  fs.writeFileSync(f, makeGlb({ tris: 5, joints: 3, clip: 'Walk' }));
+  const s = inspect(f);
+  assert.equal(s.format, 'glb');
+  assert.equal(s.triangles, 5);
+  assert.equal(s.vertices, 15);
+  assert.equal(s.bones, 3);
+  assert.deepEqual(s.animations, [{ name: 'Walk', channels: 1, seconds: 1.5 }]);
+  assert.equal(s.maxTextureSize, 64);
+  assert.deepEqual(s.bbox.size, [5, 2, 0]);
+});
+
+test('gltf: reads a real file from the repo when it is there (TEAM UP Alien, Quaternius CC0)', (t) => {
+  const f = path.resolve(HERE, '../../../../bitpark-portal/public/team-up/assets/chars/Alien.glb');
+  if (!fs.existsSync(f)) return t.skip('bitpark-portal not checked out next to robot-platform');
+  const s = inspect(f);
+  assert.equal(s.triangles, 1720);
+  assert.equal(s.bones, 7);
+  assert.deepEqual(s.animations.map((a) => a.name).sort(), ['Dance', 'HitRecieve', 'Idle', 'Jump', 'Walk', 'Yes']);
+});
+
+// ---------------------------------------------------------------- registry + CLI
+
+test('cli: add issues sequential ids, records hash, licence decision and stats', () => {
+  const root = scratch();
+  const glb = path.join(root, 'knight.glb');
+  fs.writeFileSync(glb, makeGlb({ tris: 10 }));
+  let r = cli(root, 'add', glb, '--category', 'CHR', '--name', 'Knight', '--license', 'CC0-1.0', '--verified-from', V, '--site', 'Test', '--page-url', V, '--rig', 'generic', '--games', 'team-up');
+  assert.equal(r.code, 0, r.out);
+  assert.match(r.out, /BP-CHR-000001 {2}licensed/);
+  fs.writeFileSync(glb, makeGlb({ tris: 11 }));
+  r = cli(root, 'add', glb, '--category', 'CHR', '--name', 'Knight 2', '--license', 'CC0-1.0', '--verified-from', V, '--site', 'Test', '--page-url', V);
+  assert.match(r.out, /BP-CHR-000002/);
+  const reg = JSON.parse(fs.readFileSync(path.join(root, 'asset-library/registry.json'), 'utf8'));
+  const a = reg.assets[0];
+  assert.equal(a.stats.triangles, 10);
+  assert.equal(a.files.source.sha256.length, 64);
+  assert.equal(a.files.source.path, 'asset-library/AssetSource/Licensed/BP-CHR-000001/knight.glb');
+  assert.ok(fs.existsSync(path.join(root, a.files.source.path)));
+  // same bytes twice are refused
+  r = cli(root, 'add', glb, '--category', 'CHR', '--name', 'Again', '--license', 'CC0-1.0', '--verified-from', V, '--site', 'Test', '--page-url', V);
+  assert.notEqual(r.code, 0);
+  assert.match(r.out, /already registered as BP-CHR-000002/);
+});
+
+test('cli: unknown licence goes to quarantine, NC goes to Rejected', () => {
+  const root = scratch();
+  const glb = path.join(root, 'm.glb');
+  fs.writeFileSync(glb, makeGlb());
+  let r = cli(root, 'add', glb, '--category', 'MON', '--name', 'Dragon', '--site', 'Somewhere', '--page-url', V);
+  assert.match(r.out, /BP-MON-000001 {2}quarantine/);
+  assert.ok(fs.existsSync(path.join(root, 'asset-library/AssetSource/Original/BP-MON-000001/m.glb')));
+  fs.writeFileSync(glb, makeGlb({ tris: 2 }));
+  r = cli(root, 'add', glb, '--category', 'MON', '--name', 'Orc', '--license', 'CC-BY-NC-4.0', '--verified-from', V, '--site', 'S', '--page-url', V);
+  assert.match(r.out, /BP-MON-000002 {2}rejected/);
+  assert.ok(fs.existsSync(path.join(root, 'asset-library/AssetSource/Rejected/BP-MON-000002/m.glb')));
+  r = cli(root, 'search', '--status', 'quarantine');
+  assert.match(r.out, /1 asset\(s\)/);
+});
+
+test('cli: approve is refused before processing and for an unclear licence', () => {
+  const root = scratch();
+  const glb = path.join(root, 'a.glb');
+  fs.writeFileSync(glb, makeGlb());
+  cli(root, 'add', glb, '--category', 'PRP', '--name', 'Crate', '--license', 'CC0-1.0', '--verified-from', V, '--site', 'S', '--page-url', V);
+  let r = cli(root, 'approve', 'BP-PRP-000001', '--by', 'Tester');
+  assert.notEqual(r.code, 0);
+  assert.match(r.out, /process it first/);
+  r = cli(root, 'approve', 'BP-PRP-000001');
+  assert.match(r.out, /--by NAME/);
+});
+
+test('cli: approve copies processed files to Approved and adds a version; catalog lists only approved', () => {
+  const root = scratch();
+  const glb = path.join(root, 'a.glb');
+  fs.writeFileSync(glb, makeGlb());
+  cli(root, 'add', glb, '--category', 'PRP', '--name', 'Crate', '--license', 'CC-BY-4.0', '--verified-from', V, '--site', 'S', '--page-url', V, '--credit', 'Crate by Someone (CC-BY 4.0)');
+  // simulate a Blender run: processed files + registry fields (the Blender side has its own test)
+  const reg = R.load(path.join(root, 'asset-library/registry.json'));
+  const a = reg.assets[0];
+  const pdir = path.join(root, 'asset-library/AssetSource/Processed/BP-PRP-000001');
+  fs.mkdirSync(pdir, { recursive: true });
+  fs.writeFileSync(path.join(pdir, 'SM_Crate.glb'), makeGlb({ tris: 3 }));
+  fs.writeFileSync(path.join(pdir, 'SM_Crate.fbx'), 'fbx');
+  a.files.glb = { path: 'asset-library/AssetSource/Processed/BP-PRP-000001/SM_Crate.glb', sha256: R.sha256(path.join(pdir, 'SM_Crate.glb')), format: 'glb', committed: false };
+  a.files.fbx = { path: 'asset-library/AssetSource/Processed/BP-PRP-000001/SM_Crate.fbx', sha256: R.sha256(path.join(pdir, 'SM_Crate.fbx')), format: 'fbx', committed: false };
+  a.status = 'processed';
+  a.check = { problems: [], warnings: [] };
+  R.save(reg, path.join(root, 'asset-library/registry.json'));
+
+  let r = cli(root, 'approve', 'BP-PRP-000001', '--by', 'Tester');
+  assert.equal(r.code, 0, r.out);
+  const after = R.load(path.join(root, 'asset-library/registry.json')).assets[0];
+  assert.equal(after.status, 'approved');
+  assert.equal(after.files.glb.path, 'asset-library/AssetSource/Approved/BP-PRP-000001/SM_Crate.glb');
+  assert.equal(after.files.glb.committed, true);
+  assert.equal(after.versions.length, 2);
+  r = cli(root, 'validate');
+  assert.equal(r.code, 0, r.out);
+  r = cli(root, 'catalog');
+  const cat = JSON.parse(fs.readFileSync(path.join(root, 'asset-library/catalog.json'), 'utf8'));
+  assert.equal(cat.assets.length, 1);
+  assert.equal(cat.assets[0].credit, 'Crate by Someone (CC-BY 4.0)');
+  r = cli(root, 'credits');
+  assert.match(r.out, /## CC-BY-4.0/);
+  // a changed approved file is caught
+  fs.appendFileSync(path.join(root, after.files.glb.path), 'x');
+  r = cli(root, 'validate');
+  assert.notEqual(r.code, 0);
+  assert.match(r.out, /hash changed/);
+});
+
+test('registry: validate rejects an approved asset whose licence is excluded or needs credit without one', () => {
+  const reg = R.emptyRegistry();
+  reg.assets.push({
+    id: 'BP-WPN-000001', name: 'Sword', category: 'WPN', status: 'approved', source: { origin: 'free-library', pageUrl: V },
+    license: { id: 'CC-BY-NC-4.0', verifiedFrom: V }, approval: { by: 'X' }, files: {}, versions: [],
+  }, {
+    id: 'BP-WPN-000002', name: 'Axe', category: 'WPN', status: 'licensed', source: { origin: 'free-library', pageUrl: V },
+    license: { id: 'CC-BY-4.0', verifiedFrom: V }, files: {}, versions: [],
+  });
+  const { errors } = R.validate(reg, { checkFiles: false });
+  assert.ok(errors.some((e) => e.startsWith('BP-WPN-000001') && e.includes('approved but licence decision is exclude')));
+  assert.ok(errors.some((e) => e.startsWith('BP-WPN-000002') && e.includes('credit')));
+});
+
+test('the committed library registry is valid', () => {
+  const { errors } = R.validate(R.load());
+  assert.deepEqual(errors, []);
+});
