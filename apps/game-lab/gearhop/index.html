@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>GEARHOP</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <canvas id="game" aria-label="GEARHOP"></canvas>
+  <div id="hud" aria-live="off"></div>
+
+  <section id="menu" class="panel" hidden>
+    <div class="card wide">
+      <h1>GEARHOP</h1>
+      <p class="sub" data-t="sub"></p>
+      <div id="stages" class="stages"></div>
+      <p class="keys" data-t="keys"></p>
+      <div class="row">
+        <button id="b-shop" data-t="shop"></button>
+        <button id="b-practice" hidden></button>
+        <button id="b-ghost"></button>
+        <button id="b-lang">EN / 한국어</button>
+        <button id="b-mute"></button>
+        <button id="b-fx"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="pause" class="panel" hidden>
+    <div class="card">
+      <h2 data-t="paused"></h2>
+      <div class="col">
+        <button id="b-resume" class="b" data-t="resume"></button>
+        <button id="b-restart" data-t="restart"></button>
+        <button id="b-stages" data-t="stages"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="panel" hidden>
+    <div class="card">
+      <h2 id="r-title"></h2>
+      <div id="r-stars" class="stars"></div>
+      <dl id="r-stats"></dl>
+      <p id="r-note" class="sub"></p>
+      <div class="col">
+        <button id="b-next" class="b" data-t="next"></button>
+        <button id="b-again" data-t="again"></button>
+        <button id="b-list" data-t="stages"></button>
+      </div>
+    </div>
+  </section>
+
+  <div id="pad" aria-hidden="true">
+    <div class="l"><button data-k="PadLeft">◀</button><button data-k="PadRight">▶</button><button data-k="PadDown">▼</button></div>
+    <div class="r"><button data-act="pause">❚❚</button><button class="j" data-k="PadJump">JUMP</button></div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

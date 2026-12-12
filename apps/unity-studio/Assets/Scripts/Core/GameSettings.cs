@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
+using SpecialSoldier.Core.Vfx;
 
 namespace SpecialSoldier.Core
 {
@@ -18,6 +19,7 @@ namespace SpecialSoldier.Core
 
         float _fov = 78, _sens = 1, _volume = 0.7f, _music = 0.5f;
         string _difficulty = "regular", _sky = "day", _graphics = "auto";
+        VfxQuality _effects = VfxQuality.High;
         public bool InvertY;
         public bool ShowFps = true;
         /// <summary>Lets the render scale drop below the tier's start when frames run long (Core/Rendering/GraphicsQuality.cs).</summary>
@@ -33,6 +35,17 @@ namespace SpecialSoldier.Core
         public string GraphicsId { get => _graphics; set => _graphics = Rendering.GraphicsQuality.IsValidId(value) ? value : "auto"; }
 
         public Difficulty Difficulty => Difficulty.FromId(_difficulty);
+
+        /// <summary>Effects quality (particle counts, live-effect and decal caps: Core/Vfx VfxBudget). High = the levels tuned on
+        /// the PC. Saved as "low" … "cinematic"; anything else reads as High.</summary>
+        public VfxQuality EffectsQuality { get => _effects; set => _effects = Enum.IsDefined(typeof(VfxQuality), value) ? value : VfxQuality.High; }
+        public string EffectsId { get => _effects.ToString().ToLowerInvariant(); set => _effects = ParseQuality(value); }
+        public static VfxQuality ParseQuality(string id)
+        {
+            if (!string.IsNullOrEmpty(id)) foreach (VfxQuality q in Enum.GetValues(typeof(VfxQuality)))
+                if (string.Equals(q.ToString(), id.Trim(), StringComparison.OrdinalIgnoreCase)) return q;
+            return VfxQuality.High;
+        }
 
         static float Snap(float v, float min, float max, float step)
         {
@@ -64,7 +77,7 @@ namespace SpecialSoldier.Core
             void Str(string k, string v) => sb.Append('"').Append(k).Append("\":\"").Append(v).Append("\",");
             void Bool(string k, bool v) => sb.Append('"').Append(k).Append("\":").Append(v ? "true" : "false").Append(',');
             Num("fov", _fov); Num("sens", _sens); Num("volume", _volume); Num("music", _music);
-            Bool("invertY", InvertY); Bool("showFps", ShowFps); Str("difficulty", _difficulty); Str("sky", _sky);
+            Bool("invertY", InvertY); Bool("showFps", ShowFps); Str("difficulty", _difficulty); Str("sky", _sky); Str("effects", EffectsId);
             Str("graphics", _graphics); Bool("dynRes", DynamicResolution);
             sb.Length--; sb.Append('}');
             return sb.ToString();
@@ -89,6 +102,7 @@ namespace SpecialSoldier.Core
                     case "showFps": s.ShowFps = v != "false"; break;
                     case "difficulty": s.DifficultyId = v; break;
                     case "sky": s.SkyId = v; break;
+                    case "effects": s.EffectsId = v; break;
                     case "graphics": s.GraphicsId = v; break;
                     case "dynRes": s.DynamicResolution = v != "false"; break;
                 }

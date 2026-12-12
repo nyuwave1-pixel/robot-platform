@@ -1,92 +1,134 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>FX Preview</title>
 <style>
-  :root { color-scheme: dark; }
-  body { margin: 0; font: 14px system-ui, sans-serif; background: #12141a; color: #e8e8ee; }
-  header { padding: 10px 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; border-bottom: 1px solid #fff2; }
-  h1 { font-size: 16px; margin: 0; }
-  #stats { font: 12px ui-monospace, monospace; white-space: pre; background: #0006; padding: 6px 10px; border-radius: 6px; }
-  #stage { position: relative; height: 46vh; min-height: 240px; margin: 12px; border-radius: 12px; background: radial-gradient(#283040, #151820); overflow: hidden; }
-  .foe { position: absolute; width: 54px; height: 54px; border-radius: 12px; display: grid; place-items: center; font-size: 26px; background: #3a4458; }
-  #foeA { left: 20%; top: 40%; } #foeB { left: 48%; top: 30%; } #foeC { left: 74%; top: 52%; }
-  main { padding: 0 12px 20px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-  section { background: #fff1; border-radius: 10px; padding: 10px; }
-  section h2 { font-size: 13px; margin: 0 0 8px; opacity: .8; }
-  button { margin: 3px; padding: 7px 10px; border-radius: 7px; border: 1px solid #fff3; background: #222838; color: #fff; cursor: pointer; font: 13px system-ui; }
-  button:hover { background: #2e3650; }
-  select { padding: 6px; border-radius: 6px; }
+  :root { color-scheme: dark; --bg: #0d1117; --panel: #161b22; --line: #2b3440; --text: #e6edf3; --dim: #8b98a5; --acc: #ffd35a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding: 14px 16px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  header h1 { font-size: 16px; margin: 0 12px 0 0; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; padding: 16px; }
+  @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+  #stage { position: relative; height: 420px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+    background: radial-gradient(circle at 50% 40%, #1e2a36, #0b1016); }
+  .dummy { position: absolute; width: 56px; height: 56px; border-radius: 12px; display: grid; place-items: center; font-size: 30px; background: #22303c; border: 1px solid #34465a; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+  section h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); margin: 0 0 8px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  button, select { background: #21262d; color: var(--text); border: 1px solid #30363d; border-radius: 6px; padding: 6px 10px; font: inherit; cursor: pointer; }
+  button:hover { border-color: var(--acc); }
+  button.warn { border-color: #6e3b3b; }
+  pre { margin: 0; font: 12px/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; }
+  label { display: flex; gap: 6px; align-items: center; color: var(--dim); }
+  #log { max-height: 220px; overflow: auto; }
 </style>
 </head>
 <body>
 <header>
-  <h1>공용 VFX 미리보기 · FX preview</h1>
-  <label>품질 <select id="q"><option>off</option><option>low</option><option>medium</option><option>high</option></select></label>
-  <div id="stats">-</div>
+  <h1>BIT PARK · FX Preview</h1>
+  <label>품질 <select id="q"><option>auto</option><option>high</option><option>medium</option><option>low</option><option>minimal</option><option>off</option></select></label>
+  <label>흔들림 <input id="shake" type="range" min="0" max="1" step="0.1" value="1" /></label>
+  <label><input id="flash" type="checkbox" checked /> 번쩍임</label>
+  <label><input id="auto" type="checkbox" checked /> 자동 품질 낮춤</label>
+  <button id="pause">일시정지</button>
 </header>
-<div id="stage"><div class="foe" id="foeA">👾</div><div class="foe" id="foeB">🐉</div><div class="foe" id="foeC">🤖</div></div>
 <main>
-  <section><h2>전투 Combat</h2>
-    <button data-a="hitL">Hit light</button><button data-a="hitN">Hit</button><button data-a="hitH">Hit heavy</button><button data-a="crit">Critical</button>
-    <button data-a="dmg">Damage number</button><button data-a="knock">Knockback</button><button data-a="flashEl">Hit flash</button>
-  </section>
-  <section><h2>화면 Screen</h2>
-    <button data-a="shake">Shake</button><button data-a="flash">Screen flash</button><button data-a="slow">Slow motion</button><button data-a="freeze">Hit stop</button>
-    <button data-a="vig">Vignette</button><button data-a="wave">Shockwave</button><button data-a="trans">Transition</button>
-  </section>
-  <section><h2>파티클 Particles</h2>
-    <button data-p="fire">Fire</button><button data-p="ice">Ice</button><button data-p="smoke">Smoke</button><button data-p="spark">Spark</button><button data-p="explosion">Explosion</button>
-    <button data-p="energy">Energy</button><button data-p="heal">Healing</button><button data-p="poison">Poison</button><button data-a="bolt">Lightning</button><button data-p="dust">Dust</button>
-  </section>
-  <section><h2>결과·보상 Results</h2>
-    <button data-a="death">Enemy death</button><button data-a="boss">Boss defeat</button><button data-a="win">Victory</button><button data-a="lvl">Level up</button>
-    <button data-a="drop">Item drop</button><button data-a="reward">Reward popup</button>
-  </section>
-  <section><h2>부하 테스트 Stress</h2>
-    <button data-s="chain">연속 타격 30</button><button data-s="mass">동시 처치 40</button><button data-s="pile">파티클 중첩 x20</button><button data-s="explo">연쇄 폭발 12</button>
-    <button data-s="soak">60초 반복</button><button data-a="clear">모두 지우기</button>
-  </section>
+  <div>
+    <div id="stage"><div class="dummy" id="a" style="left:18%;top:40%">🗿</div><div class="dummy" id="b" style="left:46%;top:30%">👹</div><div class="dummy" id="c" style="left:72%;top:50%">🦎</div></div>
+    <section><h2>전투</h2><div class="btns" data-g="combat"></div></section>
+    <section><h2>화면</h2><div class="btns" data-g="screen"></div></section>
+    <section><h2>파티클</h2><div class="btns" data-g="particles"></div></section>
+    <section><h2>처치 · 보상</h2><div class="btns" data-g="reward"></div></section>
+    <section><h2>스트레스 테스트</h2><div class="btns" data-g="stress"></div></section>
+  </div>
+  <aside>
+    <section><h2>실시간 측정</h2><pre id="stats"></pre></section>
+    <section><h2>테스트 기록</h2><pre id="log"></pre></section>
+  </aside>
 </main>
 <script type="module">
-import { createFx } from '../templates/common/src/fx.js';
-const stage = document.getElementById('stage');
-const fx = createFx({ slug: 'fx-preview', shakeTarget: stage, toggle: true });
-window.fx = fx;
-const foes = [...document.querySelectorAll('.foe')];
-const pick = () => foes[(Math.random() * foes.length) | 0];
-const rnd = () => { const r = stage.getBoundingClientRect(); return { x: r.left + 30 + Math.random() * (r.width - 60), y: r.top + 30 + Math.random() * (r.height - 60), screen: true }; };
-const q = document.getElementById('q'); q.value = fx.settings.quality; q.onchange = () => fx.setQuality(q.value);
-const A = {
-  hitL: () => fx.hit(pick(), { type: 'light' }), hitN: () => fx.hit(pick()), hitH: () => fx.hit(pick(), { type: 'heavy' }),
-  crit: () => { const f = pick(); fx.hit(f, { type: 'critical' }); fx.damageNumber(f, 99, { critical: true }); },
-  dmg: () => fx.damageNumber(pick(), 1 + ((Math.random() * 30) | 0)), knock: () => fx.knockback(pick(), { dir: { x: 1, y: -0.3 } }),
-  flashEl: () => fx.hit(pick(), { type: 'light' }),
-  shake: () => fx.shake({ intensity: 0.5, duration: 180 }), flash: () => fx.flash({ alpha: 0.4 }), slow: () => fx.slowMo({ scale: 0.3, duration: 900 }),
-  freeze: () => { fx.freeze({ duration: 120 }); fx.burst(pick(), 'spark', { count: 2 }); },
-  vig: () => fx.vignette({ color: '#900', strength: 0.7 }), wave: () => fx.shockwave(pick(), { radius: 160 }),
-  trans: () => fx.transition({ duration: 700, mid: () => stage.style.background = stage.style.background ? '' : 'radial-gradient(#402830,#201518)' }),
-  bolt: () => fx.lightning(pick()),
-  death: () => fx.death(pick(), { type: 'enemy', color: '#8f6aff' }), boss: () => fx.bossDefeat(foes[1]),
-  win: () => fx.victory({ text: 'VICTORY!' }), lvl: () => fx.levelUp(pick()), drop: () => fx.itemDrop(pick()), reward: () => fx.reward(null, '+120 PP'),
-  clear: () => fx.clear(),
+import { createFx } from '../templates/common/src/fx/fx.js';
+import { PRESETS, HITS } from '../templates/common/src/fx/fx-config.js';
+
+const stage = document.getElementById('stage'), $ = (s) => document.querySelector(s);
+const fx = createFx({ game: 'fx-preview', shake: stage });
+window.__fx = fx;
+const A = $('#a'), B = $('#b'), C = $('#c');
+const rnd = (() => { let s = 7; return () => ((s = (s * 1103515245 + 12345) >>> 0) / 4294967296); })();   // page-local, not FX's RNG
+const inStage = () => { const r = stage.getBoundingClientRect(); return { x: r.left + 40 + rnd() * (r.width - 80), y: r.top + 40 + rnd() * (r.height - 80), space: 'client' }; };
+const log = (t) => { const el = $('#log'); el.textContent = `${new Date().toLocaleTimeString()} ${t}\n` + el.textContent; };
+
+const G = {
+  combat: {
+    'Hit': () => fx.hit(A, { damage: 12 }),
+    'Critical': () => fx.hit(B, { type: 'critical', damage: 48 }),
+    'Heavy': () => fx.hit(A, { type: 'heavy', damage: 25, knockback: { dx: 14, dy: 0 } }),
+    ...Object.fromEntries(['block', 'fire', 'ice', 'poison', 'lightning'].map((k) => [`Hit · ${k}`, () => fx.hit(C, { type: k, damage: 7 })])),
+    'Hit Stop 80ms': () => fx.freeze({ duration: 80 }),
+    'Hit Flash': () => fx.hitFlash(B),
+    'Impact Burst': () => fx.impact(inStage(), { scale: 1.2 }),
+    'Damage Number': () => fx.damageNumber(C, 7),
+    'Knockback': () => fx.knockback(C, { dx: -18, dy: 0 }),
+  },
+  screen: {
+    'Shake .3': () => fx.shake({ intensity: 0.3, duration: 180 }),
+    'Shake .8': () => fx.shake({ intensity: 0.8, duration: 400 }),
+    'Flash': () => fx.flash({ color: '#ffffff', alpha: 0.4, duration: 180 }),
+    'Slow Motion': () => fx.slowmo({ scale: 0.3, duration: 900 }),
+    'Vignette pulse': () => fx.vignettePulse({ level: 0.7, duration: 600, color: '#7a0010' }),
+    'Vignette on/off': () => { const on = !G._v; G._v = on; fx.vignette({ level: on ? 0.6 : 0 }); },
+    'Shockwave': () => fx.shockwave(B, { radius: 180, color: '#9fe3ff' }),
+    'Transition fade': () => fx.transition({ type: 'fade', duration: 700, onMid: () => log('transition onMid') }).then(() => log('transition done')),
+    'Transition wipe': () => fx.transition({ type: 'wipe', duration: 700 }),
+    'Transition iris': () => fx.transition({ type: 'iris', duration: 800 }),
+  },
+  particles: Object.fromEntries(Object.keys(PRESETS).map((k) => [k, () => (k === 'lightning' ? fx.lightning(B, { to: C }) : fx.burst(k, inStage()))])),
+  reward: {
+    'Enemy death': () => fx.death(C, { type: 'enemy' }),
+    'Boss defeat': () => fx.death(B, { type: 'boss' }),
+    'Victory': () => fx.victory({ text: 'VICTORY' }),
+    'Level Up': () => fx.levelUp(A),
+    ...Object.fromEntries(['common', 'rare', 'epic', 'legendary'].map((r) => [`Item drop · ${r}`, () => fx.itemDrop(inStage(), { rarity: r })])),
+    'Reward popup': () => fx.reward('+50 PP', { pos: B }),
+  },
+  stress: {
+    '연타 30회': () => { for (let i = 0; i < 30; i++) fx.after(i * 50, () => fx.hit(i % 2 ? A : C, { damage: 3 + (i % 7) })); },
+    '동시 처치 60': () => { for (let i = 0; i < 60; i++) fx.death(inStage(), { type: 'enemy' }); },
+    '파티클 중첩': () => { for (const k of Object.keys(PRESETS)) for (let i = 0; i < 4; i++) fx.burst(k, $('#b')); },
+    '연쇄 폭발 12': () => { for (let i = 0; i < 12; i++) fx.after(i * 90, () => fx.explosion(inStage(), { type: i % 2 ? 'fire' : 'normal' })); },
+    '전환 중 효과': () => { fx.transition({ type: 'iris', duration: 900 }); for (let i = 0; i < 10; i++) fx.after(i * 80, () => fx.death(inStage())); },
+    '보스 3연속': () => { for (let i = 0; i < 3; i++) fx.after(i * 400, () => fx.bossDefeat(inStage())); },
+    '번쩍임 10연속 (제한 확인)': () => { for (let i = 0; i < 10; i++) fx.after(i * 60, () => fx.flash({ alpha: 0.5, duration: 80 })); },
+    '전부 정리 (clear)': () => { fx.clear(); log('clear → ' + JSON.stringify({ particles: fx.stats().particles, tasks: fx.stats().tasks })); },
+  },
 };
-const S = {
-  chain: () => { for (let i = 0; i < 30; i++) setTimeout(() => { const f = pick(); fx.hit(f, { type: i % 7 === 6 ? 'critical' : 'normal' }); fx.damageNumber(f, 5 + i, { critical: i % 7 === 6 }); }, i * 60); },
-  mass: () => { for (let i = 0; i < 40; i++) { const p = rnd(); fx.death(p, { type: 'enemy' }); fx.damageNumber(p, 10 + i); } },
-  pile: () => { for (let i = 0; i < 20; i++) fx.burst(rnd(), ['fire', 'ice', 'explosion', 'energy', 'poison'][i % 5]); },
-  explo: () => { for (let i = 0; i < 12; i++) setTimeout(() => fx.explosion(rnd(), { type: ['fire', 'ice', 'poison', 'energy'][i % 4], size: 1.2 }), i * 90); },
-  soak: () => { const end = performance.now() + 60000; const tick = () => { S.mass(); S.chain(); if (performance.now() < end) setTimeout(tick, 1500); }; tick(); },
-};
-document.querySelector('main').addEventListener('click', (e) => {
-  const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.a) A[b.dataset.a](); else if (b.dataset.p) fx.burst(pick(), b.dataset.p); else if (b.dataset.s) S[b.dataset.s]();
-});
-window.FX_ACTIONS = A; window.FX_STRESS = S;
-const st = document.getElementById('stats');
-setInterval(() => { const s = fx.stats(); st.textContent = `particles ${s.particles}/${s.pool.size}  peak ${s.pool.peak}  recycled ${s.pool.recycled}  numbers ${s.texts}\nfps ${s.fps}  frame ${s.frameMs}ms  worst ${s.worstMs}ms  quality ${s.quality}  downgrades ${s.downgrades}`; }, 250);
+for (const [g, items] of Object.entries(G)) {
+  const box = document.querySelector(`[data-g="${g}"]`); if (!box) continue;
+  for (const [name, fn] of Object.entries(items)) { const b = document.createElement('button'); b.textContent = name; b.onclick = () => { fn(); log(name); }; box.appendChild(b); }
+}
+
+// controls
+const s0 = fx.settings();
+$('#q').value = s0.enabled ? s0.quality : 'off'; $('#shake').value = s0.shake; $('#flash').checked = s0.flash; $('#auto').checked = s0.autoDegrade !== false;
+$('#q').onchange = (e) => fx.setQuality(e.target.value);
+$('#shake').oninput = (e) => fx.setShake(e.target.value);
+$('#flash').onchange = (e) => fx.setFlash(e.target.checked);
+$('#auto').onchange = (e) => fx.setAutoDegrade(e.target.checked);
+let paused = false; $('#pause').onclick = (e) => { paused = !paused; paused ? fx.pause() : fx.resume(); e.target.textContent = paused ? '계속' : '일시정지'; };
+
+// live numbers (own frame clock, independent of FX)
+let frames = 0, t0 = performance.now(), fps = 0;
+(function tick(now) { frames++; if (now - t0 >= 500) { fps = Math.round(frames * 1000 / (now - t0)); frames = 0; t0 = now; } requestAnimationFrame(tick); })(t0);
+setInterval(() => {
+  const s = fx.stats(), m = performance.memory;
+  $('#stats').textContent = [`page fps    ${fps}`, `fx fps      ${s.fps} (${s.frameMs} ms)`, `tier        ${s.tier}${s.settings.quality === 'auto' ? ' (auto)' : ''}  steps ${s.autoSteps}`,
+    `particles   ${s.particles} (drawn ${s.drawn}, culled ${s.culled})`, `dropped     ${s.dropped} (over cap)`, `pool        created ${s.pool.created} · in use ${s.pool.inUse} · free ${s.pool.free} · peak ${s.pool.peak}`,
+    `tasks       ${s.tasks}   marks ${s.marks}   anims ${s.anims}`, `timeScale   ${s.timeScale}`, `loop        ${s.running ? 'running' : 'idle'}`,
+    m ? `heap        ${(m.usedJSHeapSize / 1048576).toFixed(1)} MB` : ''].join('\n');
+}, 250);
 </script>
 </body>
 </html>

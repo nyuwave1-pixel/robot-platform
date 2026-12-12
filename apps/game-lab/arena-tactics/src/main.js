@@ -8,7 +8,8 @@ import { createShop } from './shop.js';
 import { createCloud } from './cloud.js';
 import { createSfx } from './sfx.js';
 import { tr, getLang, setLang, unitName, missionName, logLine } from './i18n.js';
-import { createFx } from './fx.js';
+import { createGameFx } from './game-fx.js';
+const gfx = createGameFx();   // visual effects only (reads S, never writes it)
 const sfx = createSfx('arena-tactics');   // M: mute
 
 const SLUG = 'arena-tactics', BEST = 'arena-tactics.best', GUIDE_OFF = 'arena-tactics.guideOff';
@@ -23,46 +24,26 @@ const shop = createShop({ portal, slug: SLUG, catalog: [
 const $ = (s) => document.querySelector(s), app = $('#app');
 const store = { get: (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private */ } } };
 let S = null, sel = null, started = 0, mi = 0;
-// Shared VFX engine (docs/game-dev/VFX_GUIDE.md): presentation only, called after a command is applied, never read back.
-// Shake moves the board only (render() re-points it at the new .board); the existing hurt/mend flashes and −n pops stay.
-const fx = createFx({ slug: SLUG, toggle: { css: 'right:8px;bottom:8px' } });
-if (new URLSearchParams(location.search).has('debug')) window.__fx = fx;
-const cellEl = (x, y) => app.querySelector(`.cell[data-x="${x}"][data-y="${y}"]`);
-const unitEl = (x, y) => { const c = cellEl(x, y); return c && (c.querySelector('.unit') || c); };
-const centre = (el) => { if (!el) return null; const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, screen: true }; };
 
 function title() {
-  fx.clear(); S = null; sel = null; const best = store.get(BEST) || {};
+  S = null; sel = null; const best = store.get(BEST) || {};
   app.innerHTML = `<section class="title"><h1>ARENA TACTICS</h1><p class="sub">${tr('세 명의 분대로 AI 적과 싸우는 턴제 전술. 확률 없음 — 같은 명령이면 언제나 같은 결과.')}</p>
     <div class="missions">${MISSIONS.map((m, i) => `<button data-m="${i}"><b>${i + 1}. ${missionName(m)}</b><span>${tr('기준 {par}턴 이내', { par: m.par })} · ${best[m.id] ? tr('최고 {g} ({t}턴)', { g: best[m.id].grade, t: best[m.id].turns }) : tr('기록 없음')}</span></button>`).join('')}</div>
     <div class="row"><button data-shop>${tr('🛒 PP 상점')}</button><button data-lang>${getLang() === 'en' ? '한국어' : 'English'}</button></div>
     <p class="dim">${tr('🛡️ 선봉 체력 14·근접 5 · 🏹 사수 체력 10·사거리 4·4 피해 · ✚ 의무병 체력 9·치료 4 — 상자(▣) 위는 원거리 피해 −2, 고지(▲)에서 쏘면 사거리·피해 +1')}<br>
     ${tr('등급: 전원 생존 + 기준 턴 이내 S · 전원 생존 A · 2명 B · 1명 C')} · M ♪ · L ${getLang() === 'en' ? 'KO' : 'EN'}</p></section>`;
 }
-function start(i) { fx.clear(); mi = i; S = newGame(MISSIONS[i].id); sel = null; started = Date.now(); portal.levelStart(i + 1); render(); }
+function start(i) { gfx.clear(); mi = i; S = newGame(MISSIONS[i].id); sel = null; started = Date.now(); portal.levelStart(i + 1); render(); }
 
 function command(c) {
   const why = canDo(S, c); if (why) return flash(tr({ far: '거기까지 갈 수 없습니다', range: '사거리 밖이거나 벽에 가립니다', moved: '이미 움직였습니다', acted: '이미 행동했습니다', heal: '치료할 수 없습니다' }[why] || why), sfx.play('deny'));
   const before = c.a === 'end' ? structuredClone(S.units) : null;
-  const pre = (c.a === 'attack' || c.a === 'heal') ? { c, hp: S.units[c.t].hp, x: S.units[c.t].x, y: S.units[c.t].y, at: centre(cellEl(S.units[c.t].x, S.units[c.t].y)), from: centre(cellEl(S.units[c.u].x, S.units[c.u].y)) } : null;
-  apply(S, c);
+  gfx.before(S); apply(S, c);
   sfx.play({ move: 'move', attack: 'hit', heal: 'heal', wait: 'click', end: 'click' }[c.a]);
   if (c.a !== 'move') sel = null;
   if (before && S.events?.length) return playEnemyTurn(before);
-  if (S.result) { finish(); return fxCommand(pre); }
-  render();
-  fxCommand(pre);
-}
-/** Player attack / heal feedback: sparks, a damage number (the board shows none for the player's own hits), death burst. */
-function fxCommand(pre) {
-  if (!pre) return;
-  const t = S.units[pre.c.t], spot = (S.result ? null : unitEl(pre.x, pre.y)) || pre.at;
-  if (pre.c.a === 'heal') { if (t.hp > pre.hp) fx.heal(spot, t.hp - pre.hp); return; }
-  const dmg = pre.hp - t.hp; if (dmg <= 0) return;
-  fx.hit(spot, { type: t.hp <= 0 ? 'heavy' : 'normal', color: '#ff6a5a' });
-  fx.damageNumber(spot, dmg);
-  if (t.hp > 0 && spot instanceof Element && pre.from && pre.at) fx.knockback(spot, { dir: { x: pre.at.x - pre.from.x, y: pre.at.y - pre.from.y }, power: 0.5 });
-  if (t.hp <= 0) fx.death(pre.at, { type: 'enemy', color: '#ff6a5a' });
+  if (S.result) { gfx.after(S); return finish(); }
+  render(); gfx.after(S);
 }
 /** Show the enemy phase one enemy at a time (the rules already resolved it; this only replays S.events on a copy). */
 let playing = false;
@@ -70,13 +51,10 @@ async function playEnemyTurn(before) {
   const final = S.units, wait = (ms) => new Promise((r) => setTimeout(r, ms));
   playing = true; S.units = before;
   for (const ev of S.events) {
-    const u = S.units[ev.u]; u.x = ev.to[0]; u.y = ev.to[1]; marks = { [`${ev.to[0]},${ev.to[1]}`]: 'act' };
+    gfx.before(S); const u = S.units[ev.u]; u.x = ev.to[0]; u.y = ev.to[1]; marks = { [`${ev.to[0]},${ev.to[1]}`]: 'act' };
     if (ev.t != null) { const t = S.units[ev.t]; t.hp = Math.max(0, t.hp - ev.dmg); marks[`${t.x},${t.y}`] = 'hurt'; marks.pop = { at: `${t.x},${t.y}`, n: ev.dmg }; }
     if (ev.healed != null) { const t = S.units[ev.healed]; t.hp += ev.n; marks[`${t.x},${t.y}`] = 'mend'; marks.pop = { at: `${t.x},${t.y}`, n: ev.n, heal: true }; }
-    sfx.play(ev.t != null ? 'hurt' : ev.healed != null ? 'heal' : 'move'); render();
-    if (ev.t != null) { const t = S.units[ev.t]; fx.hit(unitEl(t.x, t.y), { type: ev.dmg >= 5 ? 'normal' : 'light', color: '#ff6a5a' }); if (t.hp <= 0) fx.death(cellEl(t.x, t.y), { type: 'player', color: '#4fb0ff' }); }
-    if (ev.healed != null) { const t = S.units[ev.healed]; fx.burst(unitEl(t.x, t.y), 'heal'); }   // the +n pop is already on the board
-    await wait(ev.t != null || ev.healed != null ? 520 : 300);
+    sfx.play(ev.t != null ? 'hurt' : ev.healed != null ? 'heal' : 'move'); render(); gfx.after(S, { numbers: false }); await wait(ev.t != null || ev.healed != null ? 520 : 300);
   }
   S.units = final; marks = {}; playing = false;
   if (S.result) return finish();
@@ -85,7 +63,7 @@ async function playEnemyTurn(before) {
 let marks = {};
 function undo() {   // rebuild without the last command of this turn (never past an end-turn)
   if (!S || !S.actions.length || S.actions.at(-1) === 'e') return;
-  const keep = S.actions.slice(0, -1); fx.clear(); S = newGame(MISSIONS[mi].id); for (const t of keep) apply(S, decode(t)); sel = null; render();
+  const keep = S.actions.slice(0, -1); S = newGame(MISSIONS[mi].id); for (const t of keep) apply(S, decode(t)); sel = null; render();
 }
 
 function cellClick(x, y) {
@@ -128,7 +106,6 @@ function render() {
         <div class="row"><button data-wait ${mine ? '' : 'disabled'}>${tr('대기 ').trim()}</button><button data-undo>${tr('되돌리기 (Z)')}</button><button class="end" data-end>${tr('턴 종료 (E)')}</button></div>
         <div class="log">${S.log.slice(-8).reverse().map((l) => `<div>${tr('{t}턴', { t: l.turn })} · ${logLine(l.msg)}</div>`).join('')}</div>
         <button data-title class="dim">${tr('임무 선택')}</button></aside></main><div id="flash"></div>`;
-  fx.setShakeTarget(app.querySelector('.board'));
 }
 
 function finish() {
@@ -142,13 +119,7 @@ function finish() {
     <p>${tr('{t}턴 · 생존 {a}/3 · 남은 체력 {h}', { t: r.turns, a: r.alive, h: r.hpLeft })}</p>
     <p class="dim">${portal.embedded ? `${r.won ? tr('BIT PARK에 검증 기록을 보냈습니다. ') : ''}${tr('등급 RP {rp}', { rp })}` : tr('포털에서 플레이하면 기록과 포인트가 쌓입니다')}</p>
     <div class="row"><button data-m="${mi}">${tr('다시')}</button>${r.won && mi + 1 < MISSIONS.length ? `<button data-m="${mi + 1}">${tr('다음 임무')}</button>` : ''}<button data-title>${tr('임무 선택')}</button></div></section>`;
-  fx.setShakeTarget(null);
-  if (r.won) {   // mission clear: confetti, the grade's stars, and the RP line the page shows when embedded
-    fx.victory();   // no banner text: the page heading already says 임무 완료
-    const stars = { S: 3, A: 2, B: 1 }[g] || 0;
-    if (stars) fx.reward(app.querySelector('.big'), '★'.repeat(stars));
-    if (portal.embedded && rp) fx.reward(null, `+${rp} RP`);
-  } else fx.vignette({ color: '#600', strength: 0.6, duration: 900 });
+  gfx.result(r.won);
 }
 function flash(t) { const f = $('#flash'); if (!f) return; f.textContent = t; f.className = 'on'; clearTimeout(f._t); f._t = setTimeout(() => (f.className = ''), 1600); }
 
@@ -168,11 +139,12 @@ document.addEventListener('click', (e) => {
 });
 addEventListener('keydown', (e) => {
   if (e.code === 'KeyM' && !shop.isOpen) { flash(tr(sfx.toggle() ? '소리 끔 (M)' : '소리 켬 (M)')); return; }
+  if (e.code === 'KeyV' && !shop.isOpen) { flash(`FX: ${gfx.fx.cycleQuality()}`); return; }
   if (e.code === 'KeyL' && !shop.isOpen) { setLang(getLang() === 'en' ? 'ko' : 'en'); return S ? render() : title(); }
   if (!S || S.result || shop.isOpen || playing) return;
   if (e.code === 'KeyE') { sel = null; command({ a: 'end' }); }
   if (e.code === 'KeyZ') undo();
   const n = ['Digit1', 'Digit2', 'Digit3'].indexOf(e.code); if (n >= 0) { const h = S.units.filter((u) => u.side === 'p')[n]; if (h && h.hp) { sel = h.id; render(); } }
 });
-if (new URLSearchParams(location.search).get('debug')) window.__at = { S: () => S, command, start, busy: () => playing };
+if (new URLSearchParams(location.search).get('debug')) window.__at = { S: () => S, command, start, busy: () => playing, fx: gfx.fx };
 title();

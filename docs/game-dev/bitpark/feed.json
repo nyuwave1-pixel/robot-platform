@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T02:29:11.348Z",
+  "generatedAt": "2026-12-12T02:36:45.112Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
-    "branch": "claude/relaxed-ramanujan-83okpi",
-    "commit": "db52344"
+    "branch": "claude/sharp-heisenberg-bd7pxt",
+    "commit": "4118735"
   },
   "section": {
     "id": "game-dev-lab",
@@ -62,6 +62,7 @@
         "docs/game-dev/screenshots/game-lab-arena-tactics.png",
         "docs/game-dev/screenshots/game-lab-beat-lab.png",
         "docs/game-dev/screenshots/game-lab-brickstar.png",
+        "docs/game-dev/screenshots/game-lab-gearhop.png",
         "docs/game-dev/screenshots/game-lab-hearthvale.png",
         "docs/game-dev/screenshots/game-lab-lumen.png",
         "docs/game-dev/screenshots/game-lab-nightbloom.png",
@@ -669,6 +670,40 @@
         "screenshot": "docs/game-dev/screenshots/game-lab-arena-tactics.png"
       },
       {
+        "slug": "gearhop",
+        "name": "GEARHOP",
+        "genre": "platformer",
+        "status": "playable",
+        "engine": "web (ES modules, Canvas 2D / Web Audio)",
+        "summary": "오리지널 2D 액션 플랫포머 — 태엽 로봇이 시계탑을 오릅니다. 8개 스테이지(톱니 3개·기준 시간), 정수 고정 스텝 물리(코요테 타임·점프 버퍼·가변 점프·벽 점프), 순찰 로봇 밟기·톱날·스프링·무너지는 블록·움직이는 대들보, 체크포인트, 고스트, 키보드·게임패드·터치, 입력 리플레이 검증.",
+        "created": "2026-12-04",
+        "learnedFrom": [],
+        "portal": {
+          "airobotphysical": {
+            "message": "game_result",
+            "rpByGrade": {
+              "S": 30,
+              "A": 22,
+              "B": 15,
+              "C": 8
+            },
+            "rpReward": 30
+          },
+          "bitpark": {
+            "sdk": "1.0.0",
+            "verify": "src/verify.js",
+            "levels": "src/levels.js",
+            "status": "verify-ready (not registered)",
+            "metric": "ticks at 60/s — lower is better",
+            "proof": "{ inputs: run-length per-tick input codes }",
+            "realtimeFps": 60
+          }
+        },
+        "tests": 15,
+        "path": "apps/game-lab/gearhop",
+        "screenshot": "docs/game-dev/screenshots/game-lab-gearhop.png"
+      },
+      {
         "slug": "riftward",
         "name": "RIFTWARD",
         "genre": "tower-defense",
@@ -935,28 +970,10 @@
   },
   "devlog": [
     {
-      "hash": "db52344",
-      "date": "2026-12-12",
+      "hash": "8e89a13",
+      "date": "2026-12-11",
       "area": "general",
-      "subject": "hub: claim Control Center Gameplay/Characters tabs"
-    },
-    {
-      "hash": "1d91cc3",
-      "date": "2026-12-12",
-      "area": "general",
-      "subject": "Screenshots: SPECIAL SOLDIER web edition, 7 frames (2026-12-12)"
-    },
-    {
-      "hash": "5f323af",
-      "date": "2026-12-12",
-      "area": "general",
-      "subject": "Unity Control Center: Rendering and World tabs (roadmap 10)"
-    },
-    {
-      "hash": "40794db",
-      "date": "2026-12-12",
-      "area": "general",
-      "subject": "STUDIO_HUB: claim Control Center Rendering/World tabs (roadmap 10)"
+      "subject": "Merge remote-tracking branch 'origin/claude/relaxed-ramanujan-83okpi' into claude/sharp-heisenberg-bd7pxt"
     },
     {
       "hash": "56390a1",
@@ -971,6 +988,12 @@
       "subject": "PRISMINE: original match-3 lab game (12 levels, specials, replay proofs, PP items)"
     },
     {
+      "hash": "e85f5e1",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge remote-tracking branch 'origin/claude/relaxed-ramanujan-83okpi' into claude/sharp-heisenberg-bd7pxt"
+    },
+    {
       "hash": "1af2f19",
       "date": "2026-12-11",
       "area": "general",
@@ -981,6 +1004,12 @@
       "date": "2026-12-11",
       "area": "general",
       "subject": "STUDIO_HUB: claim graphics quality + dynamic resolution (roadmap phase 9)"
+    },
+    {
+      "hash": "4e6eb49",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge remote-tracking branch 'origin/claude/relaxed-ramanujan-83okpi' into claude/sharp-heisenberg-bd7pxt"
     },
     {
       "hash": "e3679d6",
@@ -1013,6 +1042,12 @@
       "subject": "STUDIO_HUB: VOLTHOP registration requested, airobotverse PR #19"
     },
     {
+      "hash": "4c1d4ce",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge base (VOLTHOP); regenerate BIT PARK feed"
+    },
+    {
       "hash": "1fa4e85",
       "date": "2026-12-11",
       "area": "general",
@@ -1029,6 +1064,12 @@
       "date": "2026-12-11",
       "area": "general",
       "subject": "VOLTHOP: original precision platformer lab game (10 rooms, replay proofs, PP items)"
+    },
+    {
+      "hash": "ab56353",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge base: route SliceFx audio through AudioMixDirector, keep step variation and combat-music hold"
     },
     {
       "hash": "4228ccf",
@@ -1049,6 +1090,12 @@
       "subject": "docs(hub): claim audio mix work (roadmap phase 5)"
     },
     {
+      "hash": "d825e73",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge base into PR branch; feed.json regenerated with export-bitpark-feed"
+    },
+    {
       "hash": "d98faa7",
       "date": "2026-12-11",
       "area": "general",
@@ -1059,6 +1106,12 @@
       "date": "2026-12-11",
       "area": "vfx",
       "subject": "feat(vfx): rendered Blender flipbooks and FX meshes, with content tests"
+    },
+    {
+      "hash": "dfa7fbf",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge base into PR branch: Blender VFX/characters next to the audio mix work"
     },
     {
       "hash": "0acd3c5",
@@ -1115,6 +1168,12 @@
       "subject": "UnityCompileCheck: keep the XML comment valid (no double dash)"
     },
     {
+      "hash": "d02546c",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge claude/relaxed-ramanujan-83okpi into PR branch"
+    },
+    {
       "hash": "10371eb",
       "date": "2026-12-11",
       "area": "general",
@@ -1139,40 +1198,16 @@
       "subject": "docs(hub): BRICKSTAR registration requested, airobotverse PR #18"
     },
     {
+      "hash": "57e8da7",
+      "date": "2026-12-11",
+      "area": "general",
+      "subject": "Merge claude/relaxed-ramanujan-83okpi into PR branch (feed.json regenerated)"
+    },
+    {
       "hash": "2577cee",
       "date": "2026-12-11",
       "area": "general",
       "subject": "BRICKSTAR: original brick breaker in the game lab, portal points and PP items"
-    },
-    {
-      "hash": "bf3bb41",
-      "date": "2026-12-11",
-      "area": "hub",
-      "subject": "docs(hub): LUMEN deployed to airobotphysical.com"
-    },
-    {
-      "hash": "77ff9ce",
-      "date": "2026-12-11",
-      "area": "hub",
-      "subject": "docs(hub): LUMEN BIT PARK request sent, airobotverse PR open"
-    },
-    {
-      "hash": "3ae2390",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "LUMEN: original laser puzzle (12 generated puzzles, colour mixing, splitters, gates) with portal RP, replay verify and PP shop"
-    },
-    {
-      "hash": "9bdb87a",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "Merge branch 'claude/relaxed-ramanujan-83okpi' of https://github.com/nyuwave1-pixel/robot-platform into claude/relaxed-ramanujan-83okpi"
-    },
-    {
-      "hash": "9428800",
-      "date": "2026-12-11",
-      "area": "hub",
-      "subject": "docs(hub): ORBIT GOLF deployed to airobotphysical.com, BIT PARK request sent"
     }
   ]
 }
