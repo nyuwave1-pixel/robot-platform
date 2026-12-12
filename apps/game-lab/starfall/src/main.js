@@ -1,7 +1,7 @@
 // STARFALL — browser side: fixed 60 Hz steps of ./logic.js, keyboard / touch input, canvas drawing, FX, portal.
 // Every tick's input is recorded; that list is the BIT PARK proof (verify.js) and decides airobotphysical RP (portal.js).
 // Effects (./fx.js) only draw on top — they read the tick's events and never feed anything back into the rules.
-import { newGame, step, codeOf, encodeInputs, continueRun, STAGES, BOSSES, FOES, W, H, PLAYER, TICK } from './logic.js';
+import { newGame, step, codeOf, encodeInputs, continueRun, STAGES, RUN, MODES, BOSSES, FOES, W, H, PLAYER, TICK } from './logic.js';
 import { createPortal } from './portal.js';
 import { createShop } from './shop.js';
 import { createCloud } from './cloud.js';
@@ -24,8 +24,13 @@ const { tr, getLang, setLang } = createLang('starfall', {
   '플라즈마 탄': 'Plasma shots', '내 탄이 푸른 플라즈마로 바뀝니다.': 'Your shots turn into blue plasma.',
   '이어하기 토큰': 'Continue token', '격추된 판을 이어서 합니다 (그 판은 순위·포인트 제외).': 'Continue a lost run (that run is unranked, no points).',
   '집중': 'Focus', '폭탄': 'Bomb',
+  '아케이드 런': 'Arcade Run', '세 스테이지를 목숨 한 벌로 이어서 · 12만·26만 점에 목숨 +1': 'All three stages on one set of lives · extra life at 120k and 260k',
+  '최고 {g} ({s}점)': 'best {g} ({s} pts)', '기록 없음': 'not cleared yet', '스테이지 {n} · {name}': 'Stage {n} · {name}', '스테이지 클리어 +{b}': 'Stage clear +{b}', '노미스!': 'No miss!',
+  '목숨 +1': 'Extra life', '런 클리어!': 'Run clear!', '스테이지 {n}에서 격추': 'Shot down on stage {n}', '{name} {s}점 · 미스 {m}': '{name} {s} pts · {m} misses', '페이즈 {a}/{b} · {t}초': 'Phase {a}/{b} · {t}s',
+  '게임패드: 스틱/십자키 이동 · A/RB 집중 · X/B 폭탄 · Start 일시정지': 'Gamepad: stick / d-pad move · A / RB focus · X / B bomb · Start pause', '게임패드 연결됨': 'Gamepad connected',
 });
 const SLUG = 'starfall', BEST = 'starfall.best', CONT = 'starfall-continue';
+const modeOf = (i) => (i < STAGES.length ? STAGES[i] : RUN), stageOf = (id) => STAGES.find((s) => s.id === id);
 const sname = (s) => (getLang() === 'en' ? s.en : s.name), bname = (k) => (getLang() === 'en' ? BOSSES[k].en : BOSSES[k].name);
 const sfx = createSfx(SLUG);
 const portal = createPortal(SLUG); portal.ready(); portal.captureErrors(SLUG);
@@ -57,6 +62,8 @@ function eventFx(e) {
   else if (e.item) { if (e.item === 'p' || e.item === 'b') { fx.text({ x: e.x, y: e.y }, e.item === 'p' ? 'POWER' : 'BOMB', { color: e.item === 'p' ? '#ff9a5a' : '#7ad1ff', life: 0.7 }); sfx.play('coin'); } }
   else if (e.boss === 'enter') { fx.vignette({ color: '#a00', strength: 0.5, duration: 1400 }); flash(tr('경고! 보스 접근')); sfx.play('deny'); }
   else if (e.phase != null) { const b = S.boss; fx.shockwave({ x: b.x, y: b.y }, { radius: 200, ms: 600, width: 6, color: '#ffd35a' }); fx.flash({ alpha: 0.3 }); fx.freeze({ duration: 90 }); fx.shake({ intensity: 0.5 }); if (e.killed) fx.text({ x: b.x, y: b.y + 40 }, tr('페이즈 돌파 +{b}', { b: e.bonus.toLocaleString() }), { color: '#ffd35a', size: 1.2, life: 1 }); sfx.play('win'); }
+  else if (e.stage != null) { const st = S.ST; flash(`${tr('스테이지 클리어 +{b}', { b: e.bonus.toLocaleString() })}${e.noMiss ? ' · ' + tr('노미스!') : ''} → ${tr('스테이지 {n} · {name}', { n: e.stage + 1, name: sname(st) })}`); fx.flash({ color: '#bfe6ff', alpha: 0.25, duration: 300 }); sfx.play('win'); }
+  else if (e.extend) { fx.text({ x: e.x, y: e.y - 20 }, '1UP', { color: '#7dff9a', size: 1.4, life: 1.2 }); fx.shockwave({ x: e.x, y: e.y }, { radius: 90, ms: 500, color: '#7dff9a' }); flash(tr('목숨 +1')); sfx.play('coin'); }
   else if (e.boss === 'down') { fx.bossDefeat({ x: e.x, y: e.y }, { radius: 50, color: '#ffd35a' }); }
 }
 
@@ -64,12 +71,13 @@ function eventFx(e) {
 function title() {
   fx.clear(); S = null; canvas = null; const best = store.get(BEST) || {};
   app.innerHTML = `<section class="title"><h1>STARFALL</h1><p class="dim">${tr('무너지는 별의 바다를 뚫고 세 보스를 쓰러뜨리세요. 탄을 스치면(그레이즈) 점수, 아이템은 화면 위쪽에서 한꺼번에 모입니다. 확률 없음 — 같은 조작이면 언제나 같은 결과.')}</p>
-    <div class="levels">${STAGES.map((s, i) => `<button data-s="${i}"><b>${i + 1}. ${sname(s)}</b><span>${best[s.id] ? tr('보스 {b} · 최고 {g} ({s}점)', { b: bname(s.boss), g: best[s.id].grade, s: best[s.id].score }) : tr('보스 {b} · 기록 없음', { b: bname(s.boss) })}</span></button>`).join('')}</div>
+    <div class="levels"><button class="run" data-s="${STAGES.length}"><b>★ ${sname(RUN)}</b><span>${tr('세 스테이지를 목숨 한 벌로 이어서 · 12만·26만 점에 목숨 +1')} — ${best.run ? tr('최고 {g} ({s}점)', { g: best.run.grade, s: best.run.score.toLocaleString() }) : tr('기록 없음')}</span></button>
+    ${STAGES.map((s, i) => `<button data-s="${i}"><b>${i + 1}. ${sname(s)}</b><span>${best[s.id] ? tr('보스 {b} · 최고 {g} ({s}점)', { b: bname(s.boss), g: best[s.id].grade, s: best[s.id].score }) : tr('보스 {b} · 기록 없음', { b: bname(s.boss) })}</span></button>`).join('')}</div>
     <div class="row"><button data-shop>${tr('🛒 PP 상점')}</button><button data-lang>${getLang() === 'en' ? '한국어' : 'English'}</button></div>
-    <p class="dim">${tr('이동 ←↑→↓ / WASD · Shift 집중(느리게) · X 폭탄 · P 일시정지 · M 소리')}<br>${tr('터치: 화면 어디든 끌어서 이동 · 오른쪽 버튼 폭탄·집중')}</p></section>`;
+    <p class="dim">${tr('이동 ←↑→↓ / WASD · Shift 집중(느리게) · X 폭탄 · P 일시정지 · M 소리')}<br>${tr('터치: 화면 어디든 끌어서 이동 · 오른쪽 버튼 폭탄·집중')}<br>${tr('게임패드: 스틱/십자키 이동 · A/RB 집중 · X/B 폭탄 · Start 일시정지')}</p></section>`;
 }
 function start(i) {
-  fx.clear(); si = i; S = newGame(STAGES[i].id); codes = []; acc = 0; paused = false; started = Date.now(); focusLock = false; drag = null; grazeN = 0;
+  fx.clear(); si = i; S = newGame(MODES[i]); codes = []; acc = 0; paused = false; started = Date.now(); focusLock = false; drag = null; grazeN = 0;
   portal.levelStart(i + 1);
   app.innerHTML = `<div class="play"><div id="view"><canvas id="game"></canvas><div class="hud"></div>
     <div class="pad right"><button data-focus>${tr('집중')}</button><button data-bomb>${tr('폭탄')}</button></div></div></div><div id="flash"></div>`;
@@ -89,14 +97,27 @@ function inputCode() {
   let dx = 0, dy = 0;
   if (keys.has('ArrowLeft') || keys.has('KeyA')) dx--; if (keys.has('ArrowRight') || keys.has('KeyD')) dx++;
   if (keys.has('ArrowUp') || keys.has('KeyW')) dy--; if (keys.has('ArrowDown') || keys.has('KeyS')) dy++;
-  let focus = keys.has('ShiftLeft') || keys.has('ShiftRight') || focusLock;
+  if (!dx && pad.dx) dx = pad.dx; if (!dy && pad.dy) dy = pad.dy;
+  let focus = focusHeld();
   if (drag && drag.tx != null && !dx && !dy) {   // touch: head for the finger's target point, one 8-way step at a time
     const ex = drag.tx - S.p.x, ey = drag.ty - S.p.y, stepLen = (focus ? PLAYER.focus : PLAYER.speed) * TICK;
     if (Math.abs(ex) > stepLen * 0.6) dx = Math.sign(ex); if (Math.abs(ey) > stepLen * 0.6) dy = Math.sign(ey);
   }
   const dir = [[8, 1, 2], [7, 0, 3], [6, 5, 4]][dy + 1][dx + 1];
-  const bomb = bombPress || keys.has('KeyX'); bombPress = false;
+  const bomb = bombPress || keys.has('KeyX') || pad.bomb; bombPress = false;
   return codeOf(dir, focus, bomb);
+}
+const focusHeld = () => keys.has('ShiftLeft') || keys.has('ShiftRight') || focusLock || pad.focus;
+// Gamepad (standard mapping), read once per frame: left stick or d-pad moves, A / RB / RT focus, X / B bomb, Start pauses.
+const pad = { dx: 0, dy: 0, focus: false, bomb: false, start: false, seen: false };
+function pollPad() {
+  let g = null; try { g = [...(navigator.getGamepads?.() || [])].find((x) => x && x.connected); } catch { /* blocked */ }
+  if (!g) { pad.dx = pad.dy = 0; pad.focus = pad.bomb = false; pad.start = false; return; }
+  const B = (i) => !!g.buttons[i]?.pressed, ax = g.axes[0] || 0, ay = g.axes[1] || 0;
+  pad.dx = B(14) || ax < -0.4 ? -1 : B(15) || ax > 0.4 ? 1 : 0; pad.dy = B(12) || ay < -0.4 ? -1 : B(13) || ay > 0.4 ? 1 : 0;
+  pad.focus = B(0) || B(5) || B(7); pad.bomb = B(2) || B(1);
+  const st = B(9); if (st && !pad.start && S && !S.result && canvas) pause(!paused); pad.start = st;
+  if (!pad.seen) { pad.seen = true; flash(tr('게임패드 연결됨')); }
 }
 function bindTouch() {
   canvas.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') return; e.preventDefault(); drag = { id: e.pointerId, fx: e.clientX, fy: e.clientY, sx: S.p.x, sy: S.p.y, tx: S.p.x, ty: S.p.y }; try { canvas.setPointerCapture(e.pointerId); } catch { /* old browsers */ } });
@@ -109,7 +130,7 @@ function bindTouch() {
 function loop(now) {
   if (!S || !canvas || !document.body.contains(canvas)) return;
   requestAnimationFrame(loop);
-  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  const dt = Math.min(0.1, (now - last) / 1000); last = now; pollPad();
   if (!paused && !S.result) {
     acc += dt; let n = 0; rect = canvas.getBoundingClientRect();
     while (acc >= TICK && n++ < 5) {
@@ -168,7 +189,7 @@ function draw(t) {
     if (aurora) { ctx.fillStyle = `hsla(${(t * 120) % 360},90%,65%,0.35)`; ctx.beginPath(); ctx.ellipse(p.x, p.y + 16, 5, 12, 0, 0, 7); ctx.fill(); }
     ctx.fillStyle = aurora ? `hsl(${(t * 120) % 360},85%,70%)` : '#cfe8ff'; ctx.strokeStyle = '#5ab8ff'; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(p.x, p.y - 13); ctx.lineTo(p.x + 10, p.y + 9); ctx.lineTo(p.x, p.y + 4); ctx.lineTo(p.x - 10, p.y + 9); ctx.closePath(); ctx.fill(); ctx.stroke();
-    if (keys.has('ShiftLeft') || keys.has('ShiftRight') || focusLock) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(p.x, p.y, PLAYER.r + 1, 0, 7); ctx.fill(); ctx.strokeStyle = '#ff5a7a'; ctx.stroke(); }
+    if (focusHeld()) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(p.x, p.y, PLAYER.r + 1, 0, 7); ctx.fill(); ctx.strokeStyle = '#ff5a7a'; ctx.stroke(); }
   }
   // enemy bullets (drawn last so they are never hidden)
   for (const q of S.bullets) { const img = glow(q.kind === 'big' ? '#b05aff' : '#ff4a8a', q.r); ctx.drawImage(img, q.x - q.r * 2, q.y - q.r * 2, q.r * 4, q.r * 4); }
@@ -176,13 +197,14 @@ function draw(t) {
 }
 function hud() {
   const h = $('.hud'); if (!h) return; const b = S.boss, B = b && !b.dead ? BOSSES[b.kind] : null;
-  h.innerHTML = `<span>${S.score.toLocaleString()}</span><span>${'❤'.repeat(Math.max(0, S.p.lives))} ✦${S.p.bombs} P${S.p.power}${S.unranked ? ' ⓤ' : ''}</span>`
-    + (B ? `<div class="boss"><i style="width:${Math.max(0, 100 * b.hp / B.phases[b.phase].hp)}%"></i></div>` : '');
+  const R = S.run, P = B ? B.phases[b.phase] : null;
+  h.innerHTML = `<span>${S.score.toLocaleString()}${R ? ` <em>${R.index + 1}/${RUN.stages.length}${R.ext < RUN.extends.length ? ` · 1UP ${(RUN.extends[R.ext] / 1000) | 0}k` : ''}</em>` : ''}</span><span>${'❤'.repeat(Math.max(0, S.p.lives))} ✦${S.p.bombs} P${S.p.power}${S.unranked ? ' ⓤ' : ''}</span>`
+    + (B ? `<div class="boss"><i style="width:${Math.max(0, 100 * b.hp / B.phases[b.phase].hp)}%"></i></div><div class="bossinfo"><span>${bname(b.kind)}</span><span>${tr('페이즈 {a}/{b} · {t}초', { a: b.phase + 1, b: B.phases.length, t: Math.max(0, Math.ceil((P.time * 60 - b.pt) / 60)) })}</span></div>` : '');
 }
 
 // ---- end ----
 async function finish() {
-  const r = S.result, st = STAGES[si];
+  const r = S.result, st = modeOf(si), isRun = !!S.run;
   sfx.play(r.won ? 'win' : 'lose');
   if (r.won) fx.victory({ text: r.grade }); else fx.vignette({ color: '#400', strength: 0.6, duration: 1200 });
   let rp = 0;
@@ -192,11 +214,12 @@ async function finish() {
   }
   const conts = !r.won ? shop.count(CONT) : 0;
   canvas = null;
-  app.innerHTML = `<section class="title"><h1>${tr(r.won ? '스테이지 클리어!' : '격추되었습니다')}</h1><p class="big">${r.grade}</p>
+  app.innerHTML = `<section class="title"><h1>${isRun ? (r.won ? tr('런 클리어!') : tr('스테이지 {n}에서 격추', { n: r.stages + 1 })) : tr(r.won ? '스테이지 클리어!' : '격추되었습니다')}</h1><p class="big">${r.grade}</p>
     <p>${tr('{s}점 · 목숨 {l} · 미스 {m} · 그레이즈 {g} · 격추 {k}', { s: r.score.toLocaleString(), l: r.lives, m: r.misses, g: r.graze, k: r.kills })}</p>
+    ${isRun ? `<ul class="splits">${r.splits.map((x) => `<li class="${x.cleared ? 'ok' : 'no'}">${tr('{name} {s}점 · 미스 {m}', { name: sname(stageOf(x.stage)), s: x.score.toLocaleString(), m: x.misses })}</li>`).join('')}</ul>` : ''}
     <p class="dim">${S.unranked ? tr('연습 판 — 기록 안 함') : portal.embedded ? `${r.won ? tr('BIT PARK에 검증 기록을 보냈습니다. ') : ''}${tr('등급 RP {rp}', { rp })}` : tr('포털에서 플레이하면 기록과 포인트가 쌓입니다')}</p>
     <div class="row">${conts ? `<button data-cont>${tr('이어하기 (남은 {n})', { n: conts })}<small>${tr('이어한 판은 순위·포인트에 들어가지 않습니다')}</small></button>` : ''}
-    <button data-s="${si}">${tr('다시')}</button>${r.won && si + 1 < STAGES.length ? `<button data-s="${si + 1}">${tr('다음 스테이지')}</button>` : ''}<button data-title>${tr('처음으로')}</button></div></section>`;
+    <button data-s="${si}">${tr('다시')}</button>${!isRun && r.won && si + 1 < STAGES.length ? `<button data-s="${si + 1}">${tr('다음 스테이지')}</button>` : ''}<button data-title>${tr('처음으로')}</button></div></section>`;
 }
 async function doContinue() {
   const ref = `${S.stage}:${S.t}:${codes.length}`;
