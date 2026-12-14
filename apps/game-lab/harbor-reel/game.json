@@ -23,7 +23,7 @@
       "sdk": "1.0.0",
       "verify": "src/verify.js",
       "levels": "src/logic.js",
-      "status": "verify-ready (not registered)",
+      "status": "verify-ready (registered on the BIT PARK score server)",
       "metric": "score (coins, higher is better)",
       "proof": "{ inputs: run-length input bits per 1/60 s tick, whole trip }"
     }

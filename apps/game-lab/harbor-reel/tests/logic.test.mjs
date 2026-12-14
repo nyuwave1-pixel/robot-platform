@@ -30,6 +30,7 @@ test('a skilled run clears every stage and the verifier accepts its proof', () =
     assert.ok(S.result.won, `${st.id}: ${S.money} < ${st.goal}`);
     const v = verify(i, { inputs: encodeInputs(codes) });
     assert.equal(v.ok, true, st.id); assert.equal(v.score, S.money); assert.equal(v.grade, S.result.grade);
+    assert.equal(v.stars, { S: 3, A: 2, B: 1 }[v.grade] || 0); assert.equal(v.lost, S.result.lost);
   });
 });
 
