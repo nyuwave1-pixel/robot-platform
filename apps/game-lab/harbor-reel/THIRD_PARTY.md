@@ -11,6 +11,6 @@ HARBOR REEL은 BIT PARK 오리지널 게임입니다. 화면, 게임 흐름(스�
 
 - 받은 곳: patch.gg `blendi/tidewater`(Patch 포트), 커밋 `1a57291e2bd0ab9a03e58ba2472706bb3bb38b6b`. 원작 저장소 https://github.com/dgreenheck/tidewater (커밋 `4811ba48d795197de5621985f404e765c0b7c0ef`).
 - 라이선스 전문: [`licenses/LICENSE-tidewater.txt`](licenses/LICENSE-tidewater.txt) — Copyright (c) 2026 DRG Software Solutions LLC.
-- sha256(테스트가 매번 확인): FishTable `a65386507d31588ef2a1a389cf4625d73d961c8fb1a2c493b042acee2f75def5`, Bites `6b4937f91e6f615c5db0ccda4de13fe70a953296d98aca714d9c35fde9831461`, CatchMinigame `f3e18628b60c782daf2cd5f8a6ab888820e071789aaa390bf3494c0a2180326a`.
+- sha256(줄바꿈을 LF로 맞춘 내용 — 원본은 CRLF이고 이 저장소는 LF로 저장함. 내용은 같음. 테스트가 매번 확인): FishTable `d57d3df458aed23488b2d5b15c3ac369009afeb7f9b53d95f646b4ab50ed4b03`, Bites `c0b22e5e2ac324556950c5829007e550c51bb49cfc929be441653fa196199512`, CatchMinigame `d1d0d6e4db854bdefa5a5b40a7a4ddc210ac52f8fd2396e1c8389cca0619a4d2`.
 - 원본의 그래픽 엔진, 3D 모델(Poly Haven CC0, Microsoft Rocketbox MIT), 소리(Freesound CC0), 폰트는 **쓰지 않았습니다**.
 - 어종의 한국어 이름과 물고기 색은 우리가 붙였습니다(`src/logic.js` `KO`, `src/main.js` `PAL`).

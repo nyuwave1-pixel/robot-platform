@@ -8,13 +8,13 @@ import { botInputs } from '../src/bot.js';
 
 const play = (id, codes) => { const S = newGame(id); for (const c of codes) if (!step(S, c)) break; return S; };
 
-test('upstream Tidewater modules are byte-identical to the recorded commit', () => {
+test('upstream Tidewater modules match the recorded commit (line endings normalised: the repo stores LF)', () => {
   const want = {
-    'FishTable.js': 'a65386507d31588ef2a1a389cf4625d73d961c8fb1a2c493b042acee2f75def5',
-    'Bites.js': '6b4937f91e6f615c5db0ccda4de13fe70a953296d98aca714d9c35fde9831461',
-    'CatchMinigame.js': 'f3e18628b60c782daf2cd5f8a6ab888820e071789aaa390bf3494c0a2180326a',
+    'FishTable.js': 'd57d3df458aed23488b2d5b15c3ac369009afeb7f9b53d95f646b4ab50ed4b03',
+    'Bites.js': 'c0b22e5e2ac324556950c5829007e550c51bb49cfc929be441653fa196199512',
+    'CatchMinigame.js': 'd1d0d6e4db854bdefa5a5b40a7a4ddc210ac52f8fd2396e1c8389cca0619a4d2',
   };
-  for (const [f, h] of Object.entries(want)) assert.equal(createHash('sha256').update(readFileSync(new URL(`../src/tidewater/${f}`, import.meta.url))).digest('hex'), h, f);
+  for (const [f, h] of Object.entries(want)) assert.equal(createHash('sha256').update(readFileSync(new URL(`../src/tidewater/${f}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n')).digest('hex'), h, f);
 });
 
 test('same inputs give the same trip (deterministic)', () => {
