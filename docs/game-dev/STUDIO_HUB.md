@@ -33,6 +33,7 @@ UE5 전용 항목(Lyra, GAS, Nanite, Lumen)은 `.uproject` 가 있는 프로젝�
 
 | 세션 | 대상 파일/폴더 | 시작일 |
 |---|---|---|
+| 허브(클라우드) | **HARBOR REEL(낚시, Patch.gg Tidewater MIT 로직 내재화)** (푸시 완료, 검증기는 점수 서버 미등록, 실기기 전): 새 `apps/game-lab/harbor-reel/`, 새 `docs/game-dev/screenshots/game-lab-harbor-reel.png`, 재생성 `docs/game-dev/genres/LAB_INDEX.md`·`docs/game-dev/bitpark/feed.json` | 2026-12-14 |
 | 허브(클라우드) | **CORE VAULT(던전 크롤러, Patch.gg MIT 생성기 내재화)** (푸시 완료, 실기기·포털 등록은 전): 새 `apps/game-lab/core-vault/`, 새 `docs/game-dev/screenshots/game-lab-core-vault.png`, `tools/game-lab/new-game.mjs`(learnedFrom 표시 한 줄), 재생성 `docs/game-dev/genres/LAB_INDEX.md`·`docs/game-dev/bitpark/feed.json` | 2026-12-14 |
 | 허브(클라우드) | **BITPARK 3D 에셋 파이프라인 — 두 세션 작업 통합** (푸시 완료, 승인된 에셋 0개 — 승인은 사람, Unity 창은 PC 확인 전, Tripo 실호출은 키 필요): 새 `tools/asset-library/`(cli·lib·profiles·viewer·test), 새 `assets3d/`, 새 `docs/3d/`, 새 `apps/unity-studio/Assets/Editor/Pipeline/Bitpark/`, 새 `Assets/Scripts/Core/Pipeline/AssetLibrary.cs`, 새 `Tests/EditMode/AssetLibraryTests.cs`, `apps/unity-studio/.gitignore`(AssetBundles), `CLAUDE.md`(3D 절) | 2026-12-12 |
 | 허브(클라우드) | **Control Center Gameplay·Characters 탭(로드맵 10단계 이어서)** (푸시 완료, 창 모습은 PC 확인 전): `apps/unity-studio/Assets/Editor/Pipeline/ControlCenterWindow.cs`, 새 `Assets/Scripts/Core/GameplayReport.cs`, 새 `Core/Pipeline/CharacterReport.cs`, 새 `Tests/EditMode/GameplayReportTests.cs`·`CharacterReportTests.cs`, `DEVELOPMENT_ROADMAP.md`(10·12단계 줄) | 2026-12-12 |

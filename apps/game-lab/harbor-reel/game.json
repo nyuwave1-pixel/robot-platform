@@ -1,0 +1,32 @@
+{
+  "id": "harbor-reel",
+  "name": "HARBOR REEL",
+  "genre": "fishing",
+  "status": "playable",
+  "engine": "web (ES modules, Canvas 2D, Web Audio)",
+  "created": "2026-12-14",
+  "summary": "버튼 하나로 하는 항구 낚시 — 누르고 떼서 던지고, 찌가 잠기면 채고, 줄 장력을 초록 칸에 두고 감아 올리기. 새벽 부두·한낮 산호초·해질녘 만·먼바다·밤 타폰 5개 스테이지, 18종 어종, 제한 시간 안에 목표 코인. 고정 틱 결정론, 입력 기록 리플레이 검증, 휴대폰 터치.",
+  "learnedFrom": [
+    {
+      "repo": "patch.gg blendi/tidewater (Tidewater by Dan Greenheck)",
+      "license": "MIT",
+      "what": "src/tidewater/{FishTable,Bites,CatchMinigame}.js copied unchanged (species data, bite odds, line-tension fight) — licenses/LICENSE-tidewater.txt"
+    }
+  ],
+  "portal": {
+    "airobotphysical": {
+      "message": "game_result",
+      "rpByGrade": { "S": 30, "A": 22, "B": 15, "C": 8 },
+      "rpReward": 30
+    },
+    "bitpark": {
+      "sdk": "1.0.0",
+      "verify": "src/verify.js",
+      "levels": "src/logic.js",
+      "status": "verify-ready (not registered)",
+      "metric": "score (coins, higher is better)",
+      "proof": "{ inputs: run-length input bits per 1/60 s tick, whole trip }"
+    }
+  },
+  "tests": 7
+}
