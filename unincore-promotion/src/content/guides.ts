@@ -386,11 +386,13 @@ export const GUIDES: Guide[] = [
       { q: "How do I patch test a vitamin C serum?", a: "Apply a small amount to the inner forearm or behind the ear and wait a day. If the area stays comfortable, try it on your face." },
       { q: "How often should I use vitamin C when starting out?", a: "Start with a few times a week and build toward daily use as your skin stays comfortable. Follow your product's directions." },
       { q: "Should I use a toner before vitamin C?", a: "It can help while your skin adjusts. For the Vita C 13.5 ampoule, UNI&CORE suggests a toner first for the first two weeks if your skin is sensitive." },
+      // Search research 2026-12-15: "vitamin C serum sensitive skin stinging normal".
+      { q: "Is it normal for vitamin C serum to sting?", a: "A brief tingle can happen, but stinging, burning or redness that lasts means the product is not suiting your skin right now. Rinse it off, pause, and restart more slowly, for example a few times a week or after a toner. If the reaction continues, stop and see a dermatologist." },
       { q: "Where can I buy the UNI&CORE vitamin C ampoule?", a: "On Amazon.com through the official UNI&CORE listing. Use the Shop on Amazon button in this guide." },
     ],
     products: ["wash", "ampoule"],
     published: "2026-11-11",
-    updated: "2026-11-11",
+    updated: "2026-12-15",
   },
   {
     slug: "skincare-routine-for-dull-skin",
