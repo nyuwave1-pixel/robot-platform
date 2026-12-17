@@ -80,3 +80,11 @@ export function toIndex(raw: number, range: { lo: number; hi: number }): number 
   const v = ((raw - range.lo) / (range.hi - range.lo)) * 100;
   return Math.round(v < 0 ? 0 : v > 100 ? 100 : v);
 }
+
+/** 엄격 기준(0.2.0~): 영역 컨디션 지수를 거듭제곱 곡선으로 낮춘다. 0·100은 그대로, 중간 이상 점수가 크게 내려간다 */
+export const STRICT_EXP = 2.5;
+export const strictIndex = (v: number): number => Math.round(100 * Math.pow(v / 100, STRICT_EXP));
+/** 엄격 지수 → 이전(완만한) 척도. 변화 판정은 잡음 범위가 측정된 원래 척도에서 한다 */
+export const lenientIndex = (v: number): number => 100 * Math.pow(v / 100, 1 / STRICT_EXP);
+/** 0.1.x 엔진으로 만든 결과(이전 기록)인지 */
+export const isLenientResult = (modelVersion: string): boolean => modelVersion.startsWith("mediderma-localcv-0.1.");
