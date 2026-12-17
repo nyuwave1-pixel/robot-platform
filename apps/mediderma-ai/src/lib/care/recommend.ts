@@ -19,11 +19,14 @@ export interface CarePlan {
   productReasons: Partial<Record<ProductId, ProductReason[]>>;
   /** 관찰된 붉은 기가 높아 전문가 상담 안내를 함께 표시 */
   rednessNotice: boolean;
+  /** 건조 근거(설문·목표)가 없을 때도 건조함(보습 부족)을 기본 관리 대상으로 표시 */
+  baselineDry: boolean;
 }
 
 export type ProductReason =
   | { type: "observation"; metric: MetricKey; zone: ZoneId; value: number }
   | { type: "survey" | "goal"; key: string }
+  | { type: "baseline"; key: "dryness" }
   | { type: "routine" | "guide" };
 
 const EMPTY_SURVEY: SurveyAnswers = {
@@ -73,6 +76,8 @@ export function buildCarePlan(
   const zones = [...result.analysis.zones, ...(opts.extraZones ?? [])];
   const goals = new Set<CareGoal>(survey.goals);
   const lvl = (v: number | null) => v ?? 0;
+  // 사진으로는 수분을 잴 수 없지만 대부분이 건조함을 느끼므로, 설문·목표에 건조 근거가 없어도 보습을 기본 관리로 안내한다
+  const baselineDry = lvl(survey.dryness) < 2 && lvl(survey.tightness) < 2 && !goals.has("moisture");
 
   // 루틴 드라이버 (0~100+): 관찰값 + 설문 + 목표
   const brightening =
@@ -83,7 +88,7 @@ export function buildCarePlan(
     Math.max(c.wrinkleVisibility ?? 0, naso?.value ?? 0) + (goals.has("wrinkle_firming") ? 25 : 0) + (goals.has("contour") ? 20 : 0);
   const soothing =
     (c.rednessVisibility ?? 0) + lvl(survey.sensitivity) * 15 + lvl(survey.troubleFrequency) * 8 +
-    (goals.has("soothing") ? 25 : 0) + (goals.has("moisture") ? 10 : 0) + (lvl(survey.dryness) + lvl(survey.tightness)) * 4;
+    (goals.has("soothing") ? 25 : 0) + (goals.has("moisture") ? 10 : 0) + (lvl(survey.dryness) + lvl(survey.tightness)) * 4 + (baselineDry && result.analysis.topConcerns.length === 0 ? 30 : 0);
   const drivers = { brightening: Math.round(brightening), wrinkle: Math.round(wrinkle), soothing: Math.round(soothing) };
 
   const sensitive = lvl(survey.sensitivity) >= 2;
@@ -141,6 +146,7 @@ export function buildCarePlan(
       if (lvl(survey.tightness) >= 2) reasons.push({ type: "survey", key: "tightness" });
       if (goals.has("moisture")) reasons.push({ type: "goal", key: "moisture" });
       if (goals.has("brightening")) reasons.push({ type: "goal", key: "brightening" });
+      if (baselineDry) reasons.push({ type: "baseline", key: "dryness" });
       if (reasons.length) {
         recs.push({
           id: "ionto_absorb", technology: "iontophoresis", routineId: night, zones: [...CHEEKS, "forehead"], reasons,
@@ -226,6 +232,7 @@ export function buildCarePlan(
   obsHi("firmness", "nasolabialVisibility", CHEEKS); gl("firmness", "contour"); gl("firmness", "wrinkle_firming");
   obsHi("redness", "rednessVisibility"); gl("redness", "soothing");
   sv("dryness", "dryness"); sv("dryness", "tightness"); gl("dryness", "moisture");
+  if (baselineDry && !tagEvidence.dryness.length) tagEvidence.dryness.push({ type: "baseline", key: "dryness" });
   sv("sensitive", "sensitivity");
   if (neck && neck.wrinkleVisibility !== null && neck.wrinkleVisibility >= NOTICE) tagEvidence.neck.push({ type: "observation", metric: "wrinkleVisibility", zone: "neck", value: neck.wrinkleVisibility });
 
@@ -256,6 +263,6 @@ export function buildCarePlan(
   return {
     deviceBlocked, night, alternativeNight, day,
     frequency: sensitive || rednessNotice ? "gentle" : "standard",
-    drivers, focusAreas: focus, recommendations: recs, products: [...products], productReasons, rednessNotice,
+    drivers, focusAreas: focus, recommendations: recs, products: [...products], productReasons, rednessNotice, baselineDry,
   };
 }

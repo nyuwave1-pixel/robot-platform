@@ -64,11 +64,13 @@ function Reasons({ rec }: { rec: CareRecommendation }) {
       {rec.reasons.map((r, i) => (
         <li key={i} className="flex gap-1.5">
           <span className={`shrink-0 rounded px-1.5 py-0.5 text-[11px] ${r.type === "observation" ? "bg-scan/15 text-scan2" : "bg-white/10 text-silver"}`}>
-            {r.type === "observation" ? t.report.photoBased : t.report.surveyBased}
+            {r.type === "observation" ? t.report.photoBased : r.type === "baseline" ? t.care.baselineBadge : t.report.surveyBased}
           </span>
           <span>
             {r.type === "observation" && r.zone && r.metric
               ? fmt(t.care.reasonObservation, { zone: t.zones[r.zone], metric: t.metrics[r.metric].name, value: r.value ?? "-" })
+              : r.type === "baseline"
+                ? t.care.reasonBaseline
               : r.type === "survey"
                 ? fmt(t.care.reasonSurvey, { item: t.care.surveyItems[r.key as keyof typeof t.care.surveyItems] ?? r.key ?? "" })
                 : fmt(t.care.reasonGoal, { item: t.survey.goals[r.key as keyof typeof t.survey.goals] ?? r.key ?? "" })}
@@ -101,11 +103,13 @@ export default function CareView({ plan, categories }: { plan: CarePlan; categor
         ? fmt(t.care.reasonSurvey, { item: t.care.surveyItems[r.key as keyof typeof t.care.surveyItems] ?? r.key })
         : r.type === "goal"
           ? fmt(t.care.reasonGoal, { item: t.survey.goals[r.key as keyof typeof t.survey.goals] ?? r.key })
+          : r.type === "baseline"
+            ? t.care.reasonBaseline
           : r.type === "routine"
             ? t.care.reasonRoutine
             : t.care.reasonGuide;
   return (
-    <section className="space-y-6" data-testid="care-view">
+    <section id="care" className="scroll-mt-20 space-y-6" data-testid="care-view">
       <div>
         <h2 className="font-display text-2xl font-normal">{t.care.title}</h2>
         <p className="mt-1 text-xs text-silver">{t.care.functionVsFit}</p>

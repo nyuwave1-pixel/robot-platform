@@ -210,6 +210,13 @@ describe("care recommendation", () => {
     expect(p.rednessNotice).toBe(true);
     expect(p.night).toBe("night_soothing");
   });
+  it("no observed concern still flags dryness and recommends moisture care", () => {
+    const p = buildCarePlan(result({}), survey());
+    expect(p.baselineDry).toBe(true);
+    expect(p.night).toBe("night_soothing");
+    expect(p.recommendations.some((r) => r.id === "ionto_absorb" && r.reasons.some((x) => x.type === "baseline"))).toBe(true);
+    expect(p.productReasons.mist?.[0]).toEqual({ type: "baseline", key: "dryness" });
+  });
   it("admin-disabled routines are never recommended", () => {
     const p = buildCarePlan(result({ cat: { pigmentVisibility: 70 } }), survey(), { routinesEnabled: { night_brightening: false, day_makeup: false } });
     expect(p.night).not.toBe("night_brightening");

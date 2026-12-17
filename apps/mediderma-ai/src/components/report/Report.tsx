@@ -20,6 +20,7 @@ import CareView from "./CareView";
 import Simulation from "./Simulation";
 import AiInsightPanel from "./AiInsightPanel";
 import CareAtAGlance from "./CareAtAGlance";
+import BirthdayPick from "./BirthdayPick";
 import { SummaryHero, SkinCards, ShareButton } from "./ResultSummary";
 
 const Face3D = dynamic(() => import("./Face3D"), { ssr: false });
@@ -193,6 +194,7 @@ export default function Report({ data, onRestart }: { data: CurrentAnalysis; onR
         {/* 한눈에 보기: 방사형 그래프 + 먼저 관리할 곳 + 제품·더마홈 관리 방법 + 결과 확인 */}
         <SummaryHero score={a.overallConditionScore} profile={profile} />
         <CareAtAGlance categories={a.categories} plan={plan} />
+        <BirthdayPick plan={plan} />
         <SkinCards categories={a.categories} zones={a.zones} />
         <ShareButton score={a.overallConditionScore} categories={a.categories} plan={plan ?? null} />
         <AnalysisDetails result={result} visual={visual} durationMs={data.durationMs ?? null} />
@@ -270,9 +272,9 @@ export default function Report({ data, onRestart }: { data: CurrentAnalysis; onR
             <div className="space-y-4">
               <div className="rounded-2xl border border-line bg-panel p-5">
                 <h3 className="text-sm font-semibold">{t.report.topConcerns}</h3>
-                {a.topConcerns.length === 0 ? (
+                {a.topConcerns.length === 0 && !plan?.baselineDry ? (
                   <p className="mt-2 text-sm text-silver">{t.report.noConcerns}</p>
-                ) : (
+                ) : a.topConcerns.length === 0 ? null : (
                   <ol className="mt-3 space-y-2" data-testid="top-concerns">
                     {a.topConcerns.map((c, i) => (
                       <li key={i}>
@@ -294,6 +296,20 @@ export default function Report({ data, onRestart }: { data: CurrentAnalysis; onR
                       </li>
                     ))}
                   </ol>
+                )}
+                {plan?.baselineDry && (
+                  <div className="mt-3" data-testid="baseline-dry">
+                    <div className="flex items-center gap-3 rounded-lg border border-amber-300/40 bg-amber-300/10 px-3 py-2 text-sm">
+                      <Icon name="drop" className="text-amber-300" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-semibold">{t.report.baselineDry.name}</span>
+                        <span className="block text-xs text-silver">{t.report.baselineDry.tag}</span>
+                      </span>
+                      <span className="shrink-0 rounded-full bg-amber-300/20 px-2 py-0.5 text-xs font-semibold text-amber-200">{t.report.baselineDry.badge}</span>
+                    </div>
+                    <p className="mt-2 text-xs text-silver">{t.report.baselineDry.note}</p>
+                    <a href="#care" className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline" data-no-export>{t.report.baselineDry.cta} <Icon name="arrowRight" size={14} /></a>
+                  </div>
                 )}
               </div>
               <div className="rounded-2xl border border-line bg-panel p-5">
