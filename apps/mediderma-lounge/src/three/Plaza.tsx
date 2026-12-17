@@ -232,7 +232,7 @@ function PetalGame() {
 }
 
 // ───────────── 다른 플레이어 ─────────────
-function NameTag({ name, rank, y, say, sayAt }: { name: string; rank: number; y: number; say: number; sayAt: number }) {
+export function NameTag({ name, rank, y, say, sayAt }: { name: string; rank: number; y: number; say: number; sayAt: number }) {
   const t = useT();
   const [, tick] = useState(0);
   const talking = say >= 0 && Date.now() - sayAt < 4000;
@@ -275,12 +275,14 @@ function Remotes() {
   return <>{ids.map((id) => { const r = remotes.get(id); return r ? <RemoteAvatar key={id} r={r} /> : null; })}</>;
 }
 
-/** 광장을 산책하는 안내 NPC (사람이 아니라는 표시로 이름 앞에 NPC 를 붙인다) */
+/** 광장을 산책하는 안내 NPC (사람이 아니라는 표시로 이름 앞에 NPC 를 붙인다) — 11-29 손님 5명 디자인 캐릭터가 걷는다 */
+const GUIDE_BODIES = ["guest_resort", "guest_office", "guest_street", "guest_casual", "guest_elder"] as const;
+const GUIDE_NAMES = ["Marco", "Yuna", "Dante", "Zoe", "Ernesto"];
 function Guides() {
-  const list = useMemo(() => DEMO_FRIENDS.slice(0, 3).map((f, i) => ({
-    name: `NPC ${f.name}`, stage: f.stage,
-    look: { ...DEFAULT_LOOK, hair: f.hair, hairColor: f.hairColor, outfit: f.outfit, skin: f.skin } as Look,
-    r: 6.6 + i * 2.2, speed: (i % 2 ? -1 : 1) * (0.09 + i * 0.02), phase: i * 2.1,
+  const list = useMemo(() => DEMO_FRIENDS.slice(0, GUIDE_BODIES.length).map((f, i) => ({
+    name: `NPC ${GUIDE_NAMES[i]}`, stage: f.stage,
+    look: { ...DEFAULT_LOOK, hair: f.hair, hairColor: f.hairColor, outfit: f.outfit, skin: f.skin, body: GUIDE_BODIES[i] } as Look,
+    r: 5.8 + i * 1.6, speed: (i % 2 ? -1 : 1) * (0.08 + i * 0.015), phase: i * 1.3,
   })), []);
   return <>{list.map((n, i) => <Guide key={i} n={n} />)}</>;
 }

@@ -8,10 +8,14 @@ import { useL } from "../i18n";
 import { DEFAULT_LOOK, useGame, type Look } from "../store/game";
 import { useUI } from "../store/ui";
 import { useT } from "../i18n";
+import { HOME_PLATFORM, onHomePlatform } from "../platform";
+import { usePlatformStatus } from "../platform/status";
+import { AccountLinkBox, TransferClaim } from "./Cloud";
 import { bodyDims, Character, styleNow, type Anim } from "../three/Character";
 import { Icon, type IconName } from "./Icon";
 
 export function Splash() {
+  const [claim, setClaim] = useState(false);
   const t = useT();
   const started = useGame((s) => s.started);
   const name = useGame((s) => s.name);
@@ -26,19 +30,39 @@ export function Splash() {
       {video && <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/55 via-white/35 to-white/75" />}
       <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-pink-soft/70 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 -right-16 h-80 w-80 rounded-full bg-lav/70 blur-3xl" />
-      <div className="relative h-56 w-56 sm:h-64 sm:w-64">
+      <div className="relative h-[min(14rem,30vh)] w-[min(14rem,30vh)] sm:h-[min(16rem,32vh)] sm:w-[min(16rem,32vh)]">
         <Preview look={useGame.getState().look} growth={started ? useGame.getState().stage : 1} rank={started && !useGame.getState().look.hideRank ? useGame.getState().rank : 0} auto />
       </div>
       <p className="relative mt-2 text-[13px] font-semibold tracking-[0.35em] text-gold">UNI&CORE × DERMA HOME</p>
-      <h1 className="relative mt-2 text-4xl font-black tracking-tight text-ink sm:text-6xl">MEDIDERMA <span className="text-pink-deep">LOUNGE</span></h1>
-      <p className="relative mt-3 text-xs font-semibold tracking-[0.2em] text-ink/60 sm:text-sm">BEAUTY LIFE. BEAUTY GROWTH. BEAUTY SOCIAL.</p>
+      <h1 className="relative mt-2 text-4xl font-black tracking-tight text-ink sm:text-6xl">BEAUTY <span className="text-pink-deep">LIFE</span></h1>
+      <p className="relative mt-3 text-center text-xs font-semibold tracking-[0.12em] text-ink/60 sm:text-sm sm:tracking-[0.2em]">
+        <span className="whitespace-nowrap">뷰티 라이프</span>
+        <span className="hidden sm:inline"> · </span>
+        <br className="sm:hidden" />
+        <span className="whitespace-nowrap">BEAUTY GROWTH · BEAUTY SOCIAL</span>
+      </p>
       <div className="relative mt-8 flex w-full max-w-xs flex-col gap-3">
         {started && (
           <button className="btn-primary" onClick={() => set({ screen: "game" })}>{t("splash.continue", { name })}</button>
         )}
         <button className={started ? "btn-ghost" : "btn-primary"} onClick={() => set({ screen: "intro" })}>{t("splash.new")}</button>
       </div>
-      <p className="absolute bottom-4 px-6 text-[12px] leading-relaxed text-ink/45">{t("splash.notice")}</p>
+      {/* 비트파크 계정에 저장된 진행이 있으면 바로 불러오기 */}
+      <AccountLinkBox compact />
+      {/* 다른 기기에서 이어하기 (기기 이전 코드) */}
+      {claim ? <TransferClaim onClose={() => setClaim(false)} /> : (
+        <button className="relative mt-3 text-[12px] font-bold text-pink-deep underline underline-offset-2" onClick={() => setClaim(true)} data-testid="transfer-open">{t("cloud.claimTitle")}</button>
+      )}
+      {/* 비트파크 우선: 게임 주소로 바로 들어왔으면 포털에서 플레이하도록 안내 (RP 적립 · 친구와 함께) */}
+      {!onHomePlatform() && (
+        <a href={HOME_PLATFORM.playUrl()} target="_top" rel="noopener" className="relative mt-4 flex w-full max-w-xs items-center gap-2 rounded-2xl border border-gold/40 bg-white/80 px-3 py-2 text-left shadow-sm" data-testid="home-platform">
+          <Icon n="sparkle" className="shrink-0 text-gold" />
+          <span className="min-w-0 flex-1 text-[12px] leading-snug text-ink/70"><b className="text-ink">{t("platform.playOn", { name: useGame.getState().settings.lang === "ko" ? HOME_PLATFORM.name.ko : HOME_PLATFORM.name.en })}</b><br />{t("platform.why")}</span>
+          <span className="shrink-0 text-xs font-black text-pink-deep">›</span>
+        </a>
+      )}
+      {/* 안내 문구는 흐름 안에 둔다: 화면이 낮으면(휴대폰 · 포털 안 창) 버튼과 겹치지 않게 */}
+      <p className="relative mt-6 max-w-md text-[11px] leading-relaxed text-ink/45 sm:text-[12px]">{t("splash.notice")}</p>
     </div>
   );
 }
@@ -66,8 +90,9 @@ export function Intro() {
 
 export function Create() {
   const t = useT();
-  const [name, setName] = useState("");
-  const [look, setLook] = useState<Look>(DEFAULT_LOOK);
+  // 비트파크에 로그인해 있으면 포털 표시 이름을 처음 이름으로 (바꿀 수 있다)
+  const [name, setName] = useState(() => usePlatformStatus.getState().name);
+  const [look, setLook] = useState<Look>({ ...DEFAULT_LOOK, body: "signature" }); // 메인 캐릭터(시그니처)로 시작, 언제든 바꿀 수 있다
   const patch = (p: Partial<Look>) => setLook((l) => ({ ...l, ...p }));
   const start = () => {
     useGame.getState().startNew(name, look);
@@ -139,14 +164,14 @@ export function Preview({ look, growth, auto, rank, anim }: { look: Look; growth
 }
 
 /** 캐릭터 스타일(실사/귀여운 — 기기 설정) · 체형(여/남 — 룩) 선택 */
-export function StyleChips({ body, onBody }: { body?: "female" | "male" | "signature"; onBody: (b: "female" | "male" | "signature") => void }) {
+export function StyleChips({ body, onBody }: { body?: Look["body"]; onBody: (b: "female" | "male" | "signature") => void }) {
   const t = useT();
   const style = useGame((s) => s.settings.charStyle ?? "real");
   return (
     <>
       <Chips label={t("look.style")} values={["real", "chibi"] as ("real" | "chibi")[]} value={style} onPick={(v) => useGame.getState().setSettings({ charStyle: v })} render={(v) => t(`look.style.${v}`)} />
       {style === "real" && body === "signature" && <p className="mt-1 text-[12px] text-ink/50">{t("look.body.sigNote")}</p>}
-      {style === "real" && <Chips label={t("look.body")} values={["female", "male", "signature"] as ("female" | "male" | "signature")[]} value={body ?? "female"} onPick={onBody} render={(v) => t(`look.body.${v}`)} />}
+      {style === "real" && <Chips label={t("look.body")} values={["female", "male", "signature"] as ("female" | "male" | "signature")[]} value={body === "male" || body === "signature" ? body : "female"} onPick={onBody} render={(v) => t(`look.body.${v}`)} />}
     </>
   );
 }

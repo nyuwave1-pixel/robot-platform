@@ -30,7 +30,7 @@ export const STAGES: Stage[] = [
   { n: 2, name: "LOVELY GIRL", ko: "표정이 풍부해진 러블리 걸", need: 120, rewardGems: 5, body: { head: 0.35, torso: 0.38, leg: 0.38, arm: 0.32, shoulder: 0.18, eye: 0.92, limb: 0.065, neck: 0.03 } },
   { n: 3, name: "BEAUTY LADY", ko: "세련된 비율의 뷰티 레이디", need: 420, rewardGems: 10, body: { head: 0.27, torso: 0.48, leg: 0.68, arm: 0.52, shoulder: 0.2, eye: 0.74, limb: 0.058, neck: 0.07 } },
   { n: 4, name: "PREMIUM BEAUTY", ko: "럭셔리 무드의 프리미엄 뷰티", need: 950, rewardGems: 20, body: { head: 0.245, torso: 0.5, leg: 0.78, arm: 0.57, shoulder: 0.205, eye: 0.68, limb: 0.055, neck: 0.085 } },
-  { n: 5, name: "MEDIDERMA ICON", ko: "시그니처 메디더마 아이콘", need: 1800, rewardGems: 50, body: { head: 0.235, torso: 0.52, leg: 0.84, arm: 0.6, shoulder: 0.21, eye: 0.64, limb: 0.053, neck: 0.095 } },
+  { n: 5, name: "BEAUTY LIFE ICON", ko: "시그니처 뷰티 라이프 아이콘", need: 1800, rewardGems: 50, body: { head: 0.235, torso: 0.52, leg: 0.84, arm: 0.6, shoulder: 0.21, eye: 0.64, limb: 0.053, neck: 0.095 } },
 ];
 export const stageFor = (total: number) => {
   let s = 1;
@@ -44,7 +44,7 @@ export const LOUNGE_LEVELS: LoungeLevel[] = [
   { n: 1, name: "MY MINI LOUNGE", w: 13, d: 11, customers: 1, cost: 0, lp: 0, unlocks: "리셉션 · 스킨케어 진열대 · DERMA HOME 존" },
   { n: 2, name: "SWEET BEAUTY LOUNGE", w: 16, d: 13, customers: 2, cost: 600, lp: 40, unlocks: "포토존 · 헤드 스파 존 · 두피 루틴" },
   { n: 3, name: "PREMIUM DERMA LOUNGE", w: 19, d: 15, customers: 3, cost: 1800, lp: 140, unlocks: "바디 케어 존 · 바디 루틴 · 브랜드 아이템 진열" },
-  { n: 4, name: "LUXURY MEDIDERMA LOUNGE", w: 22, d: 17, customers: 4, cost: 4200, lp: 320, unlocks: "VIP 뷰티 룸 · 블랙&골드 인테리어" },
+  { n: 4, name: "LUXURY BEAUTY LIFE LOUNGE", w: 22, d: 17, customers: 4, cost: 4200, lp: 320, unlocks: "VIP 뷰티 룸 · 블랙&골드 인테리어" },
   { n: 5, name: "GLOBAL BEAUTY FLAGSHIP", w: 25, d: 19, customers: 5, cost: 9000, lp: 700, unlocks: "소셜 라운지 · 플래그십 파사드" },
 ];
 
@@ -58,7 +58,7 @@ export const EYE_SHAPES = ["round", "almond", "smile"] as const;
 export const BROWS = ["soft", "arch", "straight"] as const;
 export const POSES = ["stand", "cute", "model", "heart"] as const;
 
-export type Slot = "hair" | "outfit" | "accessory" | "earring" | "necklace" | "bag" | "shoes" | "makeup" | "nail";
+export type Slot = "hair" | "outfit" | "accessory" | "earring" | "necklace" | "bag" | "shoes" | "makeup" | "nail" | "base" | "shadow" | "lip";
 export interface FashionItem {
   id: string; slot: Slot; ko: string; en: string;
   price: number; currency: "coin" | "star" | "gem";
@@ -116,6 +116,26 @@ export const FASHION: FashionItem[] = [
   F({ id: "mk-natural", slot: "makeup", ko: "내추럴", en: "Natural", price: 0, currency: "coin", minStage: 1, color: "#f7b3bd" }),
   F({ id: "mk-peach", slot: "makeup", ko: "피치 블러셔", en: "Peach Blush", price: 120, currency: "coin", minStage: 1, color: "#f6a98a" }),
   F({ id: "mk-rose", slot: "makeup", ko: "로즈 글램", en: "Rose Glam", price: 260, currency: "coin", minStage: 3, color: "#e2718d" }),
+  F({ id: "mk-coral", slot: "makeup", ko: "코랄 블러셔", en: "Coral Blush", price: 160, currency: "coin", minStage: 1, color: "#f28c78" }),
+  F({ id: "mk-lavender", slot: "makeup", ko: "라벤더 블러셔", en: "Lavender Blush", price: 30, currency: "star", minStage: 2, color: "#c9a2e0" }),
+  // 베이스(기초 화장): 피부 질감·톤이 바뀐다 (data/makeup.ts BASE_FX)
+  F({ id: "base-skin", slot: "base", ko: "맨 피부 (보습만)", en: "Bare Skin (moisturizer)", price: 0, currency: "coin", minStage: 1, color: "#f6dccb" }),
+  F({ id: "base-glow", slot: "base", ko: "물광 쿠션", en: "Dewy Glow Cushion", price: 180, currency: "coin", minStage: 1, color: "#ffe8dc" }),
+  F({ id: "base-matte", slot: "base", ko: "매트 파운데이션", en: "Matte Foundation", price: 200, currency: "coin", minStage: 1, color: "#e9c9b3" }),
+  F({ id: "base-toneup", slot: "base", ko: "톤업 크림", en: "Tone-up Cream", price: 150, currency: "coin", minStage: 1, color: "#fff2ec" }),
+  F({ id: "base-satin", slot: "base", ko: "새틴 스킨 베이스", en: "Satin Skin Base", price: 40, currency: "star", minStage: 3, color: "#f7dfd0" }),
+  // 아이섀도
+  F({ id: "sh-brown", slot: "shadow", ko: "데일리 브라운 섀도", en: "Daily Brown Shadow", price: 140, currency: "coin", minStage: 1, color: "#a8775e" }),
+  F({ id: "sh-pink", slot: "shadow", ko: "로지 핑크 섀도", en: "Rosy Pink Shadow", price: 160, currency: "coin", minStage: 1, color: "#de8fa8" }),
+  F({ id: "sh-peach", slot: "shadow", ko: "피치 코랄 섀도", en: "Peach Coral Shadow", price: 160, currency: "coin", minStage: 1, color: "#f0a487" }),
+  F({ id: "sh-gold", slot: "shadow", ko: "샴페인 골드 섀도", en: "Champagne Gold Shadow", price: 35, currency: "star", minStage: 2, color: "#d9b26a" }),
+  F({ id: "sh-smoky", slot: "shadow", ko: "스모키 플럼 섀도", en: "Smoky Plum Shadow", price: 20, currency: "gem", minStage: 3, color: "#6e4a62" }),
+  // 립 (착용하면 입술 색이 이 색으로)
+  F({ id: "lip-mlbb", slot: "lip", ko: "MLBB 틴트", en: "MLBB Tint", price: 120, currency: "coin", minStage: 1, color: "#c9757a" }),
+  F({ id: "lip-coral", slot: "lip", ko: "코랄 글로스", en: "Coral Gloss", price: 140, currency: "coin", minStage: 1, color: "#f07b6b" }),
+  F({ id: "lip-pink", slot: "lip", ko: "베이비 핑크 립밤", en: "Baby Pink Balm", price: 100, currency: "coin", minStage: 1, color: "#f19bb0" }),
+  F({ id: "lip-red", slot: "lip", ko: "클래식 레드 립스틱", en: "Classic Red Lipstick", price: 30, currency: "star", minStage: 2, color: "#c8323c" }),
+  F({ id: "lip-berry", slot: "lip", ko: "베리 벨벳 립", en: "Berry Velvet Lip", price: 15, currency: "gem", minStage: 3, color: "#8e2f4f" }),
   F({ id: "nail-pink", slot: "nail", ko: "베이비 핑크 네일", en: "Baby Pink Nails", price: 80, currency: "coin", minStage: 1, color: "#f7a8bd" }),
   F({ id: "nail-gold", slot: "nail", ko: "골드 글리터 네일", en: "Gold Glitter Nails", price: 20, currency: "star", minStage: 3, color: "#d8b468" }),
 ];
@@ -146,6 +166,23 @@ export const INTERIOR: InteriorItem[] = [
   I({ id: "cattower", ko: "캣 타워", en: "Cat Tower", price: 320, currency: "coin", minLounge: 1, kind: "furniture" }),
   I({ id: "partition", ko: "라탄 파티션", en: "Rattan Partition", price: 240, currency: "coin", minLounge: 2, kind: "furniture" }),
   I({ id: "aquarium", ko: "아쿠아리움", en: "Aquarium", price: 35, currency: "star", minLounge: 2, kind: "furniture" }),
+  // Kenney Furniture Kit (CC0) — 라운지 팔레트로 다시 칠함 (tools/blender/import_kenney_furniture.py)
+  I({ id: "relaxchair", ko: "릴랙스 라운지 체어", en: "Relax Lounge Chair", price: 230, currency: "coin", minLounge: 1, kind: "furniture" }),
+  I({ id: "cornersofa", ko: "핑크 코너 소파", en: "Pink Corner Sofa", price: 280, currency: "coin", minLounge: 1, kind: "furniture" }),
+  I({ id: "ottoman", ko: "벨벳 오토만", en: "Velvet Ottoman", price: 110, currency: "coin", minLounge: 1, kind: "furniture" }),
+  I({ id: "squarelamp", ko: "스퀘어 플로어 램프", en: "Square Floor Lamp", price: 170, currency: "coin", minLounge: 1, kind: "furniture" }),
+  I({ id: "succulent", ko: "미니 다육이 화분", en: "Mini Succulent", price: 60, currency: "coin", minLounge: 1, kind: "furniture" }),
+  I({ id: "radio", ko: "레트로 라디오", en: "Retro Radio", price: 140, currency: "coin", minLounge: 2, kind: "furniture" }),
+  I({ id: "glasstable", ko: "유리 커피 테이블", en: "Glass Coffee Table", price: 210, currency: "coin", minLounge: 2, kind: "furniture" }),
+  I({ id: "coatrack", ko: "골드 스탠딩 행거", en: "Gold Coat Rack", price: 150, currency: "coin", minLounge: 1, kind: "furniture" }),
+  I({ id: "cushionbench", ko: "쿠션 벤치", en: "Cushioned Bench", price: 190, currency: "coin", minLounge: 1, kind: "furniture" }),
+  I({ id: "lowbookcase", ko: "로우 오픈 책장", en: "Low Open Bookcase", price: 170, currency: "coin", minLounge: 1, kind: "furniture" }),
+  I({ id: "drawertable", ko: "서랍 사이드 테이블", en: "Drawer Side Table", price: 160, currency: "coin", minLounge: 1, kind: "furniture" }),
+  I({ id: "teatable", ko: "원형 티 테이블", en: "Round Tea Table", price: 200, currency: "coin", minLounge: 2, kind: "furniture" }),
+  I({ id: "cactus", ko: "꼬마 선인장 화분", en: "Little Cactus", price: 55, currency: "coin", minLounge: 1, kind: "furniture" }),
+  I({ id: "aloe", ko: "알로에 화분", en: "Aloe Pot", price: 65, currency: "coin", minLounge: 1, kind: "furniture" }),
+  I({ id: "pinkrug", ko: "핑크 사각 러그", en: "Pink Square Rug", price: 130, currency: "coin", minLounge: 1, kind: "furniture" }),
+  I({ id: "floorcushion", ko: "바닥 쿠션", en: "Floor Cushion", price: 70, currency: "coin", minLounge: 1, kind: "furniture" }),
   // themes
   I({ id: "floor-cream", ko: "크림 우드 바닥", en: "Cream Wood Floor", price: 0, currency: "coin", minLounge: 1, kind: "floor", color: "#f3e3cf", accent: "#ead6bd" }),
   I({ id: "floor-pink", ko: "핑크 마블 바닥", en: "Pink Marble Floor", price: 400, currency: "coin", minLounge: 1, kind: "floor", color: "#f9dfe4", accent: "#f3ccd4" }),
@@ -248,7 +285,7 @@ export const LOOK_PRESETS: { id: string; ko: string; en: string; look: Record<st
 ];
 
 // ───────────── 라운지 펫 ─────────────
-export interface PetType { id: string; kind: "cat" | "dog" | "rabbit"; ko: string; en: string; color: string; accent: string; price: number }
+export interface PetType { id: string; kind: "cat" | "dog" | "rabbit"; ko: string; en: string; color: string; accent: string; price: number; /** 애니메이션 모델 (public/models/<model>.glb, Quaternius CC0). 불러오는 동안은 코드 모델 */ model?: string }
 export const PET_TYPES: PetType[] = [
   { id: "cat-cream", kind: "cat", ko: "크림 고양이", en: "Cream Cat", color: "#fff3e2", accent: "#f2c9a0", price: 300 },
   { id: "cat-gray", kind: "cat", ko: "회색 고양이", en: "Gray Cat", color: "#9aa0a8", accent: "#e9ecef", price: 300 },
@@ -258,6 +295,9 @@ export const PET_TYPES: PetType[] = [
   { id: "rabbit-white", kind: "rabbit", ko: "솜사탕 토끼", en: "Cotton Bunny", color: "#fffaf6", accent: "#f6c9d4", price: 350 },
   { id: "rabbit-lop", kind: "rabbit", ko: "롭이어 토끼", en: "Lop Bunny", color: "#d8b493", accent: "#fff1e2", price: 500 },
   { id: "dog-brown", kind: "dog", ko: "초코 강아지", en: "Choco Puppy", color: "#7a5236", accent: "#d9b48a", price: 450 },
+  { id: "dog-shiba", kind: "dog", ko: "시바견", en: "Shiba Inu", color: "#c98a4b", accent: "#fff3e2", price: 650, model: "pet_shiba" },
+  { id: "dog-husky", kind: "dog", ko: "허스키", en: "Husky", color: "#6f7378", accent: "#ffffff", price: 750, model: "pet_husky" },
+  { id: "fox-red", kind: "dog", ko: "아기 여우", en: "Baby Fox", color: "#d9733f", accent: "#fff3e2", price: 850, model: "pet_fox" },
 ];
 export const PET_MAP: Record<string, PetType> = Object.fromEntries(PET_TYPES.map((p) => [p.id, p]));
 export const MAX_PETS = 4;

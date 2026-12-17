@@ -225,12 +225,16 @@ export function ProductBottle({ p, s = 1, ...props }: { p: Product; s?: number }
 
 // ───────────── 가구 ─────────────
 /** Blender 로 만든 가구 (tools/blender/build_assets.py --furniture). 조명은 코드가 덧붙인다. */
-const FURN_GLB = ["plant", "flower", "mirror", "lamp", "coffeetable", "bookshelf", "cattower", "petbed", "diffuser", "goldtable", "display", "rug", "partition", "aquarium"];
+const FURN_GLB = ["plant", "flower", "mirror", "lamp", "coffeetable", "bookshelf", "cattower", "petbed", "diffuser", "goldtable", "display", "rug", "partition", "aquarium",
+  // Kenney Furniture Kit (CC0)
+  "relaxchair", "cornersofa", "ottoman", "squarelamp", "succulent", "radio", "glasstable", "coatrack",
+  "cushionbench", "lowbookcase", "drawertable", "teatable", "cactus", "aloe", "pinkrug", "floorcushion"];
 export function FurnitureMesh({ type, accent = "#f9d5dc" }: { type: string; accent?: string }) {
   if (!FURN_GLB.includes(type)) return <FurnitureFallback type={type} accent={accent} />;
   return (
     <group>
       <Model url={`./models/furn_${type}.glb`} fallback={<FurnitureFallback type={type} accent={accent} />} />
+      {type === "squarelamp" && <pointLight position={[0, 1.45, 0]} intensity={1.8} distance={4} color="#ffdca8" />}
       {type === "lamp" && <pointLight position={[0, 1.6, 0]} intensity={2.2} distance={4.5} color="#ffdca8" />}
       {type === "aquarium" && (
         <>
@@ -298,7 +302,7 @@ function FurnitureFallback({ type, accent = "#f9d5dc" }: { type: string; accent?
     case "logo":
       return (<group>
         <mesh position={[0, 0.85, 0]} castShadow><boxGeometry args={[1.5, 1.7, 0.08]} /><meshStandardMaterial color="#1b1719" roughness={0.5} /></mesh>
-        <Label text="MEDIDERMA" sub="LOUNGE" width={1.3} position={[0, 0.95, 0.045]} />
+        <Label text="BEAUTY" sub="LIFE" width={1.3} position={[0, 0.95, 0.045]} />
       </group>);
     case "arch":
       return <FlowerArch />;
@@ -421,7 +425,7 @@ export function FlowerArch() {
   return (
     <group>
       <Model url="./models/furn_arch.glb" fallback={<FlowerArchFallback />} />
-      <Label text="MEDIDERMA" width={1.3} position={[0, 1.55, -0.48]} color="#c9a66b" />
+      <Label text="BEAUTY LIFE" width={1.3} position={[0, 1.55, -0.48]} color="#c9a66b" />
     </group>
   );
 }
