@@ -1,4 +1,4 @@
-import type { Calibration } from "./calibration";
+import { isLenientResult, lenientIndex, strictIndex, type Calibration } from "./calibration";
 import { HIGHER_IS_BETTER, type AnalysisResult, type MetricKey, type ZoneId } from "./types";
 
 export type ChangeVerdict = "no_change" | "improved" | "worsened" | "not_comparable";
@@ -45,6 +45,10 @@ function verdictOf(metric: MetricKey, delta: number, band: number): ChangeVerdic
  * - 지수 변화가 잡음 범위(noiseBand, 동일 사진의 밝기·압축 변형에서 측정한 변동폭) 이내면 "변화 없음".
  * - 확인되지 않은 개선을 개선으로 표시하지 않는다.
  */
+// 이전(0.1.x) 기록과 엄격 기준(0.2.0~) 결과를 같은 척도로 맞춘다
+const lenient = (r: AnalysisResult, v: number) => (isLenientResult(r.modelVersion) ? v : lenientIndex(v));
+const strict = (r: AnalysisResult, v: number | null) => (v === null || !isLenientResult(r.modelVersion) ? v : strictIndex(v));
+
 export function compareResults(before: AnalysisResult, after: AnalysisResult, cal: Calibration): CompareResult {
   const band = cal.compareNoiseBand;
   const issues = new Set<ConditionIssue>();
@@ -108,10 +112,10 @@ export function compareResults(before: AnalysisResult, after: AnalysisResult, ca
     const comparable = metrics.filter((m) => m.verdict !== "not_comparable");
     let verdict: ChangeVerdict = "not_comparable";
     if (comparable.length && zb.conditionIndex !== null && za && za.conditionIndex !== null && !(colorBlocked && detailBlocked)) {
-      const d = za.conditionIndex - zb.conditionIndex;
+      const d = lenient(after, za.conditionIndex) - lenient(before, zb.conditionIndex);
       verdict = Math.abs(d) <= band ? "no_change" : d > 0 ? "improved" : "worsened";
     }
-    return { zone: zb.zone, conditionBefore: zb.conditionIndex, conditionAfter: za?.conditionIndex ?? null, verdict, metrics };
+    return { zone: zb.zone, conditionBefore: strict(before, zb.conditionIndex), conditionAfter: za ? strict(after, za.conditionIndex) : null, verdict, metrics };
   });
 
   return { conditionIssues: [...issues], conditionDeltas: deltas, categories, zones, noiseBand: band };

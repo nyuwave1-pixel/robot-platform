@@ -1,3 +1,4 @@
+import { isLenientResult, lenientIndex, strictIndex } from "../../src/lib/analysis/calibration";
 import { describe, expect, it } from "vitest";
 import ko from "../../src/lib/i18n/locales/ko";
 import en from "../../src/lib/i18n/locales/en";
@@ -323,3 +324,14 @@ describe("config locales", () => {
   });
 });
 
+
+describe("strict scoring", () => {
+  it("keeps the ends, lowers the middle, and round-trips to the old scale", () => {
+    expect(strictIndex(100)).toBe(100);
+    expect(strictIndex(0)).toBe(0);
+    expect(strictIndex(90)).toBeLessThan(80);
+    for (const v of [30, 55, 80, 95]) expect(Math.abs(lenientIndex(strictIndex(v)) - v)).toBeLessThan(1.5);
+    expect(isLenientResult("mediderma-localcv-0.1.0+x")).toBe(true);
+    expect(isLenientResult("mediderma-localcv-0.2.0+x")).toBe(false);
+  });
+});

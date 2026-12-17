@@ -4,7 +4,7 @@
  */
 import { blur, clamp01, dilate, fillPolygon, maskedBlur, median, percentile, scalePolygon, toLab } from "./raster";
 import { EXCLUSIONS, FACE_OVAL, FACE_ZONES, LM, NASOLABIAL, ZONE_INDEX, ZONE_METRICS, ZONE_WEIGHT } from "./zones";
-import { DEFAULT_CALIBRATION, toIndex, type Calibration } from "./calibration";
+import { DEFAULT_CALIBRATION, strictIndex, toIndex, type Calibration } from "./calibration";
 import {
   HIGHER_IS_BETTER,
   type CategoryScores,
@@ -16,7 +16,7 @@ import {
   type ZoneResult,
 } from "./types";
 
-export const ENGINE_VERSION = "mediderma-localcv-0.1.0";
+export const ENGINE_VERSION = "mediderma-localcv-0.2.0";
 export const NORMALIZED_FACE_WIDTH = 640;
 
 export interface NormalizedFace {
@@ -354,7 +354,7 @@ export function analyzeNormalized(
         sum += wgt * (HIGHER_IS_BETTER[key] ? value : 100 - value);
       }
     }
-    res.conditionIndex = ws > 0 ? Math.round(sum / ws) : null;
+    res.conditionIndex = ws > 0 ? strictIndex(sum / ws) : null;
     return res;
   });
 
