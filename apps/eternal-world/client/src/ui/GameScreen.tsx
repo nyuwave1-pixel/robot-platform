@@ -4,7 +4,7 @@ import PhaserView from "../game/PhaserView";
 import { loadFxQuality, saveFxQuality, type FxQuality } from "../game/vfx";
 import { isMuted, setMuted } from "../game/audio";
 import { claimNow, loadBoss, loadMe, sendChat, useGame, type ChatChannel } from "../store";
-import { Bar, Panel, dur, fmt } from "./common";
+import { Bar, Panel, Pix, dur, fmt } from "./common";
 import { BossPanel, EnhanceDialog, GuildPanel } from "./features";
 import { DungeonPanel, PetPanel } from "./dungeon";
 import { SkillPanel } from "./skills";
@@ -192,7 +192,7 @@ export default function GameScreen() {
         {TABS.map((t) => (
           <button key={t.id} onClick={() => setTab(tab === t.id ? null : t.id)} data-testid={`tab-${t.id}`}
             className={`relative flex-1 min-w-[68px] py-2 flex flex-col items-center gap-0.5 text-[11px] ${tab === t.id ? "text-gold-300" : "text-white/60 hover:text-white"}`}>
-            <span className="text-lg leading-none">{t.icon}</span>{t.label}
+            <Pix name={`tab_${t.id}`} alt="" emoji={<span className="text-lg leading-none">{t.icon}</span>} size={22} />{t.label}
             {t.id === "skill" && (ch?.combatSkills.free ?? 0) > 0 && <span className="absolute top-1 right-3 w-2 h-2 rounded-full bg-red-500" data-testid="skill-dot" />}
           </button>
         ))}
