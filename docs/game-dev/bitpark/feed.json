@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T02:20:26.799Z",
+  "generatedAt": "2026-12-18T05:07:45.165Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/confident-clarke-j238ry",
-    "commit": "7ef933f"
+    "commit": "b38182a"
   },
   "section": {
     "id": "game-dev-lab",
@@ -971,10 +971,10 @@
           },
           "bitpark": {
             "sdk": "1.0.0",
-            "status": "not registered (real-time 3D — no replay verifier yet)"
+            "status": "verify-ready (src/verify.js replays the input frames at a fixed 60 ticks/s; score server registration pending)"
           }
         },
-        "tests": 6,
+        "tests": 10,
         "path": "apps/game-lab/core-vault",
         "screenshot": "docs/game-dev/screenshots/game-lab-core-vault.png"
       },
@@ -1021,6 +1021,60 @@
   },
   "devlog": [
     {
+      "hash": "8710175",
+      "date": "2026-12-18",
+      "area": "general",
+      "subject": "Merge remote-tracking branch 'origin/claude/relaxed-ramanujan-83okpi' into claude/confident-clarke-j238ry"
+    },
+    {
+      "hash": "e167f71",
+      "date": "2026-12-18",
+      "area": "general",
+      "subject": "Merge base: drop the assets3d previews (asset-library already has all 35)"
+    },
+    {
+      "hash": "8800e6f",
+      "date": "2026-12-18",
+      "area": "general",
+      "subject": "Merge claude/relaxed-ramanujan-83okpi into claude/confident-clarke-j238ry"
+    },
+    {
+      "hash": "941373b",
+      "date": "2026-12-18",
+      "area": "general",
+      "subject": "asset-library: review previews for the 16 in-place assets (previews.mjs + render_previews.py)"
+    },
+    {
+      "hash": "0e5df5c",
+      "date": "2026-12-18",
+      "area": "general",
+      "subject": "Merge claude/relaxed-ramanujan-83okpi into claude/confident-clarke-j238ry"
+    },
+    {
+      "hash": "8b4ad6d",
+      "date": "2026-12-18",
+      "area": "general",
+      "subject": "Merge base: keep the consolidated 3D hub row and the new preview-render claim"
+    },
+    {
+      "hash": "1ad782f",
+      "date": "2026-12-18",
+      "area": "general",
+      "subject": "hub: claim 3D library preview rendering"
+    },
+    {
+      "hash": "d072556",
+      "date": "2026-12-18",
+      "area": "unity-studio",
+      "subject": "fix(unity-studio): remove nonexistent com.unity.modules.vfx so the project opens"
+    },
+    {
+      "hash": "7d8e083",
+      "date": "2026-12-18",
+      "area": "general",
+      "subject": "harbor-reel: easier first stage (max cast 24 -> 16 m) and a clearer tip"
+    },
+    {
       "hash": "7ef933f",
       "date": "2026-12-14",
       "area": "general",
@@ -1045,16 +1099,40 @@
       "subject": "Game lab: CORE VAULT dungeon crawler (MIT generator from Patch.gg)"
     },
     {
+      "hash": "c235dcb",
+      "date": "2026-12-12",
+      "area": "general",
+      "subject": "3D: merge the three libraries into asset-library + tools/asset3d"
+    },
+    {
       "hash": "a767610",
       "date": "2026-12-12",
       "area": "3d",
       "subject": "docs(3d): pipeline, licence, Blender/Unity workflow, standards, checklist; CLAUDE.md 3D section"
     },
     {
+      "hash": "6af0249",
+      "date": "2026-12-12",
+      "area": "general",
+      "subject": "Merge branch 'claude/relaxed-ramanujan-83okpi' of https://github.com/nyuwave1-pixel/robot-platform into claude/loving-keller-3s6key"
+    },
+    {
       "hash": "4296edc",
       "date": "2026-12-12",
       "area": "general",
       "subject": "Unity: BITPARK menu (Asset Manager, Import 3D Model, Character/Animation Setup, Optimize Model, Build Asset Bundle)"
+    },
+    {
+      "hash": "8d4ef2e",
+      "date": "2026-12-12",
+      "area": "general",
+      "subject": "Merge branch 'claude/relaxed-ramanujan-83okpi' of https://github.com/nyuwave1-pixel/robot-platform into claude/loving-keller-3s6key"
+    },
+    {
+      "hash": "e4f7f80",
+      "date": "2026-12-12",
+      "area": "general",
+      "subject": "3D asset pipeline: shared library, licence gate, Blender processor, browser page, docs"
     },
     {
       "hash": "82f3d45",
@@ -1181,84 +1259,6 @@
       "date": "2026-12-11",
       "area": "general",
       "subject": "Merge pull request #73 from nyuwave1-pixel/claude/loving-keller-3s6key"
-    },
-    {
-      "hash": "51b0b5a",
-      "date": "2026-12-11",
-      "area": "audio",
-      "subject": "feat(audio): mix buses, snapshots, distance-layered gunshots and voice budget for the Unity edition"
-    },
-    {
-      "hash": "a8f44c7",
-      "date": "2026-12-11",
-      "area": "hub",
-      "subject": "docs(hub): claim audio mix work (roadmap phase 5)"
-    },
-    {
-      "hash": "d98faa7",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "Merge branch 'claude/relaxed-ramanujan-83okpi' of https://github.com/nyuwave1-pixel/robot-platform into claude/relaxed-ramanujan-83okpi"
-    },
-    {
-      "hash": "ee4abc8",
-      "date": "2026-12-11",
-      "area": "vfx",
-      "subject": "feat(vfx): rendered Blender flipbooks and FX meshes, with content tests"
-    },
-    {
-      "hash": "0acd3c5",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "Merge the work branch; keep only the VFX batch-memory part (clock is VfxDirector's)"
-    },
-    {
-      "hash": "67550b4",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "Merge branch 'claude/relaxed-ramanujan-83okpi' of https://github.com/nyuwave1-pixel/robot-platform into claude/relaxed-ramanujan-83okpi"
-    },
-    {
-      "hash": "953d187",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "Merge VFX runtime from the parallel session; keep VfxDirector, add batch stats and per-weapon muzzles"
-    },
-    {
-      "hash": "c8a2699",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "unity-studio: connect Unity's VFX Manager (clock per quality, empty-batch flush, batch report)"
-    },
-    {
-      "hash": "15947e3",
-      "date": "2026-12-11",
-      "area": "hub",
-      "subject": "docs(hub): request PC check of Blender VFX sources"
-    },
-    {
-      "hash": "1302c08",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "Unity: Blender→Unity rigged character pipeline + VFXManager/Shuriken VFX library"
-    },
-    {
-      "hash": "3496b6f",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "Merge branch 'claude/relaxed-ramanujan-83okpi' of https://github.com/nyuwave1-pixel/robot-platform into claude/relaxed-ramanujan-83okpi"
-    },
-    {
-      "hash": "dd60c89",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "Blender VFX sources: flipbook renderer, FX meshes, recipes and prefab builder"
-    },
-    {
-      "hash": "2666b19",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "UnityCompileCheck: keep the XML comment valid (no double dash)"
     }
   ]
 }

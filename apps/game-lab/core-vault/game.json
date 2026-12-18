@@ -31,7 +31,7 @@
     },
     "bitpark": {
       "sdk": "1.0.0",
-      "status": "not registered (real-time 3D — no replay verifier yet)"
+      "status": "verify-ready (src/verify.js replays the input frames at a fixed 60 ticks/s; score server registration pending)"
     }
   },
   "items": []
