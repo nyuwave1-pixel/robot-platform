@@ -23,6 +23,8 @@ export const STAGES = ['Original', 'Licensed', 'Generated', 'Processed', 'Approv
 export const STATUSES = ['candidate', 'quarantine', 'licensed', 'processed', 'approved', 'rejected'];
 export const RIG_TYPES = ['none', 'humanoid', 'generic', 'rigid'];
 export const PLATFORMS = ['web', 'mobile', 'pc'];
+// game folders that live on the game branch and may be missing from another checkout (main): validate warns instead of failing
+export const GAME_APPS = ['apps/special-soldier', 'apps/unity-studio', 'apps/game-lab'];
 export const ORIGINS = ['free-library', 'tripo', 'procedural', 'store', 'commissioned', 'ai-other'];
 
 /** Absolute path of a registry file entry. Files may live in a sibling repo (files.x.repo = 'bitpark-portal'). */
@@ -116,7 +118,10 @@ export function validate(reg, { checkFiles = true, root = ROOT } = {}) {
       if (!f.sha256) errors.push(at(`files.${k} has no sha256`));
       const abs = fileAbs(f, root);
       if (!fs.existsSync(abs)) {
+        // main has the library but not every game's folder yet; only these known folders may be absent (a typo stays an error)
+        const app = !f.repo && GAME_APPS.find((d) => f.path.startsWith(d + '/'));
         if (f.repo && !fs.existsSync(path.resolve(root, '..', f.repo))) warnings.push(at(`files.${k} is in ${f.repo}, which is not checked out next to this repo`));
+        else if (app && !fs.existsSync(path.join(root, app))) warnings.push(at(`files.${k} is in ${app}, which is not in this checkout`));
         else if (f.committed !== false) errors.push(at(`files.${k} missing: ${f.repo ? f.repo + ':' : ''}${f.path}`));
         continue;
       }

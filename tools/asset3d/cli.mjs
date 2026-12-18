@@ -10,6 +10,8 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { searchPolyHaven, downloadPolyHaven, searchSketchfab } from './sources.mjs';
 import * as Tripo from './tripo.mjs';
+import { checkBudget, budgetStatus, defaultProfile, profileFor } from './budget.mjs';
+import { defaultBlenderPaths, pinnedBlenderVersion } from './find-blender.mjs';
 
 const HELP = `BIT PARK 3D asset library (asset-library/registry.json)
 
@@ -19,6 +21,7 @@ const HELP = `BIT PARK 3D asset library (asset-library/registry.json)
         copies the file into asset-library/AssetSource/<stage>/<ID>/ and records hash, licence decision and stats
   inspect <file|ID>          measure a .glb/.gltf (triangles, textures, bones, clips, size); with an ID, stores the stats
   process <ID> [--profile casual|mmorpg|fps|idle|prop] [--platform pc|mobile|web] [--height M] [--fit-budget] [--blender <exe>]
+        profile: --profile, else the asset's, else profiles.gameProfiles for its games, else the category default
         runs tools/asset3d/blender/process.py (Blender 5.3 or bpy) -> Processed/<ID>/<Name>.glb + .fbx + report
   preview <ID> | --all [--missing]   thumbnail (asset-library/previews/<ID>.png, committed) + fill FBX measurements
   approve <ID> --by NAME [--license-note "..."]   copy the processed files to Approved/<ID>/ (licence gate enforced)
@@ -36,6 +39,7 @@ const HELP = `BIT PARK 3D asset library (asset-library/registry.json)
   catalog                    write asset-library/catalog.json (bitpark-3d-catalog/1: every asset with its approval and
                              blockers; games and the Unity BITPARK menu use only entries with "shippable": true)
   blockers <ID>              why an asset may not ship yet (empty = it may)
+  budget [ID] [--over] [--json]  measured stats vs the profile budget per platform (information, not a blocker)
   tripo estimate [--image --rig --animations N --convert]       cost before spending anything (USD, credits)
   tripo text --prompt "..." --name N --category C --plan paid|free [--profile p] [--dry-run]
                              generate with the Tripo API (key only from TRIPO_API_KEY on this machine), then register
@@ -139,6 +143,7 @@ function cmdInspect(o) {
     const a = R.find(reg, t);
     const f = a.files.glb || a.files.source;
     a.stats = statsOf(R.fileAbs(f));
+    if (f.repo) a.stats.measuredFrom = `${f.repo}:${f.path}`; // same form as seed-existing, not a ../ path
     save(reg);
     console.log(JSON.stringify(a.stats, null, 2));
     return;
@@ -151,13 +156,15 @@ function cmdInspect(o) {
 function findBlender(o) {
   if (typeof o.blender === 'string') return { cmd: o.blender, pre: ['--background', '--factory-startup', '--python'] , post: ['--'] };
   if (process.env.BLENDER_EXE) return { cmd: process.env.BLENDER_EXE, pre: ['--background', '--factory-startup', '--python'], post: ['--'] };
+  const installed = defaultBlenderPaths({ pinned: pinnedBlenderVersion(R.ROOT) })[0];
+  if (installed) return { cmd: installed, pre: ['--background', '--factory-startup', '--python'], post: ['--'] };
   for (const py of ['python3', 'python']) {
     const r = spawnSync(py, ['-c', 'import bpy'], { stdio: 'ignore' });
     if (r.status === 0) return { cmd: py, pre: [], post: [] };
   }
   const r = spawnSync('blender', ['--version'], { stdio: 'ignore' });
   if (r.status === 0) return { cmd: 'blender', pre: ['--background', '--factory-startup', '--python'], post: ['--'] };
-  throw new Error('no Blender: set BLENDER_EXE, put blender on PATH, or `pip install bpy==5.3.0` (Python 3.13)');
+  throw new Error('no Blender: install Blender 5.3 in its default folder, set BLENDER_EXE, put blender on PATH, or `pip install bpy==5.3.0` (Python 3.13)');
 }
 
 function cmdProcess(o) {
@@ -198,12 +205,6 @@ function cmdProcess(o) {
   for (const w of rep.warnings) console.log('  warning: ' + w);
 }
 
-function defaultProfile(a) {
-  if (['CHR', 'MON', 'NPC', 'PET', 'MNT'].includes(a.category)) return 'casual';
-  if (a.category === 'WPN') return 'fps';
-  return 'prop';
-}
-
 function cmdPreview(o) {
   const reg = R.load();
   const targets = o.all ? reg.assets : [R.find(reg, o._[1])];
@@ -218,14 +219,22 @@ function cmdPreview(o) {
     const src = f && R.fileAbs(f);
     if (!src || !fs.existsSync(src)) { console.log(`${a.id}: model file not here, skipped`); continue; }
     const out = path.join(dir, `${a.id}.png`);
-    const r = spawnSync(b.cmd, [...b.pre, script, ...b.post, '--source', src, '--out', out, '--size', String(o.size || 256)], { encoding: 'utf8' });
+    const run = (file) => spawnSync(b.cmd, [...b.pre, script, ...b.post, '--source', file, '--out', out, '--size', String(o.size || 256)], { encoding: 'utf8' });
+    let r = run(src);
+    if (r.status !== 0 && /meshopt/i.test(r.stderr || '')) {
+      // this Blender build cannot read meshopt (gltfpack) files: render an uncompressed temporary copy instead
+      const tmp = path.join(os.tmpdir(), `bp3d-unpacked-${a.id}.glb`);
+      const u = spawnSync(process.execPath, [path.join(path.dirname(fileURLToPath(import.meta.url)), 'meshopt-unpack.mjs'), src, tmp], { encoding: 'utf8' });
+      if (u.status === 0) { r = run(tmp); fs.rmSync(tmp, { force: true }); }
+      else console.log(`${a.id}: meshopt file, could not unpack it (${(u.stderr || '').trim() || 'exit ' + u.status})`);
+    }
     const line = (r.stdout || '').split('\n').find((l) => l.startsWith('BP3D_STATS '));
     if (r.status !== 0 || !line) { console.log(`${a.id}: Blender failed\n${(r.stderr || '').slice(-800)}`); continue; }
     const m = JSON.parse(line.slice(11));
     if (m.preview && fs.existsSync(out)) a.files.preview = { path: rel(out), sha256: R.sha256(out), bytes: fs.statSync(out).size, format: 'png', committed: true };
     // fill what the glTF reader could not measure (FBX files); never overwrite glTF measurements
     a.stats ||= {};
-    for (const k of ['triangles', 'vertices', 'materials', 'bones', 'sizeMeters']) if (a.stats[k] == null && m[k] != null) { a.stats[k] = m[k]; a.stats.measuredBy = 'blender'; }
+    for (const k of ['triangles', 'vertices', 'materials', 'bones', 'sizeMeters', 'drawCalls', 'textures', 'maxTextureSize']) if (a.stats[k] == null && m[k] != null) { a.stats[k] = m[k]; a.stats.measuredBy = 'blender'; }
     if (!a.stats.animations?.length && m.animations.length) a.stats.animations = m.animations;
     done++;
     console.log(`${a.id}: ${m.triangles} tris, ${m.bones} bones, ${m.animations.length} clips -> ${rel(out)}`);
@@ -388,6 +397,7 @@ function catalogEntry(a) {
     },
     files, previews: a.files?.preview ? [LIB_REL(a.files.preview.path)] : [],
     version: a.versions?.at(-1)?.v ?? 1, blockers: bl, shippable: bl.length === 0,
+    budget: budgetSummary(a),
   };
 }
 
@@ -401,6 +411,33 @@ function cmdCatalog() {
   };
   fs.writeFileSync(path.join(R.LIB, 'catalog.json'), JSON.stringify(out, null, 2) + '\n');
   console.log(`catalog.json: ${assets.length} asset(s), ${assets.filter((a) => a.shippable).length} shippable`);
+}
+
+// Measured stats against the profile budget per platform: information for the person who approves, not a blocker.
+function budgetSummary(a) {
+  const res = checkBudget(a);
+  return {
+    status: budgetStatus(res), profile: profileFor(a).name, profileSource: profileFor(a).source,
+    platforms: res.map((r) => ({ platform: r.platform, maxTris: r.maxTris, ratio: r.ratio, over: r.over, unmeasured: r.unmeasured })),
+  };
+}
+
+function cmdBudget(o) {
+  const reg = R.load();
+  const targets = o._[1] ? [R.find(reg, o._[1])] : reg.assets;
+  const rows = targets.map((a) => ({ id: a.id, name: a.name, status: a.status, ...budgetSummary(a) }))
+    .filter((r) => !o.over || r.status === 'over');
+  if (o.json) { console.log(JSON.stringify(rows, null, 2)); return; }
+  for (const r of rows) {
+    const prof = r.profile + (r.profileSource === 'asset' ? '' : ` (${r.profileSource})`);
+    console.log(`${r.id} ${r.status.padEnd(10)} ${prof.padEnd(16)} ${r.name}`);
+    for (const p of r.platforms) {
+      const bits = [...p.over, ...p.unmeasured.map((u) => `${u} not measured`)];
+      if (bits.length) console.log(`    ${p.platform.padEnd(6)} ${bits.join('; ')}`);
+    }
+  }
+  const n = (s) => rows.filter((r) => r.status === s).length;
+  console.log(`${rows.length} asset(s): ${n('ok')} within budget, ${n('over')} over, ${n('unmeasured')} with unmeasured values`);
 }
 
 function cmdBlockers(o) {
@@ -463,6 +500,7 @@ try {
   else if (cmd === 'credits') { const t = R.credits(R.load()); if (o.write) { fs.writeFileSync(path.join(R.LIB, 'CREDITS.md'), t); console.log('wrote asset-library/CREDITS.md'); } else console.log(t); }
   else if (cmd === 'catalog') cmdCatalog();
   else if (cmd === 'blockers') cmdBlockers(o);
+  else if (cmd === 'budget') cmdBudget(o);
   else if (cmd === 'tripo') await cmdTripo(o);
   else throw new Error(`unknown command ${cmd}\n${HELP}`);
 } catch (e) {
