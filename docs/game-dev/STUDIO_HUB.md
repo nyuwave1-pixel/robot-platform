@@ -33,6 +33,7 @@ UE5 전용 항목(Lyra, GAS, Nanite, Lumen)은 `.uproject` 가 있는 프로젝�
 
 | 세션 | 대상 파일/폴더 | 시작일 |
 |---|---|---|
+| 허브(클라우드) | **3D 라이브러리 미리보기 렌더(제자리 등록 에셋 15개)**: 새 `tools/asset-library/previews.mjs`·`render_previews.py`, `assets3d/previews/`(새 PNG), `assets3d/registry.json`(previews 칸만) | 2026-12-18 |
 | 허브(클라우드) | **BITPARK 3D 에셋 파이프라인 — 두 세션 작업 통합** (푸시 완료, 승인된 에셋 0개 — 승인은 사람, Unity 창은 PC 확인 전, Tripo 실호출은 키 필요): 새 `tools/asset-library/`(cli·lib·profiles·viewer·test), 새 `assets3d/`, 새 `docs/3d/`, 새 `apps/unity-studio/Assets/Editor/Pipeline/Bitpark/`, 새 `Assets/Scripts/Core/Pipeline/AssetLibrary.cs`, 새 `Tests/EditMode/AssetLibraryTests.cs`, `apps/unity-studio/.gitignore`(AssetBundles), `CLAUDE.md`(3D 절) | 2026-12-12 |
 | 허브(클라우드) | **Control Center Gameplay·Characters 탭(로드맵 10단계 이어서)** (푸시 완료, 창 모습은 PC 확인 전): `apps/unity-studio/Assets/Editor/Pipeline/ControlCenterWindow.cs`, 새 `Assets/Scripts/Core/GameplayReport.cs`, 새 `Core/Pipeline/CharacterReport.cs`, 새 `Tests/EditMode/GameplayReportTests.cs`·`CharacterReportTests.cs`, `DEVELOPMENT_ROADMAP.md`(10·12단계 줄) | 2026-12-12 |
 | 허브(클라우드) | **Control Center Rendering·World 탭(로드맵 10단계)** (푸시 완료, 창 모습은 PC 확인 전): `apps/unity-studio/Assets/Editor/Pipeline/ControlCenterWindow.cs`, 새 `Assets/Scripts/Core/World/DressingReport.cs`, `Core/Rendering/GraphicsQuality.cs`(표 한 줄 함수 추가), 새 `Tests/EditMode/ControlCenterDataTests.cs`, `UnityCompileCheck~/*.csproj`(Rendering·SettingsStore·ProgressStore 포함), `DEVELOPMENT_ROADMAP.md`(10단계 줄), `pipeline/RENDERING.md`·`WORLD.md`(탭 한 줄) | 2026-12-12 |
