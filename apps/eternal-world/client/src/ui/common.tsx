@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { ITEMS, RARITY_MAP, type Rarity, type GearStats } from "../../../shared/data";
 
 export const fmt = (n: number) => Math.floor(n).toLocaleString("ko-KR");
@@ -40,9 +40,13 @@ export function statLine(s: GearStats) {
 
 export function ItemIcon({ itemId, rarity, size = 40 }: { itemId: string; rarity?: Rarity; size?: number }) {
   const c = rarity ? RARITY_MAP[rarity].color : "#5a6388";
+  const [noPng, setNoPng] = useState(false);
+  const item = ITEMS[itemId];
   return (
     <div className="rounded-lg grid place-items-center shrink-0" style={{ width: size, height: size, background: `radial-gradient(circle at 50% 35%, ${c}33, #121522)`, border: `1px solid ${c}88`, fontSize: size * 0.5 }}>
-      {ITEMS[itemId]?.icon ?? "❔"}
+      {item && !noPng
+        ? <img src={`/sprites/item_${itemId}.png`} alt={item.name} onError={() => setNoPng(true)} style={{ width: size * 0.8, height: size * 0.8, imageRendering: "pixelated" }} />
+        : item?.icon ?? "❔"}
     </div>
   );
 }
