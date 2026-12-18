@@ -211,6 +211,29 @@ test('cli: approve is refused before processing and for an unclear licence', () 
   assert.match(r.out, /--by NAME/);
 });
 
+test('cli: approve confirms an existing-ledger approval in place, without moving the game file', () => {
+  const root = scratch();
+  const glb = path.join(root, 'a.glb');
+  fs.writeFileSync(glb, makeGlb());
+  cli(root, 'add', glb, '--category', 'PRP', '--name', 'Crate', '--license', 'CC0-1.0', '--verified-from', V, '--site', 'S', '--page-url', V);
+  const file = path.join(root, 'asset-library/registry.json');
+  const reg = R.load(file);
+  reg.assets[0].status = 'approved';
+  reg.assets[0].approval = { by: 'existing ledger', at: '2026-01-01', ledger: 'game/CREDITS.md', licenseNote: null };
+  fs.mkdirSync(path.join(root, 'game'));
+  fs.copyFileSync(glb, path.join(root, 'game/crate.glb'));                  // the file the game already ships
+  reg.assets[0].files.glb = { path: 'game/crate.glb', sha256: R.sha256(glb), format: 'glb' };
+  const before = reg.assets[0].files.glb.path;
+  R.save(reg, file);
+  const r = cli(root, 'approve', 'BP-PRP-000001', '--by', 'Tester');
+  assert.equal(r.code, 0, r.out);
+  const after = R.load(file).assets[0];
+  assert.equal(after.approval.by, 'Tester');
+  assert.equal(after.approval.ledger, 'game/CREDITS.md');
+  assert.equal(after.files.glb.path, before);
+  assert.equal(after.versions.length, 1);
+});
+
 test('cli: approve copies processed files to Approved and adds a version; catalog marks it shippable', () => {
   const root = scratch();
   const glb = path.join(root, 'a.glb');
