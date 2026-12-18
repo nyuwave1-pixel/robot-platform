@@ -1,7 +1,7 @@
 /** 메인 HUD: 상단 프로필·재화, 하단 내비게이션, 상호작용 버튼, 조이스틱, 모드별 툴바 */
 import { useEffect, useRef, useState } from "react";
 import { DEMO_FRIENDS, INTERIOR_MAP, POSES, PROMOS, QUESTS, RANKS, STAGES } from "../data/game";
-import { claimableCount, earnedStage, levelOf, questClaimed, questValue, totalExp, useGame } from "../store/game";
+import { claimableCount, earnedStage, levelOf, questClaimed, questValue, today as kstToday, totalExp, useGame } from "../store/game";
 import { input, useUI, type ZoneKey } from "../store/ui";
 import { PHRASES, onPlazaNotice, remotes, say, sendHeart, sendVisit, usePlaza } from "../net/plaza";
 import { openCare } from "../store/care";
@@ -196,7 +196,7 @@ function PlazaBar() {
     onPlazaNotice((kind, name, n) => useUI.getState().toast(kind === "heart" ? t("plaza.gotHeart", { name }) + (n ? "  +1 SOCIAL STAR" : "") : t("plaza.gotVisit", { name }) + (n ? `  +${n} LOUNGE POINT` : ""), kind === "heart" ? "heart" : "reward"));
     return () => onPlazaNotice(null);
   }, [t]);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = kstToday();
   const daily = g.daily.date === today ? g.daily.stats : {};
   const target = pz.target ? remotes.get(pz.target) : null;
   const promo = target ? PROMOS.find((p) => p.id === target.promo) : null;

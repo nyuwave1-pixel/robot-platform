@@ -5,14 +5,14 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { FERTILIZER_COST, goldenChance, BOX_COST, CURIO_MAP, CURIO_SETS, CURIOS, DUP_REFUND, FRIEND_MILESTONES, GIFT_COINS, GIFT_DAILY, HELP_COINS, HELP_DAILY, PLANT_MAP, WATER_EVERY_H, WORKOUT_DAILY, WORKOUT_MAP, growth, potsFor, rollCurio, type Curio } from "../data/life";
-import { useGame } from "./game";
+import { today, useGame } from "./game";
 import { CHALLENGE_DAILY, PLACE_REWARD, rivalsOf, scoreFit, streakBonus, themeOfDay, trendOfDay, type Fit, type Score } from "../data/style";
 
 export interface ChallengeResult { score: Score; place: number; rivals: { name: string; score: number }[]; coins: number; followers: number; gems: number; streak: number }
 
 export interface PlantSlot { id: string; type: string; planted: number; water: number; lastWater: number; /** 영양제를 줬는지 */ fert?: boolean }
 
-const day = (t = Date.now()) => new Date(t).toISOString().slice(0, 10);
+const day = today;
 
 export interface LifeState {
   garden: PlantSlot[];

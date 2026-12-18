@@ -9,7 +9,7 @@ import { CURIO_SETS, PLANT_MAP } from "../data/life";
 import { ROUTINE_MAP } from "../data/devices";
 import { PET_ACC_MAP } from "../data/pets";
 import { STYLES, scoreFit, themeOfDay } from "../data/style";
-import { useGame, type Look } from "../store/game";
+import { today as kstToday, useGame, type Look } from "../store/game";
 import { useUI } from "../store/ui";
 import { useL, useT } from "../i18n";
 import { claimKing, loadKing, useKing, checkBragLikes, checkFollowFeed, BRAG_DAILY, BRAG_KINDS, BRAG_SORTS, BRAG_MESSAGES, BRAG_REWARD, bragDataOf, deleteBrag, likeBrag, loadBrags, postBrag, useBrag, type Brag, type BragData, type BragKind } from "../net/brag";
@@ -30,7 +30,7 @@ export function BragBody({ kind, data }: { kind: BragKind; data: BragData }) {
   if (kind === "look" && data.look) {
     const look: Look = data.look;
     const items = LOOK_SLOTS.map((s) => look[s]).filter((id): id is string => !!id && !!FASHION_MAP[id]);
-    const today = new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10);
+    const today = kstToday();
     const fit = Object.fromEntries(LOOK_SLOTS.map((s) => [s, look[s] ?? undefined]));
     const sc = STYLES.map((st) => scoreFit(fit, themeOfDay(today), st)).sort((a, b) => b.total - a.total)[0];
     return (

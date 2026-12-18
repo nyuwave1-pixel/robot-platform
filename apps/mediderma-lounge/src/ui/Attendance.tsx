@@ -4,13 +4,12 @@
  */
 import { useEffect, useState } from "react";
 import { create } from "zustand";
-import { ATTEND_REWARDS, useGame, type AttendReward } from "../store/game";
+import { ATTEND_REWARDS, today, useGame, type AttendReward } from "../store/game";
 import { useUI } from "../store/ui";
 import { useT } from "../i18n";
 import { Price } from "./Icon";
 
 export const useAttendOpen = create<{ open: boolean }>(() => ({ open: false }));
-const today = () => new Date().toISOString().slice(0, 10);
 
 function RewardLine({ r }: { r: AttendReward }) {
   return (

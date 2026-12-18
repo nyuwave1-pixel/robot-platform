@@ -58,7 +58,8 @@ export interface Friend { code: string; name: string }
 export interface Regular { name: string; type: string; visits: number; lastStars: number }
 
 type Currency = "coin" | "star" | "gem";
-const today = () => new Date().toISOString().slice(0, 10);
+/** game day = Korean calendar day (server dailies reset at 00:00 KST); t lets callers ask for yesterday */
+export const today = (t = Date.now()) => new Date(t + 9 * 3_600_000).toISOString().slice(0, 10);
 const uid = () => Math.random().toString(36).slice(2, 9);
 
 export interface GameState {

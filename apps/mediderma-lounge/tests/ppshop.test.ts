@@ -56,3 +56,11 @@ describe("BIT PARK 포인트 상점 (포털 게임 경제)", () => {
     expect(useGame.getState().gems).toBe(g0);
   });
 });
+
+describe("게임 날짜", () => {
+  it("하루는 한국 시간 00:00 에 바뀐다 (서버 일일 한도와 같은 기준)", async () => {
+    const { today } = await import("../src/store/game");
+    expect(today(Date.parse("2026-12-18T14:59:00Z"))).toBe("2026-12-18"); // 23:59 KST
+    expect(today(Date.parse("2026-12-18T15:00:00Z"))).toBe("2026-12-19"); // 00:00 KST
+  });
+});
