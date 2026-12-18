@@ -224,7 +224,7 @@ function budgetHtml(b) {
     const bits = [...p.over.map((o) => `<span style="color:var(--bad)">${esc(o)}</span>`), ...p.unmeasured.map((u) => `${esc(u)} 측정 전`)];
     return `<li>${PLATFORM_KO[p.platform] || esc(p.platform)} · 삼각형 한도 ${num(p.maxTris)}${p.ratio != null ? ` (${Math.round(p.ratio * 100)}%)` : ''}${bits.length ? ' · ' + bits.join(', ') : ''}</li>`;
   }).join('');
-  return `<h3>예산 비교 · ${word}</h3><div>프로필 ${esc(b.profile)}${b.profileIsDefault ? ' (지정 안 됨, 분류 기본값)' : ''} — 참고용이며 승인을 막지 않습니다</div><ul>${lines}</ul>`;
+  return `<h3>예산 비교 · ${word}</h3><div>프로필 ${esc(b.profile)}${{ asset: '', game: ' (게임 기본값)', category: ' (분류 기본값)', 'category (games disagree)': ' (게임마다 달라 분류 기본값)' }[b.profileSource] ?? ''} — 참고용이며 승인을 막지 않습니다</div><ul>${lines}</ul>`;
 }
 
 function infoHtml(a) {

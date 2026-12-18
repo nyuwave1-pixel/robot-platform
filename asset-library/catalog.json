@@ -109,7 +109,7 @@
       "budget": {
         "status": "unmeasured",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -209,7 +209,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -300,36 +300,30 @@
       "shippable": false,
       "budget": {
         "status": "over",
-        "profile": "casual",
-        "profileIsDefault": true,
+        "profile": "fps",
+        "profileSource": "game",
         "platforms": [
           {
             "platform": "web",
-            "maxTris": 5000,
-            "ratio": 3.33,
-            "over": [
-              "triangles 16638 > 5000",
-              "texture 1024 > 512"
-            ],
+            "maxTris": 20000,
+            "ratio": 0.83,
+            "over": [],
             "unmeasured": []
           },
           {
             "platform": "mobile",
-            "maxTris": 4000,
-            "ratio": 4.16,
+            "maxTris": 15000,
+            "ratio": 1.11,
             "over": [
-              "triangles 16638 > 4000",
-              "texture 1024 > 512"
+              "triangles 16638 > 15000"
             ],
             "unmeasured": []
           },
           {
             "platform": "pc",
-            "maxTris": 8000,
-            "ratio": 2.08,
-            "over": [
-              "triangles 16638 > 8000"
-            ],
+            "maxTris": 40000,
+            "ratio": 0.42,
+            "over": [],
             "unmeasured": []
           }
         ]
@@ -399,37 +393,29 @@
       ],
       "shippable": false,
       "budget": {
-        "status": "over",
-        "profile": "casual",
-        "profileIsDefault": true,
+        "status": "ok",
+        "profile": "fps",
+        "profileSource": "game",
         "platforms": [
           {
             "platform": "web",
-            "maxTris": 5000,
-            "ratio": 2.5,
-            "over": [
-              "triangles 12486 > 5000",
-              "texture 768 > 512"
-            ],
+            "maxTris": 20000,
+            "ratio": 0.62,
+            "over": [],
             "unmeasured": []
           },
           {
             "platform": "mobile",
-            "maxTris": 4000,
-            "ratio": 3.12,
-            "over": [
-              "triangles 12486 > 4000",
-              "texture 768 > 512"
-            ],
+            "maxTris": 15000,
+            "ratio": 0.83,
+            "over": [],
             "unmeasured": []
           },
           {
             "platform": "pc",
-            "maxTris": 8000,
-            "ratio": 1.56,
-            "over": [
-              "triangles 12486 > 8000"
-            ],
+            "maxTris": 40000,
+            "ratio": 0.31,
+            "over": [],
             "unmeasured": []
           }
         ]
@@ -499,37 +485,29 @@
       ],
       "shippable": false,
       "budget": {
-        "status": "over",
-        "profile": "casual",
-        "profileIsDefault": true,
+        "status": "ok",
+        "profile": "fps",
+        "profileSource": "game",
         "platforms": [
           {
             "platform": "web",
-            "maxTris": 5000,
-            "ratio": 2.5,
-            "over": [
-              "triangles 12496 > 5000",
-              "texture 768 > 512"
-            ],
+            "maxTris": 20000,
+            "ratio": 0.62,
+            "over": [],
             "unmeasured": []
           },
           {
             "platform": "mobile",
-            "maxTris": 4000,
-            "ratio": 3.12,
-            "over": [
-              "triangles 12496 > 4000",
-              "texture 768 > 512"
-            ],
+            "maxTris": 15000,
+            "ratio": 0.83,
+            "over": [],
             "unmeasured": []
           },
           {
             "platform": "pc",
-            "maxTris": 8000,
-            "ratio": 1.56,
-            "over": [
-              "triangles 12496 > 8000"
-            ],
+            "maxTris": 40000,
+            "ratio": 0.31,
+            "over": [],
             "unmeasured": []
           }
         ]
@@ -599,37 +577,29 @@
       ],
       "shippable": false,
       "budget": {
-        "status": "over",
-        "profile": "casual",
-        "profileIsDefault": true,
+        "status": "ok",
+        "profile": "fps",
+        "profileSource": "game",
         "platforms": [
           {
             "platform": "web",
-            "maxTris": 5000,
-            "ratio": 2.49,
-            "over": [
-              "triangles 12437 > 5000",
-              "texture 768 > 512"
-            ],
+            "maxTris": 20000,
+            "ratio": 0.62,
+            "over": [],
             "unmeasured": []
           },
           {
             "platform": "mobile",
-            "maxTris": 4000,
-            "ratio": 3.11,
-            "over": [
-              "triangles 12437 > 4000",
-              "texture 768 > 512"
-            ],
+            "maxTris": 15000,
+            "ratio": 0.83,
+            "over": [],
             "unmeasured": []
           },
           {
             "platform": "pc",
-            "maxTris": 8000,
-            "ratio": 1.55,
-            "over": [
-              "triangles 12437 > 8000"
-            ],
+            "maxTris": 40000,
+            "ratio": 0.31,
+            "over": [],
             "unmeasured": []
           }
         ]
@@ -699,37 +669,29 @@
       ],
       "shippable": false,
       "budget": {
-        "status": "over",
-        "profile": "casual",
-        "profileIsDefault": true,
+        "status": "ok",
+        "profile": "fps",
+        "profileSource": "game",
         "platforms": [
           {
             "platform": "web",
-            "maxTris": 5000,
-            "ratio": 2.49,
-            "over": [
-              "triangles 12454 > 5000",
-              "texture 768 > 512"
-            ],
+            "maxTris": 20000,
+            "ratio": 0.62,
+            "over": [],
             "unmeasured": []
           },
           {
             "platform": "mobile",
-            "maxTris": 4000,
-            "ratio": 3.11,
-            "over": [
-              "triangles 12454 > 4000",
-              "texture 768 > 512"
-            ],
+            "maxTris": 15000,
+            "ratio": 0.83,
+            "over": [],
             "unmeasured": []
           },
           {
             "platform": "pc",
-            "maxTris": 8000,
-            "ratio": 1.56,
-            "over": [
-              "triangles 12454 > 8000"
-            ],
+            "maxTris": 40000,
+            "ratio": 0.31,
+            "over": [],
             "unmeasured": []
           }
         ]
@@ -799,37 +761,29 @@
       ],
       "shippable": false,
       "budget": {
-        "status": "over",
-        "profile": "casual",
-        "profileIsDefault": true,
+        "status": "ok",
+        "profile": "fps",
+        "profileSource": "game",
         "platforms": [
           {
             "platform": "web",
-            "maxTris": 5000,
-            "ratio": 2.49,
-            "over": [
-              "triangles 12453 > 5000",
-              "texture 768 > 512"
-            ],
+            "maxTris": 20000,
+            "ratio": 0.62,
+            "over": [],
             "unmeasured": []
           },
           {
             "platform": "mobile",
-            "maxTris": 4000,
-            "ratio": 3.11,
-            "over": [
-              "triangles 12453 > 4000",
-              "texture 768 > 512"
-            ],
+            "maxTris": 15000,
+            "ratio": 0.83,
+            "over": [],
             "unmeasured": []
           },
           {
             "platform": "pc",
-            "maxTris": 8000,
-            "ratio": 1.56,
-            "over": [
-              "triangles 12453 > 8000"
-            ],
+            "maxTris": 40000,
+            "ratio": 0.31,
+            "over": [],
             "unmeasured": []
           }
         ]
@@ -899,37 +853,29 @@
       ],
       "shippable": false,
       "budget": {
-        "status": "over",
-        "profile": "casual",
-        "profileIsDefault": true,
+        "status": "ok",
+        "profile": "fps",
+        "profileSource": "game",
         "platforms": [
           {
             "platform": "web",
-            "maxTris": 5000,
-            "ratio": 2.47,
-            "over": [
-              "triangles 12336 > 5000",
-              "texture 768 > 512"
-            ],
+            "maxTris": 20000,
+            "ratio": 0.62,
+            "over": [],
             "unmeasured": []
           },
           {
             "platform": "mobile",
-            "maxTris": 4000,
-            "ratio": 3.08,
-            "over": [
-              "triangles 12336 > 4000",
-              "texture 768 > 512"
-            ],
+            "maxTris": 15000,
+            "ratio": 0.82,
+            "over": [],
             "unmeasured": []
           },
           {
             "platform": "pc",
-            "maxTris": 8000,
-            "ratio": 1.54,
-            "over": [
-              "triangles 12336 > 8000"
-            ],
+            "maxTris": 40000,
+            "ratio": 0.31,
+            "over": [],
             "unmeasured": []
           }
         ]
@@ -1005,13 +951,13 @@
       "shippable": true,
       "budget": {
         "status": "unmeasured",
-        "profile": "casual",
-        "profileIsDefault": true,
+        "profile": "fps",
+        "profileSource": "game",
         "platforms": [
           {
             "platform": "web",
-            "maxTris": 5000,
-            "ratio": 0.44,
+            "maxTris": 20000,
+            "ratio": 0.11,
             "over": [],
             "unmeasured": [
               "texture",
@@ -1020,8 +966,8 @@
           },
           {
             "platform": "mobile",
-            "maxTris": 4000,
-            "ratio": 0.54,
+            "maxTris": 15000,
+            "ratio": 0.15,
             "over": [],
             "unmeasured": [
               "texture",
@@ -1030,8 +976,8 @@
           },
           {
             "platform": "pc",
-            "maxTris": 8000,
-            "ratio": 0.27,
+            "maxTris": 40000,
+            "ratio": 0.05,
             "over": [],
             "unmeasured": [
               "texture",
@@ -1112,7 +1058,7 @@
       "budget": {
         "status": "ok",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "game",
         "platforms": [
           {
             "platform": "web",
@@ -1209,7 +1155,7 @@
       "budget": {
         "status": "ok",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "game",
         "platforms": [
           {
             "platform": "web",
@@ -1306,7 +1252,7 @@
       "budget": {
         "status": "ok",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "game",
         "platforms": [
           {
             "platform": "web",
@@ -1403,7 +1349,7 @@
       "budget": {
         "status": "ok",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "game",
         "platforms": [
           {
             "platform": "web",
@@ -1500,7 +1446,7 @@
       "budget": {
         "status": "ok",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "game",
         "platforms": [
           {
             "platform": "web",
@@ -1597,7 +1543,7 @@
       "budget": {
         "status": "ok",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "game",
         "platforms": [
           {
             "platform": "web",
@@ -1694,7 +1640,7 @@
       "budget": {
         "status": "ok",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "game",
         "platforms": [
           {
             "platform": "web",
@@ -1791,7 +1737,7 @@
       "budget": {
         "status": "ok",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "game",
         "platforms": [
           {
             "platform": "web",
@@ -1888,7 +1834,7 @@
       "budget": {
         "status": "ok",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "game",
         "platforms": [
           {
             "platform": "web",
@@ -1985,7 +1931,7 @@
       "budget": {
         "status": "ok",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "game",
         "platforms": [
           {
             "platform": "web",
@@ -2082,7 +2028,7 @@
       "budget": {
         "status": "ok",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "game",
         "platforms": [
           {
             "platform": "web",
@@ -2179,7 +2125,7 @@
       "budget": {
         "status": "ok",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "game",
         "platforms": [
           {
             "platform": "web",
@@ -2258,7 +2204,7 @@
       "budget": {
         "status": "ok",
         "profile": "mmorpg",
-        "profileIsDefault": false,
+        "profileSource": "asset",
         "platforms": [
           {
             "platform": "web",
@@ -2346,7 +2292,7 @@
       "budget": {
         "status": "ok",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -2434,7 +2380,7 @@
       "budget": {
         "status": "ok",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -2522,7 +2468,7 @@
       "budget": {
         "status": "ok",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -2610,7 +2556,7 @@
       "budget": {
         "status": "ok",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -2698,7 +2644,7 @@
       "budget": {
         "status": "ok",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -2794,7 +2740,7 @@
       "budget": {
         "status": "over",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -2899,7 +2845,7 @@
       "budget": {
         "status": "over",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -3003,7 +2949,7 @@
       "budget": {
         "status": "over",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -3108,7 +3054,7 @@
       "budget": {
         "status": "over",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -3213,7 +3159,7 @@
       "budget": {
         "status": "over",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -3318,7 +3264,7 @@
       "budget": {
         "status": "over",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -3422,7 +3368,7 @@
       "budget": {
         "status": "over",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -3526,7 +3472,7 @@
       "budget": {
         "status": "over",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -3630,7 +3576,7 @@
       "budget": {
         "status": "over",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -3726,7 +3672,7 @@
       "budget": {
         "status": "over",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -3825,7 +3771,7 @@
       "budget": {
         "status": "over",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -3934,7 +3880,7 @@
       "budget": {
         "status": "over",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -4036,7 +3982,7 @@
       "budget": {
         "status": "ok",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -4130,7 +4076,7 @@
       "budget": {
         "status": "ok",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -4228,7 +4174,7 @@
       "budget": {
         "status": "ok",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -4326,7 +4272,7 @@
       "budget": {
         "status": "ok",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -4424,7 +4370,7 @@
       "budget": {
         "status": "ok",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -4522,7 +4468,7 @@
       "budget": {
         "status": "ok",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -4616,7 +4562,7 @@
       "budget": {
         "status": "ok",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -4714,7 +4660,7 @@
       "budget": {
         "status": "ok",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -4808,7 +4754,7 @@
       "budget": {
         "status": "ok",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -4899,7 +4845,7 @@
       "budget": {
         "status": "over",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -4996,7 +4942,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -5084,7 +5030,7 @@
       "budget": {
         "status": "unmeasured",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -5181,7 +5127,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -5269,7 +5215,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -5357,7 +5303,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -5445,7 +5391,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -5533,7 +5479,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -5621,7 +5567,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -5713,7 +5659,7 @@
       "budget": {
         "status": "over",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -5811,7 +5757,7 @@
       "budget": {
         "status": "over",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -5922,7 +5868,7 @@
       "budget": {
         "status": "over",
         "profile": "casual",
-        "profileIsDefault": false,
+        "profileSource": "asset",
         "platforms": [
           {
             "platform": "web",
@@ -6020,7 +5966,7 @@
       "budget": {
         "status": "over",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -6120,7 +6066,7 @@
       "budget": {
         "status": "over",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -6220,7 +6166,7 @@
       "budget": {
         "status": "over",
         "profile": "casual",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -6322,7 +6268,7 @@
       "budget": {
         "status": "unmeasured",
         "profile": "prop",
-        "profileIsDefault": false,
+        "profileSource": "asset",
         "platforms": [
           {
             "platform": "web",
@@ -6423,7 +6369,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": false,
+        "profileSource": "asset",
         "platforms": [
           {
             "platform": "web",
@@ -6511,7 +6457,7 @@
       "budget": {
         "status": "unmeasured",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -6608,7 +6554,7 @@
       "budget": {
         "status": "unmeasured",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -6705,7 +6651,7 @@
       "budget": {
         "status": "unmeasured",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -6802,7 +6748,7 @@
       "budget": {
         "status": "unmeasured",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -6914,7 +6860,7 @@
       "budget": {
         "status": "over",
         "profile": "prop",
-        "profileIsDefault": false,
+        "profileSource": "asset",
         "platforms": [
           {
             "platform": "web",
@@ -7008,7 +6954,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -7096,7 +7042,7 @@
       "budget": {
         "status": "over",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -7190,7 +7136,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -7278,7 +7224,7 @@
       "budget": {
         "status": "over",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -7372,7 +7318,7 @@
       "budget": {
         "status": "over",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -7466,7 +7412,7 @@
       "budget": {
         "status": "over",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -7560,7 +7506,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -7648,7 +7594,7 @@
       "budget": {
         "status": "over",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -7742,7 +7688,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -7830,7 +7776,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -7918,7 +7864,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -8006,7 +7952,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -8094,7 +8040,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -8182,7 +8128,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -8270,7 +8216,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -8358,7 +8304,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -8446,7 +8392,7 @@
       "budget": {
         "status": "over",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -8540,7 +8486,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -8628,7 +8574,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -8716,7 +8662,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -8804,7 +8750,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -8892,7 +8838,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -8980,7 +8926,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -9068,7 +9014,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -9156,7 +9102,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -9244,7 +9190,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -9332,7 +9278,7 @@
       "budget": {
         "status": "over",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -9426,7 +9372,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -9514,7 +9460,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -9602,7 +9548,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -9690,7 +9636,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -9778,7 +9724,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -9866,7 +9812,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -9954,7 +9900,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -10042,7 +9988,7 @@
       "budget": {
         "status": "over",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -10136,7 +10082,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -10224,7 +10170,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -10312,7 +10258,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -10400,7 +10346,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -10488,7 +10434,7 @@
       "budget": {
         "status": "over",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -10582,7 +10528,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -10670,7 +10616,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -10758,7 +10704,7 @@
       "budget": {
         "status": "over",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -10852,7 +10798,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -10940,7 +10886,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -11028,7 +10974,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -11116,7 +11062,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -11204,7 +11150,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -11292,7 +11238,7 @@
       "budget": {
         "status": "over",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -11386,7 +11332,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -11474,7 +11420,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -11562,7 +11508,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -11650,7 +11596,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -11738,7 +11684,7 @@
       "budget": {
         "status": "over",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -11832,7 +11778,7 @@
       "budget": {
         "status": "over",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -11926,7 +11872,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -12014,7 +11960,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -12102,7 +12048,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -12190,7 +12136,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -12278,7 +12224,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -12369,7 +12315,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",
@@ -12457,7 +12403,7 @@
       "budget": {
         "status": "ok",
         "profile": "prop",
-        "profileIsDefault": true,
+        "profileSource": "category",
         "platforms": [
           {
             "platform": "web",

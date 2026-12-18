@@ -10,7 +10,7 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { searchPolyHaven, downloadPolyHaven, searchSketchfab } from './sources.mjs';
 import * as Tripo from './tripo.mjs';
-import { checkBudget, budgetStatus, defaultProfile } from './budget.mjs';
+import { checkBudget, budgetStatus, defaultProfile, profileFor } from './budget.mjs';
 import { defaultBlenderPaths, pinnedBlenderVersion } from './find-blender.mjs';
 
 const HELP = `BIT PARK 3D asset library (asset-library/registry.json)
@@ -21,6 +21,7 @@ const HELP = `BIT PARK 3D asset library (asset-library/registry.json)
         copies the file into asset-library/AssetSource/<stage>/<ID>/ and records hash, licence decision and stats
   inspect <file|ID>          measure a .glb/.gltf (triangles, textures, bones, clips, size); with an ID, stores the stats
   process <ID> [--profile casual|mmorpg|fps|idle|prop] [--platform pc|mobile|web] [--height M] [--fit-budget] [--blender <exe>]
+        profile: --profile, else the asset's, else profiles.gameProfiles for its games, else the category default
         runs tools/asset3d/blender/process.py (Blender 5.3 or bpy) -> Processed/<ID>/<Name>.glb + .fbx + report
   preview <ID> | --all [--missing]   thumbnail (asset-library/previews/<ID>.png, committed) + fill FBX measurements
   approve <ID> --by NAME [--license-note "..."]   copy the processed files to Approved/<ID>/ (licence gate enforced)
@@ -416,7 +417,7 @@ function cmdCatalog() {
 function budgetSummary(a) {
   const res = checkBudget(a);
   return {
-    status: budgetStatus(res), profile: a.profile || defaultProfile(a), profileIsDefault: !a.profile,
+    status: budgetStatus(res), profile: profileFor(a).name, profileSource: profileFor(a).source,
     platforms: res.map((r) => ({ platform: r.platform, maxTris: r.maxTris, ratio: r.ratio, over: r.over, unmeasured: r.unmeasured })),
   };
 }
@@ -428,7 +429,7 @@ function cmdBudget(o) {
     .filter((r) => !o.over || r.status === 'over');
   if (o.json) { console.log(JSON.stringify(rows, null, 2)); return; }
   for (const r of rows) {
-    const prof = r.profile + (r.profileIsDefault ? ' (default)' : '');
+    const prof = r.profile + (r.profileSource === 'asset' ? '' : ` (${r.profileSource})`);
     console.log(`${r.id} ${r.status.padEnd(10)} ${prof.padEnd(16)} ${r.name}`);
     for (const p of r.platforms) {
       const bits = [...p.over, ...p.unmeasured.map((u) => `${u} not measured`)];
