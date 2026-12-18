@@ -454,3 +454,29 @@ test('find-blender: default Windows install is found, pinned version first, then
   assert.deepEqual(defaultBlenderPaths({ platform: 'darwin', existsSync: () => false }), []);
   assert.deepEqual(defaultBlenderPaths({ platform: 'linux' }), []);
 });
+
+test('cli: approve of an asset whose file is in a sibling repo copies it here and drops the repo marker', () => {
+  const root = scratch();
+  const sib = `${path.basename(root)}-sibling`;
+  const sibDir = path.join(path.dirname(root), sib, 'apps/game/models');
+  fs.mkdirSync(sibDir, { recursive: true });
+  fs.writeFileSync(path.join(sibDir, 'sofa.glb'), makeGlb());
+  const file = path.join(sibDir, 'sofa.glb');
+  const reg = R.emptyRegistry();
+  reg.assets.push({
+    id: 'BP-PRP-000001', name: 'Sofa', category: 'PRP', status: 'processed', source: { origin: 'procedural' },
+    license: { id: 'BITPARK-Original', verifiedFrom: 'ledger' }, check: { problems: [], warnings: [] },
+    files: { glb: { repo: sib, path: 'apps/game/models/sofa.glb', sha256: R.sha256(file), format: 'glb', committed: true } },
+    versions: [{ v: 1, sha256: R.sha256(file), at: '2026-12-18' }],
+  });
+  R.save(reg, path.join(root, 'asset-library/registry.json'));
+  const r = cli(root, 'approve', 'BP-PRP-000001', '--by', 'Tester');
+  assert.equal(r.code, 0, r.out);
+  const after = R.load(path.join(root, 'asset-library/registry.json')).assets[0];
+  assert.equal(after.status, 'approved');
+  assert.equal(after.files.glb.repo, undefined);
+  assert.equal(after.files.glb.path, 'asset-library/AssetSource/Approved/BP-PRP-000001/sofa.glb');
+  assert.ok(fs.existsSync(path.join(root, after.files.glb.path)));
+  assert.ok(fs.existsSync(file), 'the game file stays where it was');
+  assert.equal(cli(root, 'validate').code, 0);
+});
