@@ -42,28 +42,44 @@ const zone = (x: number, y: number, w: number, h: number): Phaser.Types.GameObje
 });
 const DEPTH = 9100;
 
-function canvasTex(s: Phaser.Scene, key: string, w: number, h: number, draw: (ctx: CanvasRenderingContext2D) => void) {
+/** 투명도를 4단계(0 · ⅓ · ⅔ · 1)로 끊는다: 픽셀 스프라이트처럼 경계가 또렷하게 */
+export const stepAlpha = (a: number) => (a < 30 ? 0 : a < 115 ? 85 : a < 205 ? 170 : 255);
+
+/** 이펙트 텍스처를 px 배 작게 그린 뒤 투명도를 끊고 NEAREST 로 키운다 (픽셀 그림, 색은 tint 로) */
+function canvasTex(s: Phaser.Scene, key: string, w: number, h: number, px: number, draw: (ctx: CanvasRenderingContext2D) => void) {
   if (s.textures.exists(key)) return;
+  const sw = Math.ceil(w / px), sh = Math.ceil(h / px);
+  const small = document.createElement("canvas");
+  small.width = sw; small.height = sh;
+  const c = small.getContext("2d");
   const t = s.textures.createCanvas(key, w, h);
-  if (!t) return;
-  draw(t.getContext());
+  if (!c || !t) return;
+  c.scale(sw / w, sh / h);
+  draw(c);
+  const img = c.getImageData(0, 0, sw, sh), d = img.data;
+  for (let i = 0; i < d.length; i += 4) { d[i] = d[i + 1] = d[i + 2] = 255; d[i + 3] = stepAlpha(d[i + 3]); }
+  c.putImageData(img, 0, 0);
+  const ctx = t.getContext();
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(small, 0, 0, w, h);
   t.refresh();
+  t.setFilter(Phaser.Textures.FilterMode.NEAREST);
 }
 
-/** 이펙트용 텍스처: 부드러운 점 · 고리 · 불꽃 줄기 · 십자 광채 · 연기 · 빛기둥 · 파편 · 초승달 베기 */
+/** 이펙트용 텍스처 (픽셀, canvasTex): 점 · 고리 · 불꽃 줄기 · 십자 광채 · 연기 · 빛기둥 · 파편 · 초승달 베기 */
 export function makeFxTextures(s: Phaser.Scene) {
-  const radial = (key: string, size: number, stops: [number, string][]) =>
-    canvasTex(s, key, size, size, (ctx) => {
+  const radial = (key: string, size: number, px: number, stops: [number, string][]) =>
+    canvasTex(s, key, size, size, px, (ctx) => {
       const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
       for (const [o, c] of stops) g.addColorStop(o, c);
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, size, size);
     });
-  radial("fx_dot", 32, [[0, "rgba(255,255,255,1)"], [0.35, "rgba(255,255,255,0.55)"], [1, "rgba(255,255,255,0)"]]);
-  radial("fx_glow", 128, [[0, "rgba(255,255,255,0.9)"], [0.25, "rgba(255,255,255,0.35)"], [1, "rgba(255,255,255,0)"]]);
-  radial("fx_smoke", 64, [[0, "rgba(255,255,255,0.45)"], [0.6, "rgba(255,255,255,0.15)"], [1, "rgba(255,255,255,0)"]]);
-  radial("fx_ring", 128, [[0, "rgba(255,255,255,0)"], [0.68, "rgba(255,255,255,0)"], [0.84, "rgba(255,255,255,1)"], [0.9, "rgba(255,255,255,0.5)"], [1, "rgba(255,255,255,0)"]]);
-  canvasTex(s, "fx_spark", 40, 8, (ctx) => {
+  radial("fx_dot", 32, 4, [[0, "rgba(255,255,255,1)"], [0.35, "rgba(255,255,255,0.55)"], [1, "rgba(255,255,255,0)"]]);
+  radial("fx_glow", 128, 8, [[0, "rgba(255,255,255,0.9)"], [0.25, "rgba(255,255,255,0.35)"], [1, "rgba(255,255,255,0)"]]);
+  radial("fx_smoke", 64, 6, [[0, "rgba(255,255,255,0.45)"], [0.6, "rgba(255,255,255,0.15)"], [1, "rgba(255,255,255,0)"]]);
+  radial("fx_ring", 128, 6, [[0, "rgba(255,255,255,0)"], [0.68, "rgba(255,255,255,0)"], [0.84, "rgba(255,255,255,1)"], [0.9, "rgba(255,255,255,0.5)"], [1, "rgba(255,255,255,0)"]]);
+  canvasTex(s, "fx_spark", 40, 8, 2, (ctx) => {
     const g = ctx.createLinearGradient(0, 0, 40, 0);
     g.addColorStop(0, "rgba(255,255,255,0)");
     g.addColorStop(0.75, "rgba(255,255,255,1)");
@@ -73,7 +89,7 @@ export function makeFxTextures(s: Phaser.Scene) {
     ctx.ellipse(20, 4, 20, 3, 0, 0, Math.PI * 2);
     ctx.fill();
   });
-  canvasTex(s, "fx_flare", 64, 64, (ctx) => {
+  canvasTex(s, "fx_flare", 64, 64, 4, (ctx) => {
     ctx.translate(32, 32);
     const ray = (rot: number, len: number) => {
       ctx.save();
@@ -95,7 +111,7 @@ export function makeFxTextures(s: Phaser.Scene) {
     ctx.fillStyle = g;
     ctx.fillRect(-10, -10, 20, 20);
   });
-  canvasTex(s, "fx_beam", 64, 256, (ctx) => {
+  canvasTex(s, "fx_beam", 64, 256, 4, (ctx) => {
     const g = ctx.createLinearGradient(0, 0, 64, 0);
     g.addColorStop(0, "rgba(255,255,255,0)");
     g.addColorStop(0.5, "rgba(255,255,255,1)");
@@ -111,23 +127,23 @@ export function makeFxTextures(s: Phaser.Scene) {
     ctx.fillStyle = v;
     ctx.fillRect(0, 0, 64, 256);
   });
-  canvasTex(s, "fx_shard", 12, 16, (ctx) => {
+  canvasTex(s, "fx_shard", 12, 16, 2, (ctx) => {
     ctx.fillStyle = "#fff";
     ctx.beginPath();
     ctx.moveTo(6, 0); ctx.lineTo(12, 8); ctx.lineTo(6, 16); ctx.lineTo(0, 8);
     ctx.closePath();
     ctx.fill();
   });
-  canvasTex(s, "fx_arc", 128, 128, (ctx) => {
-    // 초승달 모양 베기 자국 (가장자리 번짐)
+  canvasTex(s, "fx_arc", 128, 128, 6, (ctx) => {
+    // 초승달 모양 베기 자국 (가장자리 번짐). shadowBlur 는 축소(scale)를 따르지 않아 작은 캔버스 픽셀 단위로 준다
     ctx.shadowColor = "#fff";
-    ctx.shadowBlur = 10;
+    ctx.shadowBlur = 2;
     ctx.fillStyle = "#fff";
     ctx.beginPath();
     ctx.arc(64, 64, 52, 0, Math.PI * 2);
     ctx.fill();
     ctx.globalCompositeOperation = "destination-out";
-    ctx.shadowBlur = 6;
+    ctx.shadowBlur = 1;
     ctx.beginPath();
     ctx.arc(54, 74, 52, 0, Math.PI * 2);
     ctx.fill();
