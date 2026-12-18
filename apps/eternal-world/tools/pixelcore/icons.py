@@ -1,7 +1,8 @@
-"""아이템 아이콘 16×16 픽셀 PNG 를 id 마다 그린다 → client/public/sprites/item_<id>.png
+"""아이콘 16×16 픽셀 PNG → client/public/sprites/: item_<id> (아이템) · skill_<id> (전투 스킬) · life_<id> (생활 기술)
+· tier_<id> (아레나 등급) · peticon_<id> (펫 시트 pet_<id>.png 의 첫 칸을 잘라 씀)
 도형을 그린 뒤 자동 음영(왼쪽 위 밝게 · 오른쪽 아래 어둡게)과 1px 외곽선을 입힌다.
 python3 tools/pixelcore/icons.py [out_dir]   (기본: client/public/sprites)
-새 아이템을 shared/data.ts 에 넣으면 여기 MATS 나 장비 표에도 넣는다 (테스트가 빠진 파일을 잡는다)."""
+새 아이템 · 스킬을 shared/data.ts 에 넣으면 여기 표에도 넣는다 (테스트가 빠진 파일을 잡는다)."""
 import os
 import sys
 from PIL import Image, ImageDraw
@@ -205,6 +206,121 @@ GEAR = {"warrior_weapon": sword, "mage_weapon": staff, "ranger_weapon": bow, "as
         "helmet": helmet, "armor": armor, "gloves": gloves, "boots": boots, "ring": ring}
 
 
+# ── 스킬 · 생활 · 등급 ──
+def hammer(d, c):
+    d.line([(4, 13), (9, 6)], fill=hexc("#7a5030"), width=2)
+    d.polygon([(6, 3), (10, 1), (14, 6), (10, 8)], fill=c)
+
+
+def shield(d, c):
+    d.polygon([(3, 2), (13, 2), (13, 8), (8, 14), (3, 8)], fill=c)
+    d.line([(8, 3), (8, 12)], fill=shade(c, 1.4))
+
+
+def heart(d, c):
+    d.ellipse([2, 3, 8, 9], fill=c)
+    d.ellipse([8, 3, 14, 9], fill=c)
+    d.polygon([(2, 7), (14, 7), (8, 14)], fill=c)
+    d.rectangle([7, 5, 9, 9], fill=hexc("#ffffff"))
+    d.rectangle([6, 6, 10, 8], fill=hexc("#ffffff"))
+
+
+def flame(d, c):
+    d.polygon([(8, 1), (13, 8), (12, 13), (8, 15), (4, 13), (3, 8), (6, 5)], fill=c)
+    d.polygon([(8, 7), (10, 11), (8, 14), (6, 11)], fill=hexc("#ffe07a"))
+
+
+def meteor(d, c):
+    d.line([(2, 2), (9, 9)], fill=shade(c, 0.8), width=3)
+    d.ellipse([7, 7, 14, 14], fill=c)
+    d.ellipse([9, 9, 11, 11], fill=hexc("#ffe07a"))
+
+
+def lotus_aura(d, c):
+    d.ellipse([1, 1, 15, 15], outline=c, width=1)
+    lotus(d, c)
+
+
+def sparkle(d, c):
+    d.polygon([(8, 1), (10, 6), (15, 8), (10, 10), (8, 15), (6, 10), (1, 8), (6, 6)], fill=c)
+    d.rectangle([2, 2, 3, 3], fill=c)
+    d.rectangle([12, 12, 13, 13], fill=c)
+
+
+def arrow(d, c):
+    d.line([(2, 14), (12, 4)], fill=hexc("#8a6a3a"), width=1)
+    d.polygon([(14, 2), (13, 7), (9, 3)], fill=c)
+    d.line([(2, 11), (5, 14)], fill=hexc("#e8e0d0"))
+
+
+def wind(d, c):
+    d.arc([2, 2, 12, 8], 180, 360, fill=c, width=2)
+    d.line([(2, 8), (12, 8)], fill=c, width=2)
+    d.line([(4, 12), (14, 12)], fill=c, width=2)
+    d.arc([10, 9, 15, 15], 270, 90, fill=c, width=2)
+
+
+def bandage(d, c):
+    d.polygon([(2, 10), (10, 2), (14, 6), (6, 14)], fill=c)
+    d.rectangle([7, 7, 9, 9], fill=hexc("#e04a5a"))
+
+
+def eye(d, c):
+    d.ellipse([1, 4, 15, 12], fill=hexc("#f0ece0"))
+    d.ellipse([5, 4, 11, 12], fill=c)
+    d.ellipse([7, 6, 9, 9], fill=INK)
+
+
+def crescent(d, c):
+    d.ellipse([2, 2, 14, 14], fill=c)
+    d.ellipse([6, 0, 16, 11], fill=(0, 0, 0, 0))
+
+
+def drop(d, c):
+    d.polygon([(8, 1), (12, 8), (4, 8)], fill=c)
+    d.ellipse([4, 5, 12, 14], fill=c)
+
+
+def axe(d, c):
+    d.line([(4, 14), (11, 3)], fill=hexc("#7a5030"), width=2)
+    d.chord([7, 1, 15, 9], 270, 90, fill=c)
+
+
+def pickaxe(d, c):
+    d.line([(4, 14), (10, 5)], fill=hexc("#7a5030"), width=2)
+    d.arc([2, 1, 15, 11], 200, 340, fill=c, width=2)
+
+
+def rod(d, c):
+    d.line([(2, 14), (13, 2)], fill=hexc("#8a6a3a"), width=1)
+    d.line([(13, 2), (13, 11)], fill=hexc("#e8e0d0"))
+    d.ellipse([11, 10, 15, 14], fill=c)
+
+
+def crown(d, c):
+    d.polygon([(2, 12), (2, 4), (5, 8), (8, 2), (11, 8), (14, 4), (14, 12)], fill=c)
+    d.point([(5, 10), (8, 10), (11, 10)], fill=hexc("#e04a5a"))
+
+
+def medal(d, c):
+    d.polygon([(4, 1), (7, 1), (9, 6), (7, 7)], fill=hexc("#4a7ad0"))
+    d.polygon([(12, 1), (9, 1), (7, 6), (9, 7)], fill=hexc("#d04a4a"))
+    d.ellipse([3, 5, 13, 15], fill=c)
+    d.ellipse([6, 8, 10, 12], fill=shade(c, 0.8))
+
+
+SKILLS = {
+    "w_smash": (hammer, "#a8b0c0"), "w_wall": (shield, "#4a7ad0"), "w_endure": (heart, "#e04a5a"), "w_rage": (flame, "#ff6a2a"),
+    "m_fireball": (meteor, "#ff7a3a"), "m_shield": (orb, "#5a9aff"), "m_meditate": (lotus_aura, "#c8a0ff"), "m_focus": (sparkle, "#ffe07a"),
+    "r_pierce": (arrow, "#c8d0e0"), "r_rapid": (wind, "#9ae0d0"), "r_firstaid": (bandage, "#f0e0c8"), "r_hawkeye": (eye, "#c08a3a"),
+    "a_assassinate": (sword, "#8a8aa8"), "a_shadow": (crescent, "#7a6ad0"), "a_leech": (drop, "#c02a3a"), "a_venom": (potion(False), "#6ad04a"),
+}
+LIFE = {"woodcutting": (axe, "#a8b0c0"), "mining": (pickaxe, "#a8b0c0"), "fishing": (rod, "#e04a5a"),
+        "herbalism": (herb, "#6ac04a"), "smithing": (hammer, "#a8b0c0"), "alchemy": (potion(True), "#8a5ae0")}
+TIERS = {"grandmaster": (crown, "#f0c84a"), "diamond": (gem, "#7ae0f0"), "gold": (medal, "#f0c84a"),
+         "silver": (medal, "#d0d8e0"), "bronze": (medal, "#c0804a")}
+
+
 def finish(img):
     """자동 음영 + 외곽선. 투명 이웃 쪽 가장자리로 빛 방향을 정한다."""
     px, out = img.load(), img.copy()
@@ -228,11 +344,21 @@ def draw(fn, color):
     return finish(img)
 
 
-items = {k: (f, c) for k, (f, c) in MATS.items()}
+icons = {f"item_{k}": v for k, v in MATS.items()}
 for t, col in enumerate(TIER):
     for key, f in GEAR.items():
-        items[f"t{t + 1}_{key}"] = (f, col)
+        icons[f"item_t{t + 1}_{key}"] = (f, col)
+icons |= {f"skill_{k}": v for k, v in SKILLS.items()} | {f"life_{k}": v for k, v in LIFE.items()} | {f"tier_{k}": v for k, v in TIERS.items()}
 os.makedirs(OUT, exist_ok=True)
-for iid, (f, c) in items.items():
-    draw(f, c).save(os.path.join(OUT, f"item_{iid}.png"))
-print(len(items), "icons →", os.path.abspath(OUT))
+for name, (f, c) in icons.items():
+    draw(f, c).save(os.path.join(OUT, f"{name}.png"))
+pets = [p for p in os.listdir(OUT) if p.startswith("pet_")]
+for p in pets:   # 펫 시트 첫 칸 (40×40), 투명 여백을 잘라 정사각형으로
+    sheet = Image.open(os.path.join(OUT, p))
+    cell = sheet.crop((0, 0, sheet.height, sheet.height))
+    box = cell.getbbox()
+    side = max(box[2] - box[0], box[3] - box[1])
+    sq = Image.new("RGBA", (side, side))
+    sq.paste(cell.crop(box), ((side - box[2] + box[0]) // 2, side - box[3] + box[1]))
+    sq.save(os.path.join(OUT, "peticon_" + p[4:]))
+print(len(icons) + len(pets), "icons →", os.path.abspath(OUT))

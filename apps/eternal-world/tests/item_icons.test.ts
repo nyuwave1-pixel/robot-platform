@@ -1,11 +1,18 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { ITEMS } from "../shared/data";
+import { COMBAT_SKILLS, ITEMS, LIFE_SKILLS, PETS, arenaTier } from "../shared/data";
 
-// 아이템마다 픽셀 아이콘이 있어야 한다 (없으면 python3 tools/pixelcore/icons.py 에 추가).
-describe("item icons", () => {
-  it("every item has client/public/sprites/item_<id>.png", () => {
-    const missing = Object.keys(ITEMS).filter((id) => !existsSync(new URL(`../client/public/sprites/item_${id}.png`, import.meta.url)));
+// 픽셀 아이콘이 모두 있어야 한다 (없으면 python3 tools/pixelcore/icons.py 에 추가).
+describe("pixel icons", () => {
+  it("every item · skill · life skill · arena tier · pet has client/public/sprites/<name>.png", () => {
+    const names = [
+      ...Object.keys(ITEMS).map((id) => `item_${id}`),
+      ...COMBAT_SKILLS.map((s) => `skill_${s.id}`),
+      ...LIFE_SKILLS.map((s) => `life_${s.id}`),
+      ...[0, 1100, 1250, 1400, 1600].map((r) => `tier_${arenaTier(r).id}`),
+      ...PETS.map((p) => `peticon_${p.id}`),
+    ];
+    const missing = names.filter((n) => !existsSync(new URL(`../client/public/sprites/${n}.png`, import.meta.url)));
     expect(missing).toEqual([]);
   });
 });
