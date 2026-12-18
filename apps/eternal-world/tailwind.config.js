@@ -9,6 +9,7 @@ export default {
         aether: { 300: "#9fd8ff", 400: "#5fb8ff", 500: "#2f8fe0" },
       },
       fontFamily: { display: ['"Cinzel"', "serif"] },
+      screens: { short: { raw: "(max-height: 500px)" } }, // 휴대폰 가로 화면
     },
   },
   plugins: [],

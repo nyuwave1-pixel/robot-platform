@@ -76,7 +76,7 @@ export default function GameScreen() {
   return (
     <div className="h-full flex flex-col">
       {/* 상단: 레벨 · HP · 재화 */}
-      <header className="flex items-center gap-3 px-3 py-2 bg-ink-900/95 border-b border-gold-500/20 z-10">
+      <header className="flex items-center gap-3 px-3 py-2 short:py-1 bg-ink-900/95 border-b border-gold-500/20 z-10">
         <button className="flex items-center gap-2" onClick={() => useGame.setState({ charId: null, ch: null })} title="캐릭터 선택">
           <div className="w-9 h-9 rounded-full grid place-items-center text-lg" style={{ background: `#${CLASSES[ch.classId].color.toString(16).padStart(6, "0")}` }}>{ch.level}</div>
           <div className="text-left leading-tight hidden sm:block">
@@ -163,8 +163,8 @@ export default function GameScreen() {
 
         {/* 메뉴 패널 */}
         {tab && (
-          <div className="absolute inset-0 z-30 bg-black/40 flex items-center justify-center p-2 sm:p-6" onClick={() => setTab(null)}>
-            <div className="w-full max-w-3xl h-full max-h-[85vh] flex" onClick={(e) => e.stopPropagation()}>
+          <div className="absolute inset-0 z-30 bg-black/40 flex items-center justify-center p-2 sm:p-6 short:p-1" onClick={() => setTab(null)}>
+            <div className="w-full max-w-3xl h-full max-h-[85vh] short:max-h-none flex" onClick={(e) => e.stopPropagation()}>
               <Panel title={TABS.find((t) => t.id === tab)!.label} onClose={() => setTab(null)} className="w-full">
                 {tab === "activity" && <ActivityPanel />}
                 {tab === "character" && <CharacterPanel />}
@@ -191,8 +191,8 @@ export default function GameScreen() {
       <nav className="flex overflow-x-auto scroll-thin bg-ink-900/95 border-t border-gold-500/20 z-10" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
         {TABS.map((t) => (
           <button key={t.id} onClick={() => setTab(tab === t.id ? null : t.id)} data-testid={`tab-${t.id}`}
-            className={`relative flex-1 min-w-[68px] py-2 flex flex-col items-center gap-0.5 text-[11px] ${tab === t.id ? "text-gold-300" : "text-white/60 hover:text-white"}`}>
-            <Pix name={`tab_${t.id}`} alt="" emoji={<span className="text-lg leading-none">{t.icon}</span>} size={22} />{t.label}
+            className={`relative flex-1 min-w-[68px] short:min-w-[92px] py-2 short:py-1 flex flex-col short:flex-row items-center justify-center gap-0.5 short:gap-1 text-[11px] ${tab === t.id ? "text-gold-300" : "text-white/60 hover:text-white"}`}>
+            <Pix name={`tab_${t.id}`} alt="" emoji={<span className="text-lg leading-none">{t.icon}</span>} size={22} /><span className="whitespace-nowrap">{t.label}</span>
             {t.id === "skill" && (ch?.combatSkills.free ?? 0) > 0 && <span className="absolute top-1 right-3 w-2 h-2 rounded-full bg-red-500" data-testid="skill-dot" />}
           </button>
         ))}

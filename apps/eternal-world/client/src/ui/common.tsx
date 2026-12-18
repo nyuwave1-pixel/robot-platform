@@ -15,11 +15,11 @@ export function Bar({ value, max, color }: { value: number; max: number; color: 
 export function Panel({ title, children, onClose, className = "" }: { title: string; children: ReactNode; onClose?: () => void; className?: string }) {
   return (
     <div className={`panel pop flex flex-col ${className}`}>
-      <div className="flex items-center justify-between px-4 pt-3 pb-2 border-b border-white/5">
+      <div className="flex items-center justify-between px-4 pt-3 pb-2 short:pt-1 short:pb-1 border-b border-white/5">
         <h2 className="panel-title text-base font-bold">{title}</h2>
         {onClose && <button className="text-white/50 hover:text-white text-xl leading-none px-2" onClick={onClose} aria-label="닫기">×</button>}
       </div>
-      <div className="p-4 overflow-y-auto scroll-thin flex-1">{children}</div>
+      <div className="p-4 short:p-2 overflow-y-auto scroll-thin flex-1">{children}</div>
     </div>
   );
 }
