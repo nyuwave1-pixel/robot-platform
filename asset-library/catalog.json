@@ -3910,9 +3910,9 @@
           288
         ],
         "size": [
-          0.1912,
-          0.6,
-          1.1747
+          25.1854,
+          79.0289,
+          154.7199
         ]
       },
       "files": [
@@ -3921,8 +3921,8 @@
           "repo": "robot-platform",
           "path": "AssetSource/Processed/BP-PET-000001/SK_Fox.fbx",
           "format": "fbx",
-          "bytes": 870108,
-          "sha256": "adacfbaea0ff486deceac4120dccb7e73b659fded4b8b69e236eee4f2dd062dd",
+          "bytes": 870764,
+          "sha256": "8f50c9b26eb4efb5e8e232f96ea9c0d5d9bd655930fa67bc648888fd45716980",
           "committed": false
         },
         {
@@ -3930,17 +3930,18 @@
           "repo": "robot-platform",
           "path": "AssetSource/Processed/BP-PET-000001/SK_Fox.glb",
           "format": "glb",
-          "bytes": 231076,
-          "sha256": "dc0bedc52094e18b89a7b44369725ee3953bab17f9a55679c325895ec9c87838",
+          "bytes": 230832,
+          "sha256": "2a433015255154f91cfa64fbbdadf6e614caebb9e877980d997d7297a6cb5559",
           "committed": false
         }
       ],
       "previews": [
-        "previews/BP-PET-000001.png"
+        "AssetSource/Processed/BP-PET-000001/preview.png"
       ],
       "version": 1,
       "blockers": [
-        "not approved (status processed)"
+        "not approved (status processed)",
+        "pipeline: height 79.03 m is outside the casual range 0.3-2.5 m (scale it with --height)"
       ],
       "shippable": false
     },
@@ -4129,9 +4130,9 @@
       "name": "Steel Barrel",
       "category": "PRP",
       "profile": "prop",
-      "stage": "processed",
-      "approval": "pending",
-      "approvedBy": null,
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "박종",
       "author": "Jorge Camacho",
       "sourceUrl": "https://polyhaven.com/a/Barrel_01",
       "origin": "free-library",
@@ -4154,11 +4155,15 @@
       },
       "stats": {
         "tris": 2682,
-        "textureMax": 0,
+        "textureMax": 1024,
         "rig": "none",
         "bones": 0,
         "clips": [],
-        "lods": [],
+        "lods": [
+          2682,
+          1341,
+          670
+        ],
         "size": [
           0.563,
           0.88,
@@ -4169,30 +4174,28 @@
         {
           "role": "processed",
           "repo": "robot-platform",
-          "path": "AssetSource/Processed/BP-PRP-000001/SM_SteelBarrel.fbx",
+          "path": "AssetSource/Approved/BP-PRP-000001/SM_SteelBarrel.fbx",
           "format": "fbx",
-          "bytes": 667564,
-          "sha256": "718571db103f2cea662de52125d8a48d488023a4c418da6561a0bbef3f0440b0",
-          "committed": false
+          "bytes": 668076,
+          "sha256": "4b34a4383a413ce9104f90da1bee4aa801ad68d37b23e93f5037eeb4a23d460c",
+          "committed": true
         },
         {
           "role": "web-glb",
           "repo": "robot-platform",
-          "path": "AssetSource/Processed/BP-PRP-000001/SM_SteelBarrel.glb",
+          "path": "AssetSource/Approved/BP-PRP-000001/SM_SteelBarrel.glb",
           "format": "glb",
           "bytes": 384900,
-          "sha256": "1be1ec419ce129b18b63c8ac77739aaf0199291bb8402b3b8c8f4e75e8a0dbd3",
-          "committed": false
+          "sha256": "158fef1ae5b48214e4d731ad764a01c730bfef1d2df383b1b78fdb1e9b27909e",
+          "committed": true
         }
       ],
       "previews": [
-        "previews/BP-PRP-000001.png"
+        "AssetSource/Approved/BP-PRP-000001/preview.png"
       ],
-      "version": 1,
-      "blockers": [
-        "not approved (status processed)"
-      ],
-      "shippable": false
+      "version": 2,
+      "blockers": [],
+      "shippable": true
     },
     {
       "id": "BP-PRP-000002",
@@ -4222,16 +4225,20 @@
         "text": "Wooden Chair 01 by Jake Mobley, Poly Haven (CC0)"
       },
       "stats": {
-        "tris": 4899,
+        "tris": 19982,
         "textureMax": 1024,
         "rig": "none",
         "bones": 0,
         "clips": [],
-        "lods": [],
+        "lods": [
+          19982,
+          9990,
+          4995
+        ],
         "size": [
-          0.6876,
-          2.2739,
-          0.6602
+          0.6882,
+          2.2735,
+          0.6585
         ]
       },
       "files": [
@@ -4240,8 +4247,8 @@
           "repo": "robot-platform",
           "path": "AssetSource/Processed/BP-PRP-000002/SM_WoodenChair.fbx",
           "format": "fbx",
-          "bytes": 1495356,
-          "sha256": "440ec13491dd52e46bc6193749e11b0a042d93cc4c16aed123eff8b3294d3dcb",
+          "bytes": 4647436,
+          "sha256": "9fd862e19953bca9ec5688a176f55d549991d241497b2996aca89ec09926b8cc",
           "committed": false
         },
         {
@@ -4249,17 +4256,18 @@
           "repo": "robot-platform",
           "path": "AssetSource/Processed/BP-PRP-000002/SM_WoodenChair.glb",
           "format": "glb",
-          "bytes": 478028,
-          "sha256": "7fb3e8ddbc71c97ea1f146f11eed2c7e47fddab33fa84065d380289630d52715",
+          "bytes": 1015504,
+          "sha256": "368e80c1fc178de4686a78ed5986beaf24be63f6e64e22f59d33ed3b4193131d",
           "committed": false
         }
       ],
       "previews": [
-        "previews/BP-PRP-000002.png"
+        "AssetSource/Processed/BP-PRP-000002/preview.png"
       ],
       "version": 1,
       "blockers": [
-        "not approved (status processed)"
+        "not approved (status processed)",
+        "pipeline: LOD0 19982 tris is more than twice the prop budget 5000"
       ],
       "shippable": false
     },
