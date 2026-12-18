@@ -9,6 +9,15 @@ const SET = new URLSearchParams(location.search).get('set') ?? 'mon';
 const CELL = { mon: [30, 28], boss: [80, 80], pet: [20, 20] }[SET] ?? [30, 28];
 const KEY = /** @type {[number, number]} */ ([-0.55, -0.83]);
 
+/** 프레임 ?f=0..3: 0 쉼 · 1 들숨 · 2 공격 준비 (뒤로 젖힘) · 3 공격 (앞으로) → 게임은 4칸 가로 시트로 읽는다 */
+const F = Number(new URLSearchParams(location.search).get('f') ?? 0);
+const framePose = (/** @type {any} */ p) => {
+  p.breath = F === 1 ? 1 : 0;
+  p.lean = F === 2 ? -0.25 : F === 3 ? 0.35 : 0;
+  if ('crouch' in p) p.crouch = F === 2 ? 1 : 0;
+  if ('head' in p) p.head = F === 3 ? 1 : 0;
+};
+
 /** 한 색에서 어두움 → 밝음 단계: k < 1 은 검정 쪽, k > 1 은 흰색 쪽으로 섞는다 */
 const tone = (/** @type {number} */ c, /** @type {number} */ k) => {
   const ch = (/** @type {number} */ s) => { const v = (c >> s) & 255; return Math.round(k <= 1 ? v * k : v + (255 - v) * (k - 1)); };
@@ -120,6 +129,7 @@ const scene = (app) => ({
       p.yaw = NaN; p.turn = -1;
       if ('hands' in p && 'legs' in p) { p.yaw = turnaroundView(1, 4, V).yaw; p.legs = 'stand'; p.stride = 0; p.hands = [7, 12, -4, 12]; }
       if ('mode' in p) p.mode = 'stand';
+      framePose(p);
       R.build(); R.draw(r, x, FEET);
       actorBoxFrom(`${SET}:${m.id}`, R.fig, x, FEET, r.time);
     });

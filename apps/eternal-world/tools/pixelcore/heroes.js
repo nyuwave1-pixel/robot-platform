@@ -9,6 +9,15 @@ setFrame(FRAME.width, FRAME.height);
 const W = FRAME.width, H = FRAME.height, CW = 25, FEET = 32;
 const KEY = /** @type {[number, number]} */ ([-0.55, -0.83]);
 
+/** 프레임 ?f=0..3: 0 쉼 · 1 들숨 · 2 공격 준비 (뒤로 젖힘) · 3 공격 (앞으로) → 게임은 4칸 가로 시트로 읽는다 */
+const F = Number(new URLSearchParams(location.search).get('f') ?? 0);
+const framePose = (/** @type {any} */ p) => {
+  p.breath = F === 1 ? 1 : 0;
+  p.lean = F === 2 ? -0.25 : F === 3 ? 0.35 : 0;
+  if ('crouch' in p) p.crouch = F === 2 ? 1 : 0;
+  if ('head' in p) p.head = F === 3 ? 1 : 0;
+};
+
 const SKIN = rampFrom([0x2c1810, 0x6e4030, 0xb07858, 0xdcaa84, 0xf6dcc0], 6);
 const HAIR = rampFrom([0x0e0a0a, 0x2a1c18, 0x4c3428, 0x74523a], 4);
 const LEG = rampFrom([0x0d0d14, 0x23232e, 0x3a3a48, 0x5a5a6a], 5);
@@ -57,7 +66,7 @@ const scene = (app) => ({
   /** @param {any} r */
   render(r) {
     RIGS.forEach((R, i) => {
-      const p = R.pose; p.yaw = turnaroundView(1, 4, V).yaw; p.legs = 'stand'; p.stride = 0; p.hands = [7, 12, -4, 12];
+      const p = R.pose; p.yaw = turnaroundView(1, 4, V).yaw; p.legs = 'stand'; p.stride = 0; p.hands = [7, 12, -4, 12]; framePose(p);
       R.build(); R.draw(r, i * CW + 11, FEET);
       actorBoxFrom(`hero:${CLASSES[i].id}`, R.fig, i * CW + 11, FEET, r.time);
     });
