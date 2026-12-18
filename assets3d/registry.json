@@ -54,7 +54,9 @@
         }
       ],
       "stats": {},
-      "previews": [],
+      "previews": [
+        "previews/BP-ANM-000001.png"
+      ],
       "versions": [
         {
           "v": 1,
@@ -194,7 +196,9 @@
         "rig": "none",
         "note": "measured from the GLB (not processed by the pipeline)"
       },
-      "previews": [],
+      "previews": [
+        "previews/BP-CHR-000002.png"
+      ],
       "versions": [
         {
           "v": 1,
@@ -274,7 +278,9 @@
         "rig": "none",
         "note": "measured from the GLB (not processed by the pipeline)"
       },
-      "previews": [],
+      "previews": [
+        "previews/BP-CHR-000003.png"
+      ],
       "versions": [
         {
           "v": 1,
@@ -354,7 +360,9 @@
         "rig": "none",
         "note": "measured from the GLB (not processed by the pipeline)"
       },
-      "previews": [],
+      "previews": [
+        "previews/BP-CHR-000004.png"
+      ],
       "versions": [
         {
           "v": 1,
@@ -434,7 +442,9 @@
         "rig": "none",
         "note": "measured from the GLB (not processed by the pipeline)"
       },
-      "previews": [],
+      "previews": [
+        "previews/BP-CHR-000005.png"
+      ],
       "versions": [
         {
           "v": 1,
@@ -514,7 +524,9 @@
         "rig": "none",
         "note": "measured from the GLB (not processed by the pipeline)"
       },
-      "previews": [],
+      "previews": [
+        "previews/BP-CHR-000006.png"
+      ],
       "versions": [
         {
           "v": 1,
@@ -594,7 +606,9 @@
         "rig": "none",
         "note": "measured from the GLB (not processed by the pipeline)"
       },
-      "previews": [],
+      "previews": [
+        "previews/BP-CHR-000007.png"
+      ],
       "versions": [
         {
           "v": 1,
@@ -675,7 +689,9 @@
         "rig": "none",
         "note": "measured from the GLB (not processed by the pipeline)"
       },
-      "previews": [],
+      "previews": [
+        "previews/BP-CHR-000008.png"
+      ],
       "versions": [
         {
           "v": 1,
@@ -849,7 +865,9 @@
         "rig": "none",
         "note": "measured from the GLB (not processed by the pipeline)"
       },
-      "previews": [],
+      "previews": [
+        "previews/BP-ENV-000001.png"
+      ],
       "versions": [
         {
           "v": 1,
@@ -937,7 +955,9 @@
         "rig": "none",
         "note": "measured from the GLB (not processed by the pipeline)"
       },
-      "previews": [],
+      "previews": [
+        "previews/BP-ENV-000002.png"
+      ],
       "versions": [
         {
           "v": 1,
@@ -1110,7 +1130,9 @@
           "generated UVs: UV1"
         ]
       },
-      "previews": [],
+      "previews": [
+        "previews/BP-FX-000001.png"
+      ],
       "versions": [
         {
           "v": 1,
@@ -1194,7 +1216,9 @@
           "generated UVs: UV1"
         ]
       },
-      "previews": [],
+      "previews": [
+        "previews/BP-FX-000002.png"
+      ],
       "versions": [
         {
           "v": 1,
@@ -1278,7 +1302,9 @@
           "generated UVs: UV0+UV1"
         ]
       },
-      "previews": [],
+      "previews": [
+        "previews/BP-FX-000003.png"
+      ],
       "versions": [
         {
           "v": 1,
@@ -1362,7 +1388,9 @@
           "generated UVs: UV0+UV1"
         ]
       },
-      "previews": [],
+      "previews": [
+        "previews/BP-FX-000004.png"
+      ],
       "versions": [
         {
           "v": 1,
@@ -1446,7 +1474,9 @@
           "generated UVs: UV0+UV1"
         ]
       },
-      "previews": [],
+      "previews": [
+        "previews/BP-FX-000005.png"
+      ],
       "versions": [
         {
           "v": 1,
@@ -1530,7 +1560,9 @@
           "generated UVs: UV0+UV1"
         ]
       },
-      "previews": [],
+      "previews": [
+        "previews/BP-FX-000006.png"
+      ],
       "versions": [
         {
           "v": 1,

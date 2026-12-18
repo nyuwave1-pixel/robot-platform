@@ -35,6 +35,8 @@ node tools/asset-library/cli.mjs process BP-PRP-000001 [--height 1.8] [--force]
 
 기존 `apps/unity-studio/BlenderPipeline~/run.py`를 부릅니다(정리·피벗·UV·LOD·충돌체·FBX/GLB·미리보기). 결과는 `assets3d/processed/<ID>/`, 수치는 등록부 `stats`. 프로필은 등록할 때 `--profile` 또는 `set <id> profile=fps`로 정합니다. 자세한 단계는 [BLENDER_WORKFLOW.md](BLENDER_WORKFLOW.md).
 
+제자리 등록(`scan`)한 에셋처럼 처리를 거치지 않은 것은 `node tools/asset-library/previews.mjs [--id <ID>] [--force]`로 같은 카메라·조명의 검토용 미리보기만 만듭니다(`assets3d/previews/<ID>.png`, 원본 파일은 그대로). 2026-12-18에 16개를 만들어 미리보기 없는 에셋은 격리된 Cesium Man 하나만 남았습니다.
+
 ## 4. 자동 검사
 
 ```bash

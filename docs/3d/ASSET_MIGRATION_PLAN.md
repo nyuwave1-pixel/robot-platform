@@ -5,7 +5,7 @@
 | 단계 | 할 일 | 상태 |
 |---|---|---|
 | 1 | 기존 에셋 22개를 제자리 등록(`library/sources.json` → `scan`) | 완료 |
-| 2 | 미리보기 없는 것 렌더(파이프라인 `--previews`) | 소품 5종·SK_Operator 완료, 나머지 남음 |
+| 2 | 미리보기 없는 것 렌더(파이프라인 `--previews`) | 완료(2026-12-18, `previews.mjs`로 16개 추가 — 격리된 Cesium Man 제외) |
 | 3 | Higgsfield 병사 7개 약관 확인 → `license.reviewedBy` 기록 | **사람 확인 필요** |
 | 4 | 승인 가능 6개(크레이트·바위·보급상자·드럼·모래주머니·방호벽) 사람 승인 | 승인 대기 |
 | 5 | Unity: 승인된 소품을 `BITPARK ▸ Asset Manager`로 들여와 기존 `_Project/Art/Pipeline` 사본과 비교 후 교체 여부 결정 | PC 확인 전 |
