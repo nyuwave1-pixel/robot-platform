@@ -31,7 +31,10 @@
 2. **결정 필요**: 멀티 전용 서버 호스팅(Fly.io·Render·Railway 계정) — 공개 15v15에 필요. 그 전까지 공개 사이트는 Supabase 방식(최대 8명 권장).
 3. 장르 벤치마크 로드맵(§10.3)은 v0.23으로 모두 완료. 다음 후보: 번역 검수(사람), 사람 플레이 테스트, 멀티 서버 호스팅.
 4. 사람 플레이 테스트(실제 GPU·인터넷 2인 대전) — 자동 테스트는 SwiftShader·로컬에서만 함.
-5. 막힌 것: Gemini 키(400), Flow 영상, PC 원격 연결 없을 때의 Unity 작업.
+5. PC: 배포용 IL2CPP 빌드 `SliceBuilder.BuildReleaseIl2Cpp` 첫 실행(지금 Windows 빌드는 Mono 라 코드가 쉽게 역분석됨). 배경은 `UNITY_COMMUNITY_LESSONS.md`.
+6. HOLDOUT 필드 모드·조합(웹): 완료 — `node tests/holdout.mjs` 27/27 PASS(클라우드, 2026-12-07; 모드 구매 3개 + 조합 발동 2개 확인 포함). 규칙: `src/config/fieldmods.js`, 단위 테스트 `tests/fieldmods.test.mjs`. 남은 것: PC에서 직접 플레이해 가격·효과 체감 밸런스 확인.
+7. Unity 다음 작업 목록(PC/클라우드 구분, 우선순위): `docs/game-dev/unity-aaa/pipeline/DEVELOPMENT_ROADMAP.md` "Next order of work" 표.
+8. 막힌 것: Gemini 키(400), Flow 영상, PC 원격 연결 없을 때의 Unity 작업.
 
 ## 4. 규칙 (요약)
 - 작업 전 `git pull`, 끝나면 push. 다른 세션과 겹치는 파일은 STUDIO_HUB "작업 중" 표에 먼저 적기.

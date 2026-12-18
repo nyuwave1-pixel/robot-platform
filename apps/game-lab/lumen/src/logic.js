@@ -94,3 +94,30 @@ export function solve(G, states, limit = 400000) {
   }
   return null;
 }
+
+// ---- progression (stars, unlocks) and colour-blind cues — pure helpers for the title screen and the board ----
+export const STARS = { S: 3, A: 2, B: 1, C: 0 };
+export const stars = (g) => STARS[g] ?? 0;
+/** Summary of a saved best table ({ [puzzle id]: { n, g } }) over the puzzle list.
+ *  A puzzle is open when it has been solved, or when at most `slack` of the puzzles before it are still unsolved
+ *  (so the first slack + 1 are always open and nobody is stuck behind one hard puzzle).
+ *  Returns { solved, stars, maxStars, perfect, unlocked[], need[], next } — need[i] = how many more earlier puzzles to
+ *  solve before i opens (0 when open); next = first open unsolved puzzle, or -1 when everything is solved. */
+export function progress(best, puzzles, slack = 2) {
+  const b = best && typeof best === 'object' ? best : {}, ok = (L) => !!(b[L.id] && Number.isInteger(b[L.id].n) && b[L.id].n > 0);
+  const out = { solved: 0, stars: 0, maxStars: puzzles.length * 3, perfect: 0, unlocked: [], need: [], next: -1 };
+  let before = 0;                                   // solved puzzles among those before i
+  puzzles.forEach((L, i) => {
+    const done = ok(L), need = done ? 0 : Math.max(0, i - slack - before);
+    out.need.push(need); out.unlocked.push(need === 0);
+    if (done) { before++; out.solved++; out.stars += stars(b[L.id].g); if (stars(b[L.id].g) === 3) out.perfect++; }
+    else if (need === 0 && out.next < 0) out.next = i;
+  });
+  return out;
+}
+/** Should a result replace the stored best? Fewer taps wins. */
+export const betterThan = (n, old) => !old || !Number.isInteger(old.n) || n < old.n;
+// Colour-blind cues: a letter per colour mask and a dash pattern (cell units) per beam colour, so no rule depends on hue alone.
+export const COLOR_TAG = { 1: 'R', 2: 'G', 4: 'B', 3: 'Y', 5: 'M', 6: 'C', 7: 'W' };
+export const BEAM_DASH = { 1: [], 2: [0.2, 0.12], 4: [0.05, 0.11] };
+export const colorTag = (mask) => COLOR_TAG[mask] || '';

@@ -84,9 +84,9 @@ export class Weapons {
   }
   get slot() { return this.slots[this.cur]; }
   show() { this.slots.forEach((s, i) => (s.model.visible = i === this.cur)); this.weight = this.slot.w.weight; }
-  resupply() { for (const s of this.slots) s.reserve = s.w.reserve; this.grenades = 4; G.hud.toast('AMMUNITION RESUPPLIED'); G.audio.play('reload'); }
+  resupply() { const m = G.mods; for (const s of this.slots) s.reserve = Math.round(s.w.reserve * (m ? m.reserve : 1)); this.grenades = 4 + (m ? m.grenades : 0); G.hud.toast('AMMUNITION RESUPPLIED'); G.audio.play('reload'); }
   switchTo(i) { if (i === this.cur || i >= this.slots.length || this.switchT > 0) return; this.pending = i; this.switchT = 0.5; this.reloading = false; this.burstLeft = 0; }
-  startReload() { const s = this.slot; if (this.reloading || s.mag >= s.w.mag || s.reserve <= 0 || this.switchT > 0) return; this.reloading = true; this.reloadT = s.w.reload; this.burstLeft = 0; G.audio.play('reload', null, { t2: s.w.reload * 0.55 }); }
+  startReload() { const s = this.slot; if (this.reloading || s.mag >= s.w.mag || s.reserve <= 0 || this.switchT > 0) return; this.reloading = true; this.reloadLen = s.w.reload * (G.mods ? G.mods.reload : 1); this.reloadT = this.reloadLen; this.burstLeft = 0; G.audio.play('reload', null, { t2: this.reloadLen * 0.55 }); }
   spreadDeg() { const s = this.slot.w, p = G.player; return (lerp(s.spread, s.adsSpread, this.adsT) * [1, 0.8, 0.6][p.stance] * (1 + p.speedNow * 0.22 * (1 - this.adsT * 0.6)) * (p.grounded ? 1 : 2.2) + this.bloom + p.suppress * 1.2); }
   fireOne() {
     const s = this.slot, w = s.w, p = G.player, cam = G.camera;
@@ -107,7 +107,7 @@ export class Weapons {
     G.audio.play('shot:' + w.cls); G.enemies.hear(p.pos.x, p.pos.y, p.pos.z, w.loud, 'shot'); G.squad.weaponsFree();
     if (w.cls !== 'SIDEARM') G.fx.puff(p.eye.x + _dir.x * 1.1, p.eye.y + _dir.y * 1.1 - 0.08, p.eye.z + _dir.z * 1.1, 0x999999, 0.18, 0.5, 0.18, _dir.x, 0.4, _dir.z, false, 0, 4);
   }
-  throwGrenade() { if (this.grenades <= 0 || this.throwT > 0) return; this.grenades--; this.throwT = 0.9; const cam = G.camera; cam.getWorldDirection(_dir); _o.copy(G.player.eye).addScaledVector(_dir, 0.5); _d.copy(_dir).multiplyScalar(17).add(_up.set(0, 4.5, 0)).add(G.player.vel); const mpId = G.mp && G.mp.active ? G.mp.onNade(_o, _d) : undefined; G.fx.grenade(_o, _d, 'player', { mpId }); G.audio.play('step:sand', null, { g: 0.3 }); }
+  throwGrenade() { if (this.grenades <= 0 || this.throwT > 0) return; this.grenades--; this.throwT = 0.9; const cam = G.camera; cam.getWorldDirection(_dir); _o.copy(G.player.eye).addScaledVector(_dir, 0.5); _d.copy(_dir).multiplyScalar(17).add(_up.set(0, 4.5, 0)).add(G.player.vel); const mpId = G.mp && G.mp.active ? G.mp.onNade(_o, _d) : undefined; G.fx.grenade(_o, _d, 'player', { mpId, radius: G.mods ? 7.5 * G.mods.blast : undefined }); G.audio.play('step:sand', null, { g: 0.3 }); }
   update(dt) {
     const I = G.input, p = G.player, s = this.slot, w = s.w, active = p.alive && !G.gear.droneActive && !p.frozen;
     this.cool -= dt; this.throwT -= dt; this.bloom = Math.max(0, this.bloom - dt * (3 + this.bloom * 2)); if (G.time - this.lastShot > 0.3) this.shotsSince = 0;
@@ -123,7 +123,7 @@ export class Weapons {
     if (active && I.pressed('KeyV') && w.modes.length > 1) { s.mode = w.modes[(w.modes.indexOf(s.mode) + 1) % w.modes.length]; G.audio.play('click'); G.hud.toast('FIRE MODE: ' + s.mode.toUpperCase()); }
     if (active && I.pressed('KeyR')) this.startReload();
     if (active && I.pressed('KeyG')) this.throwGrenade();
-    if (this.reloading) { this.reloadT -= dt; if (this.reloadT <= 0) { if (w.shellReload) { s.mag++; s.reserve--; if (s.mag < w.mag && s.reserve > 0 && !I.btn[0]) { this.reloadT = w.reload; G.audio.play('click'); } else this.reloading = false; } else { const n = Math.min(w.mag - s.mag, s.reserve); s.mag += n; s.reserve -= n; this.reloading = false; } } }
+    if (this.reloading) { this.reloadT -= dt; if (this.reloadT <= 0) { if (w.shellReload) { s.mag++; s.reserve--; if (s.mag < w.mag && s.reserve > 0 && !I.btn[0]) { this.reloadT = this.reloadLen || w.reload; G.audio.play('click'); } else this.reloading = false; } else { const n = Math.min(w.mag - s.mag, s.reserve); s.mag += n; s.reserve -= n; this.reloading = false; } } }
     // trigger
     const trig = active && I.btn[0] && (I.locked || G.test), canFire = this.cool <= 0 && !this.reloading && this.switchT <= 0 && this.sprintOut <= 0 && this.throwT <= 0.4;
     if (trig && p.sprinting) p.sprinting = false;
@@ -136,11 +136,11 @@ export class Weapons {
     this.swayX = damp(this.swayX, clamp(-I.mx * 0.0006, -0.03, 0.03), 8, dt); this.swayY = damp(this.swayY, clamp(I.my * 0.0006, -0.03, 0.03), 8, dt);
     const m = s.model, a = this.adsT, ea = a * a * (3 - 2 * a), bobK = (1 - a * 0.85) * Math.min(1, p.speedNow / 4) * (p.grounded ? 1 : 0);
     const sprintK = damp(this._sp || 0, p.sprinting ? 1 : 0, 9, dt); this._sp = sprintK;
-    let lower = 0; if (this.switchT > 0) lower = 1 - Math.abs(this.switchT - 0.25) / 0.25; if (this.reloading) { const k = 1 - this.reloadT / (w.shellReload ? w.reload : w.reload); lower = Math.max(lower, Math.sin(clamp(k, 0, 1) * Math.PI) * 0.75); } if (this.throwT > 0) lower = Math.max(lower, Math.sin((this.throwT / 0.9) * Math.PI));
+    let lower = 0; if (this.switchT > 0) lower = 1 - Math.abs(this.switchT - 0.25) / 0.25; if (this.reloading) { const k = 1 - this.reloadT / (this.reloadLen || w.reload); lower = Math.max(lower, Math.sin(clamp(k, 0, 1) * Math.PI) * 0.75); } if (this.throwT > 0) lower = Math.max(lower, Math.sin((this.throwT / 0.9) * Math.PI));
     const hipX = s.w.slot === 'sidearm' ? 0.11 : 0.13, sy = m.userData.sightY;
     m.position.set(lerp(hipX, 0, ea) + this.swayX + Math.cos(p.bob) * 0.012 * bobK - sprintK * 0.06, lerp(-0.15, -sy, ea) + this.swayY + Math.abs(Math.sin(p.bob)) * 0.014 * bobK - lower * 0.22 - sprintK * 0.05 - p.landed * 0.1, lerp(-0.4, -0.24, ea) + this.kick + (this.pumpT > 0 ? 0.03 * Math.sin((this.pumpT / (60 / w.rpm)) * Math.PI) : 0));
     m.rotation.set(this.kickRot * (1 - ea * 0.6) - lower * 0.9 - sprintK * 0.25, sprintK * 0.7 + this.swayX * 2, -this.swayX * 3 + sprintK * 0.25 + (this.reloading ? Math.sin(G.time * 9) * 0.03 : 0));
-    if (m.userData.mag) m.userData.mag.visible = !(this.reloading && this.reloadT / w.reload > 0.35 && this.reloadT / w.reload < 0.75);
+    if (m.userData.mag) m.userData.mag.visible = !(this.reloading && this.reloadT / (this.reloadLen || w.reload) > 0.35 && this.reloadT / (this.reloadLen || w.reload) < 0.75);
     if (m.userData.pump) { const k = this.pumpT > 0 ? Math.sin((this.pumpT / (60 / w.rpm)) * Math.PI) * 0.09 : 0; if (m.userData.pumpZ !== undefined) m.userData.pump.position.z = m.userData.pumpZ - k; else m.userData.pump.position.z = -SHAPE.shotgun.L - 0.12 + k; }
     const scoped = w.scope && a > 0.92; this.root.visible = !scoped && !G.gear.droneActive && G.state !== 'cinematic'; this.scoped = scoped;
     // arms follow the gun

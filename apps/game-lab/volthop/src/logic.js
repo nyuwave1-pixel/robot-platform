@@ -176,3 +176,43 @@ function end(S, won) {
   }
   S.result = { won, score, grade, unranked: S.unranked, seconds: Math.round(sec * 10) / 10, deaths: S.deaths, cores: coresGot(S), total: S.G.cores.length };
 }
+
+// ---- personal-best ghost ----
+// A cleared run is only its input list, so the ghost is that list replayed with the same rules: one position per tick.
+// Returns null unless the inputs really finish the room on their last tick (same check as verify.js) — a ghost saved
+// for an older version of a room is simply dropped.
+export const GHOST_LEFT = 1, GHOST_DEAD = 2, GHOST_DASH = 4;
+export function ghostTrack(roomId, inputs) {
+  let codes, S;
+  try { codes = typeof inputs === 'string' ? decodeInputs(inputs) : Array.from(inputs || []); S = newRun(roomId); } catch { return null; }
+  if (!codes.length || codes.length > MAX_TICKS) return null;
+  const x = [], y = [], f = [];
+  for (const c of codes) {
+    if (!Number.isInteger(c) || c < 0 || c > 15) return null;
+    const alive = step(S, c), p = S.p;
+    x.push(Math.round(p.x * 10) / 10); y.push(Math.round(p.y * 10) / 10);
+    f.push((p.face < 0 ? GHOST_LEFT : 0) | (p.dead > 0 ? GHOST_DEAD : 0) | (p.dash > 0 ? GHOST_DASH : 0));
+    if (!alive) break;
+  }
+  if (!S.result || !S.result.won || S.t !== codes.length) return null;
+  return { roomId, ticks: S.t, x, y, f, result: S.result };
+}
+/** Where the ghost is after `t` ticks (1-based, like S.t). null before the start, after it has gone through the door, or while it is dead. */
+export function ghostAt(track, t) {
+  if (!track || !Number.isInteger(t) || t < 1 || t > track.ticks) return null;
+  const i = t - 1, f = track.f[i];
+  if (f & GHOST_DEAD) return null;
+  return { x: track.x[i], y: track.y[i], face: f & GHOST_LEFT ? -1 : 1, dash: !!(f & GHOST_DASH) };
+}
+/** Seconds this run was slower (+) or faster (−) than the ghost, to 0.01 s. */
+export const ghostDelta = (track, ticks) => Math.round((ticks - track.ticks) * TICK * 100) / 100;
+/** Keep the stored ghost unless the new clear scores at least as much (ties go to the faster one). old = { n: score, t: ticks } or null. */
+export const beatsGhost = (old, result, ticks) => !!result && result.won && !result.unranked && (!old || result.score > old.n || (result.score === old.n && ticks < old.t));
+
+// ---- gamepad ----
+// Standard mapping: stick / d-pad left-right move, A (0) jump, X (2) · B (1) · RB (5) · RT (7) dash.
+// `buttons` = pressed flags by index, `axes` = stick values −1…1. Same mask as the keyboard, so the proof does not care.
+export function padCode(buttons = [], axes = [], dead = 0.35) {
+  const b = (i) => !!buttons[i], ax = Number(axes[0]) || 0;
+  return (b(14) || ax < -dead ? L : 0) | (b(15) || ax > dead ? R : 0) | (b(0) ? J : 0) | (b(1) || b(2) || b(5) || b(7) ? D : 0);
+}

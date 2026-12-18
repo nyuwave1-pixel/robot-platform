@@ -59,6 +59,7 @@ RP → PP 전환은 BIT PARK `import_rp` 가 이미 지원한다(AIROBOT_LINK_PR
 | ARENA TACTICS | ✅ | ✅ (metric = 승리 턴, 낮을수록 좋음) | 진홍 분대 깃발 200 · 야간 전장 150 — 첫 화면 상점, 포털 등록 대기 |
 | BEAT LAB | ✅ | ✅ (등록됨) | 네온 노트 200 · 황금 판정선 150 — [P] 상점, 포털 쪽 대기 |
 | TURBO LAP | ✅ | ✅ (등록됨) | 크롬 도색 200 · 불꽃 부스트 150 — [P] 상점(출발 전·결승 후), 포털 쪽 대기 |
+| GEARHOP | ✅ | ✅ (metric = 틱, 낮을수록 좋음 · proof = 틱 입력 런길이 · 실시간 60 fps) | 구리 도색 200 · 네온 잔상 150 · **연습 태엽 120**(0.6배 속도 연습 — 그 판은 levelStart·결과·증명을 보내지 않음) — 첫 화면 상점, 포털 등록 대기 |
 | SURVIVAL WORLD | RP만 (검증 없음) | — | 푸른 모닥불 150 — 첫 화면 상점, 포털 쪽 대기 |
 | SPECIAL SOLDIER | ✅ (RP `game_result`) | — | 꾸미기 4 · 캠페인 잠금 해제 3 · 소모품 2 — 게임 안 상점 완성(웹판), 포털 등록·`useGameItem` 대기 (`bitpark/SHOP_CONTRACT.md`) |
 

@@ -23,3 +23,4 @@ button:disabled { opacity: .4; cursor: default; } .dim { color: var(--dim); }
 .tip { top: 40px; bottom: auto; transition: opacity .6s; } .tip.gone { opacity: 0; }
 @media (pointer: fine) { .pad { display: none; } }
 @media (orientation: landscape) and (max-height: 559px) { .pad button { width: 58px; height: 58px; font-size: 21px; background: #12162c55; border-color: #3a4a8a99; } .pad button.on { background: #3a4a8aaa; } }
+.ghostnote { color: #b9a7ff; margin: 6px 0 0; }

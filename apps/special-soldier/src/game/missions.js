@@ -185,7 +185,7 @@ export class MissionSys {
   /** Build the level state for mission i (enemies, sky, player, squad) without starting play. */
   load(i) {
     for (const c of this.trainProps || []) { c.alive = false; if (c.mesh) G.world.group.remove(c.mesh); } this.trainProps = []; this.trainGroups = {}; this.trainResult = null;
-    const d = (this.def = i === 'training' ? TRAINING : i === 'holdout' ? HOLDOUT : MISSIONS[i]); this.hold = null; this.idx = i; this.flags = {}; this.stats = this.newStats(); this.interactables.length = 0; this.oi = -1; this.objs = d.objectives; this.boss = null; this.heliLanded = false; this.camDetect = 0; this.waveT = 0; this.defT = 0; this.completeT = -1;
+    const d = (this.def = i === 'training' ? TRAINING : i === 'holdout' ? HOLDOUT : MISSIONS[i]); this.hold = null; G.mods = null; this.idx = i; this.flags = {}; this.stats = this.newStats(); this.interactables.length = 0; this.oi = -1; this.objs = d.objectives; this.boss = null; this.heliLanded = false; this.camDetect = 0; this.waveT = 0; this.defT = 0; this.completeT = -1;
     if (this.heli) { G.scene.remove(this.heli); this.heli = null; G.audio.loop('heli', 0); }
     if (!G.gunner) G.gunner = new Gunner(); if (G.gunner.active) G.gunner.stop();
     G.enemies.clear(); G.fx.reset(); G.sky.set(d.sky, true); this.restoreWorld();

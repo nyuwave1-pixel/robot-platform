@@ -139,3 +139,40 @@ export function mulligan(S, snapshot) {
   return true;
 }
 export function snapshot(S) { return structuredClone({ ...S, h: undefined, segs: undefined, events: [] }); }
+
+// ---- 9-hole round (stroke play): the holes in order, one card per hole, the total against par. ----
+// A card is always made by replaying the hole's shots from the tee, so a round is only ever what its shots prove.
+export function newRound() { return { cards: [], unranked: false }; }
+/** Replay one hole from the tee. Returns the finished state, or null when the shots are not a complete, legal hole. */
+export function playHole(holeId, shots) {
+  if (!Array.isArray(shots) || shots.length < 1 || shots.length > MAX_STROKES) return null;
+  const S = newHole(holeId);
+  for (const s of shots) { if (S.result || !Array.isArray(s) || s.length !== 2 || !shoot(S, s[0], s[1])) return null; settle(S); }
+  return S.result ? S : null;
+}
+/** Add the next hole of the round from its shot list. Returns the card, or null (round full / shots not a finished hole). */
+export function roundRecord(R, shots) {
+  const h = HOLES[R.cards.length]; if (!h) return null;
+  const S = playHole(h.id, shots); if (!S) return null;
+  const r = S.result, card = { hole: h.id, par: r.par, strokes: r.strokes, diff: r.diff, grade: r.grade, holed: r.holed, penalties: S.penalties, shots: shots.map((s) => [s[0], s[1]]) };
+  R.cards.push(card); return card;
+}
+/** Take the last card back (a mulligan from the result screen re-opens that hole). */
+export function roundUndo(R) { return R.cards.pop() || null; }
+/** Totals for the holes played so far. `ranked` = all 9 holed and no mulligan — only such a round can be a best round. */
+export function scorecard(R) {
+  const rows = R.cards.map((c, i) => ({ n: i + 1, hole: c.hole, par: c.par, strokes: c.strokes, diff: c.diff, grade: c.grade, holed: c.holed }));
+  const strokes = rows.reduce((a, r) => a + r.strokes, 0), par = rows.reduce((a, r) => a + r.par, 0);
+  const done = rows.length === HOLES.length, clean = rows.every((r) => r.holed);
+  return { rows, played: rows.length, strokes, par, toPar: strokes - par, done, clean, ranked: done && clean && !R.unranked, next: done ? null : HOLES[rows.length].id };
+}
+export const roundProof = (R) => ({ holes: R.cards.map((c) => c.shots) });
+/** Rebuild a whole round from its proof { holes: [shots of hole 1, …] }. Returns the scorecard, or null if any hole is not legal. */
+export function replayRound(proof) {
+  if (!proof || !Array.isArray(proof.holes) || proof.holes.length < 1 || proof.holes.length > HOLES.length) return null;
+  const R = newRound();
+  for (const shots of proof.holes) if (!roundRecord(R, shots)) return null;
+  return scorecard(R);
+}
+/** To-par as golfers write it: E, +3, -2. */
+export const toParText = (d) => (d === 0 ? 'E' : d > 0 ? '+' + d : '-' + -d);

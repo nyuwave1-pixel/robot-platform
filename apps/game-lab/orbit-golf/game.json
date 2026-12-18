@@ -8,12 +8,95 @@
   "summary": "오리지널 우주 미니골프 — 떠 있는 코스 9홀에서 퍼팅. 행성 중력이 공을 휘고, 범퍼·모래·블랙홀(1타 벌점)·웜홀·움직이는 소행성. 끌어서 조준(궤적 미리보기 없음), 결정적 물리(240Hz, 자체 sin/cos), 샷 기록 리플레이 검증, 터치·키보드, 가로 화면 자동 회전, 한국어/영어.",
   "learnedFrom": [],
   "portal": {
-    "airobotphysical": { "message": "game_result", "rpByGrade": { "S": 30, "A": 22, "B": 15, "C": 8 }, "rpReward": 30 },
-    "bitpark": { "sdk": "1.0.0", "verify": "src/verify.js", "levels": "src/levels.js", "status": "verify-ready (not registered)", "metric": "strokes (lower is better)", "proof": "{ shots: [[angle 0..719, power 1..100], ...] }" }
+    "airobotphysical": {
+      "message": "game_result",
+      "rpByGrade": {
+        "S": 30,
+        "A": 22,
+        "B": 15,
+        "C": 8
+      },
+      "rpReward": 30
+    },
+    "bitpark": {
+      "sdk": "1.0.0",
+      "verify": "src/verify.js",
+      "levels": "src/levels.js",
+      "status": "verify-ready (not registered)",
+      "metric": "strokes (lower is better)",
+      "proof": "{ shots: [[angle 0..719, power 1..100], ...] }"
+    }
   },
   "items": [
-    { "id": "orbit-golf-ball-comet", "name": "혜성 공", "kind": "game_item", "currency": "PP", "price": 150, "effect": "cosmetic" },
-    { "id": "orbit-golf-trail-aurora", "name": "오로라 꼬리", "kind": "game_item", "currency": "PP", "price": 120, "effect": "cosmetic" },
-    { "id": "orbit-golf-mulligan", "name": "멀리건", "kind": "game_item", "currency": "PP", "price": 40, "effect": "unranked", "consumable": true }
-  ]
+    {
+      "id": "orbit-golf-ball-comet",
+      "name": "혜성 공",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 150,
+      "effect": "cosmetic"
+    },
+    {
+      "id": "orbit-golf-trail-aurora",
+      "name": "오로라 꼬리",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 120,
+      "effect": "cosmetic"
+    },
+    {
+      "id": "orbit-golf-mulligan",
+      "name": "멀리건",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 40,
+      "effect": "unranked",
+      "consumable": true
+    }
+  ],
+  "version": "0.6.0",
+  "controls": {
+    "keyboard": [
+      "←→ 또는 A/D: 방향 (Shift: 미세)",
+      "↑↓ 또는 W/S: 세기",
+      "Space/Enter: 샷",
+      "Esc: 홀 목록",
+      "M: 소리 켬/끔"
+    ],
+    "touch": [
+      "화면을 누르고 뒤로 끌었다 놓기: 반대 방향으로 샷 (끈 길이 = 세기)",
+      "버튼 터치: 홀 선택·라운드·다음 홀·멀리건"
+    ],
+    "gamepad": [
+      "왼쪽 스틱/십자키 ←→: 방향",
+      "왼쪽 스틱/십자키 ↑↓: 세기",
+      "LB/RB 누른 채: 미세 조준",
+      "A: 샷 / 화면의 주 버튼",
+      "B 또는 Start: 홀 목록"
+    ]
+  },
+  "benchmark": {
+    "file": "BENCHMARK.md",
+    "references": [
+      "Golf With Your Friends",
+      "Wonderputt",
+      "What the Golf?"
+    ],
+    "implemented": [
+      "9홀 라운드(합계 타수)와 스코어카드, 최고 라운드 저장",
+      "라운드 리플레이 검증(verifyRound)",
+      "게임패드 조작",
+      "직전 샷 표시"
+    ],
+    "remaining": [
+      "라운드 이어 하기(중간 저장)",
+      "홀 추가와 두 번째 코스",
+      "홀별 추가 목표(수집물·별)",
+      "샷 다시 보기 화면",
+      "같은 기기에서 번갈아 치기",
+      "라운드 기록 포털 순위",
+      "접근성 설정·게임패드 메뉴 이동",
+      "배경 음악"
+    ]
+  }
 }

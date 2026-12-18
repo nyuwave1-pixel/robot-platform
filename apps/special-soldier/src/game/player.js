@@ -24,7 +24,7 @@ export class Player {
   get moving() { return this.speedNow > 0.5; }
   damage(amt, sx, sz, kind) {
     if (!this.alive || G.state !== 'playing' || G.godMode || (G.mp && G.mp.active)) return; // multiplayer: only the Authority changes health
-    amt *= DIFFICULTY[G.settings.difficulty].dmg * TUNE.enemyDmg;
+    amt *= DIFFICULTY[G.settings.difficulty].dmg * TUNE.enemyDmg * (G.mods ? G.mods.taken : 1);
     if (this.armor > 0) { const a = Math.min(this.armor, amt * 0.6); this.armor -= a; amt -= a; }
     this.health -= amt; this.hurt = Math.min(1, this.hurt + amt / 45); this.lastHurt = G.time; this.shake = Math.max(this.shake, 0.25);
     G.hud.hitFrom(Math.atan2(sx - this.pos.x, sz - this.pos.z)); G.audio.play('hurt');
@@ -51,7 +51,7 @@ export class Player {
     const il = Math.hypot(ix, iz) || 1; ix /= il; iz /= il;
     this.sprinting = canMove && I.down('ShiftLeft') && iz > 0 && this.stance === 0 && this.stamina > 1 && wp.adsT < 0.3 && this.grounded && !wp.reloading;
     const depth = this.pos.y < -30 ? 0 : clamp(-W.heightAt(this.pos.x, this.pos.z), 0, 1.4);
-    let sp = SPEED[this.stance] * TUNE.moveSpeed * (this.sprinting ? 1.62 : 1) * (1 - (wp.weight - 3) * 0.022) * lerp(1, 0.62, wp.adsT) * (1 - depth * 0.38);
+    let sp = SPEED[this.stance] * TUNE.moveSpeed * (G.mods ? G.mods.speed : 1) * (this.sprinting ? 1.62 : 1) * (1 - (wp.weight - 3) * 0.022) * lerp(1, 0.62, wp.adsT) * (1 - depth * 0.38);
     _f.set(-Math.sin(this.yaw), 0, -Math.cos(this.yaw)); _r.set(Math.cos(this.yaw), 0, -Math.sin(this.yaw));
     _t.set(0, 0, 0).addScaledVector(_f, iz * sp).addScaledVector(_r, ix * sp * 0.85);
     if (this.sliding > 0) { this.sliding -= dt; _t.copy(_f).multiplyScalar(4 + this.sliding * 8); if (this.sliding <= 0 && !I.down('ControlLeft') && this.canStand()) this.stance = 0; }
@@ -76,7 +76,8 @@ export class Player {
     this.inCover = false;
     if (this.stance > 0) for (const c of W.near(this.pos.x, this.pos.z, 1.5, this._cv || (this._cv = []))) { if (c.pass || c.max.y < this.pos.y + 0.8 || c.min.y > this.pos.y + 0.5) continue; const dx = this.pos.x - clamp(this.pos.x, c.min.x, c.max.x), dz = this.pos.z - clamp(this.pos.z, c.min.z, c.max.z); if (dx * dx + dz * dz < 1.2) { this.inCover = true; break; } }
     // ---- regen, effects ----
-    if (G.time - this.lastHurt > 7 && this.health < 40) this.health = Math.min(40, this.health + 5 * dt);
+    const rc = G.mods ? G.mods.regenCap : 40, rd = G.mods ? G.mods.regenDelay : 7; // HOLDOUT field mods (stims, iron will)
+    if (G.time - this.lastHurt > rd && this.health < rc) this.health = Math.min(rc, this.health + 5 * dt);
     this.hurt = Math.max(this.health < 30 ? 0.35 + Math.sin(G.time * 5) * 0.1 : 0, this.hurt - dt * 0.7); this.suppress = Math.max(0, this.suppress - dt * 0.5);
     this.shake = Math.max(0, this.shake - dt * 1.8); this.recoilOff = damp(this.recoilOff, 0, 9, dt); this.landed = Math.max(0, this.landed - dt);
     if (canMove && I.pressed('KeyH')) this.heal();

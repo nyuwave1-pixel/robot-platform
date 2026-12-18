@@ -4,6 +4,8 @@
 import { newRun, apply, decode, encode, grade } from './logic.js';
 import { LEVELS } from './levels.js';
 
+// Stars are graded here, from the replay, so the portal never has to trust the number the page sends (S 3 · A 2 · B 1).
+const STARS = { S: 3, A: 2, B: 1 };
 export const encodeActions = (list) => list.map(encode).join(',');
 
 export function replay(L, seed, tokens) {
@@ -24,5 +26,5 @@ export function verify(levelIndex0, proof) {
   try { S = replay(L, seed, tokens); } catch { return { ok: false }; }
   if (!S.result) return { ok: false };                       // the run has to be over
   const r = S.result;
-  return { ok: r.won, metric: r.won ? r.turns : 0, won: r.won, score: r.score, grade: grade(S), floor: r.floor, turns: r.turns, kills: r.kills, elites: r.elites, hp: r.hp };
+  return { ok: r.won, metric: r.won ? r.turns : 0, won: r.won, score: r.score, grade: grade(S), stars: r.won ? STARS[grade(S)] || 0 : 0, floor: r.floor, turns: r.turns, kills: r.kills, elites: r.elites, hp: r.hp };
 }

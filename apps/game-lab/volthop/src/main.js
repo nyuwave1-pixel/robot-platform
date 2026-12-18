@@ -1,7 +1,7 @@
 // VOLTHOP — browser side: fixed-step loop, keyboard / touch buttons, camera, drawing, FX, portal. The per-tick input masks
 // are the BIT PARK proof (verify.js) and decide the airobotphysical RP (portal.js). Effects (./fx.js) only draw on top.
 import { ROOMS } from './rooms.js';
-import { TICK, T, PW, PH, L, R, J, D, newRun, step, encodeInputs, coresGot } from './logic.js';
+import { TICK, T, PW, PH, L, R, J, D, newRun, step, encodeInputs, coresGot, ghostTrack, ghostAt, ghostDelta, beatsGhost, padCode } from './logic.js';
 import { createPortal } from './portal.js';
 import { createShop } from './shop.js';
 import { createCloud } from './cloud.js';
@@ -20,9 +20,14 @@ const { tr, getLang, setLang } = createLang('volthop', {
   '실드 ({n})': 'Shield ({n})', '실드를 켜면 이 방은 순위·포인트에서 빠집니다': 'Turning a shield on takes this room out of ranking and points', '실드 켜짐 — 가시 한 번을 막아 줍니다': 'Shield on — it blocks one spike hit',
   '일시정지 — P 또는 탭으로 계속': 'Paused — P or tap to resume', '소리 끔 (M)': 'Sound off (M)', '소리 켬 (M)': 'Sound on (M)',
   '황금 볼트': 'Gold volt', '로봇이 황금빛으로 빛납니다.': 'Your robot shines gold.', '무지개 대시': 'Rainbow dash', '대시와 점프 자취가 무지갯빛이 됩니다.': 'Dash and jump trails turn rainbow.',
+  '👻 고스트 켬': '👻 Ghost on', '👻 고스트 끔': '👻 Ghost off', '고스트 켬 — 내 최고 판과 함께 달립니다 (G)': 'Ghost on — race your best run (G)', '고스트 끔 (G)': 'Ghost off (G)',
+  '고스트보다 {d}초 빠름 — 새 고스트로 저장': '{d}s faster than your ghost — saved as the new ghost', '고스트보다 {d}초 빠름': '{d}s faster than your ghost', '고스트보다 {d}초 느림': '{d}s slower than your ghost', '고스트와 같은 시간': 'Same time as your ghost',
+  '첫 기록 저장 — 다음 판부터 고스트(내 최고 판)와 함께 달립니다': 'First record saved — your ghost (best run) races with you from now on', '새 고스트로 저장': 'Saved as the new ghost',
+  'G 고스트 켬/끔 · 게임패드: 스틱/십자키 이동 · A 점프 · X/B/RB 대시 · Start 일시정지 · Back 다시': 'G ghost on/off · Gamepad: stick/d-pad move · A jump · X/B/RB dash · Start pause · Back restart',
+  '게임패드 연결됨': 'Gamepad connected', '{t}초': '{t}s',
   '실드': 'Shield', '한 방에서 가시 한 번을 막아 줍니다 (그 방은 순위·포인트 제외, 구덩이는 못 막음).': 'Blocks one spike hit in a room (that room is unranked, no points; pits still count).',
 });
-const SLUG = 'volthop', BEST = 'volthop.best', SHIELD = 'volthop-shield';
+const SLUG = 'volthop', BEST = 'volthop.best', SHIELD = 'volthop-shield', GHOST = 'volthop.ghost', GHOST_OFF = 'volthop.ghostOff';
 const en = () => getLang() === 'en', rname = (r) => (en() ? r.en : r.name);
 const sfx = createSfx(SLUG);
 const portal = createPortal(SLUG); portal.ready(); portal.captureErrors(SLUG);
@@ -39,19 +44,20 @@ const store = { get: (k) => { try { return JSON.parse(localStorage.getItem(k)); 
 let manual = false;
 let S = null, ri = 0, canvas = null, ctx = null, dpr = 1, codes = [], acc = 0, last = 0, paused = false, cam = { x: 0, s: 2, ox: 0, oy: 0 };
 let trail = [], squash = 0, finishing = false, shieldOn = false;
+let ghost = null, ghostOn = !store.get(GHOST_OFF), padMask = 0, padPrev = [], padBlock = false, padSeen = false, padAxis = 0;
 const keys = { l: false, r: false, j: false, d: false }, touch = { l: false, r: false, j: false, d: false };
 
 // ---- screens ----
 function title() {
   fx.clear(); S = null; canvas = null; const best = store.get(BEST) || {};
   app.innerHTML = `<section class="title"><h1>VOLTHOP</h1><p class="dim">${tr('작은 번개 로봇을 문까지 데려가세요. 달리기·점프·벽 점프·공중 대시로 가시와 구덩이를 넘고 에너지 코어를 모읍니다. 코어를 다 모으고 한 번도 죽지 않고 기준 시간 안에 들어가면 S.')}</p>
-    <div class="levels">${ROOMS.map((r, i) => `<button data-l="${i}" class="${best[r.id] ? 'done' : ''}"><b>${i + 1}. ${rname(r)}</b><span>${tr('기준 {p}초', { p: r.par })} · ${best[r.id] ? tr('최고 {n}점 ({g})', { n: best[r.id].n, g: best[r.id].g }) : tr('기록 없음')}</span></button>`).join('')}</div>
-    <div class="row"><button data-shop>${tr('🛒 PP 상점')}</button><button data-lang>${en() ? '한국어' : 'English'}</button></div>
-    <p class="dim">${tr('←→ 이동 · Z/Space/↑ 점프 · X/Shift 대시 · R 다시 · P 일시정지 · M 소리 · 휴대폰은 화면 버튼')}</p></section>`;
+    <div class="levels">${ROOMS.map((r, i) => `<button data-l="${i}" class="${best[r.id] ? 'done' : ''}"><b>${i + 1}. ${rname(r)}</b><span>${tr('기준 {p}초', { p: r.par })} · ${best[r.id] ? tr('최고 {n}점 ({g})', { n: best[r.id].n, g: best[r.id].g }) + (best[r.id].t ? ` · ${tr('{t}초', { t: best[r.id].t })}` : '') : tr('기록 없음')}</span></button>`).join('')}</div>
+    <div class="row"><button data-shop>${tr('🛒 PP 상점')}</button><button data-ghost>${tr(ghostOn ? '👻 고스트 켬' : '👻 고스트 끔')}</button><button data-lang>${en() ? '한국어' : 'English'}</button></div>
+    <p class="dim">${tr('←→ 이동 · Z/Space/↑ 점프 · X/Shift 대시 · R 다시 · P 일시정지 · M 소리 · 휴대폰은 화면 버튼')}<br>${tr('G 고스트 켬/끔 · 게임패드: 스틱/십자키 이동 · A 점프 · X/B/RB 대시 · Start 일시정지 · Back 다시')}</p></section>`;
 }
 function start(i) {
   fx.clear(); ri = i; S = newRun(ROOMS[i].id); codes = []; acc = 0; last = 0; paused = false; trail = []; finishing = false; shieldOn = false;
-  portal.levelStart(i + 1);
+  portal.levelStart(i + 1); loadGhost();
   const n = shop.count(SHIELD);
   app.innerHTML = `<div class="play"><div class="hud"></div><canvas id="game"></canvas><div class="tip"></div>
     <div class="pad left"><button data-k="l" aria-label="left">◀</button><button data-k="r" aria-label="right">▶</button></div>
@@ -85,7 +91,52 @@ function bindPad() {
   }
   canvas.addEventListener('pointerdown', () => { if (paused) paused = false; });
 }
-const inputCode = () => ((keys.l || touch.l) ? L : 0) | ((keys.r || touch.r) ? R : 0) | ((keys.j || touch.j) ? J : 0) | ((keys.d || touch.d) ? D : 0);
+const inputCode = () => ((keys.l || touch.l) ? L : 0) | ((keys.r || touch.r) ? R : 0) | ((keys.j || touch.j) ? J : 0) | ((keys.d || touch.d) ? D : 0) | padMask;
+
+// ---- gamepad (polled every frame; the mask joins the keyboard / touch mask, so the proof is the same) ----
+function pollPad() {
+  requestAnimationFrame(pollPad);
+  let gp = null; try { for (const g of navigator.getGamepads?.() || []) if (g && g.connected !== false && g.buttons?.length) { gp = g; break; } } catch { /* blocked */ }
+  if (!gp) { padMask = 0; padPrev = []; padAxis = 0; return; }
+  const b = Array.from(gp.buttons, (x) => !!(x && (x.pressed || x.value > 0.5))), hit = (i) => b[i] && !padPrev[i];
+  if (!padSeen && b.some(Boolean)) { padSeen = true; flash(tr('게임패드 연결됨')); }
+  const ax = Math.abs(gp.axes?.[0] || 0) > 0.5 ? Math.sign(gp.axes[0]) : Math.abs(gp.axes?.[1] || 0) > 0.5 ? Math.sign(gp.axes[1]) : 0, axHit = ax && ax !== padAxis ? ax : 0;
+  if (shop.isOpen) padMask = 0;
+  else if (S && canvas) {
+    let m = padCode(b, gp.axes || []);
+    if (padBlock) { if (m & (J | D)) m &= ~(J | D); else padBlock = false; }   // the press that picked the room is not a jump
+    padMask = m;
+    if (hit(9)) paused = !paused; else if (m && paused) paused = false;
+    if (hit(8) && !S.result) restart();
+  } else {
+    padMask = 0;
+    const list = [...app.querySelectorAll('button')], at = list.indexOf(document.activeElement);
+    const dir = (hit(15) || hit(13) || axHit > 0 ? 1 : 0) - (hit(14) || hit(12) || axHit < 0 ? 1 : 0);
+    if (dir && list.length) list[at < 0 ? 0 : (at + dir + list.length) % list.length].focus();
+    if (hit(0) && list.length) { padBlock = true; (at < 0 ? app.querySelector('[data-primary]') || list[0] : list[at]).click(); }
+  }
+  padPrev = b; padAxis = ax;
+}
+
+// ---- ghost: the best ranked clear of this room, replayed from its inputs ----
+function loadGhost() {
+  const g = (store.get(GHOST) || {})[ROOMS[ri].id];
+  ghost = ghostOn && g && typeof g.i === 'string' ? ghostTrack(ROOMS[ri].id, g.i) : null;
+}
+function toggleGhost() {
+  ghostOn = !ghostOn; store.set(GHOST_OFF, !ghostOn);
+  if (S && canvas) { if (ghostOn) loadGhost(); else ghost = null; }
+  flash(tr(ghostOn ? '고스트 켬 — 내 최고 판과 함께 달립니다 (G)' : '고스트 끔 (G)'));
+}
+function restart() { const keep = S.unranked; start(ri); if (keep) S.unranked = true; }
+function drawGhost(t) {
+  const g = ghostAt(ghost, Math.max(1, S.t)); if (!g) return;
+  ctx.save(); ctx.globalAlpha = 0.7 + 0.1 * Math.sin(t * 5);
+  ctx.strokeStyle = '#c9b9ff'; ctx.fillStyle = '#b9a7ff55'; ctx.lineWidth = 1; ctx.setLineDash(g.dash ? [] : [2, 1.5]);
+  ctx.beginPath(); ctx.roundRect(g.x, g.y + 2, PW, PH - 2, 3); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = '#b9a7ff'; ctx.fillRect(g.x + (g.face > 0 ? PW - 5 : 2), g.y + 5, 3, 2);
+  ctx.restore();
+}
 
 // ---- loop ----
 function loop(now) {
@@ -163,6 +214,7 @@ function draw(t) {
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
   for (const p of trail) { ctx.fillStyle = rainbow ? `hsla(${p.h},100%,60%,${p.a * 0.5})` : gold ? `rgba(255,210,90,${p.a * 0.4})` : `rgba(122,216,255,${p.a * 0.4})`; ctx.beginPath(); ctx.arc(p.x, p.y, 3 + p.a * 2, 0, 7); ctx.fill(); }
   ctx.restore();
+  if (ghost) drawGhost(t);
   // player
   const p = S.p;
   if (p.dead <= 0) {
@@ -180,7 +232,7 @@ function draw(t) {
 let hudText = '';
 function hud() {
   const h = $('.hud'); if (!h) return;
-  const txt = `<span><b>${ri + 1}. ${rname(ROOMS[ri])}</b>${S.unranked ? ' ⓤ' : ''}</span><span>◆ ${coresGot(S)}/${S.G.cores.length} · ☠ ${S.deaths} · ${(S.t * TICK).toFixed(1)}s / ${ROOMS[ri].par}s</span>`;
+  const txt = `<span><b>${ri + 1}. ${rname(ROOMS[ri])}</b>${S.unranked ? ' ⓤ' : ''}</span><span>◆ ${coresGot(S)}/${S.G.cores.length} · ☠ ${S.deaths} · ${(S.t * TICK).toFixed(1)}s / ${ROOMS[ri].par}s${ghost ? ` · 👻 ${(ghost.ticks * TICK).toFixed(1)}s` : ''}</span>`;
   if (txt !== hudText) { h.innerHTML = txt; hudText = txt; }
 }
 
@@ -188,19 +240,24 @@ function hud() {
 function finish() {
   if (!S || !canvas || !S.result) return;
   const r = S.result, room = ROOMS[ri];
-  let rp = 0, note = '';
+  let rp = 0, note = '', gnote = '';
   if (r.won) {
     sfx.play('win'); fx.victory({ text: r.grade });
     if (!S.unranked) {
       rp = portal.result({ level: ri + 1, score: r.score, grade: r.grade, mode: room.id, seconds: Math.round(r.seconds), stars: { S: 3, A: 2, B: 1 }[r.grade] || 0, proof: { inputs: encodeInputs(codes) }, clear: true });
-      const best = store.get(BEST) || {}; if (!best[room.id] || r.score > best[room.id].n) { best[room.id] = { n: r.score, g: r.grade }; store.set(BEST, best); cloud.push(); }
+      const best = store.get(BEST) || {}; if (!best[room.id] || r.score > best[room.id].n) { best[room.id] = { n: r.score, g: r.grade, t: r.seconds }; store.set(BEST, best); cloud.push(); }
+      // ghost = inputs of the best-scoring ranked clear (this device only — input lists are too big for the cloud slot)
+      const all = store.get(GHOST) || {}, old = all[room.id], oldTrack = ghost || (old && typeof old.i === 'string' ? ghostTrack(room.id, old.i) : null), save = beatsGhost(oldTrack ? old : null, r, S.t);
+      if (save) { all[room.id] = { n: r.score, t: S.t, i: encodeInputs(codes) }; store.set(GHOST, all); }
+      if (!oldTrack) gnote = tr('첫 기록 저장 — 다음 판부터 고스트(내 최고 판)와 함께 달립니다');
+      else { const d = ghostDelta(oldTrack, S.t), a = Math.abs(d).toFixed(2); gnote = d < 0 ? tr(save ? '고스트보다 {d}초 빠름 — 새 고스트로 저장' : '고스트보다 {d}초 빠름', { d: a }) : d > 0 ? tr('고스트보다 {d}초 느림', { d: a }) + (save ? ` — ${tr('새 고스트로 저장')}` : '') : tr('고스트와 같은 시간'); }
     }
     note = S.unranked ? tr('연습 판 — 실드를 써서 기록 안 함') : portal.embedded ? `${tr('BIT PARK에 검증 기록을 보냈습니다. ')}${tr('등급 RP {rp}', { rp })}` : tr('포털에서 플레이하면 기록과 포인트가 쌓입니다');
   } else sfx.play('lose');
   canvas = null;
   app.innerHTML = `<section class="title"><h1>${r.won ? tr('통과!') : tr('시간 초과')}</h1>${r.won ? `<p class="big">${r.grade}</p>` : ''}<p>${tr('{s}점 · {t}초 · 코어 {c}/{n} · 죽음 {d}', { s: r.score, t: r.seconds, c: r.cores, n: r.total, d: r.deaths })}</p>
-    <p class="dim">${note}</p>
-    <div class="row"><button data-l="${ri}">${tr('다시')}</button>${r.won && ri + 1 < ROOMS.length ? `<button data-l="${ri + 1}">${tr('다음 방')}</button>` : ''}<button data-title>${tr('처음으로')}</button></div></section>`;
+    ${gnote ? `<p class="ghostnote">👻 ${gnote}</p>` : ''}<p class="dim">${note}</p>
+    <div class="row"><button data-l="${ri}"${r.won && ri + 1 < ROOMS.length ? '' : ' data-primary'}>${tr('다시')}</button>${r.won && ri + 1 < ROOMS.length ? `<button data-l="${ri + 1}" data-primary>${tr('다음 방')}</button>` : ''}<button data-title>${tr('처음으로')}</button></div></section>`;
 }
 async function useShield() {
   if (!S || S.result || shieldOn) return;
@@ -215,6 +272,7 @@ document.addEventListener('click', (e) => {
   if (d.l) return start(+d.l);
   if ('shop' in d) return shop.open();
   if ('lang' in d) { setLang(en() ? 'ko' : 'en'); return title(); }
+  if ('ghost' in d) { toggleGhost(); return title(); }
   if ('title' in d) return title();
   if ('shield' in d) return useShield();
 });
@@ -222,18 +280,19 @@ const KEYMAP = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', KeyZ: 'j
 addEventListener('keydown', (e) => {
   if (shop.isOpen) return;
   if (e.code === 'KeyM') flash(tr(sfx.toggle() ? '소리 끔 (M)' : '소리 켬 (M)'));
+  if (e.code === 'KeyG' && !e.repeat) { toggleGhost(); if (!S) title(); }
   if (!S || !canvas) return;
   const k = KEYMAP[e.code];
   if (k) { keys[k] = true; if (paused) paused = false; }
-  else if (e.code === 'KeyP') paused = !paused; else if (e.code === 'KeyR' && !S.result) { const keep = S.unranked; start(ri); if (keep) S.unranked = true; } else if (e.code === 'Escape') title(); else return;
+  else if (e.code === 'KeyP') paused = !paused; else if (e.code === 'KeyR' && !S.result) restart(); else if (e.code === 'Escape') title(); else return;
   e.preventDefault();
 });
 addEventListener('keyup', (e) => { const k = KEYMAP[e.code]; if (k) keys[k] = false; });
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; for (const k in touch) touch[k] = false; if (S && canvas && !S.result) paused = true; });
 document.addEventListener('visibilitychange', () => { if (document.hidden && S && canvas && !S.result) paused = true; });
 cloud.pull().then((changed) => { if (changed && !S) title(); });
-if (new URLSearchParams(location.search).get('debug')) { window.__vh = { S: () => S, codes: () => codes, start, keys,
+if (new URLSearchParams(location.search).get('debug')) { window.__vh = { S: () => S, codes: () => codes, start, keys, ghost: () => ghost,
   // test-only: freeze the clock and advance exactly one tick with the live key state
   manual: (on) => { manual = !!on; },
   tick: () => { if (!S || S.result) return; const c = inputCode(); codes.push(c); step(S, c); react(); if (S.result && !finishing) { finishing = true; setTimeout(finish, S.result.won ? 650 : 300); } } }; window.__fx = fx; }
-title();
+title(); pollPad();

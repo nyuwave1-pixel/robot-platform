@@ -34,3 +34,5 @@ button:disabled { opacity: .4; cursor: default; } .dim { color: var(--dim); }
 .play.side .hud .meter { flex-basis: 100%; order: 3; }
 .play.side .bar { left: max(10px, env(safe-area-inset-left)); right: auto; width: min(240px, 30vw); justify-content: flex-start; flex-direction: column; align-items: flex-start; }
 .play.side .bar .tip { text-align: left; }
+.levels button.locked span:last-child { color: #c7a6ff; } .total { color: var(--gold); font-weight: 600; margin: 4px 0 0; }
+.hud .relic { display: inline-block; width: 10px; height: 13px; border-radius: 3px; background: linear-gradient(#ffe2a8, #e09a3a 55%, #8a4f12); border: 1px solid #4a2a08; vertical-align: -2px; }
