@@ -1,36 +1,40 @@
-# 기존 구조 조사 (Phase 1) — 2026-12-12
+# 기존 구조 조사 (3D 에셋 파이프라인 1단계)
 
-BITPARK 3D 에셋 파이프라인을 붙이기 전에 이미 있는 것을 정리했습니다. 원칙: **기존 게임·DB·사용자·포인트 시스템은 바꾸지 않고 옆에 붙인다.**
+조사일 2026-12-12. 읽기만 했고 기존 파일은 고치지 않았습니다. 숫자는 저장소에서 직접 잰 값입니다.
 
-## 저장소와 역할
+## 저장소
 
-| 저장소 | 내용 | 3D와의 관계 |
+| 저장소 | 역할 | 3D 관련 |
 |---|---|---|
-| `robot-platform` (이 저장소) | `apps/special-soldier`(Three.js 웹 FPS), `apps/unity-studio`(Unity 6 FPS), `apps/game-lab`(웹 게임 14개), `tools/` | 3D 원본·처리·Unity 패키지가 모두 여기 |
-| `bitpark-portal` | BIT PARK 포털(Vite + Three.js + GSAP, Supabase) | 계정·포인트(PP)·상점·인벤토리·관리자 콘솔·게임 SDK |
+| `robot-platform` | 게임 개발(SPECIAL SOLDIER 웹, Unity 스튜디오, Game Lab 14종) | Three.js 게임, Unity 6, Blender→Unity 파이프라인 |
+| `bitpark-portal` | BIT PARK 포털(Vite + Three.js + GSAP, Supabase, Cloudflare Worker) | TEAM UP 캐릭터 GLB 12종, 상점 3D 트로피 2종, 절차 생성 3D 장면 3개 |
+| `airobotverse-` | Next.js 사이트 | 이번 작업 범위 밖(건드리지 않음) |
 
-## 이미 있던 3D 도구
+## robot-platform
 
-- **Blender 파이프라인** `apps/unity-studio/BlenderPipeline~/` (Blender 5.3 / `bpy`): 가져오기(.blend/.fbx/.glb/.gltf/.obj) → 합치기 → 검사 → 정리 → 피벗(바닥 중앙) → 스케일 → UV0/UV1 → 재질 이름 → 텍스처 한도 → LOD → UCX 충돌체 → FBX/GLB → `pipeline-manifest.json`(`ss-asset-manifest/1`). 캐릭터는 `rig_pipeline.py`(Mixamo·Rigify·Biped·CC 뼈 이름 → Humanoid, 뼈 75개·영향 4개 한도). 레시피 해시로 증분 빌드.
-- **Unity 에디터** `Assets/Editor/Pipeline/`: `BlenderModelPostprocessor`(파이프라인 폴더만), `CharacterAnimatorBuilder`, `ControlCenterWindow`, `VfxPrefabBuilder` 등. Core: `AssetManifest`, `AssetRules`, `CharacterRules`, `LicenseRegistry`(`ASSET_SOURCE_REGISTRY.json`).
-- **SPECIAL SOLDIER 웹**: three ^0.170, `src/assets/assets.glb`(자체 제작 53개), Higgsfield 병사 GLB 7개(약관 확인 필요), Blender 빌드 스크립트 `apps/special-soldier/tools/blender/`. 대장 `docs/ASSET_LICENSES.md`.
-- **game-lab**: 대부분 Canvas2D/DOM. 3D는 `survival-world`(three r170, `assets/survival.glb`).
+- **SPECIAL SOLDIER (웹)**: `apps/special-soldier`, Three.js ^0.170 + Vite + Electron.
+  `src/game/assets.js` 의 GLTFLoader가 `assets.glb?inline`(Blender 절차 생성 53개 모델)과 `soldier_hf*.glb`(Higgsfield 생성 7종)를 읽고, 실패하면 절차 모델로 대체합니다.
+- **Unity 스튜디오**: `apps/unity-studio`, Unity 6000.6.9f1, URP 17.6, VFX Graph 17.6, glTFast 6.21.
+  Addressables와 Animation Rigging은 **없습니다**(Resources.Load만 사용). 메뉴는 `Tools/Special Soldier/...`, `Special Soldier/...`, `Survival World/...` 이고 BITPARK 메뉴는 아직 없습니다.
+  EditMode 로직은 `CoreTests~`(dotnet NUnit)로 PC 없이 검사합니다.
+- **Blender→Unity 파이프라인**: `apps/unity-studio/BlenderPipeline~/`
+  - `pipeline.py`: 가져오기·메시 합치기·정리·피벗(바닥 중앙)·스케일·UV·LOD·UCX 충돌체·텍스처 제한·FBX/GLB(WebP) 내보내기·Cycles 미리보기.
+  - `rig_pipeline.py`: 캐릭터(Humanoid 본 매핑, 영향 4개 제한, 테이크 포함 FBX).
+  - `budgets.json`(`ss-asset-budgets/1`): prop·hero·environment·character·weapon·vfx 예산.
+  - 테스트 `test_pipeline.py` 20/20 통과(bpy 5.3, 2026-12-12).
+- **Game Lab**: `apps/game-lab/` 14종. 13종은 2D 캔버스, `survival-world` 만 Three.js r170(벤더 복사본).
+- **도구 버전**: `tools/dev-env/versions.json` — Blender 5.3, Unity 6000.6.9f1, Node 22, Python 3.13.
+- **기존 에셋 대장**: `apps/special-soldier/docs/ASSET_LICENSES.md`, `apps/unity-studio/.../ASSET_SOURCE_REGISTRY.json`(`ss-asset-sources/1`).
 
-## 포털(bitpark-portal) — 계정·경제·아이템 (읽기만 함)
+## bitpark-portal
 
-- 프로필 `public.profiles`: 아바타는 **2D WebP 프리셋**(`avatar_url` 정규식 제약), 무료 8종 + 상점 `shop_items` kind `avatar` 12종(200/300/450 PP). 바꾸기는 `profile_set_avatar` RPC만(SECURITY DEFINER, 소유 확인). 3D 아바타는 없음.
-- `trophy3d`(프로필 쇼케이스 GLB, `<model-viewer>`)는 **운영 DB에만 있고 저장소 마이그레이션에 없음** — 재현 불가 상태(포털 `docs/admin/CURRENT_SYSTEM_AUDIT.md`).
-- 포인트: `currencies`(PP·HEART·EVT·PREMIUM 비활성), `wallet_balances`, 추가 전용 `wallet_ledger`(멱등 키), 잔액은 `_wallet_apply` 한 함수만 씀. 상점 `shop_buy`, 장착 `equip_item`, 게임 아이템 `game_items`/`game_item_use`, 거래 `trade_*`.
-- 관리자: `/admin.html` 해시 라우터, 역할·권한 `admin_can`, 모든 쓰기는 `audit_log`. **에셋 업로드·승인·스토리지 버킷 개념은 없음** — 에셋은 `public/media/...` 정적 파일.
-- 게임 SDK `public/sdk/bitpark-sdk.js` v1.8.0: `getPlayer`는 닉네임·칭호 정도만 주고 **아바타·코스메틱은 게임에 전달하지 않음**.
+- three ^0.183.2, `@google/model-viewer` 4.4. 3D 장면 store3d·podium3d·community3d 는 코드로 만든 도형입니다(파일 에셋 없음).
+- TEAM UP: `public/team-up/assets/chars/` 에 Quaternius "Cute Animated Monsters"(CC0) GLB 12종. `chars.js` 의 CHARS[12] 순서는 저장 데이터와 묶여 있어 바꾸면 안 됩니다.
+- 상점 트로피 `public/media/bp/3d/trophy_{gold,neon}.glb`: 출처 기록이 "3dj.app" 뿐이고 라이선스 기록이 없습니다 → 라이브러리에서 **격리(quarantine)**.
+- Supabase(`riibgvirrbcuujbsbase`): `profiles.avatar_url`(CHECK `^/media/bp/avatars/[a-z]{2,16}\.webp$`), `wallet_balances`, `wallet_ledger`(idempotency_key 유일, 추가만), `shop_items`(kind CHECK), `inventory`, RPC `shop_buy`·`_wallet_apply`·`equip_item`.
+- **저장소와 DB의 차이(발견)**: 코드가 쓰는 `shop_items.kind = 'trophy3d'` 와 `profiles.showcase` 를 추가하는 마이그레이션이 저장소에 없습니다. 운영 DB에서 직접 바뀐 것으로 보이며, 3D 아바타·아이템 작업 전에 마이그레이션으로 기록해야 합니다(DB 변경이므로 사용자 승인 필요).
 
-## 이번 작업이 추가한 것
+## 결론
 
-| 층 | 위치 | 하는 일 |
-|---|---|---|
-| 라이선스·라이브러리 | `tools/asset-library/` | 라이선스 게이트, BP ID, 등록부, Blender 처리 호출, 승인, 카탈로그, Tripo API |
-| 데이터 | `assets3d/` | 등록부(`registry.json`)·원본·처리 결과·미리보기·카탈로그 |
-| Unity | `Assets/Scripts/Core/Pipeline/AssetLibrary.cs`, `Assets/Editor/Pipeline/Bitpark/` | `BITPARK` 메뉴 6개 |
-| 웹 미리보기 | `tools/asset-library/viewer/` | 검색·필터·회전/확대 뷰어 |
-
-포털 DB·RPC·게임 코드는 이번에 **한 줄도 바꾸지 않았습니다.** 아바타·경제 연동은 [AVATAR_ECONOMY_DESIGN.md](AVATAR_ECONOMY_DESIGN.md)의 제안이며 사용자 승인 전에는 적용하지 않습니다.
+- 공통 파이프라인은 **새로 만들지 않고** 기존 `BlenderPipeline~` 을 재사용하고(`tools/asset3d/blender/process.py` 가 import), 그 앞뒤(라이선스 판정, 대장, 미리보기, 카탈로그)를 추가했습니다.
+- 웹 게임을 Unity로 다시 만들지 않습니다. 각 게임은 지금 엔진 그대로 `asset-library/catalog.json` 의 승인 에셋만 가져갑니다.
