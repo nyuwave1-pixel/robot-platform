@@ -108,6 +108,69 @@
       "shippable": true
     },
     {
+      "id": "BP-ANM-000002",
+      "name": "BEAUTY LIFE real_anims (Universal Animation Library [Standard])",
+      "category": "ANM",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Quaternius",
+      "sourceUrl": "https://quaternius.itch.io/universal-animation-library",
+      "origin": "free-library",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "quaternius"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Universal Animation Library [Standard] by Quaternius (CC0)"
+      },
+      "stats": {
+        "tris": 0,
+        "textureMax": 0,
+        "rig": "humanoid",
+        "bones": 0,
+        "clips": [
+          "Dance_Loop",
+          "Idle_Loop",
+          "Idle_Talking_Loop",
+          "Interact",
+          "Jog_Fwd_Loop",
+          "Sitting_Idle_Loop",
+          "Walk_Formal_Loop",
+          "Walk_Loop"
+        ],
+        "lods": [],
+        "size": []
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/real_anims.glb",
+          "format": "glb",
+          "bytes": 435944,
+          "sha256": "9082ab3273895147c6a93fcb7009b2c2c28e58b2e3dd70c796619fc9d75cdb4d",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
       "id": "BP-CHR-000001",
       "name": "SPECIAL SOLDIER Squad operator (Higgsfield)",
       "category": "CHR",
@@ -1504,6 +1567,1030 @@
       "shippable": false
     },
     {
+      "id": "BP-CHR-000022",
+      "name": "BEAUTY LIFE char_bow",
+      "category": "CHR",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 1136,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          2.4121,
+          2.2062,
+          0.3959
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/char_bow.glb",
+          "format": "glb",
+          "bytes": 15284,
+          "sha256": "be74bb0eb45fe06a7607289c640a3f18d31ce428eda2ea48825e054f481b4093",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-CHR-000023",
+      "name": "BEAUTY LIFE char_hand",
+      "category": "CHR",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 1008,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          1.902,
+          2.61,
+          1.186
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/char_hand.glb",
+          "format": "glb",
+          "bytes": 14564,
+          "sha256": "82bd80e69728fa834f59d7f3a9e70abc3b38729021192022a807000468d81a8b",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-CHR-000024",
+      "name": "BEAUTY LIFE char_head",
+      "category": "CHR",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 3424,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          2.0916,
+          2.05,
+          2
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/char_head.glb",
+          "format": "glb",
+          "bytes": 31572,
+          "sha256": "06ab003f0db54bad3c4d37fa225340662698dc826975a7ae466771b58aa4e35c",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-CHR-000025",
+      "name": "BEAUTY LIFE char_hem",
+      "category": "CHR",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 1152,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          2.1874,
+          0.1311,
+          2.1874
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/char_hem.glb",
+          "format": "glb",
+          "bytes": 9576,
+          "sha256": "ee7fe97f1f2a2ce8bfeb377697693a1a55b1865332dac8ed36a9fd52f06bad72",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-CHR-000026",
+      "name": "BEAUTY LIFE char_shoe",
+      "category": "CHR",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 1748,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          2.3802,
+          1.348,
+          3.689
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/char_shoe.glb",
+          "format": "glb",
+          "bytes": 22524,
+          "sha256": "d10e0bce70bec76558ca348e643ce29e37b6fd3ba126478c4615add80a9d24a4",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-CHR-000027",
+      "name": "BEAUTY LIFE guest_casual (Higgsfield)",
+      "category": "CHR",
+      "profile": "",
+      "stage": "processed",
+      "approval": "pending",
+      "approvedBy": null,
+      "author": "Higgsfield / Meshy image-to-3D (project account)",
+      "sourceUrl": "",
+      "origin": "ai-other",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "human",
+        "ai-generated"
+      ],
+      "license": {
+        "spdx": "Higgsfield-Generated",
+        "decision": "review",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 31085,
+        "textureMax": 1024,
+        "rig": "humanoid",
+        "bones": 24,
+        "clips": [
+          "Idle",
+          "Walk",
+          "Sit"
+        ],
+        "lods": [],
+        "size": []
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/guest_casual.glb",
+          "format": "glb",
+          "bytes": 941312,
+          "sha256": "a86a0fb5f9c8448ee03b4bd38fb2e255a8adcbe7f946a67d40c04f103e91d918",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [
+        "not approved (status processed)",
+        "licence Higgsfield-Generated needs a person's review note (approve --license-note)"
+      ],
+      "shippable": false
+    },
+    {
+      "id": "BP-CHR-000028",
+      "name": "BEAUTY LIFE guest_coral (Higgsfield)",
+      "category": "CHR",
+      "profile": "",
+      "stage": "processed",
+      "approval": "pending",
+      "approvedBy": null,
+      "author": "Higgsfield / Meshy image-to-3D (project account)",
+      "sourceUrl": "",
+      "origin": "ai-other",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "human",
+        "ai-generated"
+      ],
+      "license": {
+        "spdx": "Higgsfield-Generated",
+        "decision": "review",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 18548,
+        "textureMax": 1024,
+        "rig": "humanoid",
+        "bones": 24,
+        "clips": [
+          "Idle",
+          "Walk",
+          "Sit",
+          "Wave"
+        ],
+        "lods": [],
+        "size": []
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/guest_coral.glb",
+          "format": "glb",
+          "bytes": 911024,
+          "sha256": "e7de8a1a0834cd7201a1e7ad9a85c195a8536eebce7015fd123f936d0b8220c2",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [
+        "not approved (status processed)",
+        "licence Higgsfield-Generated needs a person's review note (approve --license-note)"
+      ],
+      "shippable": false
+    },
+    {
+      "id": "BP-CHR-000029",
+      "name": "BEAUTY LIFE guest_elder (Higgsfield)",
+      "category": "CHR",
+      "profile": "",
+      "stage": "processed",
+      "approval": "pending",
+      "approvedBy": null,
+      "author": "Higgsfield / Meshy image-to-3D (project account)",
+      "sourceUrl": "",
+      "origin": "ai-other",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "human",
+        "ai-generated"
+      ],
+      "license": {
+        "spdx": "Higgsfield-Generated",
+        "decision": "review",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 30877,
+        "textureMax": 1024,
+        "rig": "humanoid",
+        "bones": 24,
+        "clips": [
+          "Idle",
+          "Walk",
+          "Sit"
+        ],
+        "lods": [],
+        "size": []
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/guest_elder.glb",
+          "format": "glb",
+          "bytes": 857112,
+          "sha256": "5b549f39424e25967b2e11a1843bc13418709c407ee2f1433c086abc6325e305",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [
+        "not approved (status processed)",
+        "licence Higgsfield-Generated needs a person's review note (approve --license-note)"
+      ],
+      "shippable": false
+    },
+    {
+      "id": "BP-CHR-000030",
+      "name": "BEAUTY LIFE guest_gentle (Higgsfield)",
+      "category": "CHR",
+      "profile": "",
+      "stage": "processed",
+      "approval": "pending",
+      "approvedBy": null,
+      "author": "Higgsfield / Meshy image-to-3D (project account)",
+      "sourceUrl": "",
+      "origin": "ai-other",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "human",
+        "ai-generated"
+      ],
+      "license": {
+        "spdx": "Higgsfield-Generated",
+        "decision": "review",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 18636,
+        "textureMax": 1024,
+        "rig": "humanoid",
+        "bones": 24,
+        "clips": [
+          "Idle",
+          "Walk",
+          "Sit",
+          "Wave"
+        ],
+        "lods": [],
+        "size": []
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/guest_gentle.glb",
+          "format": "glb",
+          "bytes": 682836,
+          "sha256": "76b6bfebe45363e9e0d8c9486f7f38f58f3463350fd7f76cc9e0512c49d6e165",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [
+        "not approved (status processed)",
+        "licence Higgsfield-Generated needs a person's review note (approve --license-note)"
+      ],
+      "shippable": false
+    },
+    {
+      "id": "BP-CHR-000031",
+      "name": "BEAUTY LIFE guest_lavender (Higgsfield)",
+      "category": "CHR",
+      "profile": "",
+      "stage": "processed",
+      "approval": "pending",
+      "approvedBy": null,
+      "author": "Higgsfield / Meshy image-to-3D (project account)",
+      "sourceUrl": "",
+      "origin": "ai-other",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "human",
+        "ai-generated"
+      ],
+      "license": {
+        "spdx": "Higgsfield-Generated",
+        "decision": "review",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 18286,
+        "textureMax": 1024,
+        "rig": "humanoid",
+        "bones": 24,
+        "clips": [
+          "Idle",
+          "Walk",
+          "Sit",
+          "Wave"
+        ],
+        "lods": [],
+        "size": []
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/guest_lavender.glb",
+          "format": "glb",
+          "bytes": 717580,
+          "sha256": "e9a4e53f8e19524cb446d50452f6b3bea3b708f34104bdc14fd82f230afee8d3",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [
+        "not approved (status processed)",
+        "licence Higgsfield-Generated needs a person's review note (approve --license-note)"
+      ],
+      "shippable": false
+    },
+    {
+      "id": "BP-CHR-000032",
+      "name": "BEAUTY LIFE guest_mint (Higgsfield)",
+      "category": "CHR",
+      "profile": "",
+      "stage": "processed",
+      "approval": "pending",
+      "approvedBy": null,
+      "author": "Higgsfield / Meshy image-to-3D (project account)",
+      "sourceUrl": "",
+      "origin": "ai-other",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "human",
+        "ai-generated"
+      ],
+      "license": {
+        "spdx": "Higgsfield-Generated",
+        "decision": "review",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 18698,
+        "textureMax": 1024,
+        "rig": "humanoid",
+        "bones": 24,
+        "clips": [
+          "Idle",
+          "Walk",
+          "Sit",
+          "Wave"
+        ],
+        "lods": [],
+        "size": []
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/guest_mint.glb",
+          "format": "glb",
+          "bytes": 959460,
+          "sha256": "fbfacf1c4a83c5f5f2dd63d280e28b69b3441289b15d15274b8615e242d95926",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [
+        "not approved (status processed)",
+        "licence Higgsfield-Generated needs a person's review note (approve --license-note)"
+      ],
+      "shippable": false
+    },
+    {
+      "id": "BP-CHR-000033",
+      "name": "BEAUTY LIFE guest_office (Higgsfield)",
+      "category": "CHR",
+      "profile": "",
+      "stage": "processed",
+      "approval": "pending",
+      "approvedBy": null,
+      "author": "Higgsfield / Meshy image-to-3D (project account)",
+      "sourceUrl": "",
+      "origin": "ai-other",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "human",
+        "ai-generated"
+      ],
+      "license": {
+        "spdx": "Higgsfield-Generated",
+        "decision": "review",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 30951,
+        "textureMax": 1024,
+        "rig": "humanoid",
+        "bones": 24,
+        "clips": [
+          "Idle",
+          "Walk",
+          "Sit"
+        ],
+        "lods": [],
+        "size": []
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/guest_office.glb",
+          "format": "glb",
+          "bytes": 845360,
+          "sha256": "513f79cbec1ad903d3b3e7e5b4e1e23eda4a8a823044d64bd13e46adbac6d96c",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [
+        "not approved (status processed)",
+        "licence Higgsfield-Generated needs a person's review note (approve --license-note)"
+      ],
+      "shippable": false
+    },
+    {
+      "id": "BP-CHR-000034",
+      "name": "BEAUTY LIFE guest_resort (Higgsfield)",
+      "category": "CHR",
+      "profile": "",
+      "stage": "processed",
+      "approval": "pending",
+      "approvedBy": null,
+      "author": "Higgsfield / Meshy image-to-3D (project account)",
+      "sourceUrl": "",
+      "origin": "ai-other",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "human",
+        "ai-generated"
+      ],
+      "license": {
+        "spdx": "Higgsfield-Generated",
+        "decision": "review",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 30934,
+        "textureMax": 1024,
+        "rig": "humanoid",
+        "bones": 24,
+        "clips": [
+          "Idle",
+          "Walk",
+          "Sit"
+        ],
+        "lods": [],
+        "size": []
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/guest_resort.glb",
+          "format": "glb",
+          "bytes": 1006968,
+          "sha256": "75cafb0a0da7e2fbe6a1bd0b39a0ead3e4083f98f52b999f8ae4f7b241c0520b",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [
+        "not approved (status processed)",
+        "licence Higgsfield-Generated needs a person's review note (approve --license-note)"
+      ],
+      "shippable": false
+    },
+    {
+      "id": "BP-CHR-000035",
+      "name": "BEAUTY LIFE guest_street (Higgsfield)",
+      "category": "CHR",
+      "profile": "",
+      "stage": "processed",
+      "approval": "pending",
+      "approvedBy": null,
+      "author": "Higgsfield / Meshy image-to-3D (project account)",
+      "sourceUrl": "",
+      "origin": "ai-other",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "human",
+        "ai-generated"
+      ],
+      "license": {
+        "spdx": "Higgsfield-Generated",
+        "decision": "review",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 31137,
+        "textureMax": 1024,
+        "rig": "humanoid",
+        "bones": 24,
+        "clips": [
+          "Idle",
+          "Walk",
+          "Sit"
+        ],
+        "lods": [],
+        "size": []
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/guest_street.glb",
+          "format": "glb",
+          "bytes": 939776,
+          "sha256": "9648580620d8d7d129f2f5c7182d51044653ddc379a32f01b4ed4439002dea24",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [
+        "not approved (status processed)",
+        "licence Higgsfield-Generated needs a person's review note (approve --license-note)"
+      ],
+      "shippable": false
+    },
+    {
+      "id": "BP-CHR-000036",
+      "name": "BEAUTY LIFE real_female (Universal Base Characters [Standard])",
+      "category": "CHR",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Quaternius",
+      "sourceUrl": "https://quaternius.itch.io/universal-base-characters",
+      "origin": "free-library",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "quaternius"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Universal Base Characters [Standard] by Quaternius (CC0)"
+      },
+      "stats": {
+        "tris": 31337,
+        "textureMax": 1024,
+        "rig": "humanoid",
+        "bones": 65,
+        "clips": [],
+        "lods": [],
+        "size": []
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/real_female.glb",
+          "format": "glb",
+          "bytes": 720892,
+          "sha256": "1514cef5d2f0d3076e0973f300f45dd79d973192b6b0a394ff109ef1555af479",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-CHR-000037",
+      "name": "BEAUTY LIFE real_male (Universal Base Characters [Standard])",
+      "category": "CHR",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Quaternius",
+      "sourceUrl": "https://quaternius.itch.io/universal-base-characters",
+      "origin": "free-library",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "quaternius"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Universal Base Characters [Standard] by Quaternius (CC0)"
+      },
+      "stats": {
+        "tris": 26331,
+        "textureMax": 1024,
+        "rig": "humanoid",
+        "bones": 65,
+        "clips": [],
+        "lods": [],
+        "size": []
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/real_male.glb",
+          "format": "glb",
+          "bytes": 656764,
+          "sha256": "50b9be19de2c3869e11c14ae936a351a8ead7a636151dc2dd073ecabed13b9cf",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-CHR-000038",
+      "name": "BEAUTY LIFE signature (Higgsfield)",
+      "category": "CHR",
+      "profile": "",
+      "stage": "processed",
+      "approval": "pending",
+      "approvedBy": null,
+      "author": "Higgsfield / Meshy image-to-3D (project account)",
+      "sourceUrl": "",
+      "origin": "ai-other",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "human",
+        "ai-generated"
+      ],
+      "license": {
+        "spdx": "Higgsfield-Generated",
+        "decision": "review",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 30889,
+        "textureMax": 1024,
+        "rig": "humanoid",
+        "bones": 24,
+        "clips": [
+          "Idle",
+          "Walk",
+          "Sit",
+          "Wave",
+          "Dance"
+        ],
+        "lods": [],
+        "size": []
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/signature.glb",
+          "format": "glb",
+          "bytes": 1050100,
+          "sha256": "10920ac26710c781fca0e06410f92d00590ea2c5417f035b6fb7a43c73f9999b",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [
+        "not approved (status processed)",
+        "licence Higgsfield-Generated needs a person's review note (approve --license-note)"
+      ],
+      "shippable": false
+    },
+    {
       "id": "BP-ENV-000001",
       "name": "SPECIAL SOLDIER world pack (53 procedural models)",
       "category": "ENV",
@@ -1684,6 +2771,354 @@
       "previews": [
         "previews/BP-ENV-000003.png"
       ],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-ENV-000004",
+      "name": "BEAUTY LIFE qn_bush (Ultimate Stylized Nature)",
+      "category": "ENV",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Quaternius",
+      "sourceUrl": "https://quaternius.com/packs/ultimatestylizednature.html",
+      "origin": "free-library",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "quaternius"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Ultimate Stylized Nature by Quaternius (CC0)"
+      },
+      "stats": {
+        "tris": 478,
+        "textureMax": 384,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          1.1168,
+          1.1158,
+          1.0302
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/qn_bush.glb",
+          "format": "glb",
+          "bytes": 61832,
+          "sha256": "f252f49b8fff2d7f61977943630f5eda6c404f676e3fca0b586d7e31fb278d80",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-ENV-000005",
+      "name": "BEAUTY LIFE qn_bush_large (Ultimate Stylized Nature)",
+      "category": "ENV",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Quaternius",
+      "sourceUrl": "https://quaternius.com/packs/ultimatestylizednature.html",
+      "origin": "free-library",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "quaternius"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Ultimate Stylized Nature by Quaternius (CC0)"
+      },
+      "stats": {
+        "tris": 402,
+        "textureMax": 384,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          2.0003,
+          1.3796,
+          1.5134
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/qn_bush_large.glb",
+          "format": "glb",
+          "bytes": 59640,
+          "sha256": "ca4faa984f709c4a6ba06a6b32e3bbb03b11463223d3f0f256dce18039c7aa3e",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-ENV-000006",
+      "name": "BEAUTY LIFE qn_bush_small (Ultimate Stylized Nature)",
+      "category": "ENV",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Quaternius",
+      "sourceUrl": "https://quaternius.com/packs/ultimatestylizednature.html",
+      "origin": "free-library",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "quaternius"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Ultimate Stylized Nature by Quaternius (CC0)"
+      },
+      "stats": {
+        "tris": 274,
+        "textureMax": 384,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          1.8285,
+          1.2883,
+          1.1313
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/qn_bush_small.glb",
+          "format": "glb",
+          "bytes": 56256,
+          "sha256": "76f7cc1623b72cf4a40dff6dd9ad5d29ab3354228dd407efbc3b70a59b037f5f",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-ENV-000007",
+      "name": "BEAUTY LIFE qn_flowerpatch (Ultimate Stylized Nature)",
+      "category": "ENV",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Quaternius",
+      "sourceUrl": "https://quaternius.com/packs/ultimatestylizednature.html",
+      "origin": "free-library",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "quaternius"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Ultimate Stylized Nature by Quaternius (CC0)"
+      },
+      "stats": {
+        "tris": 1846,
+        "textureMax": 384,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          1.9765,
+          0.7454,
+          1.9188
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/qn_flowerpatch.glb",
+          "format": "glb",
+          "bytes": 57528,
+          "sha256": "62a47731be7cc8df92ed0442f9edd6982013446a5de1f7c89abbd81aeaaacf39",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-ENV-000008",
+      "name": "BEAUTY LIFE qn_grass (Ultimate Stylized Nature)",
+      "category": "ENV",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Quaternius",
+      "sourceUrl": "https://quaternius.com/packs/ultimatestylizednature.html",
+      "origin": "free-library",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "quaternius"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Ultimate Stylized Nature by Quaternius (CC0)"
+      },
+      "stats": {
+        "tris": 332,
+        "textureMax": 384,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          1.1176,
+          0.4851,
+          1.1209
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/qn_grass.glb",
+          "format": "glb",
+          "bytes": 10700,
+          "sha256": "0c23332adca7c13f971d08dfed138c66b27ddb36c54046c8752a5f6a038b3831",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-ENV-000009",
+      "name": "BEAUTY LIFE qn_petal (Ultimate Stylized Nature)",
+      "category": "ENV",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Quaternius",
+      "sourceUrl": "https://quaternius.com/packs/ultimatestylizednature.html",
+      "origin": "free-library",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "quaternius"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Ultimate Stylized Nature by Quaternius (CC0)"
+      },
+      "stats": {
+        "tris": 90,
+        "textureMax": 384,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          0.6773,
+          0.6559,
+          0.6358
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/qn_petal.glb",
+          "format": "glb",
+          "bytes": 27064,
+          "sha256": "51d7a45f1a7044e182c6680fc8e9c5e05bd62a9700ec39aed34613de035bc930",
+          "committed": true
+        }
+      ],
+      "previews": [],
       "version": 1,
       "blockers": [],
       "shippable": true
@@ -1894,6 +3329,186 @@
         "not approved (status processed)"
       ],
       "shippable": false
+    },
+    {
+      "id": "BP-PET-000002",
+      "name": "BEAUTY LIFE pet_fox (Ultimate Animated Animals)",
+      "category": "PET",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Quaternius",
+      "sourceUrl": "https://quaternius.com/packs/ultimateanimatedanimals.html",
+      "origin": "free-library",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "quaternius"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Ultimate Animated Animals by Quaternius (CC0)"
+      },
+      "stats": {
+        "tris": 1848,
+        "textureMax": 0,
+        "rig": "generic",
+        "bones": 51,
+        "clips": [
+          "Eating",
+          "Idle",
+          "Idle_2_HeadLow",
+          "Jump_ToIdle",
+          "Walk"
+        ],
+        "lods": [],
+        "size": []
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/pet_fox.glb",
+          "format": "glb",
+          "bytes": 507108,
+          "sha256": "5480ae4425ae251069fb2b66ecff4e9aaa12516be173b866bd1a9c118cfec530",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PET-000003",
+      "name": "BEAUTY LIFE pet_husky (Ultimate Animated Animals)",
+      "category": "PET",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Quaternius",
+      "sourceUrl": "https://quaternius.com/packs/ultimateanimatedanimals.html",
+      "origin": "free-library",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "quaternius"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Ultimate Animated Animals by Quaternius (CC0)"
+      },
+      "stats": {
+        "tris": 1920,
+        "textureMax": 0,
+        "rig": "generic",
+        "bones": 49,
+        "clips": [
+          "Eating",
+          "Idle",
+          "Idle_2_HeadLow",
+          "Jump_ToIdle",
+          "Walk"
+        ],
+        "lods": [],
+        "size": []
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/pet_husky.glb",
+          "format": "glb",
+          "bytes": 485344,
+          "sha256": "3a8d9a97176f543b68c9b095d3a6b384210b26583750d460cbd3f9aafc169657",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PET-000004",
+      "name": "BEAUTY LIFE pet_shiba (Ultimate Animated Animals)",
+      "category": "PET",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Quaternius",
+      "sourceUrl": "https://quaternius.com/packs/ultimateanimatedanimals.html",
+      "origin": "free-library",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "quaternius"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Ultimate Animated Animals by Quaternius (CC0)"
+      },
+      "stats": {
+        "tris": 1950,
+        "textureMax": 0,
+        "rig": "generic",
+        "bones": 46,
+        "clips": [
+          "Eating",
+          "Idle",
+          "Idle_2_HeadLow",
+          "Jump_ToIdle",
+          "Walk"
+        ],
+        "lods": [],
+        "size": []
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/pet_shiba.glb",
+          "format": "glb",
+          "bytes": 455236,
+          "sha256": "155be9af887b856578cde6d748678353d74349d7bdd50a101a01a7702274ab1b",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
     },
     {
       "id": "BP-PRP-000001",
@@ -2350,6 +3965,3602 @@
         "not approved (status processed)"
       ],
       "shippable": false
+    },
+    {
+      "id": "BP-PRP-000008",
+      "name": "BEAUTY LIFE care_bed",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 2484,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          2.362,
+          0.7451,
+          0.96
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/care_bed.glb",
+          "format": "glb",
+          "bytes": 36004,
+          "sha256": "9db32c95c0946902b87a4a24c5adcaaae90b2d1659dda2344bb2150c38c57486",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000009",
+      "name": "BEAUTY LIFE derma_home",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 5328,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          0.52,
+          0.5974,
+          0.42
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/derma_home.glb",
+          "format": "glb",
+          "bytes": 65864,
+          "sha256": "d9e654bd43dc49f292adc058563d5d68e7cb6fe94dff6abfea21915263c0f1df",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000010",
+      "name": "BEAUTY LIFE furn_aloe (Furniture Kit 1.0)",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Kenney",
+      "sourceUrl": "https://opengameart.org/content/furniture-kit",
+      "origin": "free-library",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "kenney"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Furniture Kit 1.0 by Kenney (CC0)"
+      },
+      "stats": {
+        "tris": 98,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          0.2568,
+          0.38,
+          0.2224
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_aloe.glb",
+          "format": "glb",
+          "bytes": 6612,
+          "sha256": "a456bccece131c5e0389835af666b86faf9c0d19fedb4bfca26c0f1c360b2e33",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000011",
+      "name": "BEAUTY LIFE furn_aquarium",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 5088,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          1.2001,
+          1.45,
+          0.5229
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_aquarium.glb",
+          "format": "glb",
+          "bytes": 68856,
+          "sha256": "1322435cea6d3a90f67c88b3f8d3188b88861376641b461350f7628fa28cb80c",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000012",
+      "name": "BEAUTY LIFE furn_arch",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 15020,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          2.6339,
+          2.5001,
+          2.5001
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_arch.glb",
+          "format": "glb",
+          "bytes": 192656,
+          "sha256": "5748098f9f1fa68d1809954d9cc36d48d8048c3deb0cc1ddf6d2f5898bdc08f1",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000013",
+      "name": "BEAUTY LIFE furn_bookshelf",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 8452,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          1.1001,
+          1.8,
+          0.3199
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_bookshelf.glb",
+          "format": "glb",
+          "bytes": 81668,
+          "sha256": "b26ab2ef5f5a1eb99ccf05bb831a6d7aaf03993e85c34f52d186ce9ec45f7d5a",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000014",
+      "name": "BEAUTY LIFE furn_cactus (Furniture Kit 1.0)",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Kenney",
+      "sourceUrl": "https://opengameart.org/content/furniture-kit",
+      "origin": "free-library",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "kenney"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Furniture Kit 1.0 by Kenney (CC0)"
+      },
+      "stats": {
+        "tris": 102,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          0.2434,
+          0.36,
+          0.2434
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_cactus.glb",
+          "format": "glb",
+          "bytes": 6468,
+          "sha256": "fc8533c14d73fbd4107af29bbfc9a00806f0d29b805f63d24eaf75569e570444",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000015",
+      "name": "BEAUTY LIFE furn_cattower",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 5984,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          1.0399,
+          1.3876,
+          0.8001
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_cattower.glb",
+          "format": "glb",
+          "bytes": 64000,
+          "sha256": "6b81c118e5bbcb8a1153335b771a60a1f23d543c9ad6e25792e69a3f8fdf5889",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000016",
+      "name": "BEAUTY LIFE furn_coatrack (Furniture Kit 1.0)",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Kenney",
+      "sourceUrl": "https://opengameart.org/content/furniture-kit",
+      "origin": "free-library",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "kenney"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Furniture Kit 1.0 by Kenney (CC0)"
+      },
+      "stats": {
+        "tris": 190,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          0.62,
+          1.75,
+          0.62
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_coatrack.glb",
+          "format": "glb",
+          "bytes": 6280,
+          "sha256": "5368466a30ea9256814435a28045c704b7233d27aa07396e35831744fa453a23",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000017",
+      "name": "BEAUTY LIFE furn_coffeetable",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 2928,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          1.124,
+          0.6094,
+          1.124
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_coffeetable.glb",
+          "format": "glb",
+          "bytes": 37356,
+          "sha256": "54d672f14d11ad400fa767872861ff30178b3d4202dac652ed76cb59108fd167",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000018",
+      "name": "BEAUTY LIFE furn_cornersofa (Furniture Kit 1.0)",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Kenney",
+      "sourceUrl": "https://opengameart.org/content/furniture-kit",
+      "origin": "free-library",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "kenney"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Furniture Kit 1.0 by Kenney (CC0)"
+      },
+      "stats": {
+        "tris": 190,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          1.8109,
+          0.85,
+          1.8109
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_cornersofa.glb",
+          "format": "glb",
+          "bytes": 8304,
+          "sha256": "f257bdba6e021cdf06d3a71060bd3ad39a33c3d7ed82a769820023a942b19adc",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000019",
+      "name": "BEAUTY LIFE furn_cushionbench (Furniture Kit 1.0)",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Kenney",
+      "sourceUrl": "https://opengameart.org/content/furniture-kit",
+      "origin": "free-library",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "kenney"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Furniture Kit 1.0 by Kenney (CC0)"
+      },
+      "stats": {
+        "tris": 196,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          0.7392,
+          0.85,
+          0.3695
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_cushionbench.glb",
+          "format": "glb",
+          "bytes": 8084,
+          "sha256": "64413a017bad21dc41fc9a3e68773c3b0f9b09fc8cc498f01ecc705cd25b81f0",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000020",
+      "name": "BEAUTY LIFE furn_diffuser",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 2368,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          0.3984,
+          1.1283,
+          0.3984
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_diffuser.glb",
+          "format": "glb",
+          "bytes": 29556,
+          "sha256": "e6431e1e166324c5213c0e2b4cf30724faf74f63a9be78306e8712f221c6398b",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000021",
+      "name": "BEAUTY LIFE furn_display",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 3924,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          1.06,
+          1.0957,
+          1.06
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_display.glb",
+          "format": "glb",
+          "bytes": 40556,
+          "sha256": "51953e4df6ab5b71b574c592e83604062d99c2b76713a3961c8260f03f3304b5",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000022",
+      "name": "BEAUTY LIFE furn_drawertable (Furniture Kit 1.0)",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Kenney",
+      "sourceUrl": "https://opengameart.org/content/furniture-kit",
+      "origin": "free-library",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "kenney"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Furniture Kit 1.0 by Kenney (CC0)"
+      },
+      "stats": {
+        "tris": 238,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          0.9733,
+          0.7,
+          0.4048
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_drawertable.glb",
+          "format": "glb",
+          "bytes": 10672,
+          "sha256": "0786cf6ea2fd8d41359c6ffdb55133c0d5500beaa9211258734f008ca050701c",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000023",
+      "name": "BEAUTY LIFE furn_floorcushion (Furniture Kit 1.0)",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Kenney",
+      "sourceUrl": "https://opengameart.org/content/furniture-kit",
+      "origin": "free-library",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "kenney"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Furniture Kit 1.0 by Kenney (CC0)"
+      },
+      "stats": {
+        "tris": 50,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          0.4141,
+          0.4,
+          0.1593
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_floorcushion.glb",
+          "format": "glb",
+          "bytes": 3992,
+          "sha256": "8696755f3a93386f9df34ba5579b1ab9c3ec22b276159b29cc67e8be4a19575c",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000024",
+      "name": "BEAUTY LIFE furn_flower",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 6340,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          0.3986,
+          1.4498,
+          0.3986
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_flower.glb",
+          "format": "glb",
+          "bytes": 71704,
+          "sha256": "1bdafa94c3ac33304a132653d94f12ec3bfbc19661f04bdda8dc3134f4ebccd1",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000025",
+      "name": "BEAUTY LIFE furn_glasstable (Furniture Kit 1.0)",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Kenney",
+      "sourceUrl": "https://opengameart.org/content/furniture-kit",
+      "origin": "free-library",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "kenney"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Furniture Kit 1.0 by Kenney (CC0)"
+      },
+      "stats": {
+        "tris": 138,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          1.207,
+          0.42,
+          0.7305
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_glasstable.glb",
+          "format": "glb",
+          "bytes": 6608,
+          "sha256": "fb2078fd113a17f57f5bb38123a85d83bd61bec6822bc9ac27c4e7c51f5f041e",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000026",
+      "name": "BEAUTY LIFE furn_goldtable",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 1820,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          0.664,
+          0.514,
+          0.664
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_goldtable.glb",
+          "format": "glb",
+          "bytes": 22060,
+          "sha256": "fa7132da3aac60b6e6d672e502d96d7411be419f3c3c0e5287b4abab843d1050",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000027",
+      "name": "BEAUTY LIFE furn_lamp",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 2284,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          0.556,
+          1.8371,
+          0.556
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_lamp.glb",
+          "format": "glb",
+          "bytes": 24628,
+          "sha256": "659f4e0aeae6d61f47b19da032e373cf06c5616fa22a6fa9026fd11e8c3964b7",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000028",
+      "name": "BEAUTY LIFE furn_lowbookcase (Furniture Kit 1.0)",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Kenney",
+      "sourceUrl": "https://opengameart.org/content/furniture-kit",
+      "origin": "free-library",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "kenney"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Furniture Kit 1.0 by Kenney (CC0)"
+      },
+      "stats": {
+        "tris": 184,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          0.75,
+          0.75,
+          0.4687
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_lowbookcase.glb",
+          "format": "glb",
+          "bytes": 6032,
+          "sha256": "56b908b7d7bf62c9197cc3783531d3ee5ffb2510b3df3f0ec2bd92b468747562",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000029",
+      "name": "BEAUTY LIFE furn_mirror",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 1336,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          0.8,
+          1.9,
+          0.34
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_mirror.glb",
+          "format": "glb",
+          "bytes": 17920,
+          "sha256": "459c0267614f752441acbb31d33f844d85a761aaacc741180f1d4249afb99610",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000030",
+      "name": "BEAUTY LIFE furn_ottoman (Furniture Kit 1.0)",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Kenney",
+      "sourceUrl": "https://opengameart.org/content/furniture-kit",
+      "origin": "free-library",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "kenney"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Furniture Kit 1.0 by Kenney (CC0)"
+      },
+      "stats": {
+        "tris": 84,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          0.8032,
+          0.4201,
+          0.8217
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_ottoman.glb",
+          "format": "glb",
+          "bytes": 5900,
+          "sha256": "3d365525a3943efdb44452aec871c133d887ecd8552e3069e0acdb62f6e9c24b",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000031",
+      "name": "BEAUTY LIFE furn_partition",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 3852,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          1.9065,
+          1.87,
+          1.2463
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_partition.glb",
+          "format": "glb",
+          "bytes": 48748,
+          "sha256": "fc1f5f1b5862e66492d48dee1813df901980ed4902fa02bd01cdf5ab3e87230f",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000032",
+      "name": "BEAUTY LIFE furn_petbed",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 2024,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          0.94,
+          0.242,
+          0.94
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_petbed.glb",
+          "format": "glb",
+          "bytes": 28128,
+          "sha256": "00b540030c838a11bd80d06bb016d24b0139082386b40e61260c5416b61555fb",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000033",
+      "name": "BEAUTY LIFE furn_pinkrug (Furniture Kit 1.0)",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Kenney",
+      "sourceUrl": "https://opengameart.org/content/furniture-kit",
+      "origin": "free-library",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "kenney"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Furniture Kit 1.0 by Kenney (CC0)"
+      },
+      "stats": {
+        "tris": 28,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          2.198,
+          0.014,
+          1.2881
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_pinkrug.glb",
+          "format": "glb",
+          "bytes": 4492,
+          "sha256": "74100c40f16cc70fd75e4979bb5f5743246f70334a5e03b7188a036225807464",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000034",
+      "name": "BEAUTY LIFE furn_plant",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 5804,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          1.0324,
+          1.3985,
+          0.9467
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_plant.glb",
+          "format": "glb",
+          "bytes": 68592,
+          "sha256": "7b0492f65b7193ca55f64151551f6b41bfe1ae177af6af0efdd0224332b84b20",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000035",
+      "name": "BEAUTY LIFE furn_radio (Furniture Kit 1.0)",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Kenney",
+      "sourceUrl": "https://opengameart.org/content/furniture-kit",
+      "origin": "free-library",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "kenney"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Furniture Kit 1.0 by Kenney (CC0)"
+      },
+      "stats": {
+        "tris": 432,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          0.4417,
+          0.32,
+          0.1367
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_radio.glb",
+          "format": "glb",
+          "bytes": 13620,
+          "sha256": "0e6316c57ae711081eb51003c78a79fef0a52ef23acd802ebaed9aa0f7c74274",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000036",
+      "name": "BEAUTY LIFE furn_relaxchair (Furniture Kit 1.0)",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Kenney",
+      "sourceUrl": "https://opengameart.org/content/furniture-kit",
+      "origin": "free-library",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "kenney"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Furniture Kit 1.0 by Kenney (CC0)"
+      },
+      "stats": {
+        "tris": 188,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          0.7389,
+          0.95,
+          1.0174
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_relaxchair.glb",
+          "format": "glb",
+          "bytes": 10008,
+          "sha256": "e5793f4336b1e3e4046379598cadde8fde6b1ba22f0abccafe67edccfeac23d8",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000037",
+      "name": "BEAUTY LIFE furn_rug",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 2688,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          2.48,
+          0.02,
+          2.48
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_rug.glb",
+          "format": "glb",
+          "bytes": 24464,
+          "sha256": "f8733adb5e8c8b23e5fe51a793d5a99efe4a0c474eb18d521f3f19255a722f47",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000038",
+      "name": "BEAUTY LIFE furn_squarelamp (Furniture Kit 1.0)",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Kenney",
+      "sourceUrl": "https://opengameart.org/content/furniture-kit",
+      "origin": "free-library",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "kenney"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Furniture Kit 1.0 by Kenney (CC0)"
+      },
+      "stats": {
+        "tris": 60,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          0.2232,
+          1.6,
+          0.2232
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_squarelamp.glb",
+          "format": "glb",
+          "bytes": 5388,
+          "sha256": "1320d8cea527c239cb44f2f2621f2c2125f4bd2e6107f4a12676ecd5599d5a26",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000039",
+      "name": "BEAUTY LIFE furn_succulent (Furniture Kit 1.0)",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Kenney",
+      "sourceUrl": "https://opengameart.org/content/furniture-kit",
+      "origin": "free-library",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "kenney"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Furniture Kit 1.0 by Kenney (CC0)"
+      },
+      "stats": {
+        "tris": 158,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          0.2569,
+          0.38,
+          0.2569
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_succulent.glb",
+          "format": "glb",
+          "bytes": 8448,
+          "sha256": "18a4089d75098bc0ba69e2774b77e971a670520de5036c8579707132ace1367b",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000040",
+      "name": "BEAUTY LIFE furn_teatable (Furniture Kit 1.0)",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Kenney",
+      "sourceUrl": "https://opengameart.org/content/furniture-kit",
+      "origin": "free-library",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "kenney"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Furniture Kit 1.0 by Kenney (CC0)"
+      },
+      "stats": {
+        "tris": 80,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          1.2847,
+          0.68,
+          1.4834
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_teatable.glb",
+          "format": "glb",
+          "bytes": 4244,
+          "sha256": "cb97398a88d799fb42c5eae80fe8a0c9c9cfd658aa3d58d6670108eec87590c7",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000041",
+      "name": "BEAUTY LIFE furn_vanity",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 3708,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          1.2999,
+          1.739,
+          1
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/furn_vanity.glb",
+          "format": "glb",
+          "bytes": 57572,
+          "sha256": "2cc587e87a0c0b8679998a2aaff15d04d93cd8f46da688013181e33cd688dd87",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000042",
+      "name": "BEAUTY LIFE hair_bob",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 6976,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          2.5582,
+          1.9858,
+          2.2684
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/hair_bob.glb",
+          "format": "glb",
+          "bytes": 68888,
+          "sha256": "bbd2c541583f47a88ccec193ace1f44098ce30af7913fd1a606400fe2c0942b8",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000043",
+      "name": "BEAUTY LIFE hair_braid",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 2276,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          2.3093,
+          1.4965,
+          2.1827
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/hair_braid.glb",
+          "format": "glb",
+          "bytes": 24716,
+          "sha256": "a332f4dee447768ffb4f1794f14899ff5bb9ad61311c5ef70cd3515942e320d6",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000044",
+      "name": "BEAUTY LIFE hair_braid_sway",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 2948,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          0.6629,
+          3.4567,
+          0.4473
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/hair_braid_sway.glb",
+          "format": "glb",
+          "bytes": 37788,
+          "sha256": "f0453d83507e51f7981420cb0be21b0013df08716cc701265bc3fb7f7d93ba40",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000045",
+      "name": "BEAUTY LIFE hair_bun",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 4236,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          2.3093,
+          1.86,
+          2.1827
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/hair_bun.glb",
+          "format": "glb",
+          "bytes": 42844,
+          "sha256": "4ea5643dfdba7ddf85b49e45978424fd92c475aa96284325af790a2515336514",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000046",
+      "name": "BEAUTY LIFE hair_hime",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 2976,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          2.3693,
+          1.875,
+          2.2661
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/hair_hime.glb",
+          "format": "glb",
+          "bytes": 32064,
+          "sha256": "6066209613da04a7e1b8841f12e716177b0cfc82237f6fb7774200f1898ff58d",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000047",
+      "name": "BEAUTY LIFE hair_hime_sway",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 5156,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          2.5929,
+          1.0649,
+          1.6866
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/hair_hime_sway.glb",
+          "format": "glb",
+          "bytes": 48632,
+          "sha256": "dfc2449d4a52634463ab205d22c02498d525bbc812105e55df0708b50bb5fbcf",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000048",
+      "name": "BEAUTY LIFE hair_long",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 2276,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          2.3999,
+          2.1427,
+          2.1825
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/hair_long.glb",
+          "format": "glb",
+          "bytes": 25068,
+          "sha256": "fe98d5cb17d22c85f8bb7768ffc984a269e4e70d13be732c6c96b84104bdd393",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000049",
+      "name": "BEAUTY LIFE hair_long_sway",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 4492,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          2.5712,
+          1.0648,
+          1.6866
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/hair_long_sway.glb",
+          "format": "glb",
+          "bytes": 42960,
+          "sha256": "b65121a6d56acb7ab6311250864e78dbbc09fdd6ccf7f3ab5c015c9bf2013ea7",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000050",
+      "name": "BEAUTY LIFE hair_pixie",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 6452,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          2.4479,
+          1.6058,
+          2.2235
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/hair_pixie.glb",
+          "format": "glb",
+          "bytes": 64152,
+          "sha256": "b003f9f018b2d064a6813081f5a3002e68359b75092bb35cc5546b501b4e6a04",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000051",
+      "name": "BEAUTY LIFE hair_pony",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 3076,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          2.3093,
+          1.4959,
+          2.1994
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/hair_pony.glb",
+          "format": "glb",
+          "bytes": 33164,
+          "sha256": "2a613ea9e44133efbfb8979cfe4713f7e5566452e536146f2ecc0c4087d3c84b",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000052",
+      "name": "BEAUTY LIFE hair_pony_sway",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 548,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          0.9406,
+          2.4749,
+          1.0312
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/hair_pony_sway.glb",
+          "format": "glb",
+          "bytes": 7892,
+          "sha256": "d4d33bdf37e921c19a01293f3c4fdc5f9c55aab365ede894d997d93f40ea4954",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000053",
+      "name": "BEAUTY LIFE hair_space",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 4452,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          2.3093,
+          1.6659,
+          2.1827
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/hair_space.glb",
+          "format": "glb",
+          "bytes": 48744,
+          "sha256": "ae60cbd500e6140b260ae1095759ee05bae5ee4c39e9d0d117a148a40900b7c0",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000054",
+      "name": "BEAUTY LIFE hair_twin",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 2516,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          2.58,
+          1.5453,
+          2.1825
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/hair_twin.glb",
+          "format": "glb",
+          "bytes": 29548,
+          "sha256": "e5c4b9efe21d7fa66ad13df9750b3e0c59fa43460ac4c40ac5c624858d349712",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000055",
+      "name": "BEAUTY LIFE hair_twin_sway",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 816,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          3.9003,
+          2.458,
+          0.8047
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/hair_twin_sway.glb",
+          "format": "glb",
+          "bytes": 10256,
+          "sha256": "d318ca74be5ad7bad58da1c574362f81c654be1b69520129b4f8fafc6be93b73",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000056",
+      "name": "BEAUTY LIFE hair_updo",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 5696,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          2.3369,
+          1.9441,
+          2.4619
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/hair_updo.glb",
+          "format": "glb",
+          "bytes": 56284,
+          "sha256": "7f657693184fec2edc2ac83b1247c8a103f03233a76a8f42ab47bb8b82d50298",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000057",
+      "name": "BEAUTY LIFE hair_wave",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 2392,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          2.6291,
+          2.5084,
+          2.1871
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/hair_wave.glb",
+          "format": "glb",
+          "bytes": 25652,
+          "sha256": "60a368928143e2eee7aa7de12576bdeb20d291c0930d5189caaa2868b5e35cef",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000058",
+      "name": "BEAUTY LIFE hair_wave_sway",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 4492,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          2.7128,
+          1.1015,
+          1.7673
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/hair_wave_sway.glb",
+          "format": "glb",
+          "bytes": 45280,
+          "sha256": "6999c2402c39e6481f694cf0919d4b1ead1f4c7208849ad2e3465d71f7711ca1",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000059",
+      "name": "BEAUTY LIFE plaza_bed",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 2624,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          1.8,
+          0.6138,
+          1.8
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/plaza_bed.glb",
+          "format": "glb",
+          "bytes": 42064,
+          "sha256": "0084eac44b0d456bae89bcaa858cce5c3426d4b4123a6ed470eb67dd934f429b",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000060",
+      "name": "BEAUTY LIFE plaza_bench",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 2156,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          1.6,
+          0.955,
+          0.6204
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/plaza_bench.glb",
+          "format": "glb",
+          "bytes": 24560,
+          "sha256": "bab9226436b60bdd67897b5202c8abfd096f396ebe804ab0f66e3be27acb8d25",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000061",
+      "name": "BEAUTY LIFE plaza_fountain",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 8752,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          5.5,
+          2.6596,
+          5.5
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/plaza_fountain.glb",
+          "format": "glb",
+          "bytes": 90336,
+          "sha256": "d9cb27246676e4ea5e1bcf323e97847bc5c99fda56ed9c10697bd819fad4d467",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000062",
+      "name": "BEAUTY LIFE plaza_gate",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 12792,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          5.48,
+          5.0746,
+          0.7011
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/plaza_gate.glb",
+          "format": "glb",
+          "bytes": 139996,
+          "sha256": "453eeefa8a3a0fbdac79fd000f6af2cbcfe5fbfd3d03b7cef72121ea4649b329",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000063",
+      "name": "BEAUTY LIFE plaza_lamp",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 2928,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          1.3316,
+          3.21,
+          0.3922
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/plaza_lamp.glb",
+          "format": "glb",
+          "bytes": 33360,
+          "sha256": "adc74c67df462ad9787d42550fec1cde8c5a8e333dfe107995761eaab65c504e",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000064",
+      "name": "BEAUTY LIFE plaza_stage",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 3720,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          4.88,
+          2.5601,
+          4.88
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/plaza_stage.glb",
+          "format": "glb",
+          "bytes": 50916,
+          "sha256": "2d0ce9b038893c9f3b2a4d2693439424da25a1edbf110960a9f466284d6bfdb3",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000065",
+      "name": "BEAUTY LIFE plaza_stall",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 2156,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          2.0002,
+          2.62,
+          0.9493
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/plaza_stall.glb",
+          "format": "glb",
+          "bytes": 31812,
+          "sha256": "ac0df3348c205a69fb1372d2cd063298b610d6d22f8e4ad4fa11aa2fa6b1a270",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000066",
+      "name": "BEAUTY LIFE plaza_tree",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 2824,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          3.8102,
+          4.029,
+          3.97
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/plaza_tree.glb",
+          "format": "glb",
+          "bytes": 32888,
+          "sha256": "5a54e21e935b29eea33d1a86b866dbf2cfc5416199369122deb867bb0e39e863",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000067",
+      "name": "BEAUTY LIFE sofa_1",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 2672,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          1.1,
+          0.86,
+          0.8101
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/sofa_1.glb",
+          "format": "glb",
+          "bytes": 30736,
+          "sha256": "5226e81cd1e731472cfdeded6f6851dc4afcbd943a7a0ccaeefdde9e024b349e",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000068",
+      "name": "BEAUTY LIFE sofa_2",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 3648,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          1.9,
+          0.8601,
+          0.81
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/sofa_2.glb",
+          "format": "glb",
+          "bytes": 39796,
+          "sha256": "c8149d1b9b1a4e2f73ba8cb1c3cb33f3c8e680ca7e7a6b51436311f7ad19a2a2",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-PRP-000069",
+      "name": "BEAUTY LIFE sofa_3",
+      "category": "PRP",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "sourceUrl": "",
+      "origin": "procedural",
+      "games": [
+        "beauty-life"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "lounge",
+        "stylized"
+      ],
+      "license": {
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
+        "attribution": false,
+        "text": ""
+      },
+      "stats": {
+        "tris": 4624,
+        "textureMax": 0,
+        "rig": "none",
+        "bones": 0,
+        "clips": [],
+        "lods": [],
+        "size": [
+          2.7,
+          0.86,
+          0.8099
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "robot-platform-main",
+          "path": "apps/mediderma-lounge/public/models/sofa_3.glb",
+          "format": "glb",
+          "bytes": 48728,
+          "sha256": "e3f6b5ff8b2ed3209fadd3b61b5cd35ddc7b3aec26494a59fbba08ea1f28cd41",
+          "committed": true
+        }
+      ],
+      "previews": [],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
     }
   ]
 }
