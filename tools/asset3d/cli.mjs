@@ -234,7 +234,7 @@ function cmdPreview(o) {
     if (m.preview && fs.existsSync(out)) a.files.preview = { path: rel(out), sha256: R.sha256(out), bytes: fs.statSync(out).size, format: 'png', committed: true };
     // fill what the glTF reader could not measure (FBX files); never overwrite glTF measurements
     a.stats ||= {};
-    for (const k of ['triangles', 'vertices', 'materials', 'bones', 'sizeMeters']) if (a.stats[k] == null && m[k] != null) { a.stats[k] = m[k]; a.stats.measuredBy = 'blender'; }
+    for (const k of ['triangles', 'vertices', 'materials', 'bones', 'sizeMeters', 'drawCalls', 'textures', 'maxTextureSize']) if (a.stats[k] == null && m[k] != null) { a.stats[k] = m[k]; a.stats.measuredBy = 'blender'; }
     if (!a.stats.animations?.length && m.animations.length) a.stats.animations = m.animations;
     done++;
     console.log(`${a.id}: ${m.triangles} tris, ${m.bones} bones, ${m.animations.length} clips -> ${rel(out)}`);

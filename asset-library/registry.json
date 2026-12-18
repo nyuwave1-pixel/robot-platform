@@ -104,7 +104,9 @@
           "Sword_Idle",
           "Walk_Formal_Loop",
           "Walk_Loop"
-        ]
+        ],
+        "drawCalls": 2,
+        "textures": 0
       },
       "rig": {
         "type": "humanoid"
@@ -877,7 +879,9 @@
           0.6401,
           0.5175,
           2.0115
-        ]
+        ],
+        "drawCalls": 4,
+        "textures": 0
       },
       "rig": {
         "type": "humanoid"
@@ -4865,7 +4869,9 @@
           2.3244,
           1.1,
           1.8262
-        ]
+        ],
+        "drawCalls": 1,
+        "textures": 0
       },
       "rig": {
         "type": "none"
@@ -6130,7 +6136,7 @@
         "drawCalls": 1,
         "materials": 1,
         "textures": 3,
-        "maxTextureSize": null,
+        "maxTextureSize": 1024,
         "textureBytes": 259384,
         "bones": 0,
         "animations": [],
@@ -6142,7 +6148,7 @@
           0.88,
           0.563
         ],
-        "measuredFrom": "asset-library/AssetSource/Processed/BP-PRP-000001/SM_SteelBarrel.glb"
+        "measuredFrom": "asset-library/AssetSource/Approved/BP-PRP-000001/SM_SteelBarrel.glb"
       },
       "rig": {
         "type": "none",
@@ -6365,7 +6371,9 @@
           2.2176,
           0.48,
           0.34
-        ]
+        ],
+        "drawCalls": 1,
+        "textures": 0
       },
       "rig": {
         "type": "none"
@@ -6446,7 +6454,9 @@
           0.604,
           0.88,
           0.604
-        ]
+        ],
+        "drawCalls": 1,
+        "textures": 0
       },
       "rig": {
         "type": "none"
@@ -6527,7 +6537,9 @@
           0.912,
           0.916,
           0.94
-        ]
+        ],
+        "drawCalls": 1,
+        "textures": 0
       },
       "rig": {
         "type": "none"
@@ -6608,7 +6620,9 @@
           3,
           0.81,
           0.6
-        ]
+        ],
+        "drawCalls": 1,
+        "textures": 0
       },
       "rig": {
         "type": "none"
