@@ -246,10 +246,33 @@ namespace EternalWorld.World
             return o;
         }
 
+        // Sculta 로 만든 장식 (Tools/sculta → setup-pc models 단계 → Resources/Models/prop_*). 없으면 기본 도형을 쓴다
+        static GameObject ScultaProp(string name, string tintMat, Color tint, float scale)
+        {
+            var prefab = Resources.Load<GameObject>("Models/" + name);
+            if (prefab == null) return null;
+            var go = Object.Instantiate(prefab);
+            go.name = name;
+            go.transform.localScale = Vector3.one * scale;
+            foreach (var rend in go.GetComponentsInChildren<Renderer>())
+            {
+                var mats = rend.sharedMaterials;
+                for (int i = 0; i < mats.Length; i++)
+                {
+                    var m = mats[i];
+                    mats[i] = m != null && m.name.StartsWith(tintMat) ? EwMaterials.Get(tint) : EwMaterials.Get(m != null && m.HasProperty("_Color") ? m.color : Color.gray);
+                }
+                rend.sharedMaterials = mats;
+            }
+            return go;
+        }
+
         static GameObject Tree(Color leaf, float r)
         {
-            var root = new GameObject("tree");
             float s = 0.8f + r * 0.6f;
+            var model = ScultaProp("prop_tree", "leaf", leaf, s);
+            if (model != null) return model;
+            var root = new GameObject("tree");
             Part(PrimitiveType.Cylinder, root.transform, new Vector3(0, 0.4f * s, 0), new Vector3(0.18f, 0.4f, 0.18f) * s, new Color(0.45f, 0.3f, 0.2f));
             Part(PrimitiveType.Sphere, root.transform, new Vector3(0, 1.1f * s, 0), new Vector3(0.9f, 0.8f, 0.9f) * s, leaf);
             Part(PrimitiveType.Sphere, root.transform, new Vector3(0.2f, 1.45f * s, 0.1f), new Vector3(0.6f, 0.55f, 0.6f) * s, Color.Lerp(leaf, Color.white, 0.15f));
@@ -258,8 +281,10 @@ namespace EternalWorld.World
 
         static GameObject Rock(Color c, float r)
         {
-            var root = new GameObject("rock");
             float s = 0.4f + r * 0.5f;
+            var model = ScultaProp("prop_rock", "stone", c, s * 0.8f);
+            if (model != null) return model;
+            var root = new GameObject("rock");
             Part(PrimitiveType.Sphere, root.transform, new Vector3(0, 0.15f * s, 0), new Vector3(1f, 0.6f, 0.8f) * s, c);
             return root;
         }

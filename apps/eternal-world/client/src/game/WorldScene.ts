@@ -6,6 +6,7 @@ import Phaser from "phaser";
 import { BOSS_ARENA, CLASSES, MONSTERS, NODES, PETS, PET_MAP, WORLD_BOSSES, WORLD_BOSS_MAP, ZONE_MAP, ZONES, type ZoneDef } from "../../../shared/data";
 import { bossDps, type Activity } from "../../../shared/engine";
 import { FX_EVENT, loadFxQuality, Vfx, type FxQuality } from "./vfx";
+import { setBgm, sfx } from "./audio";
 
 const TW = 72, TH = 36, N = 12;
 const DPR = Math.min(3, Math.max(1, window.devicePixelRatio || 1));
@@ -56,6 +57,11 @@ export class WorldScene extends Phaser.Scene {
   private pendingLevelUp = 0;
 
   constructor() { super("world"); }
+
+  // pixelcore 로 만든 직업 스프라이트 (tools/pixelcore). 못 불러오면 makeTextures 의 코드 그림이 대신한다
+  preload() {
+    for (const id of Object.keys(CLASSES)) this.load.image(`hero_${id}`, `/sprites/hero_${id}.png`);
+  }
 
   create() {
     this.makeTextures();
@@ -108,6 +114,7 @@ export class WorldScene extends Phaser.Scene {
     }
     if (this.pendingLevelUp && !s.paused && this.hero) {
       this.fx.levelUp({ x: this.hero.x, y: this.hero.y });
+      sfx.levelUp();
       this.floatText(this.hero.x, this.hero.y - 96, `LEVEL UP! Lv.${this.pendingLevelUp}`, "#ffe27a", 22);
       this.pendingLevelUp = 0;
     }
@@ -120,6 +127,7 @@ export class WorldScene extends Phaser.Scene {
   private makeTextures() {
     const g = this.make.graphics({}, false);
     for (const c of Object.values(CLASSES)) {
+      if (this.textures.exists(`hero_${c.id}`)) { this.textures.get(`hero_${c.id}`).setFilter(Phaser.Textures.FilterMode.NEAREST); continue; }
       g.clear();
       g.fillStyle(0x000000, 0.25).fillEllipse(24, 60, 30, 9);
       g.fillStyle(0x2b2b3a).fillRoundedRect(15, 42, 7, 16, 3).fillRoundedRect(26, 42, 7, 16, 3); // 다리
@@ -202,6 +210,7 @@ export class WorldScene extends Phaser.Scene {
   // ───────── 지역 ─────────
   private buildZone(z: ZoneDef) {
     this.zoneId = z.id;
+    setBgm(z.id === BOSS_ARENA.id ? "boss" : "field");
     this.props.forEach((p) => p.destroy());
     this.props = [];
     this.ambient.forEach((a) => a.destroy());
@@ -320,6 +329,7 @@ export class WorldScene extends Phaser.Scene {
             if (left <= 0) {
               this.floatText(tg.x, tg.y - 70, `+${m.exp} EXP`, "#8fe3ff", 16);
               this.fx.kill(body, m.color, { x: hero.x, y: hero.y });
+              sfx.kill();
               this.tweens.add({ targets: tg, alpha: 0, scale: 0.6, duration: 220, onComplete: () => { if (tg.active) { tg.setAlpha(1).setScale(1); left = hits; drawHp(); } } });
             }
             drawHp();
@@ -327,6 +337,7 @@ export class WorldScene extends Phaser.Scene {
           if (!this.strikeNow(self, heroTex, feet, body, self.atk, onHit)) {
             const crit = Math.random() < 0.15;
             this.fx.hit(self.classId, heroTex, { x: hero.x, y: hero.y }, body, crit, () => {
+              sfx.hit(crit);
               this.floatText(tg.x, tg.y - 50, crit ? `${Math.round(self.atk * 1.8)}!` : `${self.atk}`, crit ? "#ffd75e" : "#ffffff", crit ? 22 : 17);
               onHit();
             });
@@ -346,6 +357,7 @@ export class WorldScene extends Phaser.Scene {
           if (!this.hero || !this.target) return;
           this.lunge(this.hero, 0.5);
           this.tweens.add({ targets: img, angle: { from: -3, to: 3 }, duration: 90, yoyo: true, repeat: 1 });
+          sfx.gather();
           this.floatText(this.target.x, this.target.y - 40, `+1 ${node.name.includes("광맥") ? "광석" : ""}`.trim(), "#c8ffb0", 15);
           const kind = node.skill === "woodcutting" ? "wood" : node.skill === "mining" ? "ore" : node.skill === "fishing" ? "water" : "herb";
           this.fx.gather(kind, { x: this.target.x - 10, y: this.target.y - (kind === "water" ? 6 : 20) });
@@ -391,6 +403,7 @@ export class WorldScene extends Phaser.Scene {
         if (!this.strikeNow(self, heroTex, { x: tg.x - 30, y: tg.y }, body, per, onHit)) {
           const crit = Math.random() < 0.15;
           this.fx.hit(self.classId, heroTex, { x: hero.x, y: hero.y }, body, crit, () => {
+            sfx.hit(crit);
             this.floatText(tg.x + Phaser.Math.Between(-30, 30), tg.y - 110, crit ? `${Math.round(per * 1.8)}!` : `${per}`, crit ? "#ffd75e" : "#ffffff", crit ? 24 : 18);
             onHit();
           });

@@ -8,6 +8,7 @@
 #   test     : EditMode 테스트
 #   win      : Windows 빌드 + 데모 화면 캡처 (서버 없이 이펙트 · 모델 확인)
 #   webgl    : WebGL 빌드
+#   ai       : AI 게임 개발 도구 (raea · Blender MCP · Just Add Z · ACE-Step · Game Studios) — 기본 단계에는 없음, -Steps ai 로 실행
 # 예) powershell -ExecutionPolicy Bypass -File setup-pc.ps1
 #     powershell -ExecutionPolicy Bypass -File setup-pc.ps1 -Steps models,setup,test
 param(
@@ -94,6 +95,20 @@ if (Step "font") {
     Invoke-WebRequest -UseBasicParsing "https://github.com/google/fonts/raw/main/ofl/notosanskr/OFL.txt" -OutFile (Join-Path $fonts "NotoSansKR-OFL.txt")
   }
   Say ("글꼴: {0:N1} MB" -f ((Get-Item $ttf).Length / 1MB))
+}
+
+# AI 도구 — Sculta · pixelcore · MengTo 스킬은 저장소(.mcp.json · .claude/skills)에 이미 들어 있다. 사용법: docs/AI_TOOLS.md
+if (Step "ai") {
+  Push-Location $App
+  if (-not (Get-Command uv -ErrorAction SilentlyContinue)) { winget install --id=astral-sh.uv -e; $env:Path += ";$HOME\.local\bin" }
+  irm https://raea.io/install.ps1 | iex                             # raea (GPU: DirectX 12 / Vulkan)
+  uvx mcp-for-blender setup                                         # Blender MCP 애드온 + AI 앱 연결
+  if (Get-Command claude -ErrorAction SilentlyContinue) { claude plugin install just-add-z --marketplace lurkar/just-add-z } else { Say "Just Add Z: Claude Code 에서 /plugin install just-add-z --marketplace lurkar/just-add-z" }
+  if (-not (Test-Path tools\ace-step)) { git clone --depth 1 https://github.com/ACE-Step/ACE-Step-1.5.git tools\ace-step }
+  Push-Location tools\ace-step; uv sync; Pop-Location             # BGM 생성 (NVIDIA GPU 권장)
+  if (-not (Test-Path tools\game-studios)) { git clone --depth 1 https://github.com/Donchitos/Claude-Code-Game-Studios.git tools\game-studios }
+  Pop-Location
+  Say "AI 도구 준비됨"
 }
 
 # 4) 모델 — Blender (화면 없이)
