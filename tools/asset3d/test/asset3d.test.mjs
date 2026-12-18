@@ -427,3 +427,18 @@ test('budget: same limits as process.py (profile per platform, static fallback, 
   assert.equal(B.budgetStatus([r, pc]), 'unmeasured');
   assert.equal(B.budgetStatus([web, r]), 'over');
 });
+
+test('find-blender: default Windows install is found, pinned version first, then newest; nothing when not installed', async () => {
+  const { defaultBlenderPaths } = await import('../find-blender.mjs');
+  const pf = 'C:\\Program Files';
+  const base = pf + '\\Blender Foundation';
+  const tree = { [base]: ['Blender 4.2', 'Blender 5.10', 'Blender 5.3', 'readme.txt'] };
+  const files = new Set(['Blender 4.2', 'Blender 5.10', 'Blender 5.3'].map((d) => `${base}\\${d}\\blender.exe`));
+  const io = { existsSync: (p) => p in tree || files.has(p), readdirSync: (p) => tree[p] };
+  const env = { ProgramFiles: pf };
+  assert.deepEqual(defaultBlenderPaths({ platform: 'win32', env, pinned: '5.3', ...io }).map((p) => p.split('\\').at(-2)), ['Blender 5.3', 'Blender 5.10', 'Blender 4.2']);
+  assert.equal(defaultBlenderPaths({ platform: 'win32', env, pinned: null, ...io })[0].split('\\').at(-2), 'Blender 5.10');
+  assert.deepEqual(defaultBlenderPaths({ platform: 'win32', env, existsSync: () => false, readdirSync: () => [] }), []);
+  assert.deepEqual(defaultBlenderPaths({ platform: 'darwin', existsSync: () => false }), []);
+  assert.deepEqual(defaultBlenderPaths({ platform: 'linux' }), []);
+});

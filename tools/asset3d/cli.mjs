@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { searchPolyHaven, downloadPolyHaven, searchSketchfab } from './sources.mjs';
 import * as Tripo from './tripo.mjs';
 import { checkBudget, budgetStatus, defaultProfile } from './budget.mjs';
+import { defaultBlenderPaths, pinnedBlenderVersion } from './find-blender.mjs';
 
 const HELP = `BIT PARK 3D asset library (asset-library/registry.json)
 
@@ -154,13 +155,15 @@ function cmdInspect(o) {
 function findBlender(o) {
   if (typeof o.blender === 'string') return { cmd: o.blender, pre: ['--background', '--factory-startup', '--python'] , post: ['--'] };
   if (process.env.BLENDER_EXE) return { cmd: process.env.BLENDER_EXE, pre: ['--background', '--factory-startup', '--python'], post: ['--'] };
+  const installed = defaultBlenderPaths({ pinned: pinnedBlenderVersion(R.ROOT) })[0];
+  if (installed) return { cmd: installed, pre: ['--background', '--factory-startup', '--python'], post: ['--'] };
   for (const py of ['python3', 'python']) {
     const r = spawnSync(py, ['-c', 'import bpy'], { stdio: 'ignore' });
     if (r.status === 0) return { cmd: py, pre: [], post: [] };
   }
   const r = spawnSync('blender', ['--version'], { stdio: 'ignore' });
   if (r.status === 0) return { cmd: 'blender', pre: ['--background', '--factory-startup', '--python'], post: ['--'] };
-  throw new Error('no Blender: set BLENDER_EXE, put blender on PATH, or `pip install bpy==5.3.0` (Python 3.13)');
+  throw new Error('no Blender: install Blender 5.3 in its default folder, set BLENDER_EXE, put blender on PATH, or `pip install bpy==5.3.0` (Python 3.13)');
 }
 
 function cmdProcess(o) {
