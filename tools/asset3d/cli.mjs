@@ -219,7 +219,15 @@ function cmdPreview(o) {
     const src = f && R.fileAbs(f);
     if (!src || !fs.existsSync(src)) { console.log(`${a.id}: model file not here, skipped`); continue; }
     const out = path.join(dir, `${a.id}.png`);
-    const r = spawnSync(b.cmd, [...b.pre, script, ...b.post, '--source', src, '--out', out, '--size', String(o.size || 256)], { encoding: 'utf8' });
+    const run = (file) => spawnSync(b.cmd, [...b.pre, script, ...b.post, '--source', file, '--out', out, '--size', String(o.size || 256)], { encoding: 'utf8' });
+    let r = run(src);
+    if (r.status !== 0 && /meshopt/i.test(r.stderr || '')) {
+      // this Blender build cannot read meshopt (gltfpack) files: render an uncompressed temporary copy instead
+      const tmp = path.join(os.tmpdir(), `bp3d-unpacked-${a.id}.glb`);
+      const u = spawnSync(process.execPath, [path.join(path.dirname(fileURLToPath(import.meta.url)), 'meshopt-unpack.mjs'), src, tmp], { encoding: 'utf8' });
+      if (u.status === 0) { r = run(tmp); fs.rmSync(tmp, { force: true }); }
+      else console.log(`${a.id}: meshopt file, could not unpack it (${(u.stderr || '').trim() || 'exit ' + u.status})`);
+    }
     const line = (r.stdout || '').split('\n').find((l) => l.startsWith('BP3D_STATS '));
     if (r.status !== 0 || !line) { console.log(`${a.id}: Blender failed\n${(r.stderr || '').slice(-800)}`); continue; }
     const m = JSON.parse(line.slice(11));

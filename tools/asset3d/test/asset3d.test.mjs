@@ -151,6 +151,34 @@ test('gltf: meshopt ATTRIBUTES streams decode byte for byte like the reference d
   assert.equal(meshoptDecodeAttributes(Buffer.from(fx.streams[1].data, 'base64').subarray(0, 100), fx.streams[1].count, fx.streams[1].stride), null);
 });
 
+test('meshopt-unpack: writes an uncompressed GLB whose views equal the reference decode (skips without three)', async (t) => {
+  const dec = path.resolve(HERE, '../../../apps/special-soldier/node_modules/three/examples/jsm/libs/meshopt_decoder.module.js');
+  if (!fs.existsSync(dec)) return t.skip('run `npm ci` in apps/special-soldier for the reference decoder');
+  const { unpack, readGlb, writeGlb } = await import('../meshopt-unpack.mjs');
+  const fx = JSON.parse(fs.readFileSync(path.join(HERE, 'fixtures', 'meshopt.json'), 'utf8')).streams[1];
+  const comp = Buffer.from(fx.data, 'base64');
+  const raw = Buffer.from('plain bytes!');
+  const json = {
+    asset: { version: '2.0' },
+    extensionsUsed: ['EXT_meshopt_compression'], extensionsRequired: ['EXT_meshopt_compression'],
+    buffers: [{ byteLength: 16 + comp.length }, { byteLength: fx.count * fx.stride, extensions: { EXT_meshopt_compression: { fallback: true } } }],
+    bufferViews: [
+      { buffer: 0, byteOffset: 0, byteLength: raw.length },
+      { buffer: 1, byteOffset: 0, byteLength: fx.count * fx.stride, byteStride: fx.stride,
+        extensions: { EXT_meshopt_compression: { buffer: 0, byteOffset: 16, byteLength: comp.length, byteStride: fx.stride, count: fx.count, mode: 'ATTRIBUTES' } } },
+    ],
+  };
+  const out = await unpack(writeGlb(json, Buffer.concat([raw, Buffer.alloc(4), comp])));
+  const g = readGlb(out);
+  assert.deepEqual(g.json.extensionsUsed, []);
+  assert.equal(g.json.extensionsRequired, undefined);
+  assert.equal(g.json.buffers.length, 1);
+  const view = (i) => { const v = g.json.bufferViews[i]; return g.bin.subarray(v.byteOffset, v.byteOffset + v.byteLength); };
+  assert.equal(view(0).toString(), 'plain bytes!');
+  assert.equal(crypto.createHash('sha256').update(view(1)).digest('hex'), fx.sha256);
+  assert.equal(await unpack(writeGlb({ asset: { version: '2.0' }, buffers: [] }, Buffer.alloc(0))), null);
+});
+
 test('gltf: reads a real file from the repo when it is there (TEAM UP Alien, Quaternius CC0)', (t) => {
   const f = path.resolve(HERE, '../../../../bitpark-portal/public/team-up/assets/chars/Alien.glb');
   if (!fs.existsSync(f)) return t.skip('bitpark-portal not checked out next to robot-platform');
