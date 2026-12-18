@@ -37,6 +37,18 @@ python3 tools/pixelcore/cutout.py $P/shots/mon client/public/sprites mon 30 28 k
 직업은 `heroes.js` 를 main.js 로 두고 `cutout.py $P/shots/hero … hero 25 33 flip warrior mage ranger assassin`. id 순서는 각 페이지의 목록과 같아야 한다.
 스프라이트를 못 불러오면 `WorldScene.makeTextures` 의 코드 그림이 대신 쓰인다 (동작 없이 위아래로만 흔들림).
 
+### 지역 장식 · 바닥 타일
+
+`tools/pixelcore/scenery.js` 한 페이지: `?set=props` 는 장식 12칸 (46×56 실제 픽셀, 발끝 51행: 나무 · 고목 · 전나무 · 바위 · 광석 · 수정 · 꽃 · 약초 · 연못 · 횃불 · 얼음 · 모닥불), `?set=tiles` 는 바닥 15칸 (36×18 픽셀 마름모, 지역 5곳 × 3가지). 프레임이 없으니 한 번만 찍는다.
+
+```bash
+cp tools/pixelcore/scenery.js $P/main.js
+for s in props tiles; do (cd $P && node $S/scripts/shot.mjs "index.html?set=$s" --out shots/$s.png --view final,depth --scale 1 --t 0); done
+python3 tools/pixelcore/cutout.py $P/shots/props client/public/sprites prop 46 56 trim tree oldtree pine rock ore crystal flower herb pond torch ice camp
+python3 tools/pixelcore/cutout.py $P/shots/tiles client/public/sprites tile 36 18 keep $(for z in aether_plains ancient_forest deep_mine frost_canyon world_boss; do echo ${z}_0 ${z}_1 ${z}_2; done)
+```
+`trim` 은 그림만 남기되 발끝을 높이의 0.92 에 둔다 (게임의 origin · 이름표 높이와 맞음). 장식은 코드 그림과 같은 키 (`tree` …) 로, 타일은 `tile_<지역>_<0..2>` 로 불러오고, 없으면 이전 코드 그림 · 단색 마름모가 쓰인다.
+
 ## Unity 장식 모델 (Sculta)
 
 `unity/Tools/sculta/prop_*.sculta` → `prop_*.glb` (저장소에 포함) → `setup-pc.ps1 -Steps models` 가 Blender 로 FBX 로 바꿔 `Assets/Resources/Models/` 에 넣는다.
