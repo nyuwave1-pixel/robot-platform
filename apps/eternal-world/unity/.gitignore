@@ -1,0 +1,13 @@
+# Unity 생성물 (커밋하지 않음)
+EternalWorld/[Ll]ibrary/
+EternalWorld/[Tt]emp/
+EternalWorld/[Oo]bj/
+EternalWorld/[Ll]ogs/
+EternalWorld/[Uu]ser[Ss]ettings/
+EternalWorld/.vs/
+EternalWorld/*.csproj
+EternalWorld/*.sln
+EternalWorld/*.slnx
+Builds/
+*.blend1
+__pycache__/
