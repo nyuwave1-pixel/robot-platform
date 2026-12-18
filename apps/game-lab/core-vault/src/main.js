@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
-import { setupFloor, canStand, lineOfSight, score, grade, CELL, FLOORS, HEARTS, CORE_PICK, GATE_REACH, PULSE, PLAYER_R } from './logic.js';
+import { newRun, stepRun, canStand, frameOf, inputOf, yawStep, encodeInputs, CELL, FLOORS, HEARTS, TPS, INPUT_EVERY } from './logic.js';
 import { WALL, POOL } from './generator.js';
 import { createPortal } from './portal.js';
 
@@ -12,7 +12,7 @@ const PALETTE = {   // BitPark's own colours per floor theme: wall, floor, fog, 
   ancient: [0x6b6153, 0x2e2a25, 0x0d0b09, 0xffc27a], frost: [0x8aa6c1, 0x26323f, 0x070b12, 0x9fd8ff],
   verdant: [0x5d7a4f, 0x23301f, 0x070d06, 0xc9ff9a], molten: [0x7a4636, 0x2a1713, 0x120604, 0xff8a4a], grim: [0x585466, 0x1d1b24, 0x060509, 0xc8a8ff],
 };
-const WALL_H = 3.2, EYE = 1.55, WALK = 3.4, RUN = 5.4;
+const WALL_H = 3.2, EYE = 1.55;
 const $ = (s) => document.querySelector(s);
 
 // ---------------------------------------------------------------- renderer
@@ -51,8 +51,9 @@ const modelsReady = Promise.all([loadModel(1, 'assets/skeleton_minion.glb'), loa
 // ---------------------------------------------------------------- state
 let S = null;              // current floor run
 let world = null;          // THREE.Group of the floor
-let running = false, last = 0;
-const input = { f: 0, s: 0, run: false, yaw: 0, pitch: 0 };
+let running = false, last = 0, acc = 0;
+const input = { f: 0, s: 0, run: false, yaw: 0, pitch: 0, pulse: false };   // pulse: pressed, waiting for the next input frame
+let frames = [], cur = null;                     // input frames sent as the proof; cur = the frame being played
 
 function buildWorld(F) {
   if (world) { scene.remove(world); world.traverse((o) => { o.geometry?.dispose(); if (o.material) [].concat(o.material).forEach((m) => m.dispose()); }); }
@@ -85,7 +86,7 @@ function buildWorld(F) {
   F.gateMesh = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.12, 12, 40), new THREE.MeshStandardMaterial({ color: 0x555566, emissive: 0x000000 }));
   F.gateMesh.position.set(F.gate.x, 1.3, F.gate.z); world.add(F.gateMesh);
   // Sentries
-  F.mobs = F.sentries.map((s, i) => {
+  F.views = F.sentries.map((s) => {
     const src = MODELS[s.tier >= 2 ? 2 : 1];
     const root = src ? cloneSkinned(src.scene) : new THREE.Mesh(new THREE.CapsuleGeometry(0.3, 1, 4, 8), new THREE.MeshStandardMaterial({ color: 0xdddddd }));
     root.position.set(s.x, 0, s.z); world.add(root);
@@ -93,16 +94,14 @@ function buildWorld(F) {
     const clip = (n) => src?.animations.find((a) => a.name === n);
     const play = (n) => { if (!mix || !clip(n)) return; mix.stopAllAction(); mix.clipAction(clip(n)).play(); };
     play('Skeletons_Idle');
-    const speed = 1.6 + F.floor * 0.25 + (s.tier >= 2 ? 0.4 : 0);
-    return { root, mix, play, home: { x: s.x, z: s.z }, x: s.x, z: s.z, speed, stun: 0, mode: 'idle', wander: i * 1.7 };
+    return { root, mix, play, mode: 'idle' };
   });
 }
 
 // ---------------------------------------------------------------- floor flow
 function startFloor(n) {
-  const F = setupFloor(n);
-  Object.assign(F, { hearts: HEARTS, got: 0, t: 0, pulseCd: 0, hurt: 0, px: F.start.x, pz: F.start.z, over: false });
-  S = F; buildWorld(F);
+  const F = newRun(n);
+  S = F; buildWorld(F); frames = []; cur = null; acc = 0; input.pulse = false;
   // face the most open of the four directions, so the first view is a room, not a wall
   input.pitch = 0; input.yaw = [0, Math.PI / 2, Math.PI, -Math.PI / 2].map((y) => {
     let n = 0; while (n < 30 && canStand(F.d, F.px - Math.sin(y) * n * 0.4, F.pz - Math.cos(y) * n * 0.4)) n++; return [n, y];
@@ -112,10 +111,9 @@ function startFloor(n) {
 }
 
 function endFloor(cleared) {
-  running = false; S.over = true;
-  const sec = Math.round(S.t), run = { floor: S.floor, cores: S.got, seconds: sec, hearts: S.hearts, cleared };
-  const sc = cleared ? score(run) : 0, g = grade(run);
-  portal.result({ level: S.floor, score: sc, grade: g, mode: `floor-${S.floor}`, seconds: sec, clear: cleared, proof: null });
+  running = false;
+  const r = S.result, sec = Math.round(r.seconds), sc = r.score, g = r.grade;
+  portal.result({ level: S.floor, score: sc, grade: g, mode: `floor-${S.floor}`, seconds: sec, stars: { S: 3, A: 2, B: 1 }[g] || 0, clear: cleared, proof: cleared ? { inputs: encodeInputs(frames) } : null });
   const best = Math.max(+localStorage.getItem(`${SLUG}-best`) || 0, cleared ? S.floor : 0); localStorage.setItem(`${SLUG}-best`, best);
   document.exitPointerLock?.();
   showOverlay(cleared ? `FLOOR ${S.floor} CLEAR` : 'SIGNAL LOST',
@@ -133,63 +131,41 @@ function showOverlay(title, text, buttons) {
 }
 
 // ---------------------------------------------------------------- frame
-function step(dt) {
-  const F = S; F.t += dt; F.pulseCd = Math.max(0, F.pulseCd - dt); F.hurt = Math.max(0, F.hurt - dt);
-  // player
-  const sp = input.run ? RUN : WALK, sin = Math.sin(input.yaw), cos = Math.cos(input.yaw);
-  let mx = (-sin * input.f + cos * input.s), mz = (-cos * input.f - sin * input.s); const len = Math.hypot(mx, mz);
-  if (len > 1) { mx /= len; mz /= len; }
-  const nx = F.px + mx * sp * dt, nz = F.pz + mz * sp * dt;
-  if (canStand(F.d, nx, F.pz)) F.px = nx;   // per axis, so you slide along walls
-  if (canStand(F.d, F.px, nz)) F.pz = nz;
-  camera.position.set(F.px, EYE + (len ? Math.sin(F.t * (input.run ? 13 : 9)) * 0.04 : 0), F.pz);
+// The rules run in fixed 1/60 s ticks (logic.js stepRun), the same ticks the score server replays; this page only reads
+// input once every INPUT_EVERY ticks into the proof, and draws.
+function tick() {
+  const k = S.tick % INPUT_EVERY;
+  if (k === 0) { cur = frameOf({ f: input.f, s: input.s, run: input.run, pulse: input.pulse, yaw: yawStep(input.yaw) }); input.pulse = false; frames.push(cur); }
+  const inp = inputOf(cur); if (k) inp.pulse = false;
+  for (const e of stepRun(S, inp)) {
+    if (e === 'core') { flash('#5ff0ff'); beep(880, 0.12); hud(); }
+    else if (e === 'pulse') { flash('#a98bff'); beep(320, 0.2); hud(); }
+    else if (e === 'hit') { flash('#ff3b5c'); beep(140, 0.25); hud(); }
+    else if (e === 'clear') { beep(660, 0.3); endFloor(true); }
+    else if (e === 'lost') endFloor(false);
+  }
+}
+function draw(dt) {
+  const F = S, t = F.tick / TPS, moving = input.f || input.s;
+  camera.position.set(F.px, EYE + (moving ? Math.sin(t * (input.run ? 13 : 9)) * 0.04 : 0), F.pz);
   camera.rotation.set(input.pitch, input.yaw, 0);
-  // cores
-  F.coreMeshes.forEach((m, i) => {
-    if (!m.visible) return; m.rotation.y += dt * 1.8; m.position.y = 1.1 + Math.sin(F.t * 2 + i) * 0.1;
-    if (Math.hypot(m.position.x - F.px, m.position.z - F.pz) < CORE_PICK) { m.visible = false; F.got++; flash('#5ff0ff'); beep(880, 0.12); hud(); }
-  });
+  F.coreMeshes.forEach((m, i) => { m.visible = !F.taken[i]; m.rotation.y += dt * 1.8; m.position.y = 1.1 + Math.sin(t * 2 + i) * 0.1; });
   const open = F.got === F.cores.length;
   F.gateMesh.rotation.z += dt * (open ? 2 : 0.3);
   F.gateMesh.material.emissive.set(open ? 0x7a5cff : 0x000000);
-  if (open && Math.hypot(F.gate.x - F.px, F.gate.z - F.pz) < GATE_REACH) { beep(660, 0.3); return endFloor(true); }
-  // sentries
-  for (const m of F.mobs) {
-    m.mix?.update(dt);
-    if (m.stun > 0) { m.stun -= dt; if (m.stun <= 0) { m.mode = 'idle'; m.play('Skeletons_Idle'); } continue; }
-    const dx = F.px - m.x, dz = F.pz - m.z, dist = Math.hypot(dx, dz);
-    const sees = dist < 9 && lineOfSight(F.d, m.x, m.z, F.px, F.pz);
-    let tx = 0, tz = 0, v = 0;
-    if (sees) { tx = dx / dist; tz = dz / dist; v = m.speed; if (m.mode !== 'chase') { m.mode = 'chase'; m.play('Skeletons_Walking'); } }
-    else {
-      m.wander += dt * 0.5; const gx = m.home.x + Math.cos(m.wander) * 1.4 - m.x, gz = m.home.z + Math.sin(m.wander * 1.3) * 1.4 - m.z, gl = Math.hypot(gx, gz);
-      if (gl > 0.2) { tx = gx / gl; tz = gz / gl; v = 0.9; }
-      if (m.mode !== 'patrol') { m.mode = 'patrol'; m.play('Skeletons_Walking'); }
-    }
-    const ax = m.x + tx * v * dt, az = m.z + tz * v * dt;
-    if (canStand(F.d, ax, m.z, 0.3)) m.x = ax; if (canStand(F.d, m.x, az, 0.3)) m.z = az;
-    m.root.position.set(m.x, 0, m.z); if (v) m.root.rotation.y = Math.atan2(tx, tz);
-    if (dist < PLAYER_R + 0.45 && F.hurt <= 0) {
-      F.hearts--; F.hurt = 1.5; flash('#ff3b5c'); beep(140, 0.25); hud();
-      const kx = F.px + (dx / (dist || 1)) * 0.9, kz = F.pz + (dz / (dist || 1)) * 0.9;
-      if (canStand(F.d, kx, kz)) { F.px = kx; F.pz = kz; }
-      if (F.hearts <= 0) return endFloor(false);
-    }
-  }
-  if (Math.floor(F.t * 4) !== Math.floor((F.t - dt) * 4)) hud();
+  F.views.forEach((v, i) => {
+    const m = F.mobs[i]; v.mix?.update(dt); v.root.position.set(m.x, 0, m.z); v.root.rotation.y = Math.atan2(m.tx, m.tz);
+    if (m.mode !== v.mode) { v.mode = m.mode; v.play(m.mode === 'stun' ? 'Hit_A' : m.mode === 'idle' ? 'Skeletons_Idle' : 'Skeletons_Walking'); }
+  });
+  if (Math.floor(t * 4) !== Math.floor((t - dt) * 4)) hud();
 }
 
-function pulse() {
-  if (!running || S.pulseCd > 0) return;
-  S.pulseCd = PULSE.cooldown; flash('#a98bff'); beep(320, 0.2);
-  for (const m of S.mobs) if (Math.hypot(m.x - S.px, m.z - S.pz) < PULSE.radius) { m.stun = PULSE.stun; m.mode = 'stun'; m.play('Hit_A'); }
-  hud();
-}
+function pulse() { if (running && S.pulseCd === 0) input.pulse = true; }
 
 function loop(now) {
   requestAnimationFrame(loop);
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  if (running && !document.hidden) step(dt);
+  if (running && !document.hidden) { acc += dt; while (running && acc >= 1 / TPS) { acc -= 1 / TPS; tick(); } if (S) draw(dt); }
   renderer.render(scene, camera);
   if (S) drawMap();
 }
@@ -200,8 +176,8 @@ function hud() {
   $('#h-floor').textContent = `FLOOR ${S.floor}/${FLOORS}`;
   $('#h-hearts').textContent = '♥'.repeat(Math.max(0, S.hearts)) + '♡'.repeat(Math.max(0, HEARTS - S.hearts));
   $('#h-cores').textContent = `CORE ${S.got}/${S.cores.length}`;
-  $('#h-time').textContent = `${Math.floor(S.t)}s`;
-  $('#h-pulse').textContent = S.pulseCd > 0 ? `PULSE ${Math.ceil(S.pulseCd)}s` : 'PULSE READY';
+  $('#h-time').textContent = `${Math.floor(S.tick / TPS)}s`;
+  $('#h-pulse').textContent = S.pulseCd > 0 ? `PULSE ${Math.ceil(S.pulseCd / TPS)}s` : 'PULSE READY';
   $('#h-pulse').classList.toggle('ready', S.pulseCd <= 0);
   $('#h-hint').textContent = S.got === S.cores.length ? '게이트가 열렸습니다 — 보라색 링으로' : '';
 }
@@ -212,7 +188,7 @@ function drawMap() {
   mctx.fillStyle = 'rgba(255,255,255,.13)';
   for (let y = 0; y < d.H; y++) for (let x = 0; x < d.W; x++) if (d.walkable[y * d.W + x]) mctx.fillRect(x * s, y * s, s, s);
   const dot = (wx, wz, c, r) => { mctx.fillStyle = c; mctx.beginPath(); mctx.arc((wx / CELL + d.W / 2) * s, (wz / CELL + d.H / 2) * s, r, 0, 7); mctx.fill(); };
-  S.coreMeshes.forEach((m) => m.visible && dot(m.position.x, m.position.z, '#5ff0ff', 3));
+  S.cores.forEach((c, i) => !S.taken[i] && dot(c.x, c.z, '#5ff0ff', 3));
   dot(S.gate.x, S.gate.z, S.got === S.cores.length ? '#a98bff' : '#555', 4);
   dot(S.px, S.pz, '#ffd23f', 3.5);
 }
@@ -267,4 +243,4 @@ modelsReady.then(() => {
   showOverlay('CORE VAULT', `봉인된 금고의 비트 코어를 모두 모으고 게이트로 탈출하세요. 해골 파수꾼에게 닿으면 하트를 잃습니다.${best ? ` 최고 기록: ${best}층` : ''}`,
     [['1층 시작', () => startFloor(1)], ...(best && best < FLOORS ? [[`${best + 1}층부터`, () => startFloor(best + 1)]] : [])]);
 });
-window.__coreVault = { get state() { return S; }, input, startFloor };   // for automated play tests
+window.__coreVault = { get state() { return S; }, get frames() { return frames; }, input, startFloor };   // for automated play tests

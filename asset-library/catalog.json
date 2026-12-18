@@ -105,7 +105,35 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 40000,
+            "ratio": 0.34,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 40000,
+            "ratio": 0.34,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 40000,
+            "ratio": 0.34,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-ANM-000002",
@@ -168,7 +196,35 @@
       "previews": [],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 40000,
+            "ratio": null,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 40000,
+            "ratio": null,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 40000,
+            "ratio": null,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000001",
@@ -232,7 +288,37 @@
         "not approved (status processed)",
         "licence Higgsfield-Generated needs a person's review note (approve --license-note)"
       ],
-      "shippable": false
+      "shippable": false,
+      "budget": {
+        "status": "over",
+        "profile": "fps",
+        "profileSource": "game",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 20000,
+            "ratio": 0.83,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 15000,
+            "ratio": 1.11,
+            "over": [
+              "triangles 16638 > 15000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 40000,
+            "ratio": 0.42,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000002",
@@ -296,7 +382,35 @@
         "not approved (status processed)",
         "licence Higgsfield-Generated needs a person's review note (approve --license-note)"
       ],
-      "shippable": false
+      "shippable": false,
+      "budget": {
+        "status": "ok",
+        "profile": "fps",
+        "profileSource": "game",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 20000,
+            "ratio": 0.62,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 15000,
+            "ratio": 0.83,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 40000,
+            "ratio": 0.31,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000003",
@@ -360,7 +474,35 @@
         "not approved (status processed)",
         "licence Higgsfield-Generated needs a person's review note (approve --license-note)"
       ],
-      "shippable": false
+      "shippable": false,
+      "budget": {
+        "status": "ok",
+        "profile": "fps",
+        "profileSource": "game",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 20000,
+            "ratio": 0.62,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 15000,
+            "ratio": 0.83,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 40000,
+            "ratio": 0.31,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000004",
@@ -424,7 +566,35 @@
         "not approved (status processed)",
         "licence Higgsfield-Generated needs a person's review note (approve --license-note)"
       ],
-      "shippable": false
+      "shippable": false,
+      "budget": {
+        "status": "ok",
+        "profile": "fps",
+        "profileSource": "game",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 20000,
+            "ratio": 0.62,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 15000,
+            "ratio": 0.83,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 40000,
+            "ratio": 0.31,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000005",
@@ -488,7 +658,35 @@
         "not approved (status processed)",
         "licence Higgsfield-Generated needs a person's review note (approve --license-note)"
       ],
-      "shippable": false
+      "shippable": false,
+      "budget": {
+        "status": "ok",
+        "profile": "fps",
+        "profileSource": "game",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 20000,
+            "ratio": 0.62,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 15000,
+            "ratio": 0.83,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 40000,
+            "ratio": 0.31,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000006",
@@ -552,7 +750,35 @@
         "not approved (status processed)",
         "licence Higgsfield-Generated needs a person's review note (approve --license-note)"
       ],
-      "shippable": false
+      "shippable": false,
+      "budget": {
+        "status": "ok",
+        "profile": "fps",
+        "profileSource": "game",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 20000,
+            "ratio": 0.62,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 15000,
+            "ratio": 0.83,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 40000,
+            "ratio": 0.31,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000007",
@@ -616,7 +842,35 @@
         "not approved (status processed)",
         "licence Higgsfield-Generated needs a person's review note (approve --license-note)"
       ],
-      "shippable": false
+      "shippable": false,
+      "budget": {
+        "status": "ok",
+        "profile": "fps",
+        "profileSource": "game",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 20000,
+            "ratio": 0.62,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 15000,
+            "ratio": 0.82,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 40000,
+            "ratio": 0.31,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000008",
@@ -685,7 +939,35 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "fps",
+        "profileSource": "game",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 20000,
+            "ratio": 0.11,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 15000,
+            "ratio": 0.15,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 40000,
+            "ratio": 0.05,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000009",
@@ -754,7 +1036,35 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "casual",
+        "profileSource": "game",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.34,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 0.43,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 0.21,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000010",
@@ -823,7 +1133,35 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "casual",
+        "profileSource": "game",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.3,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 0.38,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 0.19,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000011",
@@ -892,7 +1230,35 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "casual",
+        "profileSource": "game",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.21,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 0.26,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 0.13,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000012",
@@ -961,7 +1327,35 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "casual",
+        "profileSource": "game",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.36,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 0.46,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 0.23,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000013",
@@ -1030,7 +1424,35 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "casual",
+        "profileSource": "game",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.19,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 0.24,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 0.12,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000014",
@@ -1099,7 +1521,35 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "casual",
+        "profileSource": "game",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.24,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 0.29,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 0.15,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000015",
@@ -1168,7 +1618,35 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "casual",
+        "profileSource": "game",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.2,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 0.25,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 0.13,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000016",
@@ -1237,7 +1715,35 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "casual",
+        "profileSource": "game",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.17,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 0.22,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 0.11,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000017",
@@ -1306,7 +1812,35 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "casual",
+        "profileSource": "game",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.29,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 0.36,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 0.18,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000018",
@@ -1375,7 +1909,35 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "casual",
+        "profileSource": "game",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.21,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 0.26,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 0.13,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000019",
@@ -1444,7 +2006,35 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "casual",
+        "profileSource": "game",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.26,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 0.33,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 0.16,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000020",
@@ -1513,7 +2103,35 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "casual",
+        "profileSource": "game",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.26,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 0.32,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 0.16,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000021",
@@ -1564,7 +2182,35 @@
         "licence LicenseRef-LegalMark-Cesium: quarantine (licence \"LicenseRef-LegalMark-Cesium\" is not in the policy table)",
         "no processed file"
       ],
-      "shippable": false
+      "shippable": false,
+      "budget": {
+        "status": "ok",
+        "profile": "mmorpg",
+        "profileSource": "asset",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 15000,
+            "ratio": 0.31,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 12000,
+            "ratio": 0.39,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 30000,
+            "ratio": 0.16,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000022",
@@ -1619,10 +2265,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-CHR-000022.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "casual",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 30000,
+            "ratio": 0.04,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 30000,
+            "ratio": 0.04,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 30000,
+            "ratio": 0.04,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000023",
@@ -1677,10 +2353,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-CHR-000023.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "casual",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 30000,
+            "ratio": 0.03,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 30000,
+            "ratio": 0.03,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 30000,
+            "ratio": 0.03,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000024",
@@ -1735,10 +2441,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-CHR-000024.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "casual",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 30000,
+            "ratio": 0.11,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 30000,
+            "ratio": 0.11,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 30000,
+            "ratio": 0.11,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000025",
@@ -1793,10 +2529,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-CHR-000025.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "casual",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 30000,
+            "ratio": 0.04,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 30000,
+            "ratio": 0.04,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 30000,
+            "ratio": 0.04,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000026",
@@ -1851,10 +2617,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-CHR-000026.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "casual",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 30000,
+            "ratio": 0.06,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 30000,
+            "ratio": 0.06,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 30000,
+            "ratio": 0.06,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000027",
@@ -1914,13 +2710,51 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-CHR-000027.png"
+      ],
       "version": 1,
       "blockers": [
         "not approved (status processed)",
         "licence Higgsfield-Generated needs a person's review note (approve --license-note)"
       ],
-      "shippable": false
+      "shippable": false,
+      "budget": {
+        "status": "over",
+        "profile": "casual",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 6.22,
+            "over": [
+              "triangles 31085 > 5000",
+              "texture 1024 > 512"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 7.77,
+            "over": [
+              "triangles 31085 > 4000",
+              "texture 1024 > 512"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 3.89,
+            "over": [
+              "triangles 31085 > 8000"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000028",
@@ -1981,13 +2815,51 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-CHR-000028.png"
+      ],
       "version": 1,
       "blockers": [
         "not approved (status processed)",
         "licence Higgsfield-Generated needs a person's review note (approve --license-note)"
       ],
-      "shippable": false
+      "shippable": false,
+      "budget": {
+        "status": "over",
+        "profile": "casual",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 3.71,
+            "over": [
+              "triangles 18548 > 5000",
+              "texture 1024 > 512"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 4.64,
+            "over": [
+              "triangles 18548 > 4000",
+              "texture 1024 > 512"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 2.32,
+            "over": [
+              "triangles 18548 > 8000"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000029",
@@ -2047,13 +2919,51 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-CHR-000029.png"
+      ],
       "version": 1,
       "blockers": [
         "not approved (status processed)",
         "licence Higgsfield-Generated needs a person's review note (approve --license-note)"
       ],
-      "shippable": false
+      "shippable": false,
+      "budget": {
+        "status": "over",
+        "profile": "casual",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 6.18,
+            "over": [
+              "triangles 30877 > 5000",
+              "texture 1024 > 512"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 7.72,
+            "over": [
+              "triangles 30877 > 4000",
+              "texture 1024 > 512"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 3.86,
+            "over": [
+              "triangles 30877 > 8000"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000030",
@@ -2114,13 +3024,51 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-CHR-000030.png"
+      ],
       "version": 1,
       "blockers": [
         "not approved (status processed)",
         "licence Higgsfield-Generated needs a person's review note (approve --license-note)"
       ],
-      "shippable": false
+      "shippable": false,
+      "budget": {
+        "status": "over",
+        "profile": "casual",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 3.73,
+            "over": [
+              "triangles 18636 > 5000",
+              "texture 1024 > 512"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 4.66,
+            "over": [
+              "triangles 18636 > 4000",
+              "texture 1024 > 512"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 2.33,
+            "over": [
+              "triangles 18636 > 8000"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000031",
@@ -2181,13 +3129,51 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-CHR-000031.png"
+      ],
       "version": 1,
       "blockers": [
         "not approved (status processed)",
         "licence Higgsfield-Generated needs a person's review note (approve --license-note)"
       ],
-      "shippable": false
+      "shippable": false,
+      "budget": {
+        "status": "over",
+        "profile": "casual",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 3.66,
+            "over": [
+              "triangles 18286 > 5000",
+              "texture 1024 > 512"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 4.57,
+            "over": [
+              "triangles 18286 > 4000",
+              "texture 1024 > 512"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 2.29,
+            "over": [
+              "triangles 18286 > 8000"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000032",
@@ -2248,13 +3234,51 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-CHR-000032.png"
+      ],
       "version": 1,
       "blockers": [
         "not approved (status processed)",
         "licence Higgsfield-Generated needs a person's review note (approve --license-note)"
       ],
-      "shippable": false
+      "shippable": false,
+      "budget": {
+        "status": "over",
+        "profile": "casual",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 3.74,
+            "over": [
+              "triangles 18698 > 5000",
+              "texture 1024 > 512"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 4.67,
+            "over": [
+              "triangles 18698 > 4000",
+              "texture 1024 > 512"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 2.34,
+            "over": [
+              "triangles 18698 > 8000"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000033",
@@ -2314,13 +3338,51 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-CHR-000033.png"
+      ],
       "version": 1,
       "blockers": [
         "not approved (status processed)",
         "licence Higgsfield-Generated needs a person's review note (approve --license-note)"
       ],
-      "shippable": false
+      "shippable": false,
+      "budget": {
+        "status": "over",
+        "profile": "casual",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 6.19,
+            "over": [
+              "triangles 30951 > 5000",
+              "texture 1024 > 512"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 7.74,
+            "over": [
+              "triangles 30951 > 4000",
+              "texture 1024 > 512"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 3.87,
+            "over": [
+              "triangles 30951 > 8000"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000034",
@@ -2380,13 +3442,51 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-CHR-000034.png"
+      ],
       "version": 1,
       "blockers": [
         "not approved (status processed)",
         "licence Higgsfield-Generated needs a person's review note (approve --license-note)"
       ],
-      "shippable": false
+      "shippable": false,
+      "budget": {
+        "status": "over",
+        "profile": "casual",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 6.19,
+            "over": [
+              "triangles 30934 > 5000",
+              "texture 1024 > 512"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 7.73,
+            "over": [
+              "triangles 30934 > 4000",
+              "texture 1024 > 512"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 3.87,
+            "over": [
+              "triangles 30934 > 8000"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000035",
@@ -2446,13 +3546,51 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-CHR-000035.png"
+      ],
       "version": 1,
       "blockers": [
         "not approved (status processed)",
         "licence Higgsfield-Generated needs a person's review note (approve --license-note)"
       ],
-      "shippable": false
+      "shippable": false,
+      "budget": {
+        "status": "over",
+        "profile": "casual",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 6.23,
+            "over": [
+              "triangles 31137 > 5000",
+              "texture 1024 > 512"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 7.78,
+            "over": [
+              "triangles 31137 > 4000",
+              "texture 1024 > 512"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 3.89,
+            "over": [
+              "triangles 31137 > 8000"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000036",
@@ -2507,10 +3645,51 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-CHR-000036.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "over",
+        "profile": "casual",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 6.27,
+            "over": [
+              "triangles 31337 > 5000",
+              "texture 1024 > 512",
+              "bones 65 > 40"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 7.83,
+            "over": [
+              "triangles 31337 > 4000",
+              "texture 1024 > 512",
+              "bones 65 > 40"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 3.92,
+            "over": [
+              "triangles 31337 > 8000",
+              "bones 65 > 40"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000037",
@@ -2565,10 +3744,51 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-CHR-000037.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "over",
+        "profile": "casual",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 5.27,
+            "over": [
+              "triangles 26331 > 5000",
+              "texture 1024 > 512",
+              "bones 65 > 40"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 6.58,
+            "over": [
+              "triangles 26331 > 4000",
+              "texture 1024 > 512",
+              "bones 65 > 40"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 3.29,
+            "over": [
+              "triangles 26331 > 8000",
+              "bones 65 > 40"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000038",
@@ -2630,13 +3850,51 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-CHR-000038.png"
+      ],
       "version": 1,
       "blockers": [
         "not approved (status processed)",
         "licence Higgsfield-Generated needs a person's review note (approve --license-note)"
       ],
-      "shippable": false
+      "shippable": false,
+      "budget": {
+        "status": "over",
+        "profile": "casual",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 6.18,
+            "over": [
+              "triangles 30889 > 5000",
+              "texture 1024 > 512"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 7.72,
+            "over": [
+              "triangles 30889 > 4000",
+              "texture 1024 > 512"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 3.86,
+            "over": [
+              "triangles 30889 > 8000"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000039",
@@ -2702,7 +3960,35 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "casual",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.24,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 0.3,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 0.15,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000040",
@@ -2768,7 +4054,35 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "casual",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.3,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 0.37,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 0.19,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000041",
@@ -2838,7 +4152,35 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "casual",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.09,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 0.11,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 0.06,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000042",
@@ -2908,7 +4250,35 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "casual",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.27,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 0.34,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 0.17,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000043",
@@ -2978,7 +4348,35 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "casual",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.32,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 0.4,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 0.2,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000044",
@@ -3048,7 +4446,35 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "casual",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.26,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 0.32,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 0.16,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000045",
@@ -3114,7 +4540,35 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "casual",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.32,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 0.39,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 0.2,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000046",
@@ -3184,7 +4638,35 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "casual",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.33,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 0.41,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 0.2,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-CHR-000047",
@@ -3250,7 +4732,35 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "casual",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.32,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 0.4,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 0.2,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-ENV-000001",
@@ -3313,7 +4823,42 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "over",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 15000,
+            "ratio": 6.97,
+            "over": [
+              "triangles 104528 > 15000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 15000,
+            "ratio": 6.97,
+            "over": [
+              "triangles 104528 > 15000",
+              "draw calls 358 > 300"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 15000,
+            "ratio": 6.97,
+            "over": [
+              "triangles 104528 > 15000"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-ENV-000002",
@@ -3375,7 +4920,35 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 15000,
+            "ratio": 0.08,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 15000,
+            "ratio": 0.08,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 15000,
+            "ratio": 0.08,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-ENV-000003",
@@ -3435,7 +5008,35 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 15000,
+            "ratio": 0.09,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 15000,
+            "ratio": 0.09,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 15000,
+            "ratio": 0.09,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-ENV-000004",
@@ -3490,10 +5091,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-ENV-000004.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 15000,
+            "ratio": 0.03,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 15000,
+            "ratio": 0.03,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 15000,
+            "ratio": 0.03,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-ENV-000005",
@@ -3548,10 +5179,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-ENV-000005.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 15000,
+            "ratio": 0.03,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 15000,
+            "ratio": 0.03,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 15000,
+            "ratio": 0.03,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-ENV-000006",
@@ -3606,10 +5267,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-ENV-000006.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 15000,
+            "ratio": 0.02,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 15000,
+            "ratio": 0.02,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 15000,
+            "ratio": 0.02,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-ENV-000007",
@@ -3664,10 +5355,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-ENV-000007.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 15000,
+            "ratio": 0.12,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 15000,
+            "ratio": 0.12,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 15000,
+            "ratio": 0.12,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-ENV-000008",
@@ -3722,10 +5443,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-ENV-000008.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 15000,
+            "ratio": 0.02,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 15000,
+            "ratio": 0.02,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 15000,
+            "ratio": 0.02,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-ENV-000009",
@@ -3780,10 +5531,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-ENV-000009.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 15000,
+            "ratio": 0.01,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 15000,
+            "ratio": 0.01,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 15000,
+            "ratio": 0.01,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-ITM-000001",
@@ -3793,7 +5574,7 @@
       "stage": "quarantine",
       "approval": "pending",
       "approvedBy": null,
-      "author": "3dj.app (account not recorded)",
+      "author": "BIT PARK portal session, designed with 3dj.app parametric CAD (Neural Deep Network Ltd)",
       "sourceUrl": "",
       "origin": "ai-other",
       "games": [
@@ -3847,7 +5628,41 @@
         "not approved (status quarantine)",
         "licence UNKNOWN: quarantine (licence unknown)"
       ],
-      "shippable": false
+      "shippable": false,
+      "budget": {
+        "status": "over",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 2.67,
+            "over": [
+              "triangles 13360 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 2.67,
+            "over": [
+              "triangles 13360 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 2.67,
+            "over": [
+              "triangles 13360 > 5000"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-ITM-000002",
@@ -3857,7 +5672,7 @@
       "stage": "quarantine",
       "approval": "pending",
       "approvedBy": null,
-      "author": "3dj.app (account not recorded)",
+      "author": "BIT PARK portal session, designed with 3dj.app parametric CAD (Neural Deep Network Ltd)",
       "sourceUrl": "",
       "origin": "ai-other",
       "games": [
@@ -3911,16 +5726,50 @@
         "not approved (status quarantine)",
         "licence UNKNOWN: quarantine (licence unknown)"
       ],
-      "shippable": false
+      "shippable": false,
+      "budget": {
+        "status": "over",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 2.67,
+            "over": [
+              "triangles 13360 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 2.67,
+            "over": [
+              "triangles 13360 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 2.67,
+            "over": [
+              "triangles 13360 > 5000"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PET-000001",
       "name": "Fox",
       "category": "PET",
       "profile": "casual",
-      "stage": "processed",
-      "approval": "pending",
-      "approvedBy": null,
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "박종현",
       "author": "PixelMannen (model, CC0); tomkranis (rig and animation, CC-BY 4.0); @AsoboStudio and @scurest (glTF conversion, CC-BY 4.0)",
       "sourceUrl": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox",
       "origin": "free-library",
@@ -3967,30 +5816,60 @@
         {
           "role": "processed",
           "repo": "robot-platform",
-          "path": "AssetSource/Processed/BP-PET-000001/SK_Fox.fbx",
+          "path": "AssetSource/Approved/BP-PET-000001/SK_Fox.fbx",
           "format": "fbx",
           "bytes": 870108,
           "sha256": "adacfbaea0ff486deceac4120dccb7e73b659fded4b8b69e236eee4f2dd062dd",
-          "committed": false
+          "committed": true
         },
         {
           "role": "web-glb",
           "repo": "robot-platform",
-          "path": "AssetSource/Processed/BP-PET-000001/SK_Fox.glb",
+          "path": "AssetSource/Approved/BP-PET-000001/SK_Fox.glb",
           "format": "glb",
           "bytes": 231076,
           "sha256": "dc0bedc52094e18b89a7b44369725ee3953bab17f9a55679c325895ec9c87838",
-          "committed": false
+          "committed": true
         }
       ],
       "previews": [
-        "previews/BP-PET-000001.png"
+        "AssetSource/Approved/BP-PET-000001/BP-PET-000001.png"
       ],
-      "version": 1,
-      "blockers": [
-        "not approved (status processed)"
-      ],
-      "shippable": false
+      "version": 2,
+      "blockers": [],
+      "shippable": true,
+      "budget": {
+        "status": "over",
+        "profile": "casual",
+        "profileSource": "asset",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.12,
+            "over": [
+              "texture 1024 > 512"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 0.14,
+            "over": [
+              "texture 1024 > 512"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 0.07,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PET-000002",
@@ -4051,10 +5930,46 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PET-000002.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "over",
+        "profile": "casual",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.37,
+            "over": [
+              "bones 51 > 40"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 0.46,
+            "over": [
+              "bones 51 > 40"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 0.23,
+            "over": [
+              "bones 51 > 40"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PET-000003",
@@ -4115,10 +6030,46 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PET-000003.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "over",
+        "profile": "casual",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.38,
+            "over": [
+              "bones 49 > 40"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 0.48,
+            "over": [
+              "bones 49 > 40"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 0.24,
+            "over": [
+              "bones 49 > 40"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PET-000004",
@@ -4179,19 +6130,55 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PET-000004.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "over",
+        "profile": "casual",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.39,
+            "over": [
+              "bones 46 > 40"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 4000,
+            "ratio": 0.49,
+            "over": [
+              "bones 46 > 40"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 8000,
+            "ratio": 0.24,
+            "over": [
+              "bones 46 > 40"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000001",
       "name": "Steel Barrel",
       "category": "PRP",
       "profile": "prop",
-      "stage": "processed",
-      "approval": "pending",
-      "approvedBy": null,
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "박종현",
       "author": "Jorge Camacho",
       "sourceUrl": "https://polyhaven.com/a/Barrel_01",
       "origin": "free-library",
@@ -4214,7 +6201,7 @@
       },
       "stats": {
         "tris": 2682,
-        "textureMax": 0,
+        "textureMax": 1024,
         "rig": "none",
         "bones": 0,
         "clips": [],
@@ -4229,39 +6216,65 @@
         {
           "role": "processed",
           "repo": "robot-platform",
-          "path": "AssetSource/Processed/BP-PRP-000001/SM_SteelBarrel.fbx",
+          "path": "AssetSource/Approved/BP-PRP-000001/SM_SteelBarrel.fbx",
           "format": "fbx",
           "bytes": 667564,
           "sha256": "718571db103f2cea662de52125d8a48d488023a4c418da6561a0bbef3f0440b0",
-          "committed": false
+          "committed": true
         },
         {
           "role": "web-glb",
           "repo": "robot-platform",
-          "path": "AssetSource/Processed/BP-PRP-000001/SM_SteelBarrel.glb",
+          "path": "AssetSource/Approved/BP-PRP-000001/SM_SteelBarrel.glb",
           "format": "glb",
           "bytes": 384900,
           "sha256": "1be1ec419ce129b18b63c8ac77739aaf0199291bb8402b3b8c8f4e75e8a0dbd3",
-          "committed": false
+          "committed": true
         }
       ],
       "previews": [
-        "previews/BP-PRP-000001.png"
+        "AssetSource/Approved/BP-PRP-000001/BP-PRP-000001.png"
       ],
-      "version": 1,
-      "blockers": [
-        "not approved (status processed)"
-      ],
-      "shippable": false
+      "version": 2,
+      "blockers": [],
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "asset",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.54,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.54,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.54,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000002",
       "name": "Wooden Chair",
       "category": "PRP",
       "profile": "prop",
-      "stage": "processed",
-      "approval": "pending",
-      "approvedBy": null,
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "박종현",
       "author": "Jake Mobley",
       "sourceUrl": "https://polyhaven.com/a/WoodenChair_01",
       "origin": "free-library",
@@ -4298,30 +6311,56 @@
         {
           "role": "processed",
           "repo": "robot-platform",
-          "path": "AssetSource/Processed/BP-PRP-000002/SM_WoodenChair.fbx",
+          "path": "AssetSource/Approved/BP-PRP-000002/SM_WoodenChair.fbx",
           "format": "fbx",
           "bytes": 1495356,
           "sha256": "440ec13491dd52e46bc6193749e11b0a042d93cc4c16aed123eff8b3294d3dcb",
-          "committed": false
+          "committed": true
         },
         {
           "role": "web-glb",
           "repo": "robot-platform",
-          "path": "AssetSource/Processed/BP-PRP-000002/SM_WoodenChair.glb",
+          "path": "AssetSource/Approved/BP-PRP-000002/SM_WoodenChair.glb",
           "format": "glb",
           "bytes": 478028,
           "sha256": "7fb3e8ddbc71c97ea1f146f11eed2c7e47fddab33fa84065d380289630d52715",
-          "committed": false
+          "committed": true
         }
       ],
       "previews": [
-        "previews/BP-PRP-000002.png"
+        "AssetSource/Approved/BP-PRP-000002/BP-PRP-000002.png"
       ],
-      "version": 1,
-      "blockers": [
-        "not approved (status processed)"
-      ],
-      "shippable": false
+      "version": 2,
+      "blockers": [],
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "asset",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.98,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.98,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.98,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000003",
@@ -4381,7 +6420,35 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.24,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.24,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.24,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000004",
@@ -4441,7 +6508,35 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.06,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.06,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.06,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000005",
@@ -4501,7 +6596,35 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.04,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.04,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.04,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000006",
@@ -4561,16 +6684,44 @@
       ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.01,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.01,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.01,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000007",
       "name": "Wooden Crate 01",
       "category": "PRP",
       "profile": "prop",
-      "stage": "processed",
-      "approval": "pending",
-      "approvedBy": null,
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "박종현",
       "author": "James Ray Cock",
       "sourceUrl": "https://polyhaven.com/a/wooden_crate_01",
       "origin": "free-library",
@@ -4615,30 +6766,62 @@
         {
           "role": "processed",
           "repo": "robot-platform",
-          "path": "AssetSource/Processed/BP-PRP-000007/SM_WoodenCrate01.fbx",
+          "path": "AssetSource/Approved/BP-PRP-000007/SM_WoodenCrate01.fbx",
           "format": "fbx",
           "bytes": 1511148,
           "sha256": "bad2e8dd3ce54d5584f11ff0c2248c974c99927dd3beacf27e25dcb48c95ee46",
-          "committed": false
+          "committed": true
         },
         {
           "role": "web-glb",
           "repo": "robot-platform",
-          "path": "AssetSource/Processed/BP-PRP-000007/SM_WoodenCrate01.glb",
+          "path": "AssetSource/Approved/BP-PRP-000007/SM_WoodenCrate01.glb",
           "format": "glb",
           "bytes": 501772,
           "sha256": "49e13707a6ea069b708938c5ebf051ab5d597c5b8063b2b56c478293679eb2c2",
-          "committed": false
+          "committed": true
         }
       ],
       "previews": [
-        "previews/BP-PRP-000007.png"
+        "AssetSource/Approved/BP-PRP-000007/BP-PRP-000007.png"
       ],
-      "version": 1,
-      "blockers": [
-        "not approved (status processed)"
-      ],
-      "shippable": false
+      "version": 2,
+      "blockers": [],
+      "shippable": true,
+      "budget": {
+        "status": "over",
+        "profile": "prop",
+        "profileSource": "asset",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 1.32,
+            "over": [
+              "triangles 6576 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 1.32,
+            "over": [
+              "triangles 6576 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 1.32,
+            "over": [
+              "triangles 6576 > 5000"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000008",
@@ -4693,10 +6876,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000008.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.5,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.5,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.5,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000009",
@@ -4751,10 +6964,46 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000009.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "over",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 1.07,
+            "over": [
+              "triangles 5328 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 1.07,
+            "over": [
+              "triangles 5328 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 1.07,
+            "over": [
+              "triangles 5328 > 5000"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000010",
@@ -4809,10 +7058,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000010.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.02,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.02,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.02,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000011",
@@ -4867,10 +7146,46 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000011.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "over",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 1.02,
+            "over": [
+              "triangles 5088 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 1.02,
+            "over": [
+              "triangles 5088 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 1.02,
+            "over": [
+              "triangles 5088 > 5000"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000012",
@@ -4925,10 +7240,46 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000012.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "over",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 3,
+            "over": [
+              "triangles 15020 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 3,
+            "over": [
+              "triangles 15020 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 3,
+            "over": [
+              "triangles 15020 > 5000"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000013",
@@ -4983,10 +7334,46 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000013.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "over",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 1.69,
+            "over": [
+              "triangles 8452 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 1.69,
+            "over": [
+              "triangles 8452 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 1.69,
+            "over": [
+              "triangles 8452 > 5000"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000014",
@@ -5041,10 +7428,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000014.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.02,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.02,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.02,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000015",
@@ -5099,10 +7516,46 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000015.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "over",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 1.2,
+            "over": [
+              "triangles 5984 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 1.2,
+            "over": [
+              "triangles 5984 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 1.2,
+            "over": [
+              "triangles 5984 > 5000"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000016",
@@ -5157,10 +7610,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000016.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.04,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.04,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.04,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000017",
@@ -5215,10 +7698,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000017.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.59,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.59,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.59,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000018",
@@ -5273,10 +7786,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000018.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.04,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.04,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.04,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000019",
@@ -5331,10 +7874,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000019.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.04,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.04,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.04,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000020",
@@ -5389,10 +7962,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000020.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.47,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.47,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.47,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000021",
@@ -5447,10 +8050,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000021.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.78,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.78,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.78,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000022",
@@ -5505,10 +8138,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000022.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.05,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.05,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.05,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000023",
@@ -5563,10 +8226,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000023.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.01,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.01,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.01,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000024",
@@ -5621,10 +8314,46 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000024.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "over",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 1.27,
+            "over": [
+              "triangles 6340 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 1.27,
+            "over": [
+              "triangles 6340 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 1.27,
+            "over": [
+              "triangles 6340 > 5000"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000025",
@@ -5679,10 +8408,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000025.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.03,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.03,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.03,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000026",
@@ -5737,10 +8496,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000026.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.36,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.36,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.36,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000027",
@@ -5795,10 +8584,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000027.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.46,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.46,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.46,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000028",
@@ -5853,10 +8672,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000028.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.04,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.04,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.04,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000029",
@@ -5911,10 +8760,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000029.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.27,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.27,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.27,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000030",
@@ -5969,10 +8848,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000030.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.02,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.02,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.02,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000031",
@@ -6027,10 +8936,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000031.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.77,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.77,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.77,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000032",
@@ -6085,10 +9024,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000032.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.4,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.4,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.4,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000033",
@@ -6143,10 +9112,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000033.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.01,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.01,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.01,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000034",
@@ -6201,10 +9200,46 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000034.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "over",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 1.16,
+            "over": [
+              "triangles 5804 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 1.16,
+            "over": [
+              "triangles 5804 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 1.16,
+            "over": [
+              "triangles 5804 > 5000"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000035",
@@ -6259,10 +9294,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000035.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.09,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.09,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.09,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000036",
@@ -6317,10 +9382,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000036.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.04,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.04,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.04,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000037",
@@ -6375,10 +9470,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000037.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.54,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.54,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.54,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000038",
@@ -6433,10 +9558,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000038.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.01,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.01,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.01,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000039",
@@ -6491,10 +9646,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000039.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.03,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.03,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.03,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000040",
@@ -6549,10 +9734,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000040.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.02,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.02,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.02,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000041",
@@ -6607,10 +9822,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000041.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.74,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.74,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.74,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000042",
@@ -6665,10 +9910,46 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000042.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "over",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 1.4,
+            "over": [
+              "triangles 6976 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 1.4,
+            "over": [
+              "triangles 6976 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 1.4,
+            "over": [
+              "triangles 6976 > 5000"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000043",
@@ -6723,10 +10004,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000043.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.46,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.46,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.46,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000044",
@@ -6781,10 +10092,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000044.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.59,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.59,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.59,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000045",
@@ -6839,10 +10180,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000045.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.85,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.85,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.85,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000046",
@@ -6897,10 +10268,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000046.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.6,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.6,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.6,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000047",
@@ -6955,10 +10356,46 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000047.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "over",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 1.03,
+            "over": [
+              "triangles 5156 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 1.03,
+            "over": [
+              "triangles 5156 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 1.03,
+            "over": [
+              "triangles 5156 > 5000"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000048",
@@ -7013,10 +10450,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000048.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.46,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.46,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.46,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000049",
@@ -7071,10 +10538,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000049.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.9,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.9,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.9,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000050",
@@ -7129,10 +10626,46 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000050.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "over",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 1.29,
+            "over": [
+              "triangles 6452 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 1.29,
+            "over": [
+              "triangles 6452 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 1.29,
+            "over": [
+              "triangles 6452 > 5000"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000051",
@@ -7187,10 +10720,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000051.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.62,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.62,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.62,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000052",
@@ -7245,10 +10808,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000052.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.11,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.11,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.11,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000053",
@@ -7303,10 +10896,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000053.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.89,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.89,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.89,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000054",
@@ -7361,10 +10984,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000054.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.5,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.5,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.5,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000055",
@@ -7419,10 +11072,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000055.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.16,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.16,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.16,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000056",
@@ -7477,10 +11160,46 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000056.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "over",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 1.14,
+            "over": [
+              "triangles 5696 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 1.14,
+            "over": [
+              "triangles 5696 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 1.14,
+            "over": [
+              "triangles 5696 > 5000"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000057",
@@ -7535,10 +11254,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000057.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.48,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.48,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.48,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000058",
@@ -7593,10 +11342,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000058.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.9,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.9,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.9,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000059",
@@ -7651,10 +11430,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000059.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.52,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.52,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.52,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000060",
@@ -7709,10 +11518,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000060.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.43,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.43,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.43,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000061",
@@ -7767,10 +11606,46 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000061.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "over",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 1.75,
+            "over": [
+              "triangles 8752 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 1.75,
+            "over": [
+              "triangles 8752 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 1.75,
+            "over": [
+              "triangles 8752 > 5000"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000062",
@@ -7825,10 +11700,46 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000062.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "over",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 2.56,
+            "over": [
+              "triangles 12792 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 2.56,
+            "over": [
+              "triangles 12792 > 5000"
+            ],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 2.56,
+            "over": [
+              "triangles 12792 > 5000"
+            ],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000063",
@@ -7883,10 +11794,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000063.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.59,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.59,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.59,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000064",
@@ -7941,10 +11882,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000064.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.74,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.74,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.74,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000065",
@@ -7999,10 +11970,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000065.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.43,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.43,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.43,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000066",
@@ -8057,10 +12058,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000066.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.56,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.56,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.56,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000067",
@@ -8115,20 +12146,50 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000067.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.53,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.53,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.53,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000068",
       "name": "BEAUTY LIFE sofa_2",
       "category": "PRP",
       "profile": "",
-      "stage": "quarantine",
+      "stage": "processed",
       "approval": "pending",
       "approvedBy": null,
-      "author": "unknown",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
       "sourceUrl": "",
       "origin": "procedural",
       "games": [
@@ -8144,8 +12205,8 @@
         "stylized"
       ],
       "license": {
-        "spdx": "UNKNOWN",
-        "decision": "quarantine",
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
         "attribution": false,
         "text": ""
       },
@@ -8173,13 +12234,42 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000068.png"
+      ],
       "version": 1,
       "blockers": [
-        "not approved (status quarantine)",
-        "licence UNKNOWN: quarantine (licence unknown)"
+        "not approved (status processed)"
       ],
-      "shippable": false
+      "shippable": false,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.73,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.73,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.73,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     },
     {
       "id": "BP-PRP-000069",
@@ -8234,10 +12324,40 @@
           "committed": true
         }
       ],
-      "previews": [],
+      "previews": [
+        "previews/BP-PRP-000069.png"
+      ],
       "version": 1,
       "blockers": [],
-      "shippable": true
+      "shippable": true,
+      "budget": {
+        "status": "ok",
+        "profile": "prop",
+        "profileSource": "category",
+        "platforms": [
+          {
+            "platform": "web",
+            "maxTris": 5000,
+            "ratio": 0.92,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "mobile",
+            "maxTris": 5000,
+            "ratio": 0.92,
+            "over": [],
+            "unmeasured": []
+          },
+          {
+            "platform": "pc",
+            "maxTris": 5000,
+            "ratio": 0.92,
+            "over": [],
+            "unmeasured": []
+          }
+        ]
+      }
     }
   ]
 }

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>SCRAP ARENA</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0b0f14; color: #e8ecef; font-family: system-ui, sans-serif; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+    #hud { position: fixed; left: 0; right: 0; top: 8px; display: flex; justify-content: center; gap: 18px; font: 600 14px/1.2 system-ui, sans-serif; letter-spacing: .06em; text-shadow: 0 1px 2px #000; pointer-events: none; }
+    #hud .pip { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 1px solid currentColor; margin-left: 3px; }
+    #hud .pip.on { background: currentColor; }
+    .panel { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #0b0f14cc; }
+    .panel[hidden] { display: none; }
+    .card { background: #141b24; border: 1px solid #2a3644; border-radius: 12px; padding: 22px 26px; max-width: min(520px, 92vw); text-align: center; }
+    .card h1 { margin: 0 0 4px; font-size: 30px; letter-spacing: .12em; color: #ffd75a; }
+    .card p { margin: 6px 0; color: #b8c4cf; font-size: 14px; }
+    .stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 14px 0; }
+    button { font: 600 14px system-ui, sans-serif; color: #0b0f14; background: #ffd75a; border: 0; border-radius: 8px; padding: 10px 12px; cursor: pointer; }
+    button:disabled { background: #3a4654; color: #7d8a96; cursor: default; }
+    button.ghost { background: #2a3644; color: #e8ecef; }
+    .row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+    #banner { position: fixed; left: 0; right: 0; top: 40%; text-align: center; font: 800 44px system-ui, sans-serif; letter-spacing: .1em; color: #ffd75a; text-shadow: 0 3px 0 #000; pointer-events: none; }
+    #touch { position: fixed; inset: auto 0 12px 0; display: none; justify-content: space-between; padding: 0 14px; pointer-events: none; }
+    #touch.on { display: flex; }
+    #touch div { display: flex; gap: 12px; }
+    #touch button { pointer-events: auto; width: 64px; height: 64px; border-radius: 50%; background: #ffffff22; color: #fff; font-size: 20px; border: 2px solid #ffffff55; }
+    #touch button.on { background: #ffd75a88; }
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="hud"></div>
+  <div id="banner"></div>
+  <div id="touch"><div><button data-k="L">◀</button><button data-k="R">▶</button></div><div><button data-k="J">⤒</button><button data-k="F">✦</button></div></div>
+  <div class="panel" id="menu"><div class="card">
+    <h1>SCRAP ARENA</h1>
+    <p id="intro"></p>
+    <div class="stages" id="stages"></div>
+    <p id="keys"></p>
+    <div class="row"><button class="ghost" id="langBtn">EN / 한국어</button><button class="ghost" id="muteBtn"></button></div>
+  </div></div>
+  <div class="panel" id="result" hidden><div class="card">
+    <h1 id="resTitle"></h1>
+    <p id="resBody"></p>
+    <div class="row"><button id="again"></button><button id="next"></button><button class="ghost" id="toMenu"></button></div>
+  </div></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

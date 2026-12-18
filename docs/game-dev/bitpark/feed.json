@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T04:29:30.357Z",
+  "generatedAt": "2026-12-18T09:27:02.509Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
-    "branch": "claude/pensive-edison-ikjwtp",
-    "commit": "5597a9b"
+    "branch": "claude/confident-clarke-j238ry",
+    "commit": "83f517cc"
   },
   "section": {
     "id": "game-dev-lab",
@@ -76,6 +76,7 @@
         "docs/game-dev/screenshots/game-lab-rogue-legends-tide.png",
         "docs/game-dev/screenshots/game-lab-rogue-legends-title.png",
         "docs/game-dev/screenshots/game-lab-rogue-legends.png",
+        "docs/game-dev/screenshots/game-lab-scrap-arena.png",
         "docs/game-dev/screenshots/game-lab-starfall.png",
         "docs/game-dev/screenshots/game-lab-survival-world-night.png",
         "docs/game-dev/screenshots/game-lab-survival-world.png",
@@ -1548,10 +1549,10 @@
           },
           "bitpark": {
             "sdk": "1.0.0",
-            "status": "not registered (real-time 3D — no replay verifier yet)"
+            "status": "verify-ready (src/verify.js replays the input frames at a fixed 60 ticks/s; score server registration pending)"
           }
         },
-        "tests": 6,
+        "tests": 10,
         "path": "apps/game-lab/core-vault",
         "screenshot": "docs/game-dev/screenshots/game-lab-core-vault.png",
         "version": null,
@@ -1599,249 +1600,294 @@
         "version": null,
         "controls": null,
         "benchmark": null
+      },
+      {
+        "slug": "scrap-arena",
+        "name": "SCRAP ARENA",
+        "genre": "brawler",
+        "status": "playable",
+        "engine": "web (ES modules, Canvas 2D, Rust fixed-point sim as wasm, Web Audio)",
+        "summary": "2D 픽셀 아레나 난투 — 총을 줍고 2단 점프·밟기로 시드 고정 봇을 상대로 먼저 3라운드 승리. 5개 스테이지(1:1, 1:2, 4인 난투), 키보드·마우스·휴대폰 터치 조작.",
+        "created": "2026-12-18",
+        "learnedFrom": [
+          {
+            "repo": "git.patch.gg/babbler/chickenz (Patch, commit 2953e019)",
+            "license": "MIT",
+            "what": "Rust fixed-point sim (sim-rs, unchanged, rebuilt to wasm), bot AI (seeded), maps — licenses/LICENSE-chickenz.txt"
+          },
+          {
+            "repo": "Pixel Adventure 1 by Pixel Frog",
+            "license": "CC0-1.0",
+            "what": "character, terrain and background sprites (ASSET_LICENSES.md)"
+          }
+        ],
+        "portal": {
+          "airobotphysical": {
+            "message": "game_result",
+            "rpByGrade": {
+              "S": 30,
+              "A": 22,
+              "B": 15,
+              "C": 8
+            },
+            "rpReward": 30
+          },
+          "bitpark": {
+            "sdk": "1.0.0",
+            "verify": "src/verify.js",
+            "levels": "src/logic.js",
+            "status": "verify-ready (src/verify.js replays every round with the same wasm sim and seeded bots; score server registration pending)"
+          }
+        },
+        "tests": 9,
+        "path": "apps/game-lab/scrap-arena",
+        "screenshot": "docs/game-dev/screenshots/game-lab-scrap-arena.png",
+        "version": null,
+        "controls": null,
+        "benchmark": null
       }
     ]
   },
   "devlog": [
     {
-      "hash": "5597a9b",
+      "hash": "83f517cc",
       "date": "2026-12-18",
       "area": "general",
-      "subject": "GENRE LAB: verifiers grade stars from the replay"
+      "subject": "SCRAP ARENA: refuse proofs with more than 9 rounds before decoding; tap resumes a paused match on phones"
     },
     {
-      "hash": "8841282",
+      "hash": "6a262c1a",
+      "date": "2026-12-18",
+      "area": "general",
+      "subject": "game-lab: SCRAP ARENA — 2D arena brawler on the Chickenz Rust sim (MIT), with replay verifier"
+    },
+    {
+      "hash": "fbe8fd34",
+      "date": "2026-12-18",
+      "area": "general",
+      "subject": "Merge remote-tracking branch 'origin/claude/relaxed-ramanujan-83okpi' into claude/confident-clarke-j238ry"
+    },
+    {
+      "hash": "b826cac0",
+      "date": "2026-12-18",
+      "area": "general",
+      "subject": "CORE VAULT verify: round the clear time down so the server keeps its full 1.5 s real-time slack"
+    },
+    {
+      "hash": "4a6b5549",
+      "date": "2026-12-18",
+      "area": "general",
+      "subject": "CORE VAULT: replayable rules + score-server verifier"
+    },
+    {
+      "hash": "3e622cb0",
+      "date": "2026-12-18",
+      "area": "general",
+      "subject": "Merge pull request #79 from nyuwave1-pixel/claude/sleepy-albattani-10epur"
+    },
+    {
+      "hash": "87101756",
+      "date": "2026-12-18",
+      "area": "general",
+      "subject": "Merge remote-tracking branch 'origin/claude/relaxed-ramanujan-83okpi' into claude/confident-clarke-j238ry"
+    },
+    {
+      "hash": "e167f717",
+      "date": "2026-12-18",
+      "area": "general",
+      "subject": "Merge base: drop the assets3d previews (asset-library already has all 35)"
+    },
+    {
+      "hash": "8800e6fb",
+      "date": "2026-12-18",
+      "area": "general",
+      "subject": "Merge claude/relaxed-ramanujan-83okpi into claude/confident-clarke-j238ry"
+    },
+    {
+      "hash": "941373bc",
+      "date": "2026-12-18",
+      "area": "general",
+      "subject": "asset-library: review previews for the 16 in-place assets (previews.mjs + render_previews.py)"
+    },
+    {
+      "hash": "0e5df5c1",
+      "date": "2026-12-18",
+      "area": "general",
+      "subject": "Merge claude/relaxed-ramanujan-83okpi into claude/confident-clarke-j238ry"
+    },
+    {
+      "hash": "8b4ad6d5",
+      "date": "2026-12-18",
+      "area": "general",
+      "subject": "Merge base: keep the consolidated 3D hub row and the new preview-render claim"
+    },
+    {
+      "hash": "1ad782f7",
+      "date": "2026-12-18",
+      "area": "general",
+      "subject": "hub: claim 3D library preview rendering"
+    },
+    {
+      "hash": "d0725569",
+      "date": "2026-12-18",
+      "area": "unity-studio",
+      "subject": "fix(unity-studio): remove nonexistent com.unity.modules.vfx so the project opens"
+    },
+    {
+      "hash": "7d8e0830",
+      "date": "2026-12-18",
+      "area": "general",
+      "subject": "harbor-reel: easier first stage (max cast 24 -> 16 m) and a clearer tip"
+    },
+    {
+      "hash": "5f60afe6",
+      "date": "2026-12-18",
+      "area": "general",
+      "subject": "Audit fixes: MP server input checks, Firestore user rules, asset approval, deploy scripts"
+    },
+    {
+      "hash": "7ef933fe",
+      "date": "2026-12-14",
+      "area": "general",
+      "subject": "HARBOR REEL: verifier grades stars; registered on the BIT PARK score server"
+    },
+    {
+      "hash": "eb53368c",
+      "date": "2026-12-14",
+      "area": "general",
+      "subject": "harbor-reel: check upstream hashes on LF-normalised content (repo stores LF)"
+    },
+    {
+      "hash": "ef6e6d44",
+      "date": "2026-12-14",
+      "area": "general",
+      "subject": "Game lab: HARBOR REEL fishing game (Tidewater MIT logic from Patch.gg)"
+    },
+    {
+      "hash": "a01e011a",
+      "date": "2026-12-14",
+      "area": "general",
+      "subject": "Game lab: CORE VAULT dungeon crawler (MIT generator from Patch.gg)"
+    },
+    {
+      "hash": "c235dcbd",
       "date": "2026-12-12",
       "area": "general",
-      "subject": "Merge latest game-lab (sharp-heisenberg) into the benchmark branch"
+      "subject": "3D: merge the three libraries into asset-library + tools/asset3d"
     },
     {
-      "hash": "5ae9a78",
+      "hash": "a7676103",
       "date": "2026-12-12",
-      "area": "feed",
-      "subject": "chore(feed): regenerate BIT PARK feed with lab game versions, controls and benchmarks"
+      "area": "3d",
+      "subject": "docs(3d): pipeline, licence, Blender/Unity workflow, standards, checklist; CLAUDE.md 3D section"
     },
     {
-      "hash": "53ebb1f",
+      "hash": "6af0249e",
       "date": "2026-12-12",
-      "area": "prismine",
-      "subject": "feat(prismine): relic objective with three new levels and level-map unlocks from the genre benchmark (v0.6.0)"
+      "area": "general",
+      "subject": "Merge branch 'claude/relaxed-ramanujan-83okpi' of https://github.com/nyuwave1-pixel/robot-platform into claude/loving-keller-3s6key"
     },
     {
-      "hash": "8ad138d",
+      "hash": "4296edc8",
       "date": "2026-12-12",
-      "area": "turbo-lap",
-      "subject": "feat(turbo-lap): two new circuits, track select with career stars, minimap and wrong-way warning from the genre benchmark (v0.5.0)"
+      "area": "general",
+      "subject": "Unity: BITPARK menu (Asset Manager, Import 3D Model, Character/Animation Setup, Optimize Model, Build Asset Bundle)"
     },
     {
-      "hash": "42d02ac",
+      "hash": "8d4ef2ef",
       "date": "2026-12-12",
-      "area": "brickstar",
-      "subject": "feat(brickstar): star progression with unlocks, daily survival wall and pierce capsule from the genre benchmark (v0.9.0)"
+      "area": "general",
+      "subject": "Merge branch 'claude/relaxed-ramanujan-83okpi' of https://github.com/nyuwave1-pixel/robot-platform into claude/loving-keller-3s6key"
     },
     {
-      "hash": "3e5cead",
+      "hash": "e4f7f80f",
       "date": "2026-12-12",
-      "area": "rogue-legends",
-      "subject": "feat(rogue-legends): flasks, incoming-damage preview and pile viewer from the genre benchmark (v0.8.0)"
+      "area": "general",
+      "subject": "3D asset pipeline: shared library, licence gate, Blender processor, browser page, docs"
     },
     {
-      "hash": "e13f00e",
-      "date": "2026-12-12",
-      "area": "nightbloom",
-      "subject": "feat(nightbloom): weapon evolutions, recipe guide and per-weapon damage from the genre benchmark (v0.7.0)"
-    },
-    {
-      "hash": "9dc84ea",
-      "date": "2026-12-12",
-      "area": "beat-lab",
-      "subject": "feat(beat-lab): groove gauge, clear lamps, timing feedback, scroll speed and pause from the genre benchmark (v0.6.0)"
-    },
-    {
-      "hash": "f95d256",
-      "date": "2026-12-12",
-      "area": "orbit-golf",
-      "subject": "feat(orbit-golf): 9-hole round with scorecard, gamepad and last-shot marker from the genre benchmark (v0.6.0)"
-    },
-    {
-      "hash": "8bcd51e",
-      "date": "2026-12-12",
-      "area": "starfall",
-      "subject": "feat(starfall): arcade run across three stages, score extends, gamepad and boss HUD from the genre benchmark (v0.8.0)"
-    },
-    {
-      "hash": "c060083",
-      "date": "2026-12-12",
-      "area": "volthop",
-      "subject": "feat(volthop): personal-best ghost and gamepad support from the genre benchmark (v0.8.0)"
-    },
-    {
-      "hash": "c2f38f8",
-      "date": "2026-12-12",
-      "area": "riftward",
-      "subject": "feat(riftward): next-wave preview and tower targeting priority from the genre benchmark (v0.6.0)"
-    },
-    {
-      "hash": "e6cb006",
-      "date": "2026-12-12",
-      "area": "lumen",
-      "subject": "feat(lumen): star progression, colour-letter mode and redo from the genre benchmark (v0.6.0)"
-    },
-    {
-      "hash": "0520746",
-      "date": "2026-12-12",
-      "area": "arena-tactics",
-      "subject": "feat(arena-tactics): guard stance and danger-zone overlay from the genre benchmark (v0.7.0)"
-    },
-    {
-      "hash": "ceac636",
-      "date": "2026-12-12",
-      "area": "game-lab",
-      "subject": "feat(game-lab): feed carries version, controls and genre benchmark per lab game"
-    },
-    {
-      "hash": "82f3d45",
+      "hash": "82f3d456",
       "date": "2026-12-12",
       "area": "general",
       "subject": "Merge base into 3d-asset-library-alt; keep the other session's profiles.json"
     },
     {
-      "hash": "290b16f",
+      "hash": "290b16f2",
       "date": "2026-12-12",
       "area": "general",
       "subject": "3D asset library (WIP): licence gate, BP ids, registry CLI, first real ingest"
     },
     {
-      "hash": "4fe6534",
+      "hash": "4fe6534c",
       "date": "2026-12-12",
       "area": "general",
       "subject": "hub: claim BITPARK 3D asset pipeline files"
     },
     {
-      "hash": "b3b4b69",
-      "date": "2026-12-12",
-      "area": "general",
-      "subject": "Merge remote-tracking branch 'origin/claude/relaxed-ramanujan-83okpi' into claude/sharp-heisenberg-bd7pxt"
-    },
-    {
-      "hash": "70c27b1",
+      "hash": "70c27b12",
       "date": "2026-12-12",
       "area": "general",
       "subject": "Control Center: Gameplay and Characters tabs (roadmap phase 10)"
     },
     {
-      "hash": "db52344",
+      "hash": "db523448",
       "date": "2026-12-12",
       "area": "general",
       "subject": "hub: claim Control Center Gameplay/Characters tabs"
     },
     {
-      "hash": "1d91cc3",
+      "hash": "1d91cc33",
       "date": "2026-12-12",
       "area": "general",
       "subject": "Screenshots: SPECIAL SOLDIER web edition, 7 frames (2026-12-12)"
     },
     {
-      "hash": "5f323af",
+      "hash": "5f323afc",
       "date": "2026-12-12",
       "area": "general",
       "subject": "Unity Control Center: Rendering and World tabs (roadmap 10)"
     },
     {
-      "hash": "40794db",
+      "hash": "40794db0",
       "date": "2026-12-12",
       "area": "general",
       "subject": "STUDIO_HUB: claim Control Center Rendering/World tabs (roadmap 10)"
     },
     {
-      "hash": "8e89a13",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "Merge remote-tracking branch 'origin/claude/relaxed-ramanujan-83okpi' into claude/sharp-heisenberg-bd7pxt"
-    },
-    {
-      "hash": "56390a1",
+      "hash": "56390a16",
       "date": "2026-12-11",
       "area": "general",
       "subject": "Merge remote branch; regenerate lab index and BIT PARK feed"
     },
     {
-      "hash": "e4e20a2",
+      "hash": "e4e20a2f",
       "date": "2026-12-11",
       "area": "general",
       "subject": "PRISMINE: original match-3 lab game (12 levels, specials, replay proofs, PP items)"
     },
     {
-      "hash": "e85f5e1",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "Merge remote-tracking branch 'origin/claude/relaxed-ramanujan-83okpi' into claude/sharp-heisenberg-bd7pxt"
-    },
-    {
-      "hash": "1af2f19",
+      "hash": "1af2f194",
       "date": "2026-12-11",
       "area": "general",
       "subject": "Unity: graphics quality tiers + dynamic resolution (roadmap 9)"
     },
     {
-      "hash": "48799f0",
+      "hash": "48799f03",
       "date": "2026-12-11",
       "area": "general",
       "subject": "STUDIO_HUB: claim graphics quality + dynamic resolution (roadmap phase 9)"
     },
     {
-      "hash": "4e6eb49",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "Merge remote-tracking branch 'origin/claude/relaxed-ramanujan-83okpi' into claude/sharp-heisenberg-bd7pxt"
-    },
-    {
-      "hash": "e3679d6",
+      "hash": "e3679d63",
       "date": "2026-12-11",
       "area": "general",
       "subject": "STUDIO_HUB: VOLTHOP live on airobotphysical.com (PR #19)"
     },
     {
-      "hash": "e70fda9",
+      "hash": "e70fda9e",
       "date": "2026-12-11",
       "area": "general",
       "subject": "Unity world dressing: Blender pipeline props placed on the island (roadmap phase 7)"
-    },
-    {
-      "hash": "ecc4dd6",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "STUDIO_HUB: claim world dressing (roadmap phase 7)"
-    },
-    {
-      "hash": "0ac7c4b",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "Merge pull request #74 from nyuwave1-pixel/claude/loving-keller-3s6key"
-    },
-    {
-      "hash": "aa921c1",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "STUDIO_HUB: VOLTHOP registration requested, airobotverse PR #19"
-    },
-    {
-      "hash": "4c1d4ce",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "Merge base (VOLTHOP); regenerate BIT PARK feed"
-    },
-    {
-      "hash": "1fa4e85",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "Unity VFX: VfxDirector.SetQuality frees empty VFX Graph batches when the preset drops"
-    },
-    {
-      "hash": "163f44b",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "Merge remote branch; regenerate lab index and BIT PARK feed"
     }
   ]
 }

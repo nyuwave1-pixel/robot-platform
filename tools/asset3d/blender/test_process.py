@@ -15,6 +15,7 @@ import bpy
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import process  # noqa: E402
+import preview  # noqa: E402
 import pipeline  # noqa: E402  (added to sys.path by process)
 
 
@@ -192,6 +193,37 @@ class ProcessTests(unittest.TestCase):
         self.assertEqual(rep["problems"], [])
         self.assertLessEqual(rep["lodTris"][0], 2000)
         self.assertTrue(any("--fit-budget" in w for w in rep["warnings"]))
+
+    def test_preview_reports_draw_calls_and_texture_size(self):
+        """Two materials on one mesh = two draw calls; the textured one samples a 64x32 image."""
+        pipeline.reset_scene()
+        bpy.ops.mesh.primitive_cube_add(size=1)
+        cube = bpy.context.active_object
+        img = bpy.data.images.new("Tex64", 64, 32)
+        img.filepath_raw = self.out("tex64.png")
+        img.file_format = "PNG"
+        img.save()
+        plain = bpy.data.materials.new("Plain")
+        textured = bpy.data.materials.new("Textured")
+        textured.use_nodes = True
+        node = textured.node_tree.nodes.new("ShaderNodeTexImage")
+        node.image = img
+        textured.node_tree.links.new(node.outputs["Color"], textured.node_tree.nodes["Principled BSDF"].inputs["Base Color"])
+        cube.data.materials.append(plain)
+        cube.data.materials.append(textured)
+        for i, poly in enumerate(cube.data.polygons):
+            poly.material_index = i % 2
+        path = self.out("two_mats.glb")
+        bpy.ops.export_scene.gltf(filepath=path, export_format="GLB")
+        import contextlib, io
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            preview.main(["--source", path, "--out", self.out("two_mats.png"), "--size", "64"])
+        line = next(l for l in buf.getvalue().splitlines() if l.startswith("BP3D_STATS "))
+        stats = json.loads(line[len("BP3D_STATS "):])
+        self.assertEqual(stats["drawCalls"], 2)
+        self.assertEqual(stats["textures"], 1)
+        self.assertEqual(stats["maxTextureSize"], 64)
 
     def test_no_mesh_is_a_problem(self):
         pipeline.reset_scene()
