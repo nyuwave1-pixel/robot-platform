@@ -1,17 +1,17 @@
 /**
  * 게임 사운드 (WebAudio). 파일은 public/audio — 출처·라이선스는 docs/ASSET_LICENSES.md.
- *  - 배경음악: 라운지·타이틀 = Apple Cider, 광장 = Hot Springs Town (서로 교차 페이드)
+ *  - 배경음악: 라운지·타이틀 = Apple Cider, 광장 = Hot Springs Town, 뷰티 케어 중 = bgm_salon (ACE-Step 생성) (서로 교차 페이드)
  *  - 환경음: 광장의 새소리, 분수 물소리(분수와의 거리로 음량 조절)
  *  - 효과음: 버튼·패널·보상·획득·하트·소원
  * 브라우저 자동재생 규칙 때문에 첫 터치/키 입력 뒤에 소리가 시작된다. 소리 설정이 꺼져 있으면 아무것도 불러오지 않는다.
  */
 export type Sfx = "ui_click" | "ui_open" | "ui_close" | "reward" | "pickup" | "error" | "heart" | "chime";
-export type Scene = "lounge" | "plaza" | "none";
+export type Scene = "lounge" | "plaza" | "care" | "none";
 
 const BASE = "./audio/";
-const LOOPS = { bgm_lounge: 0.32, bgm_plaza: 0.3, amb_birds: 0.28, amb_water: 0 } as const;
+const LOOPS = { bgm_lounge: 0.32, bgm_plaza: 0.3, bgm_salon: 0.3, amb_birds: 0.28, amb_water: 0 } as const;
 type Loop = keyof typeof LOOPS;
-const SCENES: Record<Scene, Loop[]> = { lounge: ["bgm_lounge"], plaza: ["bgm_plaza", "amb_birds", "amb_water"], none: [] };
+const SCENES: Record<Scene, Loop[]> = { lounge: ["bgm_lounge"], plaza: ["bgm_plaza", "amb_birds", "amb_water"], care: ["bgm_salon"], none: [] };
 /** MP3 인코더가 앞뒤에 넣는 짧은 무음을 루프에서 건너뛴다 */
 const PAD = 0.06;
 
