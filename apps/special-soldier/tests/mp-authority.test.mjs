@@ -175,3 +175,14 @@ test('props: host migration keeps the broken list', () => {
   const b = Authority.fromRoster(a.roster(), { props: PROPS });
   assert.equal(b.prop('A', 5), false); assert.deepEqual(b.roster().broken, [5]);
 });
+
+test('bad positions and impossible shots are refused', () => {
+  const a = new Authority({ mode: 'tdm', now: () => 0 });
+  a.join('a', 'A', 'red'); a.join('b', 'B', 'blue'); a.start();
+  const pa = a.players.get('a'), start = pa.pos.slice();
+  a.state('a', null); a.state('a', [NaN, 0, 0]); a.state('a', [9999, 0, 0]);
+  assert.deepEqual(pa.pos, start);
+  const pb = a.players.get('b'); pb.protectUntil = 0;
+  assert.equal(a.hit({ i: 'a', t: 'b', d: 30, z: 'torso', o: [0, 1.6, 0], h: [NaN, 1, 0] }), false);
+  assert.equal(a.hit({ i: 'a', t: 'b', d: 30, z: 'torso', o: [0, 1.6, 0], h: [5000, 1, 0] }), false);
+});

@@ -19,6 +19,7 @@ const ARENA_MID = { x: 0, z: -98 };
 export const ARENA = { x0: -130, x1: 130, z0: -192, z1: 2 };
 // Limits a claim must respect. Highest single bullet: the 12-gauge slug / magnum to the head is ~ 110 × 2.6.
 const MAX_HIT = 300, MAX_DPS = 1600, MAX_SHOOTER_DRIFT = 9, MAX_RANGE = 950;
+const MAP_HALF = 650; // the island is 1200 m wide
 // Hit-point check: the claimed impact must sit in the target's body column at one of its positions from the last
 // HIST_S seconds (that window is the lag compensation), and the line eye → impact must not pass under the terrain.
 // Grenades: the thrower's client simulates the throw and reports where it went off; the Authority checks the report
@@ -93,7 +94,11 @@ export class Authority {
   /** Hold / release the interact key (Search & Destroy plant and defuse). */
   use(id, on) { const p = this.players.get(id); if (this.phase !== 'live' || !p || !this.obj || !this.obj.use) return false; this.obj.use(p, !!on); return true; }
   /** Latest position report of a player (for claim checks). */
-  state(id, pos) { const p = this.players.get(id); if (!p || !pos) return; const t = this.now(); p.pos = pos; p.posT = t; (p.hist = p.hist || []).push({ t, pos }); while (p.hist.length && t - p.hist[0].t > 1) p.hist.shift(); }
+  state(id, pos) {
+    const p = this.players.get(id); if (!p || !Array.isArray(pos) || pos.length < 3 || !pos.slice(0, 3).every(Number.isFinite)) return;
+    const t = this.now(); if (Math.abs(pos[0]) > MAP_HALF || Math.abs(pos[2]) > MAP_HALF) return;
+    // shortcut: no speed limit between reports (tests and respawns teleport); add one with the next anticheat pass
+    pos = pos.slice(0, 3); p.pos = pos; p.posT = t; (p.hist = p.hist || []).push({ t, pos }); while (p.hist.length && t - p.hist[0].t > 1) p.hist.shift(); }
   /** Was point h inside the target's body column at any position it reported in the last HIST_S seconds? */
   inBody(v, h) {
     const now = this.now(), list = [...(v.hist || []).filter((e) => now - e.t <= HIST_S).map((e) => e.pos), v.pos].filter(Boolean);
@@ -173,6 +178,8 @@ export class Authority {
     if (Array.isArray(sp) && s.pos) { const drift = Math.hypot(sp[0] - s.pos[0], sp[2] - s.pos[2]); if (drift > MAX_SHOOTER_DRIFT + (now - s.posT) * 8) return no('shooter position'); }
     if (s.pos && v.pos && Math.hypot(s.pos[0] - v.pos[0], s.pos[2] - v.pos[2]) > MAX_RANGE) return no('range');
     if (Array.isArray(h) && Array.isArray(o)) { // impact point + shooter eye: body column, eye drift, terrain line of sight
+      if (![...o.slice(0, 3), ...h.slice(0, 3)].every(Number.isFinite) || o.length < 3 || h.length < 3) return no('impact point');
+      if (Math.hypot(h[0] - o[0], h[1] - o[1], h[2] - o[2]) > MAX_RANGE) return no('range');
       if (v.pos && !this.inBody(v, h)) return no('not on target');
       if (s.pos && Math.hypot(o[0] - s.pos[0], o[2] - s.pos[2]) > EYE_DRIFT + (now - s.posT) * 8) return no('eye position');
       if (!this.clearOfTerrain(o, h)) return no('terrain');

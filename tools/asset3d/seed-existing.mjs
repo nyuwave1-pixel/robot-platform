@@ -82,10 +82,13 @@ function loungeSeeds() {
     rows[m[1]] = { original: row[1], author: row[2], lic: row[3], src: row[4], use: row[5] };
   }
   const common = { repo: LOUNGE_REPO, games: ['beauty-life'], ledger: LOUNGE_LEDGER };
+  const blenderDir = path.join(root, 'tools/blender'), built = fs.existsSync(blenderDir) ? fs.readdirSync(blenderDir).filter((f) => f.endsWith('.py')).map((f) => fs.readFileSync(path.join(blenderDir, f), 'utf8')).join('\n') : '';
   return fs.readdirSync(path.join(root, 'public/models')).filter((f) => f.endsWith('.glb')).sort().map((f) => {
     const n = f.slice(0, -4), l = rows[f], person = /^(guest_|real_(fe)?male|signature)/.test(n);
     const category = n === 'real_anims' ? 'ANM' : person || /^char_/.test(n) ? 'CHR' : /^pet_/.test(n) ? 'PET' : /^qn_/.test(n) ? 'ENV' : 'PRP';
     const base = { ...common, file: `${LOUNGE}/public/models/${f}`, category, rig: person || category === 'ANM' ? 'humanoid' : category === 'PET' ? 'generic' : 'none' };
+    if (!l && !new RegExp(`\\b${n}\\b`).test(built)) return { ...base, name: `BEAUTY LIFE ${n}`, license: { id: 'UNKNOWN', verifiedFrom: '', note: 'not in the licence ledger and not built by tools/blender: needs licence proof' },
+      origin: 'procedural', author: 'unknown', tags: ['lounge'], status: 'quarantine' };
     if (!l) return { ...base, name: `BEAUTY LIFE ${n}`, license: { id: 'BITPARK-Original', verifiedFrom: LOUNGE_LEDGER }, origin: 'procedural',
       author: 'BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)', tags: ['lounge', 'stylized'], status: 'approved' };
     const pack = l.original.split(' — ')[0].replace(/^〃\s*/, '');

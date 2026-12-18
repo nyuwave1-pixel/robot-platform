@@ -7451,10 +7451,10 @@
       "name": "BEAUTY LIFE sofa_2",
       "category": "PRP",
       "profile": "",
-      "stage": "approved",
-      "approval": "approved",
-      "approvedBy": "existing ledger",
-      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "stage": "quarantine",
+      "approval": "pending",
+      "approvedBy": null,
+      "author": "unknown",
       "sourceUrl": "",
       "origin": "procedural",
       "games": [
@@ -7470,8 +7470,8 @@
         "stylized"
       ],
       "license": {
-        "spdx": "BITPARK-Original",
-        "decision": "allow",
+        "spdx": "UNKNOWN",
+        "decision": "quarantine",
         "attribution": false,
         "text": ""
       },
@@ -7501,8 +7501,11 @@
       ],
       "previews": [],
       "version": 1,
-      "blockers": [],
-      "shippable": true
+      "blockers": [
+        "not approved (status quarantine)",
+        "licence UNKNOWN: quarantine (licence unknown)"
+      ],
+      "shippable": false
     },
     {
       "id": "BP-PRP-000069",

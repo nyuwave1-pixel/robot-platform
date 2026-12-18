@@ -46,9 +46,10 @@ wss.on('connection', (ws, req) => {
   r.clients.set(id, ws); if (!r.leader) r.leader = id; peers(r); r.auth.emitRoster();
   ws.on('message', (data) => {
     msgsIn++; let m; try { m = JSON.parse(data); } catch (e) { return; }
+    if (!m || typeof m !== 'object') return; // `null` or a bare number would crash the line below
     m.f = id; // never trust a client-supplied sender
     switch (m.k) {
-      case 'st': r.states.set(id, m); r.auth.state(id, m.p); r.dirty = true; break;
+      case 'st': if (!Array.isArray(m.p) || m.p.length < 3 || !m.p.slice(0, 3).every(Number.isFinite)) break; r.states.set(id, m); r.auth.state(id, m.p); r.dirty = true; break;
       case 'hit': r.auth.hit({ ...m, i: id }); break;
       case 'nade': if (r.auth.nade(id, m.id, m.p)) { const s = JSON.stringify({ k: 'nade', f: id, id: m.id, p: m.p, v: m.v }); for (const [cid, ws2] of r.clients) if (cid !== id) sendRaw(ws2, s); } break;
       case 'boom': r.auth.boom(id, m.id, m.p); break;
