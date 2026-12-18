@@ -7,7 +7,8 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { decide, shippable } from '../policy.mjs';
-import { inspect } from '../gltf.mjs';
+import { inspect, meshoptDecodeAttributes } from '../gltf.mjs';
+import crypto from 'node:crypto';
 import * as R from '../registry.mjs';
 import * as Tripo from '../tripo.mjs';
 
@@ -125,11 +126,29 @@ test('gltf: quantized positions and skin bind matrices give the real size, not r
   // non-normalized int16 with the dequantization scale baked into the inverse bind matrices (gltfpack, skinned)
   fs.writeFileSync(f, makeGlb({ tris: 1, ibmScale: 1 / 1000, position: { componentType: 5122, min: [0, 0, 0], max: [500, 1800, 0] } }));
   assert.deepEqual(inspect(f).bbox.size, [0.5, 1.8, 0]);
-  // a meshopt-compressed bind matrix cannot be read here: no size rather than a wrong one
+  // a meshopt bind matrix that does not decode (here: 8 bytes of zeros): no size rather than a wrong one
   fs.writeFileSync(f, makeGlb({ tris: 1, meshoptIbm: true, position: { componentType: 5122, min: [0, 0, 0], max: [500, 1800, 0] } }));
   const s = inspect(f);
   assert.equal(s.bbox, null);
   assert.match(s.boundsNote, /not measured/);
+});
+
+test('gltf: meshopt ATTRIBUTES streams decode byte for byte like the reference decoder, without touching the input', () => {
+  const fx = JSON.parse(fs.readFileSync(path.join(HERE, 'fixtures', 'meshopt.json'), 'utf8'));
+  for (const s of fx.streams) {
+    const src = Buffer.from(s.data, 'base64');
+    const before = Buffer.from(src);
+    const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
+    assert.equal(sha(meshoptDecodeAttributes(src, s.count, s.stride)), s.sha256);
+    assert.ok(src.equals(before), 'the compressed bytes must not change (a second skin reads the same view)');
+    assert.equal(sha(meshoptDecodeAttributes(src, s.count, s.stride)), s.sha256);
+  }
+  // bind matrices of the first joint: a uniform scale with the quantization baked in, last column (x, y, z, 1)
+  const m = new Float32Array(meshoptDecodeAttributes(Buffer.from(fx.streams[0].data, 'base64'), 24, 64).buffer, 0, 16);
+  assert.equal(m[15], 1);
+  // unknown version byte or a cut stream: null, never garbage
+  assert.equal(meshoptDecodeAttributes(Buffer.from([0xa1, ...new Array(40).fill(0)]), 1, 4), null);
+  assert.equal(meshoptDecodeAttributes(Buffer.from(fx.streams[1].data, 'base64').subarray(0, 100), fx.streams[1].count, fx.streams[1].stride), null);
 });
 
 test('gltf: reads a real file from the repo when it is there (TEAM UP Alien, Quaternius CC0)', (t) => {
