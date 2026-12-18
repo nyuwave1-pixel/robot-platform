@@ -67,6 +67,9 @@ try {
   await page.getByText("건너뛰기").click(); await page.waitForTimeout(800);
   await page.locator("input").fill("스모크"); await checkText("create");
   await page.getByText("라운지로 들어가기").click(); await page.waitForTimeout(2500);
+  // 그날 첫 접속이면 2.5초 뒤 7일 출석부(src/ui/Attendance.tsx)가 화면을 덮는다 — 닫고 시작
+  const checkin = page.getByRole("button", { name: "닫기", exact: true });
+  if (await checkin.waitFor({ timeout: 5000 }).then(() => true, () => false)) { await checkin.click(); await page.waitForTimeout(400); }
   await page.evaluate(() => window.__mdl.useGame.getState().setSettings({ quality: "low" }));
   const canvas = await page.locator("canvas").count();
   await shot("02-lounge"); await checkText("lounge");

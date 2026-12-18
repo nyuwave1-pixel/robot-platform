@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { tune } from "../data/config";
 import { LOUNGE_LEVELS, MAX_PETS, PET_MAP, PET_TYPES, RANKS, STATION_COSTS, gtvOf } from "../data/game";
 import { PRODUCTS, productImage } from "../data/products";
-import { rankBonus, useGame } from "../store/game";
+import { rankBonus, today as kstToday, useGame } from "../store/game";
 import { inviteLink } from "../store/invite";
 import { useUI } from "../store/ui";
 import { layout } from "../three/layout";
@@ -106,7 +106,7 @@ export function PetsBody() {
             <span className="flex items-center gap-2">
               <span className="h-7 w-7 shrink-0 rounded-full border border-white shadow" style={{ background: `linear-gradient(135deg, ${ty.color}, ${ty.accent})` }} />
               <span className="min-w-0 truncate text-xs font-bold text-ink">{L(ty)}</span>
-              {ty.model && <span className="ml-auto shrink-0 rounded-full bg-pink-deep px-1.5 py-0.5 text-[10px] font-black text-white">NEW</span>}
+              {ty.model && <span className="ml-auto shrink-0 rounded-full bg-pink-deep px-1.5 py-0.5 text-[12px] font-black text-white">NEW</span>}
             </span>
             <span className="mt-1 block text-[12px] font-semibold text-ink/50"><Price c="coin" n={ty.price} /></span>
           </button>
@@ -304,7 +304,7 @@ export function RankBody() {
   const gtv = Math.floor(gtvOf(g.pv));
   const cur = RANKS[g.rank - 1];
   const next = RANKS[g.rank];
-  const salaryDone = g.daily.date === new Date().toISOString().slice(0, 10) && !!g.daily.stats.salary;
+  const salaryDone = g.daily.date === kstToday() && !!g.daily.stats.salary;
   const Row = ({ label, v, max, color }: { label: string; v: number; max: number; color: string }) => (
     <div className="mt-2">
       <div className="flex justify-between text-[12px] font-bold text-ink/60"><span>{label}</span><span>{Math.floor(v).toLocaleString()}{max > 0 ? ` / ${max.toLocaleString()}` : ""}</span></div>

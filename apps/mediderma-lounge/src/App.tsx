@@ -41,7 +41,8 @@ export function App() {
   const sound = useGame((s) => s.settings.sound ?? true);
   const music = useGame((s) => s.settings.music ?? 0.8);
   useEffect(() => { setAudioSettings(sound, music); }, [sound, music]);
-  useEffect(() => { setScene(screen === "game" && world === "plaza" ? "plaza" : "lounge"); }, [screen, world]);
+  const caring = useUI((s) => s.care !== null);
+  useEffect(() => { setScene(screen !== "game" ? "lounge" : caring ? "care" : world === "plaza" ? "plaza" : "lounge"); }, [screen, world, caring]);
   return (
     <Boundary>
       <div className="fixed inset-0 overflow-hidden bg-cream font-sans text-ink">

@@ -228,7 +228,9 @@ export function ProductBottle({ p, s = 1, ...props }: { p: Product; s?: number }
 const FURN_GLB = ["plant", "flower", "mirror", "lamp", "coffeetable", "bookshelf", "cattower", "petbed", "diffuser", "goldtable", "display", "rug", "partition", "aquarium",
   // Kenney Furniture Kit (CC0)
   "relaxchair", "cornersofa", "ottoman", "squarelamp", "succulent", "radio", "glasstable", "coatrack",
-  "cushionbench", "lowbookcase", "drawertable", "teatable", "cactus", "aloe", "pinkrug", "floorcushion"];
+  "cushionbench", "lowbookcase", "drawertable", "teatable", "cactus", "aloe", "pinkrug", "floorcushion",
+  // Sculta 코드 모델 (tools/sculta/*.sculta)
+  "trolley"];
 export function FurnitureMesh({ type, accent = "#f9d5dc" }: { type: string; accent?: string }) {
   if (!FURN_GLB.includes(type)) return <FurnitureFallback type={type} accent={accent} />;
   return (

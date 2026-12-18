@@ -159,7 +159,7 @@ export interface CareRecommendation {
   routineId: string | null;
   zones: ZoneId[];
   /** 추천 근거: 어떤 관찰값·설문 응답 때문에 추천되었는지 */
-  reasons: { type: "observation" | "survey" | "goal"; metric?: MetricKey; zone?: ZoneId; value?: number; key?: string }[];
+  reasons: { type: "observation" | "survey" | "goal" | "baseline"; metric?: MetricKey; zone?: ZoneId; value?: number; key?: string }[];
   /** 주의사항 키 (i18n) */
   cautions: string[];
   priority: number;

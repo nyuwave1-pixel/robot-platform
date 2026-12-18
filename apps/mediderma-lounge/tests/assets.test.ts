@@ -20,8 +20,8 @@ describe("무료 에셋 라이선스 대장", () => {
   it("대장의 라이선스는 상업 사용이 가능한 것만 쓴다", () => {
     const rows = ledger.split("\n").filter((l) => l.startsWith("| `public/"));
     expect(rows.length).toBe(files.length);
-    // CC0 이거나, 이 프로젝트 계정으로 직접 생성한 에셋(Higgsfield 유료 플랜 — 상업 사용 가능)
-    for (const r of rows) expect(r).toMatch(/\| (CC0( 1\.0)?|자체 생성 \(Higgsfield\)) \|/);
+    // CC0 이거나, 이 프로젝트에서 직접 생성한 에셋(Higgsfield 유료 플랜 · ACE-Step 로컬 생성)
+    for (const r of rows) expect(r).toMatch(/\| (CC0( 1\.0)?|자체 생성 \((Higgsfield|ACE-Step)\)) \|/);
     expect(ledger).not.toMatch(/CC-BY-NC|NonCommercial/);
   });
   it("Kenney 가구마다 모델 파일과 게임 가구 항목이 있다", async () => {

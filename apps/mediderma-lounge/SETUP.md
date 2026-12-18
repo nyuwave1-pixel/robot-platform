@@ -61,6 +61,16 @@ Windows 에서는 `.bl/bin/python` 대신 `.\.bl\Scripts\python.exe` 를 씁니�
 - 원본은 `tools/assets/incoming/` 에 저장되고 저장소에는 올라가지 않습니다 (언제든 다시 받을 수 있음). 출처·라이선스: `docs/ASSET_LICENSES.md`.
 - Higgsfield 로 만든 시그니처 캐릭터 원본은 다시 받을 수 없어 `tools/assets/source/higgsfield_*/` 에 저장소째 (동작 클립은 텍스처를 뺀 것) 넣어 두었습니다.
 
+## 4-1. AI 게임 개발 도구 (선택)
+
+Sculta(코드 3D 모델링) · Blender MCP 설정과 pixelcore · MengTo 게임 스킬은 저장소에 들어 있어 이 폴더에서 Claude Code 를 열면 바로 쓸 수 있습니다.
+raea · Blender MCP 애드온 · Just Add Z · ACE-Step(BGM) · Claude Code Game Studios 는 PC 마다 설치합니다:
+
+```bash
+bash scripts/setup.sh --ai     # Windows: scripts\setup.ps1 -Ai
+```
+도구별 사용법·라이선스: [docs/AI_TOOLS.md](docs/AI_TOOLS.md)
+
 ## 5. 배포
 
 Vercel 프로젝트 `mediderma-lounge` (Root Directory = `apps/mediderma-lounge`) 로 배포합니다.
