@@ -27,7 +27,7 @@ test('every puzzle starts unsolved and its stored par is the fewest taps', () =>
     const P = newPuzzle(L); assert.equal(P.solved, false, L.id);
     const r = solve(P.G, P.states); assert.ok(r, L.id); assert.equal(r.par, L.par, L.id);
     for (const i of r.path) assert.ok(tap(P, i)); assert.ok(P.solved, L.id);
-    assert.deepEqual(verify(PUZZLES.indexOf(L), { taps: r.path }), { ok: true, metric: L.par, taps: L.par, par: L.par, grade: 'S', score: 1000 });
+    assert.deepEqual(verify(PUZZLES.indexOf(L), { taps: r.path }), { ok: true, metric: L.par, taps: L.par, par: L.par, grade: 'S', stars: 3, score: 1000 });
   }
 });
 test('verify rejects junk, unsolved, fixed cells and taps after the solve', () => {
@@ -36,6 +36,6 @@ test('verify rejects junk, unsolved, fixed cells and taps after the solve', () =
   assert.equal(verify(0, { taps: [...r.path, r.path[0]] }).ok, false);
   const fixed = P.G.cells.findIndex((c) => !c.rot); assert.equal(verify(0, { taps: [fixed, ...r.path] }).ok, false);
   const rot = P.rot.find((i) => i !== r.path[0]) ?? r.path[0];
-  const v = verify(0, { taps: [rot, rot, ...r.path] }); assert.ok(v.ok); assert.equal(v.taps, L.par + 2); assert.equal(v.grade, 'A');
+  const v = verify(0, { taps: [rot, rot, ...r.path] }); assert.ok(v.ok); assert.equal(v.taps, L.par + 2); assert.equal(v.grade, 'A'); assert.equal(v.stars, 2);
 });
 test('grades', () => { assert.equal(grade(3, 3), 'S'); assert.equal(grade(5, 3), 'A'); assert.equal(grade(8, 3), 'B'); assert.equal(grade(9, 3), 'C'); });

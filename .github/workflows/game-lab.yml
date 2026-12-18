@@ -17,7 +17,7 @@ jobs:
           node-version: 22
       # every game's src/fx must be a byte-identical copy of tools/game-lab/templates/common/src/fx
       - run: node tools/game-lab/sync-fx.mjs --check
-      - run: node --test tools/game-lab/fx-tests/*.test.mjs
+      - run: node --test tools/game-lab/fx-tests/*.test.mjs tools/game-lab/stars-tests/*.test.mjs
       - name: lab game rule tests
         run: |
           for g in apps/game-lab/*/; do

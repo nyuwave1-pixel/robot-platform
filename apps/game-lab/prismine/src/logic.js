@@ -4,7 +4,8 @@
 import { LEVELS } from './levels-data.js';
 export { LEVELS };
 
-export const BOULDER = -1, PRISM = -2, DEAD = -9;
+export const BOULDER = -1, PRISM = -2, RELIC = -3, DEAD = -9;
+export const RELIC_SCORE = 200;
 export const MAX_FINALE = 12;
 
 // ---- seeded generator (mulberry32 with its state in S.rs) ----
@@ -17,7 +18,9 @@ export function rnd(S) {
 const pick = (S, n) => Math.floor(rnd(S) * n);
 
 // ---- setup ----
-// layout chars: '.' gem · '#' hole · 'i' ice ×1 · 'I' ice ×2 · 'o' boulder (1 hit) · 'O' boulder (2 hits)
+// layout chars: '.' gem · '#' hole · 'i' ice ×1 · 'I' ice ×2 · 'o' boulder (1 hit) · 'O' boulder (2 hits) · 'r' relic
+// Relics (goals.relic = how many to bring out): never match, cannot be blasted, fall like gems and leave the board when they
+// reach the lowest cell of their column. One is on the board at a time once the layout's own are out: the next drops in at the top.
 export function newRun(levelId) {
   const L = LEVELS.find((l) => l.id === levelId);
   if (!L) throw new Error(`unknown level ${levelId}`);
@@ -25,13 +28,14 @@ export function newRun(levelId) {
   const S = {
     L, w, h, rs: L.seed | 0, nextId: 1, cell: new Array(n).fill(null), hole: new Array(n).fill(false), ice: new Array(n).fill(0),
     score: 0, movesLeft: L.moves, moves: 0, collected: new Array(6).fill(0), iceLeft: 0, bouldersLeft: 0, bouldersBroken: 0,
-    phases: [], result: null, unranked: false, log: [],
+    phases: [], result: null, unranked: false, log: [], relicsLeft: L.goals.relic || 0, relicsQueued: L.goals.relic || 0,
   };
   for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) {
     const ch = L.layout[r][c], i = r * w + c;
     if (ch === '#') S.hole[i] = true;
     else if (ch === 'i' || ch === 'I') { S.ice[i] = ch === 'i' ? 1 : 2; S.iceLeft++; }
     else if (ch === 'o' || ch === 'O') { S.cell[i] = { id: S.nextId++, c: BOULDER, sp: '', hp: ch === 'o' ? 1 : 2 }; S.bouldersLeft++; }
+    else if (ch === 'r' && S.relicsQueued > 0) { S.cell[i] = { id: S.nextId++, c: RELIC, sp: '', hp: 0 }; S.relicsQueued--; }
   }
   for (let i = 0; i < n; i++) {
     if (S.hole[i] || S.cell[i]) continue;
@@ -98,6 +102,8 @@ export function canSwap(S, a, b) {
   if (!adj) return false;
   const ga = S.cell[a], gb = S.cell[b];
   if (!ga || !gb || ga.c === BOULDER || gb.c === BOULDER) return false;
+  // a relic only moves when the gem it trades places with makes a match (never with a prism or another relic)
+  if ((ga.c === RELIC || gb.c === RELIC) && (ga.c === gb.c || ga.sp === 'p' || gb.sp === 'p')) return false;
   if (ga.sp === 'p' || gb.sp === 'p' || (ga.sp && gb.sp)) return true;
   S.cell[a] = gb; S.cell[b] = ga;
   const ok = (gb.c >= 0 && lineLen(S, a, gb.c) >= 3) || (ga.c >= 0 && lineLen(S, b, ga.c) >= 3);
@@ -158,6 +164,7 @@ function blast(S, start, mult, { matched = [], protect = new Set() } = {}) {
       if (g.hp <= 0) { S.cell[i] = null; S.bouldersLeft--; S.bouldersBroken++; S.score += 50; }
       continue;
     }
+    if (g.c === RELIC) continue;
     S.cell[i] = null;
     S.score += 10 * mult;
     if (g.c >= 0) S.collected[g.c]++;
@@ -197,16 +204,27 @@ function clearMatches(S, mult, prefer) {
   return true;
 }
 function gravity(S) {
-  const { w, h } = S;
+  const { w, h } = S, out = [];
   for (let c = 0; c < w; c++) {
     const rows = []; for (let r = h - 1; r >= 0; r--) if (!S.hole[r * w + c]) rows.push(r);
     const stack = rows.map((r) => S.cell[r * w + c]).filter(Boolean);
+    // a relic that lands on the lowest cell of its column is brought out
+    while (stack.length && stack[0].c === RELIC) { stack.shift(); S.relicsLeft--; S.score += RELIC_SCORE; out.push(rows[0] * w + c); }
     rows.forEach((r, k) => { S.cell[r * w + c] = stack[k] || null; });
   }
-  for (let c = 0; c < w; c++) for (let r = h - 1; r >= 0; r--) {
-    const i = r * w + c; if (!S.hole[i] && !S.cell[i]) S.cell[i] = gem(S, pick(S, S.L.colors));
+  // the next relic drops in at the top of a column that is being refilled (relic levels only, so other levels replay as before)
+  let spawnAt = -1;
+  if (S.relicsQueued > 0 && !S.cell.some((g) => g && g.c === RELIC)) {
+    const tops = [];
+    for (let c = 0; c < w; c++) { let r = 0; while (r < h && S.hole[r * w + c]) r++; if (r < h - 1 && !S.cell[r * w + c]) tops.push(r * w + c); }
+    if (tops.length) spawnAt = tops[pick(S, tops.length)];
   }
-  S.phases.push(snap(S, 'fall'));
+  for (let c = 0; c < w; c++) for (let r = h - 1; r >= 0; r--) {
+    const i = r * w + c; if (S.hole[i] || S.cell[i]) continue;
+    if (i === spawnAt) { S.cell[i] = { id: S.nextId++, c: RELIC, sp: '', hp: 0 }; S.relicsQueued--; }
+    else S.cell[i] = gem(S, pick(S, S.L.colors));
+  }
+  S.phases.push(snap(S, 'fall', out.length ? { relics: out, left: S.relicsLeft } : {}));
 }
 function cascade(S, mult, prefer = []) {
   let m = mult, first = true;
@@ -234,11 +252,15 @@ export function goalState(S) {
   if (G.score) out.push({ kind: 'score', have: S.score, need: G.score, done: S.score >= G.score });
   if (G.ice) out.push({ kind: 'ice', have: S.iceLeft, need: 0, done: S.iceLeft === 0 });
   if (G.boulder) out.push({ kind: 'boulder', have: S.bouldersLeft, need: 0, done: S.bouldersLeft === 0 });
+  if (G.relic) out.push({ kind: 'relic', have: S.relicsLeft, need: 0, done: S.relicsLeft === 0 });
   if (G.gem) for (const [c, n] of G.gem) out.push({ kind: 'gem', c, have: Math.min(n, S.collected[c]), need: n, done: S.collected[c] >= n });
   return out;
 }
 export const goalsDone = (S) => goalState(S).every((g) => g.done);
 export const starsFor = (L, score) => (L.stars || [0, 1e9, 1e9]).filter((s) => score >= s).length;
+// Level map: a level opens when the one before it is cleared (or it already has a record). best = { levelId: { st } }.
+export const isUnlocked = (index, best = {}) => index === 0 || (index > 0 && index < LEVELS.length && !!(best[LEVELS[index].id] || best[LEVELS[index - 1].id]));
+export const totalStars = (best = {}) => LEVELS.reduce((n, l) => n + Math.max(0, Math.min(3, best[l.id]?.st | 0)), 0);
 
 function finale(S) {
   const k = Math.min(S.movesLeft, MAX_FINALE);

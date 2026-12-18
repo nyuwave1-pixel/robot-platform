@@ -3,6 +3,7 @@
   "name": "BEAT LAB",
   "genre": "rhythm",
   "status": "playable",
+  "version": "0.6.0",
   "engine": "web (ES modules, Canvas 2D / Web Audio)",
   "created": "2026-11-26",
   "summary": "4레인 리듬 게임 — Web Audio 시계 동기화, EASY·NORMAL·HARD 판정 폭, 롱노트, 콤보·정확도·랭크, 리플레이 검증.",
@@ -58,5 +59,50 @@
       "price": 150,
       "effect": "cosmetic"
     }
-  ]
+  ],
+  "controls": {
+    "keyboard": [
+      "D F J K: 레인 1~4 누르기 (롱노트는 끝까지 누르고 있기)",
+      "1 2 3: EASY·NORMAL·HARD 고르기 (시작·결과 화면)",
+      "↑ ↓: 노트 속도 올리기·내리기",
+      "- =: 판정 오프셋 5ms씩 조정",
+      "Esc: 일시정지·계속 / 일시정지 중 R 다시 시작, Q 그만두기",
+      "O: 결과 화면에서 추천 오프셋 적용",
+      "P: PP 상점 (시작·결과 화면)",
+      "그 밖의 키: 시작·다시 하기"
+    ],
+    "touch": [
+      "레인 터치: 누르기 (롱노트는 누른 채 유지)",
+      "화면 버튼: 난이도, 속도 −/+, 상점, 오프셋 적용",
+      "오른쪽 위 II 버튼: 일시정지 → 계속·다시·그만",
+      "빈 곳 터치: 시작·다시 하기"
+    ],
+    "gamepad": []
+  },
+  "benchmark": {
+    "file": "BENCHMARK.md",
+    "references": [
+      "DJMAX RESPECT V",
+      "osu!mania",
+      "beatmania IIDX"
+    ],
+    "implemented": [
+      "그루브 게이지와 클리어/실패 판정 (리플레이 검증 포함)",
+      "클리어 램프 (FAILED·CLEAR·FULL COMBO·ALL PERFECT) 난이도별 저장",
+      "FAST/SLOW 표시와 결과 화면 오프셋 추천",
+      "노트 속도 조절 (×0.5~×3.0)",
+      "일시정지·다시 시작·그만두기"
+    ],
+    "remaining": [
+      "곡·차트 선택 화면 (여러 곡, 손으로 만든 차트)",
+      "동시 누르기(코드) 노트",
+      "타격음(키음)과 음량 조절",
+      "재개 전 카운트다운",
+      "오프셋 자동 보정 연습 화면",
+      "키 바꾸기와 게임패드 입력",
+      "첫 플레이 튜토리얼",
+      "결과 화면 타이밍 분포 그래프",
+      "색약 모드·화면 효과 줄이기 설정 모음"
+    ]
+  }
 }

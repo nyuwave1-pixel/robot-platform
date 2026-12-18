@@ -70,7 +70,12 @@ const labGames = existsSync(labDir) ? readdirSync(labDir).filter((d) => existsSy
   const testCount = testFiles.reduce((n, f) => n + (read(`apps/game-lab/${d}/tests/${f}`).match(/^test\(/gm) || []).length, 0);
   const shot = `docs/game-dev/screenshots/game-lab-${d}.png`;
   return { slug: g.id, name: g.name, genre: g.genre, status: g.status, engine: g.engine, summary: g.summary, created: g.created, learnedFrom: g.learnedFrom || [],
-    portal: g.portal || null, tests: testCount, path: `apps/game-lab/${d}`, screenshot: existsSync(join(ROOT, shot)) ? shot : null };
+    portal: g.portal || null, tests: testCount, path: `apps/game-lab/${d}`, screenshot: existsSync(join(ROOT, shot)) ? shot : null,
+    // optional, from game.json: release number, documented controls, genre benchmark (BENCHMARK.md) — null when the game has not declared them
+    version: typeof g.version === 'string' ? g.version : null,
+    controls: g.controls && typeof g.controls === 'object' ? { keyboard: g.controls.keyboard || [], touch: g.controls.touch || [], gamepad: g.controls.gamepad || [] } : null,
+    benchmark: g.benchmark && existsSync(join(labDir, d, g.benchmark.file || 'BENCHMARK.md'))
+      ? { file: `apps/game-lab/${d}/${g.benchmark.file || 'BENCHMARK.md'}`, references: g.benchmark.references || [], implemented: g.benchmark.implemented || [], remaining: g.benchmark.remaining || [] } : null };
 }).sort((a, b) => a.created.localeCompare(b.created)) : [];
 const catalog = read('docs/game-dev/genres/OPEN_SOURCE_CATALOG.md');
 const catalogEntries = (catalog.match(/^\|[^|\n]+\|\s*https:\/\/github\.com\//gm) || []).length;
