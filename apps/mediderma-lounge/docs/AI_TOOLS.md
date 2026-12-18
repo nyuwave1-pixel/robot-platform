@@ -43,4 +43,4 @@ timesignature = "4"
 thinking = false
 audio_format = "mp3"
 ```
-결과는 `tools/ace-step/output/` 에 저장된다. 게임에 넣을 때는 `public/audio/bgm_*.mp3` 로 복사하고 `docs/ASSET_LICENSES.md` 에 기록한다.
+결과는 `tools/ace-step/output/` 에 저장된다. 메모리가 16GB 이하인 PC(GPU 없음)에서는 `ACESTEP_VAE_DECODE_CHUNK_SIZE=32` 를 앞에 붙이고, LM 을 끄도록 `use_cot_metas/caption/lyrics/language = false` 를 함께 넣는다 (`public/audio/bgm_salon.mp3` 를 이 방법으로 CPU 에서 만들었다). 게임에 넣을 때는 `public/audio/bgm_*.mp3` 로 복사하고 `docs/ASSET_LICENSES.md` 에 기록한다.

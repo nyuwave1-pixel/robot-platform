@@ -58,6 +58,7 @@
 | `public/tex/fabric_n.jpg` | Fabric086 NormalGL | ambientCG | CC0 | [ambientcg.com](https://ambientcg.com/view?id=Fabric086) | 라운지 소파 패브릭 질감 | 512px |
 | `public/audio/bgm_lounge.mp3` | Apple Cider | Zane Little Music | CC0 | [opengameart.org](https://opengameart.org/content/apple-cider) | 타이틀·라운지 배경음악 | MP3 80kbps |
 | `public/audio/bgm_plaza.mp3` | Hot Springs Town | Kistol | CC0 | [opengameart.org](https://opengameart.org/content/hot-springs-town) | 월드 광장 배경음악 | MP3 80kbps |
+| `public/audio/bgm_salon.mp3` | 라운지 보사노바 BGM — 2026-12-18 ACE-Step 1.5 (acestep-v15-turbo, 시드 20261218)로 직접 생성, 프롬프트는 `docs/AI_TOOLS.md` | 이 프로젝트 | 자체 생성 (ACE-Step) | ACE-Step 1.5 (코드·모델 MIT, 모델 카드: 생성물 상업 사용 가능 · AI 생성 표기 권장) | 뷰티 케어 중 배경음악 | 53초로 끝 무음 자름, -16 LUFS 정규화, MP3 80kbps |
 | `public/audio/amb_birds.mp3` | Park Ambiences — park_ambience_birds | Thimras | CC0 | [opengameart.org](https://opengameart.org/content/park-ambiences) | 광장 새소리 | 36초 루프(끝-처음 교차 페이드), 음량 정규화 |
 | `public/audio/amb_water.mp3` | 100 CC0 SFX #2 — loop_water_03 | rubberduck | CC0 | [opengameart.org](https://opengameart.org/content/100-cc0-sfx-2) | 광장 분수 물소리(거리에 따라 음량) | 8초 루프 |
 | `public/audio/ui_click.mp3` | Interface Sounds — click_001 | Kenney | CC0 | [opengameart.org](https://opengameart.org/content/interface-sounds) | 모든 버튼 | 모노, 최대 -3dB |
