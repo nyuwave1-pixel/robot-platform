@@ -23,6 +23,10 @@ namespace SpecialSoldier
         AudioSource _stealth, _combat, _battle;
         AudioClip _explosion;
         AudioLowPassFilter _loopLp;
+        // step take variation (no immediate repeats) and combat-music hysteresis (6 s calm before leaving combat):
+        // engine-free rules in Core/Audio/AudioRules.cs (EditMode tests: AudioRulesTests)
+        readonly Variation _var = new Variation();
+        readonly MusicDirector _music = new MusicDirector();
         readonly Dictionary<string, AudioClip> _synth = new Dictionary<string, AudioClip>();
         readonly Dictionary<string, AudioClip> _shotBody = new Dictionary<string, AudioClip>();
         SfxSynth _gen;
@@ -183,7 +187,7 @@ namespace SpecialSoldier
         {
             Steps++;
             if (Audio.FootstepAudio.Active) return;   // surface-aware recorded steps play instead (Runtime/Audio/FootstepAudio)
-            Play(_steps[Random.Range(0, _steps.Length)], pos, false, sprint ? 0.32f : 0.2f, Random.Range(0.9f, 1.1f), Bus.Footsteps, "step", 0);
+            Play(_steps[_var.Pick("step", _steps.Length)], pos, false, sprint ? 0.32f : 0.2f, _var.Around1(0.1f), Bus.Footsteps, "step", 0);
         }
 
         public void MuzzleFlash(Vector3 pos) => MuzzleFlash(pos, Vector3.zero, null);
@@ -217,7 +221,8 @@ namespace SpecialSoldier
         {
             if (_flashT > 0f && (_flashT -= Time.deltaTime) <= 0f) _flash.intensity = 0f;
 
-            // stealth music while nobody is fighting, combat music once any enemy is in COMBAT; cross-fade over ~1.5 s
+            // stealth music while nobody is fighting, combat music once any enemy is in COMBAT; MusicDirector holds combat
+            // until 6 s of calm, then both loops cross-fade over ~1.5 s
             bool fighting = false;
             var d = GameDirector.Instance;
             if (d) foreach (var e in d.enemies) if (e && e.Alive && e.Brain != null && e.Brain.State == Core.AlertState.Combat) { fighting = true; break; }
@@ -227,13 +232,15 @@ namespace SpecialSoldier
             AudioListener.volume = set.Volume;
             // mix snapshot (Core/Audio/AudioMix): pause menu > intro shots > combat > explore; bus gains scale the loops too
             var mix = AudioMixDirector.I;
-            mix.Feed(PauseMenu.IsOpen, d && d.Cinematic, fighting);
+            _music.Update(Time.deltaTime, fighting);
+            bool combat = _music.State == MusicState.Combat;
+            mix.Feed(PauseMenu.IsOpen, d && d.Cinematic, combat);
             float music = set.Music / 0.5f * mix.Gain(Bus.Music), amb = mix.Gain(Bus.Ambience);
             float kk = Mathf.Max(k, Time.unscaledDeltaTime / 1.5f);   // keep fading while the pause menu stops game time
-            if (_combat.clip) _combat.volume = Mathf.MoveTowards(_combat.volume, fighting ? 0.4f * music : 0f, kk * 0.4f);
-            if (_stealth.clip) _stealth.volume = Mathf.MoveTowards(_stealth.volume, fighting ? 0f : 0.35f * music, kk * 0.35f);
+            if (_combat.clip) _combat.volume = Mathf.MoveTowards(_combat.volume, combat ? 0.4f * music : 0f, kk * 0.4f);
+            if (_stealth.clip) _stealth.volume = Mathf.MoveTowards(_stealth.volume, combat ? 0f : 0.35f * music, kk * 0.35f);
             if (_combat.clip && !_combat.isPlaying) _combat.Play();
-            if (_battle.clip) _battle.volume = Mathf.MoveTowards(_battle.volume, fighting ? 0.18f * amb : 0f, kk * 0.18f);   // distant firefight bed (web: loop 'battle')
+            if (_battle.clip) _battle.volume = Mathf.MoveTowards(_battle.volume, combat ? 0.18f * amb : 0f, kk * 0.18f);   // distant firefight bed (web: loop 'battle')
             _loopLp.cutoffFrequency = mix.LowpassHz(Bus.Music);
         }
 

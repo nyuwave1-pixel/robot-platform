@@ -24,7 +24,8 @@ const HELP = `BIT PARK 3D asset library (asset-library/registry.json)
         profile: --profile, else the asset's, else profiles.gameProfiles for its games, else the category default
         runs tools/asset3d/blender/process.py (Blender 5.3 or bpy) -> Processed/<ID>/<Name>.glb + .fbx + report
   preview <ID> | --all [--missing]   thumbnail (asset-library/previews/<ID>.png, committed) + fill FBX measurements
-  approve <ID> --by NAME [--license-note "..."]   copy the processed files to Approved/<ID>/ (licence gate enforced)
+  approve <ID> --by NAME [--license-note "..."]   copy the processed files to Approved/<ID>/ (licence gate enforced);
+                             for an "existing ledger" approval, record the person in place (game files stay put)
   reject <ID> --reason "..."
   link <ID> --game SLUG | unlink <ID> --game SLUG
   find --site polyhaven|sketchfab --q barrel [--license cc0|by] [--category props] [--json]
@@ -247,6 +248,16 @@ function cmdApprove(o) {
   if (typeof o.by !== 'string') throw new Error('approve: --by NAME (the person who approves)');
   const reg = R.load();
   const a = R.find(reg, o._[1]);
+  if (a.status === 'approved' && a.approval?.by === 'existing ledger') {
+    // a person confirms what an old game ledger approved; the files stay where the game loads them
+    const was = a.approval;
+    a.approval = { ...was, by: o.by, at: new Date().toISOString().slice(0, 10) };
+    if (typeof o['license-note'] === 'string') a.approval.licenseNote = o['license-note'];
+    if (!shippable(a)) { a.approval = was; throw new Error(`${a.id}: licence decision is ${decide(a.license).decision}; ${decide(a.license).reasons.join('; ')} (review licences need --license-note)`); }
+    save(reg);
+    console.log(`${a.id} ledger approval confirmed by ${o.by}`);
+    return;
+  }
   if (a.status !== 'processed') throw new Error(`${a.id} is ${a.status}; process it first`);
   if (a.check?.problems?.length) throw new Error(`${a.id} has pipeline problems: ${a.check.problems.join('; ')}`);
   a.approval = { by: o.by, at: new Date().toISOString().slice(0, 10) };

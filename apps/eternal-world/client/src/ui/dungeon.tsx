@@ -6,7 +6,7 @@ import {
 import { api } from "../api";
 import { act, charAction, toast, useGame } from "../store";
 import type { dungeonInfo, enterDungeon } from "../../../server/dungeon";
-import { Bar, RarityName, fmt } from "./common";
+import { Bar, Pix, RarityName, fmt } from "./common";
 
 type Info = Awaited<ReturnType<typeof dungeonInfo>>;
 type Run = Awaited<ReturnType<typeof enterDungeon>>;
@@ -54,7 +54,7 @@ export function DungeonPanel() {
                 <div className="text-xs text-white/55">{d.desc}</div>
                 <div className="text-xs text-white/70 mt-1">입장 Lv.{d.reqLevel} · 권장 Lv.{d.reqLevel + 3}</div>
                 <div className="text-xs text-white/70">보스 <span className="whitespace-nowrap">「{boss.name}」</span> HP {fmt(boss.hp)}</div>
-                <div className="text-[11px] text-white/45 mt-0.5">전리품: {ITEMS[d.part]?.icon} {ITEMS[d.part]?.name} · {d.tier}단계 장비{clears === 0 ? " · 🥚 첫 완주 알 확정" : ""}</div>
+                <div className="text-[11px] text-white/45 mt-0.5">전리품: <Pix name={`item_${d.part}`} alt="" emoji={ITEMS[d.part]?.icon} size={16} /> {ITEMS[d.part]?.name} · {d.tier}단계 장비{clears === 0 ? " · 🥚 첫 완주 알 확정" : ""}</div>
               </div>
               <button className="btn btn-gold text-sm shrink-0" disabled={locked || !info || info.left <= 0} onClick={() => enter(d.id)} data-testid={`dungeon-enter-${d.id}`}>
                 {locked ? `Lv.${d.reqLevel}` : "입장"}
@@ -115,7 +115,7 @@ function RunView({ run, maxHp, onBack, onRetry }: { run: Run; maxHp: number; onB
         <div className="pop rounded-xl bg-ink-800 p-3 text-sm space-y-1" data-testid="dungeon-rewards">
           <div className="font-bold text-gold-300">보상</div>
           <div>경험치 {fmt(run.exp)} · 골드 {fmt(run.gold + run.soldGold)}{run.levelsGained ? ` · 레벨 업 +${run.levelsGained}` : ""}</div>
-          {Object.entries(run.items).map(([id, n]) => <div key={id}>{ITEMS[id]?.icon} {ITEMS[id]?.name} × {n}</div>)}
+          {Object.entries(run.items).map(([id, n]) => <div key={id}><Pix name={`item_${id}`} alt="" emoji={ITEMS[id]?.icon} size={16} /> {ITEMS[id]?.name} × {n}</div>)}
           {run.gear && <div>장비: <RarityName itemId={run.gear.itemId} rarity={run.gear.rarity as never} /></div>}
           {run.soldGold > 0 && <div className="text-xs text-white/50">가방이 가득 차 장비를 {fmt(run.soldGold)} 골드에 팔았습니다</div>}
           {run.egg && <div className="text-gold-300">🥚 신비한 알을 얻었습니다!{run.firstClear ? " (첫 완주 보상)" : ""} — 펫 메뉴에서 부화하세요</div>}
@@ -156,7 +156,7 @@ export function PetPanel() {
           return (
             <div key={p.id} className={`rounded-xl p-3 border ${p.active ? "border-gold-400/70 bg-gold-500/10" : "border-white/10 bg-ink-800"}`} data-testid="pet-card">
               <div className="flex items-center gap-3">
-                <div className="text-3xl w-12 h-12 grid place-items-center rounded-full" style={{ background: `#${(d?.color ?? 0x888888).toString(16).padStart(6, "0")}33` }}>{d?.icon}</div>
+                <div className="text-3xl w-12 h-12 grid place-items-center rounded-full" style={{ background: `#${(d?.color ?? 0x888888).toString(16).padStart(6, "0")}33` }}>{d && <Pix name={`peticon_${p.species}`} alt={d.name} emoji={d.icon} size={36} />}</div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-1"><b>{d?.name}</b><span className="text-xs text-white/50">Lv.{p.level}</span>{p.active && <span className="text-[10px] text-gold-300">· 함께하는 중</span>}</div>
                   <div className="text-xs text-aether-300">{petBonusText(p.species, p.level)}</div>
@@ -172,7 +172,7 @@ export function PetPanel() {
           );
         })}
       </div>
-      <div className="text-[11px] text-white/40">펫 종류: {PETS.map((x) => `${x.icon} ${x.name}(${PET_BONUS_NAMES[x.bonus]})`).join(" · ")}</div>
+      <div className="text-[11px] text-white/40">펫 종류: {PETS.map((x, i) => <span key={x.id}>{i > 0 && " · "}<Pix name={`peticon_${x.id}`} alt="" emoji={x.icon} size={14} /> {x.name}({PET_BONUS_NAMES[x.bonus]})</span>)}</div>
     </div>
   );
 }
@@ -189,7 +189,7 @@ function Feeder({ petId }: { petId: string }) {
     <div className="mt-2 max-h-44 overflow-y-auto scroll-thin space-y-1" data-testid="pet-feeder">
       {foods.map(([id, n]) => (
         <div key={id} className="flex items-center gap-2 text-xs">
-          <span className="flex-1 truncate">{ITEMS[id]?.icon} {ITEMS[id]?.name} <span className="text-white/45">× {n} (개당 {petFoodValue(id)})</span></span>
+          <span className="flex-1 truncate"><Pix name={`item_${id}`} alt="" emoji={ITEMS[id]?.icon} size={16} /> {ITEMS[id]?.name} <span className="text-white/45">× {n} (개당 {petFoodValue(id)})</span></span>
           {n >= 10 && <button className="btn btn-dark text-[11px] px-2 py-0.5" onClick={() => feed(id, 10)}>10개</button>}
           <button className="btn btn-dark text-[11px] px-2 py-0.5" onClick={() => feed(id, n)} data-testid={`pet-feed-${id}`}>전부</button>
         </div>

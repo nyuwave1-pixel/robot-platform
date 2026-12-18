@@ -6,7 +6,7 @@ const D = 0.7071067811865476, DIRS = [[0, 0], [0, -1], [D, -D], [1, 0], [D, D], 
 const PRIO = ['w:spark', 'w:aura', 'w:moths', 'c:heart', 'w:thorns', 'w:comet', 'c:boots', 'c:ember', 'c:magnet', 'c:hands'];
 export function pick(S) {
   let best = 0, bp = 99;
-  S.offer.forEach((o, i) => { const p = PRIO.indexOf(o.kind + ':' + o.k); if (p >= 0 && p < bp) { bp = p; best = i; } });
+  S.offer.forEach((o, i) => { const p = o.kind === 'e' ? -1 : PRIO.indexOf(o.kind + ':' + o.k); if ((p >= 0 || o.kind === 'e') && p < bp) { bp = p; best = i; } });
   return 9 + best;
 }
 export function choose(S, opts = {}) {

@@ -8,5 +8,6 @@ export const G = {
   world: null, sky: null, fx: null, audio: null, input: null,
   player: null, weapons: null, enemies: null, squad: null, gear: null,
   mission: null, cine: null, hud: null, menu: null,
+  mods: null,              // HOLDOUT field mods (config/fieldmods.js computeMods); null everywhere else = neutral
   test: false,
 };

@@ -24,6 +24,28 @@ export const LEVELS = {
   HARD: { difficulty: 8, bpm: 150, busy: 0.7, rest: 0.05, holds: 0.15 },
 };
 
+/** Groove gauge (the "clear gauge" of arcade rhythm games — our own numbers): starts low, every judged head/tail moves it,
+ * the song always plays to the end, and the play is a CLEAR when the gauge ends at or above `clear`. A perfect play earns
+ * `total` points spread over the chart, so short and long charts fill at the same pace; a miss costs more on stricter levels. */
+export const GAUGE = { start: 20, clear: 70, max: 100, total: 160, gain: { PERFECT: 1, GREAT: 1, GOOD: 0.5, HOLD: 1 }, loss: { MISS: 1, BREAK: 0.75 }, missBase: 2, missPerDifficulty: 0.5 };
+/** Clear lamps, worst → best. Each level keeps the best one ever earned. */
+export const LAMPS = ['FAILED', 'CLEAR', 'FULL COMBO', 'ALL PERFECT'];
+/** The better of two lamps (unknown / missing counts as nothing). */
+export function betterLamp(a, b) { const i = Math.max(LAMPS.indexOf(a), LAMPS.indexOf(b)); return i < 0 ? null : LAMPS[i]; }
+/** Note scroll speed multiplier: 0.5 … 3.0 in 0.25 steps (display only — never part of the judgement or the proof). */
+export const SPEED = { min: 0.5, max: 3, step: 0.25, base: 1 };
+export function stepSpeed(current, dir) {
+  const c = Number.isFinite(+current) ? +current : SPEED.base;
+  const next = Math.round((c + Math.sign(dir) * SPEED.step) / SPEED.step) * SPEED.step;
+  return Math.max(SPEED.min, Math.min(SPEED.max, next));
+}
+/** Offset advice from a play's mean hit error: null when there are too few hits or the error is small, else the shift in
+ * seconds (rounded to 5 ms, at most ±100 ms) to ADD to the calibration offset so the same presses land on time. */
+export function suggestOffset(meanDelta, hits, { minHits = 20, minShift = 0.01 } = {}) {
+  if (!(hits >= minHits) || !Number.isFinite(meanDelta) || Math.abs(meanDelta) < minShift) return null;
+  return Math.max(-0.1, Math.min(0.1, Math.round(meanDelta / 0.005) * 0.005));
+}
+
 /** Deterministic PRNG (mulberry32) so a seed always gives the same chart. */
 export function mulberry(seed) {
   let a = seed >>> 0;
@@ -73,13 +95,24 @@ export class Session {
     this.holds = { OK: 0, BREAK: 0 };
     this.holding = [];   // per lane: the hold note being held
     this.last = null;   // the latest judgement, for the screen
+    const parts = this.notes.length + this.notes.filter((n) => n.len).length;   // every head and every tail
+    this.gauge = GAUGE.start; this.gaugeUnit = parts ? GAUGE.total / parts : 0;
+    this.gaugeMiss = GAUGE.missBase + GAUGE.missPerDifficulty * Math.max(0, Math.min(10, difficulty));
+    this.fast = 0; this.slow = 0; this.deltaSum = 0; this.hits = 0;   // timing: early / late presses outside PERFECT
+  }
+  /** Move the groove gauge for one judgement (PERFECT … GOOD, HOLD, MISS, BREAK). */
+  moveGauge(kind) {
+    const d = kind in GAUGE.gain ? GAUGE.gain[kind] * this.gaugeUnit : -(GAUGE.loss[kind] || 0) * this.gaugeMiss;
+    this.gauge = Math.max(0, Math.min(GAUGE.max, this.gauge + d));
   }
   /** A key went down in `lane` at `time`; returns the judgement or null (nothing in reach: no penalty, like osu!). */
   hit(lane, time) {
     const note = this.notes.find((n) => !n.result && n.lane === lane && Math.abs(time - n.t) <= this.missAfter);
     if (!note) return null;
     const w = judge(time - note.t, this.windows);
-    note.result = w.grade; this.counts[w.grade]++; this.addCombo(w.score);
+    note.result = w.grade; this.counts[w.grade]++; this.addCombo(w.score); this.moveGauge(w.grade);
+    this.hits++; this.deltaSum += time - note.t;
+    if (w.grade !== 'PERFECT') { if (time < note.t) this.fast++; else this.slow++; }
     if (note.len) { note.held = true; this.holding[lane] = note; }
     this.last = { grade: w.grade, delta: time - note.t, lane, at: time };
     return this.last;
@@ -98,6 +131,7 @@ export class Session {
   finishHold(n, how, time) {
     n.tail = how; this.holds[how]++;
     if (how === 'OK') this.addCombo(100); else this.combo = 0;
+    this.moveGauge(how === 'OK' ? 'HOLD' : 'BREAK');
     this.last = { grade: how === 'OK' ? 'HOLD' : 'BREAK', lane: n.lane, at: time };
     return this.last;
   }
@@ -106,7 +140,7 @@ export class Session {
     for (const n of this.notes) {
       if (n.held && time >= n.t + n.len) { this.holding[n.lane] = null; n.held = false; this.finishHold(n, 'OK', time); continue; }
       if (n.result || time - n.t <= this.missAfter) continue;
-      n.result = 'MISS'; this.counts.MISS++; this.combo = 0; this.last = { grade: 'MISS', lane: n.lane, at: time };
+      n.result = 'MISS'; this.counts.MISS++; this.combo = 0; this.moveGauge('MISS'); this.last = { grade: 'MISS', lane: n.lane, at: time };
       if (n.len) { n.tail = 'BREAK'; this.holds.BREAK++; }   // a missed head loses the tail too
     }
   }
@@ -117,6 +151,17 @@ export class Session {
     const c = this.counts, n = c.PERFECT + c.GREAT + c.GOOD + c.MISS;
     return n ? ((c.PERFECT * 3 + c.GREAT * 2 + c.GOOD) / (n * 3)) * 100 : 100;
   }
+  /** CLEAR = the gauge is at or above the clear line (checked when the song is over). */
+  get cleared() { return this.gauge >= GAUGE.clear; }
+  /** Clear lamp: ALL PERFECT > FULL COMBO (no miss, no broken hold) > CLEAR > FAILED. An empty chart is a plain CLEAR/FAILED. */
+  get lamp() {
+    const c = this.counts;
+    if (!this.cleared) return 'FAILED';
+    if (!this.notes.length || c.MISS || this.holds.BREAK) return 'CLEAR';
+    return c.GREAT || c.GOOD ? 'FULL COMBO' : 'ALL PERFECT';
+  }
+  /** Mean hit error in seconds (positive = late), 0 with no hits. */
+  get meanDelta() { return this.hits ? this.deltaSum / this.hits : 0; }
   get rank() { const a = this.accuracy; return a >= 95 ? 'S' : a >= 85 ? 'A' : a >= 70 ? 'B' : a >= 50 ? 'C' : 'D'; }
 }
 

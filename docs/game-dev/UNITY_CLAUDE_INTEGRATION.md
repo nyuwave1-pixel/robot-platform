@@ -61,6 +61,7 @@ PC 세션이 아래를 확인하고 결과를 `UNITY_SETUP.md` 표에 추가합�
 - Unity Asset Store 에셋, `Library/`, 빌드 결과물은 이 공개 저장소에 커밋하지 않습니다.
 - MCP 서버는 공식 저장소에서 **태그로 고정한 버전**만 설치하고, 이 문서에 버전을 기록합니다.
 - 실행하지 못한 단계는 "못 함"으로 기록합니다.
+- MCP 를 붙였다가 무겁고 토큰이 많이 들어 되돌린 사례와, CLI·에디터 스크립트 우선 근거는 `UNITY_COMMUNITY_LESSONS.md` §3.
 
 출처: [Unity CLI 1.0](https://unity.com/the-unity-cli-1.0-is-here), [Meet the Unity CLI](https://unity.com/blog/meet-the-unity-cli),
 [Unity CLI 에디터 명령](https://docs.unity.com/en-us/unity-cli/reference/editor-project-commands),

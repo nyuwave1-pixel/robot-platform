@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { ITEMS, RARITY_MAP, type Rarity, type GearStats } from "../../../shared/data";
 
 export const fmt = (n: number) => Math.floor(n).toLocaleString("ko-KR");
@@ -38,11 +38,19 @@ export function statLine(s: GearStats) {
   return out.join(" · ");
 }
 
+/** 픽셀 아이콘 /sprites/<name>.png (tools/pixelcore/icons.py). 그림이 없으면 이모지. */
+export function Pix({ name, alt, emoji, size }: { name: string; alt: string; emoji: ReactNode; size: number }) {
+  const [bad, setBad] = useState(false);
+  if (bad) return <>{emoji}</>;
+  return <img src={`/sprites/${name}.png`} alt={alt} onError={() => setBad(true)} className="inline-block align-middle" style={{ width: size, height: size, imageRendering: "pixelated" }} />;
+}
+
 export function ItemIcon({ itemId, rarity, size = 40 }: { itemId: string; rarity?: Rarity; size?: number }) {
   const c = rarity ? RARITY_MAP[rarity].color : "#5a6388";
+  const item = ITEMS[itemId];
   return (
     <div className="rounded-lg grid place-items-center shrink-0" style={{ width: size, height: size, background: `radial-gradient(circle at 50% 35%, ${c}33, #121522)`, border: `1px solid ${c}88`, fontSize: size * 0.5 }}>
-      {ITEMS[itemId]?.icon ?? "❔"}
+      {item ? <Pix name={`item_${itemId}`} alt={item.name} emoji={item.icon} size={size * 0.8} /> : "❔"}
     </div>
   );
 }

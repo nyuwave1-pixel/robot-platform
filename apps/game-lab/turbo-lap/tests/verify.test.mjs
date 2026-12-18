@@ -21,6 +21,7 @@ test('a recorded race replays to the same finish', () => {
   const r = verify(0, { inputs: encodeInputs(masks) });
   assert.equal(r.ok, true);
   assert.equal(r.metric, finishOrder(race).indexOf(race.player) + 1);
+  assert.equal(r.stars, Math.max(0, 4 - r.metric), 'stars come from the replayed finishing place');
   assert.equal(r.seconds, +race.time.toFixed(2));
   assert.ok(r.seconds > 60, `${r.seconds} s for 3 laps`);
 });

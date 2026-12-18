@@ -1,7 +1,7 @@
 // RIFTWARD — rules (no DOM, no randomness). An original tower defense: creatures from a rift walk a fixed path; between
 // waves you build, upgrade and sell towers. A wave then plays out in fixed 1/20 s ticks, so a whole level is (level id) +
 // the list of build commands, and replaying them rebuilds every hit and every leak exactly (src/verify.js).
-export const RULES_VERSION = 1, TICK = 0.05, COLS = 12, ROWS = 8;
+export const RULES_VERSION = 2, TICK = 0.05, COLS = 12, ROWS = 8;
 
 export const TOWERS = {
   arrow:  { name: '화살탑', en: 'Arrow tower',  cost: 50,  dmg: 6,  range: 2.6, rate: 0.6, icon: '🏹' },
@@ -10,6 +10,16 @@ export const TOWERS = {
 };
 export const TOWER_IDS = Object.keys(TOWERS);
 export const MAX_LEVEL = 3;
+// Targeting priority (rules v2): which foe in range a tower shoots. 'first' (the default) is the v1 rule, so every older
+// command list replays exactly as before. Ties keep the foe that is furthest along, then the one that spawned first.
+export const AIMS = {
+  first:  { name: '선두', en: 'First',  code: 'f', better: (f, t) => f.d > t.d },
+  last:   { name: '후미', en: 'Last',   code: 'l', better: (f, t) => f.d < t.d },
+  strong: { name: '강한 적', en: 'Strong', code: 's', better: (f, t) => f.hp > t.hp || (f.hp === t.hp && f.d > t.d) },
+  weak:   { name: '약한 적', en: 'Weak',   code: 'w', better: (f, t) => f.hp < t.hp || (f.hp === t.hp && f.d > t.d) },
+};
+export const AIM_IDS = Object.keys(AIMS);
+export const aimOf = (t) => (t && AIMS[t.aim] ? t.aim : 'first');
 export const upgradeCost = (t) => Math.round(TOWERS[t.kind].cost * (t.level === 1 ? 0.7 : 1.1));
 export const sellValue = (t) => Math.round(t.spent * 0.7);
 /** Tower stats at its level: damage ×1.6 per level, range +0.3. */
@@ -66,7 +76,7 @@ export const towerAt = (S, x, y) => S.towers.find((t) => t.x === x && t.y === y)
 export const canBuildAt = (S, x, y) => x >= 0 && y >= 0 && x < COLS && y < ROWS && !S.P.cells.has(`${x},${y}`) && !towerAt(S, x, y);
 
 // ------------------------------------------------------------ commands (only between waves)
-// { a: 'build', x, y, k } · { a: 'up', x, y } · { a: 'sell', x, y } · { a: 'wave' }
+// { a: 'build', x, y, k } · { a: 'up', x, y } · { a: 'sell', x, y } · { a: 'aim', x, y, m } · { a: 'wave' }
 export function canDo(S, c) {
   if (S.result) return 'over';
   if (S.phase !== 'build') return 'busy';
@@ -75,6 +85,7 @@ export function canDo(S, c) {
     case 'build': return !TOWERS[c.k] ? 'kind' : !canBuildAt(S, c.x, c.y) ? 'place' : S.gold < TOWERS[c.k].cost ? 'gold' : '';
     case 'up': return !t ? 'none' : t.level >= MAX_LEVEL ? 'max' : S.gold < upgradeCost(t) ? 'gold' : '';
     case 'sell': return !t ? 'none' : '';
+    case 'aim': return !t ? 'none' : !Object.hasOwn(AIMS, c.m) ? 'mode' : aimOf(t) === c.m ? 'same' : '';
     case 'wave': return '';
     default: return 'unknown';
   }
@@ -86,6 +97,7 @@ export function apply(S, c) {
   const t = towerAt(S, c.x, c.y);
   if (c.a === 'build') { S.gold -= TOWERS[c.k].cost; S.towers.push({ x: c.x, y: c.y, kind: c.k, level: 1, spent: TOWERS[c.k].cost, cd: 0 }); }
   else if (c.a === 'up') { const k = upgradeCost(t); S.gold -= k; t.spent += k; t.level++; }
+  else if (c.a === 'aim') t.aim = c.m;
   else if (c.a === 'sell') { S.gold += sellValue(t); S.towers.splice(S.towers.indexOf(t), 1); }
   else if (c.a === 'wave') startWave(S);
   return S;
@@ -109,9 +121,9 @@ export function tick(S) {
   for (const f of S.foes.filter((f) => f.d >= S.P.total)) { S.lives -= FOES[f.kind].leak; S.leaks++; f.hp = 0; f.leaked = true; S.events.push({ t: S.t, leak: f.id }); }
   for (const tw of S.towers) {
     tw.cd -= TICK; if (tw.cd > 0) continue;
-    const st = stats(tw), c = { x: tw.x + 0.5, y: tw.y + 0.5 };
+    const st = stats(tw), c = { x: tw.x + 0.5, y: tw.y + 0.5 }, better = AIMS[aimOf(tw)].better;
     let target = null;
-    for (const f of S.foes) { if (f.hp <= 0) continue; const p = posAt(S.P, f.d); if (Math.hypot(p.x - c.x, p.y - c.y) <= st.range && (!target || f.d > target.d)) target = f; }   // the one furthest along
+    for (const f of S.foes) { if (f.hp <= 0) continue; const p = posAt(S.P, f.d); if (Math.hypot(p.x - c.x, p.y - c.y) <= st.range && (!target || better(f, target))) target = f; }   // by the tower's priority (default: furthest along)
     if (!target) continue;
     tw.cd = st.rate;
     const tp = posAt(S.P, target.d), hitList = st.splash ? S.foes.filter((f) => f.hp > 0 && Math.hypot(posAt(S.P, f.d).x - tp.x, posAt(S.P, f.d).y - tp.y) <= st.splash) : [target];
@@ -137,19 +149,37 @@ function end(S, won) {
   S.result.grade = !won ? 'D' : S.lives === L.lives ? 'S' : S.lives >= L.lives * 0.75 ? 'A' : S.lives >= L.lives * 0.4 ? 'B' : 'C';
   return false;
 }
+/** What the next wave brings (read-only, for the build-phase preview): groups in spawn order plus totals. null after the last wave. */
+export function wavePreview(S, index = S.wave) {
+  const W = lvl(S).waves[index]; if (!W) return null;
+  const out = { index, groups: [], count: 0, hp: 0, bounty: 0, leak: 0, armor: 0, fastest: 0, boss: false, seconds: 0, clearBonus: 20 + 5 * (index + 1) };
+  let at = 0;
+  for (const [kind, n, gap] of W) {
+    const F = FOES[kind];
+    out.groups.push({ kind, count: n, gap, at, hp: F.hp, speed: F.speed, armor: F.armor || 0 });
+    out.count += n; out.hp += F.hp * n; out.bounty += F.bounty * n; out.leak += F.leak * n;
+    out.armor = Math.max(out.armor, F.armor || 0); out.fastest = Math.max(out.fastest, F.speed); if (kind === 'boss') out.boss = true;
+    out.seconds = Math.max(out.seconds, at + (n - 1) * gap + S.P.total / F.speed);   // last of the group reaching the castle unharmed
+    at += n * gap + 1.5;
+  }
+  out.seconds = Math.round(out.seconds * 10) / 10;
+  return out;
+}
 export function finishWave(S) { let guard = 0; while (S.phase === 'wave' && guard++ < 40000) tick(S); }
 
-// ------------------------------------------------------------ tokens: b3.4a (build arrow at 3,4) · u3.4 · s3.4 · w
+// ------------------------------------------------------------ tokens: b3.4a (build arrow at 3,4) · u3.4 · s3.4 · t3.4s (aim: f/l/s/w) · w
 const KIND_CODE = { arrow: 'a', frost: 'f', cannon: 'c' }, CODE_KIND = { a: 'arrow', f: 'frost', c: 'cannon' };
 export function encode(c) {
   if (c.a === 'wave') return 'w';
   if (c.a === 'build') return `b${c.x}.${c.y}${KIND_CODE[c.k]}`;
+  if (c.a === 'aim') return `t${c.x}.${c.y}${AIMS[c.m].code}`;
   return `${c.a === 'up' ? 'u' : 's'}${c.x}.${c.y}`;
 }
 export function decode(tok) {
   let m;
   if (tok === 'w') return { a: 'wave' };
   if ((m = /^b(\d{1,2})\.(\d)([afc])$/.exec(tok))) return { a: 'build', x: +m[1], y: +m[2], k: CODE_KIND[m[3]] };
+  if ((m = /^t(\d{1,2})\.(\d)([flsw])$/.exec(tok))) return { a: 'aim', x: +m[1], y: +m[2], m: AIM_IDS.find((k) => AIMS[k].code === m[3]) };
   if ((m = /^([us])(\d{1,2})\.(\d)$/.exec(tok))) return { a: m[1] === 'u' ? 'up' : 'sell', x: +m[2], y: +m[3] };
   return null;
 }

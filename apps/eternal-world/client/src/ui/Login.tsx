@@ -26,7 +26,7 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-full grid place-items-center p-4" style={{ background: "radial-gradient(ellipse at 50% 20%, #2a3a6a 0%, #0b0d14 65%)" }}>
+    <div className="h-full overflow-y-auto grid place-items-center p-4" style={{ background: "radial-gradient(ellipse at 50% 20%, #2a3a6a 0%, #0b0d14 65%)" }}>
       <div className="w-full max-w-md text-center">
         <div className="mb-2 text-gold-400 text-xs tracking-[.4em]">BITPARK PRESENTS</div>
         <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(180deg,#fff3c4,#f7c75b 55%,#b07d12)" }}>ETERNAL WORLD</h1>

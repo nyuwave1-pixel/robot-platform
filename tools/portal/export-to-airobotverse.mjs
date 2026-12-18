@@ -1,7 +1,7 @@
 // Copy the Genre Game Lab games and the GAME DEV LAB feed into the airobotphysical.com repo (airobotverse-).
 //   node tools/portal/export-to-airobotverse.mjs [--dir ../airobotverse-]   (or AIROBOTVERSE_DIR)
 // What it writes there (nothing else is touched):
-//   public/arcade/<id>/index.html + src/*.js + vendor/   the game, served same-origin as a selfHosted game (/games/play/<id>/)
+//   public/arcade/<id>/index.html + src/*.js + src/fx/ + vendor/  the game, served same-origin as a selfHosted game (/games/play/<id>/)
 //   public/images/game-covers/<id>.png          the lab screenshot (docs/game-dev/screenshots/game-lab-<id>.png)
 //   src/data/gamedev-lab.json                   docs/game-dev/bitpark/feed.json (GAME DEV LAB section data)
 // The GAMES entry in src/lib/games-config.ts is printed, not written: add it by hand once per new game (the RP numbers
@@ -23,6 +23,7 @@ for (const id of readdirSync(lab).filter((d) => existsSync(join(lab, d, 'game.js
   rmSync(out, { recursive: true, force: true }); mkdirSync(join(out, 'src'), { recursive: true });
   cpSync(join(lab, id, 'index.html'), join(out, 'index.html'));
   for (const f of readdirSync(join(lab, id, 'src')).filter((f) => /\.(js|css|json|svg)$/.test(f))) cpSync(join(lab, id, 'src', f), join(out, 'src', f));
+  if (existsSync(join(lab, id, 'src', 'fx'))) cpSync(join(lab, id, 'src', 'fx'), join(out, 'src', 'fx'), { recursive: true });   // shared FX engine copy (tools/game-lab/sync-fx.mjs)
   if (existsSync(join(lab, id, 'vendor'))) cpSync(join(lab, id, 'vendor'), join(out, 'vendor'), { recursive: true });   // e.g. three.js (MIT, licence file inside)
   writeFileSync(join(out, 'SOURCE.md'), `Generated from nyuwave1-pixel/robot-platform apps/game-lab/${id} by tools/portal/export-to-airobotverse.mjs — edit it there, not here.\n`);
   const shot = join(ROOT, 'docs', 'game-dev', 'screenshots', `game-lab-${id}.png`);

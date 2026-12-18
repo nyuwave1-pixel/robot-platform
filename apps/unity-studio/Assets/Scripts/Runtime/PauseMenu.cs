@@ -23,6 +23,7 @@ namespace SpecialSoldier
         Label _fovV, _sensV, _volV, _musicV, _diffNote, _mission;
         readonly System.Collections.Generic.List<(Button b, string id)> _diffButtons = new System.Collections.Generic.List<(Button, string)>();
         readonly System.Collections.Generic.List<(Button b, string id)> _skyButtons = new System.Collections.Generic.List<(Button, string)>();
+        readonly System.Collections.Generic.List<(Button b, string id)> _fxButtons = new System.Collections.Generic.List<(Button, string)>();
         readonly System.Collections.Generic.List<(Button b, string id)> _gfxButtons = new System.Collections.Generic.List<(Button, string)>();
         Button _dynRes;
         Label _gfxNote;
@@ -72,6 +73,14 @@ namespace SpecialSoldier
             {
                 var id = p.Id; var b = new Button(() => { SettingsStore.Edit(s => s.SkyId = id); Refresh(); }) { text = id.ToUpper() };
                 b.AddToClassList("pause-choice"); skyRow.Add(b); _skyButtons.Add((b, id));
+            }
+            // effects quality: particle counts and effect caps (Core/Vfx VfxBudget); applies to the next effect, no restart
+            Text(right, "EFFECTS QUALITY", "pause-head");
+            var fxRow = new VisualElement(); fxRow.AddToClassList("pause-buttons"); right.Add(fxRow);
+            foreach (SpecialSoldier.Core.Vfx.VfxQuality q in System.Enum.GetValues(typeof(SpecialSoldier.Core.Vfx.VfxQuality)))
+            {
+                var id = q.ToString().ToLowerInvariant(); var b = new Button(() => { SettingsStore.Edit(s => s.EffectsId = id); Refresh(); }) { text = id.ToUpper() };
+                b.AddToClassList("pause-choice"); fxRow.Add(b); _fxButtons.Add((b, id));
             }
             // graphics tier + dynamic resolution (roadmap 9, Core.Rendering.GraphicsQuality, applied at once by GraphicsDirector)
             Text(right, "GRAPHICS", "pause-head");
@@ -227,6 +236,7 @@ namespace SpecialSoldier
             foreach (var (b, id) in _diffButtons) b.EnableInClassList("pause-on", id == s.DifficultyId);
             var sky = SkyDirector.Instance;
             foreach (var (b, id) in _skyButtons) b.EnableInClassList("pause-on", sky != null ? id == sky.Target.Id : id == s.SkyId);
+            foreach (var (b, id) in _fxButtons) b.EnableInClassList("pause-on", id == s.EffectsId);
             foreach (var (b, id) in _gfxButtons) b.EnableInClassList("pause-on", id == s.GraphicsId);
             _dynRes.text = s.DynamicResolution ? "DYNAMIC RES ON" : "DYNAMIC RES OFF";
             _dynRes.EnableInClassList("pause-on", s.DynamicResolution);

@@ -1,0 +1,57 @@
+{
+  "id": "gearhop",
+  "name": "GEARHOP",
+  "genre": "platformer",
+  "status": "playable",
+  "engine": "web (ES modules, Canvas 2D / Web Audio)",
+  "created": "2026-12-04",
+  "summary": "오리지널 2D 액션 플랫포머 — 태엽 로봇이 시계탑을 오릅니다. 8개 스테이지(톱니 3개·기준 시간), 정수 고정 스텝 물리(코요테 타임·점프 버퍼·가변 점프·벽 점프), 순찰 로봇 밟기·톱날·스프링·무너지는 블록·움직이는 대들보, 체크포인트, 고스트, 키보드·게임패드·터치, 입력 리플레이 검증.",
+  "learnedFrom": [],
+  "portal": {
+    "airobotphysical": {
+      "message": "game_result",
+      "rpByGrade": {
+        "S": 30,
+        "A": 22,
+        "B": 15,
+        "C": 8
+      },
+      "rpReward": 30
+    },
+    "bitpark": {
+      "sdk": "1.0.0",
+      "verify": "src/verify.js",
+      "levels": "src/levels.js",
+      "status": "verify-ready (not registered)",
+      "metric": "ticks at 60/s — lower is better",
+      "proof": "{ inputs: run-length per-tick input codes }",
+      "realtimeFps": 60
+    }
+  },
+  "items": [
+    {
+      "id": "gearhop-paint-copper",
+      "name": "구리 도색",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 200,
+      "effect": "cosmetic"
+    },
+    {
+      "id": "gearhop-trail-neon",
+      "name": "네온 잔상",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 150,
+      "effect": "cosmetic"
+    },
+    {
+      "id": "gearhop-practice-slow",
+      "name": "연습 태엽",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 120,
+      "effect": "unranked (0.6× practice; runs are never submitted)"
+    }
+  ]
+}
