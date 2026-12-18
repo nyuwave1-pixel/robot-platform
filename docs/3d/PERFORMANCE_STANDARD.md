@@ -11,6 +11,7 @@
 ## 재는 방법 (실측만 기록)
 
 - 에셋: `cli.mjs inspect <ID>` → 삼각형, 정점, 재질, 텍스처 크기·용량, 본, 동작.
+- 예산 비교: `cli.mjs budget [ID] [--over] [--json]` 이 저장된 측정값을 플랫폼별 예산과 비교합니다(Blender 가공과 같은 규칙: 캐릭터는 프로필의 플랫폼별 삼각형·텍스처·본 수, 그 밖은 `budgets.json`, 리그 없는 캐릭터는 `staticFallback`). 결과는 `catalog.json` 의 `budget` 칸과 라이브러리 화면 "예산 비교"에 나옵니다. 참고용이며 승인·출시를 막지 않습니다. 재지 않은 값은 "측정 전"이지 예산 안이 아닙니다. 프로필이 지정되지 않은 에셋은 분류 기본값(캐릭터 casual, 무기 fps, 그 밖 prop)으로 비교하므로, 게임에 맞는 프로필은 `process --profile` 로 정합니다.
 - 라이브러리 화면은 3D 보기 아래에 실제 렌더러의 draw calls·화면 삼각형을 보여줍니다(LOD1+·UCX 숨김 후 값).
 - 게임: 각 게임의 기존 측정 스크립트(웹 `tests/shots.mjs`, Unity Control Center)로 재고, 못 잰 값은 "측정 전"으로 적습니다.
 

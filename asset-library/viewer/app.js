@@ -28,7 +28,10 @@ async function main() {
     $('summary').textContent = 'registry.json 을 읽지 못했습니다: ' + e.message;
     return;
   }
-  for (const a of reg.assets) a._decision = decide(a.license || {}).decision;
+  // budget results come from catalog.json (cli.mjs catalog); without it the section just says so
+  const budgets = {};
+  try { for (const c of (await (await fetch('catalog.json', { cache: 'no-store' })).json()).assets || []) budgets[c.id] = c.budget; } catch { /* catalog missing: no budget section */ }
+  for (const a of reg.assets) { a._decision = decide(a.license || {}).decision; a._budget = budgets[a.id] || null; }
   fillSelect('f-category', [...new Set(reg.assets.map((a) => a.category))].sort(), (c) => `${CAT_KO[c] || c} (${c})`);
   fillSelect('f-status', Object.keys(STATUS_KO).filter((s) => reg.assets.some((a) => a.status === s)), (s) => STATUS_KO[s]);
   fillSelect('f-decision', Object.keys(DEC_KO).filter((d) => reg.assets.some((a) => a._decision === d)), (d) => DEC_KO[d]);
@@ -213,6 +216,17 @@ function open(id) {
   showModel(a);
 }
 
+const PLATFORM_KO = { pc: 'PC', mobile: '모바일', web: '웹' };
+function budgetHtml(b) {
+  if (!b) return '<h3>예산 비교</h3><div>catalog.json 이 없어 비교하지 못했습니다 (<code>cli.mjs catalog</code>)</div>';
+  const word = { ok: '예산 안', over: '예산 초과', unmeasured: '측정 전 값 있음' }[b.status] || b.status;
+  const lines = b.platforms.map((p) => {
+    const bits = [...p.over.map((o) => `<span style="color:var(--bad)">${esc(o)}</span>`), ...p.unmeasured.map((u) => `${esc(u)} 측정 전`)];
+    return `<li>${PLATFORM_KO[p.platform] || esc(p.platform)} · 삼각형 한도 ${num(p.maxTris)}${p.ratio != null ? ` (${Math.round(p.ratio * 100)}%)` : ''}${bits.length ? ' · ' + bits.join(', ') : ''}</li>`;
+  }).join('');
+  return `<h3>예산 비교 · ${word}</h3><div>프로필 ${esc(b.profile)}${b.profileIsDefault ? ' (지정 안 됨, 분류 기본값)' : ''} — 참고용이며 승인을 막지 않습니다</div><ul>${lines}</ul>`;
+}
+
 function infoHtml(a) {
   const st = a.stats || {}, lic = a.license || {}, src = a.source || {};
   const d = decide(lic);
@@ -232,6 +246,7 @@ function infoHtml(a) {
       ${row('애니메이션', (st.animations || []).length ? esc(st.animations.join(', ')) : '없음')}
       ${row('가공 프로필', a.profile ? esc(a.profile) : '—')}
     </table>
+    ${budgetHtml(a._budget)}
     ${a.check ? `<h3>파이프라인 검사 (${esc(a.check.at)})</h3><ul>${[...a.check.problems.map((p) => `<li style="color:var(--bad)">${esc(p)}</li>`), ...a.check.warnings.map((w) => `<li>${esc(w)}</li>`)].join('') || '<li>문제 없음</li>'}</ul>` : ''}
     <h3>출처와 라이선스</h3><table>
       ${row('작가', esc(a.author || '—'))}${row('출처', esc(src.site || src.origin))}${row('원본 페이지', link(src.pageUrl))}${row('다운로드', link(src.downloadUrl))}
