@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T05:07:45.165Z",
+  "generatedAt": "2026-12-18T09:18:32.880Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/confident-clarke-j238ry",
-    "commit": "b38182a"
+    "commit": "fbe8fd3"
   },
   "section": {
     "id": "game-dev-lab",
@@ -75,6 +75,7 @@
         "docs/game-dev/screenshots/game-lab-rogue-legends-tide.png",
         "docs/game-dev/screenshots/game-lab-rogue-legends-title.png",
         "docs/game-dev/screenshots/game-lab-rogue-legends.png",
+        "docs/game-dev/screenshots/game-lab-scrap-arena.png",
         "docs/game-dev/screenshots/game-lab-starfall.png",
         "docs/game-dev/screenshots/game-lab-survival-world-night.png",
         "docs/game-dev/screenshots/game-lab-survival-world.png",
@@ -1016,10 +1017,76 @@
         "tests": 7,
         "path": "apps/game-lab/harbor-reel",
         "screenshot": "docs/game-dev/screenshots/game-lab-harbor-reel.png"
+      },
+      {
+        "slug": "scrap-arena",
+        "name": "SCRAP ARENA",
+        "genre": "brawler",
+        "status": "playable",
+        "engine": "web (ES modules, Canvas 2D, Rust fixed-point sim as wasm, Web Audio)",
+        "summary": "2D 픽셀 아레나 난투 — 총을 줍고 2단 점프·밟기로 시드 고정 봇을 상대로 먼저 3라운드 승리. 5개 스테이지(1:1, 1:2, 4인 난투), 키보드·마우스·휴대폰 터치 조작.",
+        "created": "2026-12-18",
+        "learnedFrom": [
+          {
+            "repo": "git.patch.gg/babbler/chickenz (Patch, commit 2953e019)",
+            "license": "MIT",
+            "what": "Rust fixed-point sim (sim-rs, unchanged, rebuilt to wasm), bot AI (seeded), maps — licenses/LICENSE-chickenz.txt"
+          },
+          {
+            "repo": "Pixel Adventure 1 by Pixel Frog",
+            "license": "CC0-1.0",
+            "what": "character, terrain and background sprites (ASSET_LICENSES.md)"
+          }
+        ],
+        "portal": {
+          "airobotphysical": {
+            "message": "game_result",
+            "rpByGrade": {
+              "S": 30,
+              "A": 22,
+              "B": 15,
+              "C": 8
+            },
+            "rpReward": 30
+          },
+          "bitpark": {
+            "sdk": "1.0.0",
+            "verify": "src/verify.js",
+            "levels": "src/logic.js",
+            "status": "verify-ready (src/verify.js replays every round with the same wasm sim and seeded bots; score server registration pending)"
+          }
+        },
+        "tests": 8,
+        "path": "apps/game-lab/scrap-arena",
+        "screenshot": "docs/game-dev/screenshots/game-lab-scrap-arena.png"
       }
     ]
   },
   "devlog": [
+    {
+      "hash": "fbe8fd3",
+      "date": "2026-12-18",
+      "area": "general",
+      "subject": "Merge remote-tracking branch 'origin/claude/relaxed-ramanujan-83okpi' into claude/confident-clarke-j238ry"
+    },
+    {
+      "hash": "b826cac",
+      "date": "2026-12-18",
+      "area": "general",
+      "subject": "CORE VAULT verify: round the clear time down so the server keeps its full 1.5 s real-time slack"
+    },
+    {
+      "hash": "4a6b554",
+      "date": "2026-12-18",
+      "area": "general",
+      "subject": "CORE VAULT: replayable rules + score-server verifier"
+    },
+    {
+      "hash": "3e622cb",
+      "date": "2026-12-18",
+      "area": "general",
+      "subject": "Merge pull request #79 from nyuwave1-pixel/claude/sleepy-albattani-10epur"
+    },
     {
       "hash": "8710175",
       "date": "2026-12-18",
@@ -1073,6 +1140,12 @@
       "date": "2026-12-18",
       "area": "general",
       "subject": "harbor-reel: easier first stage (max cast 24 -> 16 m) and a clearer tip"
+    },
+    {
+      "hash": "5f60afe",
+      "date": "2026-12-18",
+      "area": "general",
+      "subject": "Audit fixes: MP server input checks, Firestore user rules, asset approval, deploy scripts"
     },
     {
       "hash": "7ef933f",
@@ -1229,36 +1302,6 @@
       "date": "2026-12-11",
       "area": "general",
       "subject": "Merge pull request #74 from nyuwave1-pixel/claude/loving-keller-3s6key"
-    },
-    {
-      "hash": "aa921c1",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "STUDIO_HUB: VOLTHOP registration requested, airobotverse PR #19"
-    },
-    {
-      "hash": "1fa4e85",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "Unity VFX: VfxDirector.SetQuality frees empty VFX Graph batches when the preset drops"
-    },
-    {
-      "hash": "163f44b",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "Merge remote branch; regenerate lab index and BIT PARK feed"
-    },
-    {
-      "hash": "510c16f",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "VOLTHOP: original precision platformer lab game (10 rooms, replay proofs, PP items)"
-    },
-    {
-      "hash": "4228ccf",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "Merge pull request #73 from nyuwave1-pixel/claude/loving-keller-3s6key"
     }
   ]
 }
