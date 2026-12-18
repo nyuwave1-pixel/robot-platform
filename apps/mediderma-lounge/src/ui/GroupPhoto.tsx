@@ -8,7 +8,7 @@
 import { useEffect, useState } from "react";
 import { create } from "zustand";
 import { activeGroup, endGroupPhoto, groupPositions, startGroupPhoto, useRoom } from "../net/room";
-import { useGame } from "../store/game";
+import { today, useGame } from "../store/game";
 import { input, useUI } from "../store/ui";
 import { useT } from "../i18n";
 import { Icon } from "./Icon";
@@ -35,7 +35,6 @@ export function captureCanvas(size = 360): string | null {
 }
 
 const GROUP_KEY = "mdl-group-photo-day";
-const today = () => new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10);
 /** 하루 한 번 단체 사진 보상 (받았으면 true) */
 export function groupReward(n: number): boolean {
   if (n < 2) return false;

@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { FASHION_MAP } from "../data/game";
 import { CHALLENGE_DAILY, PLACE_REWARD, SLOTS, STYLE_META, STYLES, scoreFit, streakBonus, stylistTip, themeOfDay, trendOfDay, TREND_BOOST, type Fit } from "../data/style";
-import { useGame } from "../store/game";
+import { today, useGame } from "../store/game";
 import { useLife, type ChallengeResult } from "../store/life";
 import { useUI } from "../store/ui";
 import { useL, useT } from "../i18n";
@@ -10,7 +10,6 @@ import { Icon } from "./Icon";
 import { Preview } from "./Screens";
 import { reportPlay } from "../platform";
 
-const today = () => new Date().toISOString().slice(0, 10);
 const GRADE_COLOR: Record<string, string> = { S: "#c9a66b", A: "#e2718d", B: "#b9a2e8", C: "#7fc8a9", D: "#9a9095" };
 
 export function StyleChallenge() {
@@ -25,7 +24,7 @@ export function StyleChallenge() {
   const st = life.style.date === d ? life.style : { ...life.style, entries: 0, best: 0 };
   const left = CHALLENGE_DAILY - st.entries;
   const maxStyle = Math.max(1, ...STYLES.map((s) => sc.byStyle[s]));
-  const nextStreak = st.entries === 0 ? (life.style.lastDay === new Date(Date.now() - 86_400_000).toISOString().slice(0, 10) ? life.style.streak + 1 : 1) : life.style.streak;
+  const nextStreak = st.entries === 0 ? (life.style.lastDay === today(Date.now() - 86_400_000) ? life.style.streak + 1 : 1) : life.style.streak;
 
   if (result) {
     const board = [...result.rivals, { name: g.name || "ME", score: result.score.total, me: true }].sort((a, b) => b.score - a.score);

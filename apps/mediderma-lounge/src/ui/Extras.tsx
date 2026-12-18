@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { tune } from "../data/config";
 import { LOUNGE_LEVELS, MAX_PETS, PET_MAP, PET_TYPES, RANKS, STATION_COSTS, gtvOf } from "../data/game";
 import { PRODUCTS, productImage } from "../data/products";
-import { rankBonus, useGame } from "../store/game";
+import { rankBonus, today as kstToday, useGame } from "../store/game";
 import { inviteLink } from "../store/invite";
 import { useUI } from "../store/ui";
 import { layout } from "../three/layout";
@@ -304,7 +304,7 @@ export function RankBody() {
   const gtv = Math.floor(gtvOf(g.pv));
   const cur = RANKS[g.rank - 1];
   const next = RANKS[g.rank];
-  const salaryDone = g.daily.date === new Date().toISOString().slice(0, 10) && !!g.daily.stats.salary;
+  const salaryDone = g.daily.date === kstToday() && !!g.daily.stats.salary;
   const Row = ({ label, v, max, color }: { label: string; v: number; max: number; color: string }) => (
     <div className="mt-2">
       <div className="flex justify-between text-[12px] font-bold text-ink/60"><span>{label}</span><span>{Math.floor(v).toLocaleString()}{max > 0 ? ` / ${max.toLocaleString()}` : ""}</span></div>

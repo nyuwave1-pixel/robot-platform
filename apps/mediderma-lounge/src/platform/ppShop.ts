@@ -157,6 +157,7 @@ async function useGemPack(id: string, ref = newRef()): Promise<boolean> {
 export async function syncWithPortal(items: PPItem[]): Promise<string[]> {
   const done: string[] = [];
   for (const [ref, id] of Object.entries(useGame.getState().ppPending ?? {}).slice(0, 20)) {
+    if (id.startsWith("topup:")) { if ((await spendTopUp(id.slice(6) as (typeof TOPUPS)[number]["pack"], "", ref)).ok) done.push(id); continue; }
     if (PP_GRANTS[id] && (await useGemPack(id, ref))) done.push(id);
   }
   // 위에서 쓴 만큼 count 가 줄었으니 다시 읽는다
@@ -231,17 +232,28 @@ export async function topUp(pack: (typeof TOPUPS)[number]["pack"], label: string
   if (!bpPortalOrigin()) return { ok: false, reason: "no_portal" };
   if (usePPShop.getState().busy) return { ok: false, reason: "busy" };
   usePPShop.setState({ busy: pack });
-  const idem = newRef();
+  try {
+    return await spendTopUp(pack, label);
+  } finally {
+    usePPShop.setState({ busy: null });
+  }
+}
+
+/** 충전 1건. idem 을 ppPending 에 먼저 저장 → 응답을 놓치거나 새로고침해도 syncWithPortal 이 같은 idem 으로 다시 물어 코인을 받는다 (포털은 같은 idem 을 두 번 차감하지 않음) */
+async function spendTopUp(pack: (typeof TOPUPS)[number]["pack"], label: string, idem = newRef()): Promise<BuyResult> {
+  useGame.setState((s) => ({ ppPending: { ...(s.ppPending ?? {}), [idem]: `topup:${pack}` } }));
+  const drop = () => useGame.setState((s) => { const { [idem]: _d, ...rest } = s.ppPending ?? {}; return { ppPending: rest }; });
   try {
     const r = await portalCall<{ ok?: boolean; coins?: number; balance?: number }>("spendPoints", { sku: `${BP_GAME_ID}:${pack}`, idem, label }, 300_000);
+    drop();
     const coins = typeof r?.coins === "number" && r.coins > 0 ? Math.min(100_000, Math.floor(r.coins)) : 0;
     if (!coins) return { ok: false, reason: "error" };
     useGame.setState((s) => ({ coins: s.coins + coins }));
     if (typeof r.balance === "number") usePPShop.setState({ pp: r.balance });
     return { ok: true, grant: "coins", amount: coins };
   } catch (e) {
-    return { ok: false, reason: failOf(e) };
-  } finally {
-    usePPShop.setState({ busy: null });
+    const reason = failOf(e);
+    if (reason === "cancelled" || reason === "insufficient_funds" || reason === "daily_limit") drop();   // 포털이 확실히 거절함 → 다시 물을 필요 없음. 시간 초과·끊김·로그아웃은 남긴다
+    return { ok: false, reason };
   }
 }

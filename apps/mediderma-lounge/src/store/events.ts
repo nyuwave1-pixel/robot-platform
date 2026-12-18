@@ -2,9 +2,8 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { EVENT_HOST_DAILY, EVENT_VISIT_DAILY, LOUNGE_EVENT_MAP, cleanEvents, isActive, type OfficialEvent } from "../data/events";
-import { useGame } from "./game";
+import { today, useGame } from "./game";
 
-const today = () => new Date().toISOString().slice(0, 10);
 
 export interface HostEvent { id: number; until: number }
 
