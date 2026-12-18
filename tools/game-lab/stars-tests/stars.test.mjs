@@ -17,6 +17,6 @@ for (const g of games) test(`${g}: the verifier grades the stars the page report
   const body = /export function verify\(levelIndex0, proof\) \{([\s\S]*?)\n\}/.exec(verify)?.[1] || '';
   if (!/portal\.result\(\{[^\n]*\bstars:/.test(main) && !/^\s*stars: [^\n]*proof:/m.test(main)) return;   // the page sends no stars with its result
   assert.match(body, /\bstars:/, 'verify() returns stars');
-  if (GRADE.test(main)) assert.match(verify, /const STARS = \{ S: 3, A: 2, B: 1 \};|stars: r\.stars/, 'grade -> stars uses the same table as the page (or the rules own it)');
+  if (GRADE.test(main)) assert.match(verify, /const STARS = \{ S: 3, A: 2, B: 1 \};|stars: \{ S: 3, A: 2, B: 1 \}\[r\.grade\]|stars: r\.stars/, 'grade -> stars uses the same table as the page (or the rules own it)');
   if (PLACE.test(main)) assert.match(body, /stars: Math\.max\(0, 4 - position\)/, 'place -> stars uses the same rule as the page');
 });
