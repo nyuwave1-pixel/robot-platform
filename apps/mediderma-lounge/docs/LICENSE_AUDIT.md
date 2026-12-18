@@ -57,7 +57,7 @@ MIT (`LICENSE`, Copyright (c) 2026 Donchitos). Claude Code 용 게임 개발 작
 - 현금 결제·확률형 아이템 없음.
 
 ## 6. 외부 도구
-Blender(GPL — 도구의 라이선스이며 Blender 로 만든 결과물에는 적용되지 않는다)는 `tools/blender/build_assets.py` 로 GLB 5개를 만드는 데 사용했다. Meshy, Tripo3D, Tinkercad, Blockbench, Womp, Gemini, Google Flow 는 사용하지 않았다. 도입 시 각 도구의 플랜별 상업적 이용 조건과 생성물 권리 귀속을 이 문서에 기록한다.
+Sculta(GPL-3.0-or-later — 도구 라이선스, 결과물에는 적용되지 않음)로 `public/models/furn_trolley.glb` 를 만들었다 (원본 `tools/sculta/furn_trolley.sculta`, 자체 제작). 그 밖의 AI 개발 도구 10종의 라이선스는 `docs/AI_TOOLS.md`. Blender(GPL — 도구의 라이선스이며 Blender 로 만든 결과물에는 적용되지 않는다)는 `tools/blender/build_assets.py` 로 GLB 5개를 만드는 데 사용했다. Meshy, Tripo3D, Tinkercad, Blockbench, Womp, Gemini, Google Flow 는 사용하지 않았다. 도입 시 각 도구의 플랜별 상업적 이용 조건과 생성물 권리 귀속을 이 문서에 기록한다.
 
 ## 7. 폰트
 웹폰트 파일을 포함하지 않는다. 시스템 폰트 스택(Pretendard 가 설치된 경우 우선)만 사용.

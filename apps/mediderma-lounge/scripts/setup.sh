@@ -4,6 +4,7 @@
 #   bash scripts/setup.sh --blender  # + Blender 파이프라인 (Python 3.13 가상환경 .bl)
 #   bash scripts/setup.sh --assets   # + 무료 에셋 원본 내려받기 (수백 MB, Blender 로 다시 만들 때만 필요)
 #   bash scripts/setup.sh --smoke    # + 헤드리스 브라우저 점검용 Playwright
+#   bash scripts/setup.sh --ai       # + AI 게임 개발 도구 (docs/AI_TOOLS.md): raea · Blender MCP · Just Add Z · ACE-Step · Game Studios
 set -euo pipefail
 cd "$(dirname "$0")/.."
 want() { [[ " ${ARGS[*]-} " == *" $1 "* ]]; }
@@ -26,5 +27,17 @@ fi
 if want --smoke; then
   npm i --no-save playwright
   npx playwright install chromium
+fi
+if want --ai; then
+  # Sculta · pixelcore · MengTo 스킬은 저장소(.mcp.json · .claude/skills)에 이미 들어 있다
+  command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
+  export PATH="$HOME/.local/bin:$PATH"
+  curl -fsSL https://raea.io/install | sh                          # raea (GPU: DirectX 12 / Vulkan)
+  uvx mcp-for-blender setup                                         # Blender MCP 애드온 + AI 앱 연결
+  command -v claude >/dev/null && claude plugin install just-add-z --marketplace lurkar/just-add-z || echo "Just Add Z: Claude Code 에서 /plugin install just-add-z --marketplace lurkar/just-add-z"
+  [ -d tools/ace-step ] || git clone --depth 1 https://github.com/ACE-Step/ACE-Step-1.5.git tools/ace-step
+  (cd tools/ace-step && uv sync)                                    # BGM 생성 (NVIDIA GPU 권장)
+  [ -d tools/game-studios ] || git clone --depth 1 https://github.com/Donchitos/Claude-Code-Game-Studios.git tools/game-studios
+  echo "▶ AI 도구 준비됨 — 사용법: docs/AI_TOOLS.md"
 fi
 npm run -s setup

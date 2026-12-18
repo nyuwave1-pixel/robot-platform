@@ -10,3 +10,7 @@ tools/assets/incoming/
 # 로컬 환경 변수
 .env.local
 __pycache__/
+
+# AI 게임 개발 도구 (scripts/setup.* --ai) — 저장소에 올리지 않는다
+tools/ace-step/
+tools/game-studios/

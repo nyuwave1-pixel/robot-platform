@@ -183,6 +183,8 @@ export const INTERIOR: InteriorItem[] = [
   I({ id: "aloe", ko: "알로에 화분", en: "Aloe Pot", price: 65, currency: "coin", minLounge: 1, kind: "furniture" }),
   I({ id: "pinkrug", ko: "핑크 사각 러그", en: "Pink Square Rug", price: 130, currency: "coin", minLounge: 1, kind: "furniture" }),
   I({ id: "floorcushion", ko: "바닥 쿠션", en: "Floor Cushion", price: 70, currency: "coin", minLounge: 1, kind: "furniture" }),
+  // Sculta 코드 모델 (tools/sculta/furn_trolley.sculta)
+  I({ id: "trolley", ko: "뷰티 트롤리", en: "Beauty Trolley", price: 210, currency: "coin", minLounge: 1, kind: "furniture" }),
   // themes
   I({ id: "floor-cream", ko: "크림 우드 바닥", en: "Cream Wood Floor", price: 0, currency: "coin", minLounge: 1, kind: "floor", color: "#f3e3cf", accent: "#ead6bd" }),
   I({ id: "floor-pink", ko: "핑크 마블 바닥", en: "Pink Marble Floor", price: 400, currency: "coin", minLounge: 1, kind: "floor", color: "#f9dfe4", accent: "#f3ccd4" }),
