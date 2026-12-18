@@ -67,7 +67,12 @@ export class WorldScene extends Phaser.Scene {
   ];
   /** 한 칸 크기: 시트는 4칸 가로 — 0 쉼 · 1 들숨 · 2 공격 준비 · 3 공격 (tools/pixelcore/cutout.py) */
   private static readonly CELL: Record<string, [number, number]> = { hero: [50, 66], mon: [60, 56], boss: [160, 160], pet: [40, 40] };
+  // 지역 장식 · 바닥 타일 (tools/pixelcore/scenery.js). 장식은 코드 그림과 같은 키로 덮어쓴다
+  private static readonly PROPS = ["tree", "oldtree", "pine", "rock", "ore", "crystal", "flower", "herb", "pond", "torch", "ice", "camp"];
+  private static readonly TILES = [...ZONES, BOSS_ARENA].flatMap((z) => [0, 1, 2].map((v) => `tile_${z.id}_${v}`));
   preload() {
+    for (const key of WorldScene.PROPS) this.load.image(key, `/sprites/prop_${key}.png`);
+    for (const key of WorldScene.TILES) this.load.image(key, `/sprites/${key}.png`);
     for (const key of WorldScene.SPRITES) {
       const [frameWidth, frameHeight] = WorldScene.CELL[key.slice(0, key.indexOf("_"))];
       this.load.spritesheet(key, `/sprites/${key}.png`, { frameWidth, frameHeight });
@@ -75,12 +80,17 @@ export class WorldScene extends Phaser.Scene {
   }
   /** 불러온 픽셀 시트가 있으면 선명하게(NEAREST) 두고 숨쉬기 · 공격 동작을 만든 뒤 true — 코드 그림을 건너뛴다 */
   private loaded(key: string) {
-    if (!this.textures.exists(key)) return false;
-    this.textures.get(key).setFilter(Phaser.Textures.FilterMode.NEAREST);
+    if (!this.sharp(key)) return false;
     if (!this.anims.exists(`${key}_idle`)) {
       this.anims.create({ key: `${key}_idle`, frames: this.anims.generateFrameNumbers(key, { frames: [0, 1] }), frameRate: 1.6, repeat: -1 });
       this.anims.create({ key: `${key}_atk`, frames: this.anims.generateFrameNumbers(key, { frames: [2, 3, 3, 0] }), frameRate: 14 });
     }
+    return true;
+  }
+  /** 불러온 픽셀 그림이면 선명하게(NEAREST) 두고 true */
+  private sharp(key: string) {
+    if (!this.textures.exists(key)) return false;
+    this.textures.get(key).setFilter(Phaser.Textures.FilterMode.NEAREST);
     return true;
   }
   /** 숨쉬는 스프라이트 (코드 그림이면 동작 없이 정지) */
@@ -227,7 +237,8 @@ export class WorldScene extends Phaser.Scene {
     g.fillStyle(0xb48aff, 0.15).fillEllipse(70, 35, 136, 64);
     g.generateTexture("rune", 140, 70);
     // 소품
-    const prop = (key: string, w: number, h: number, draw: () => void) => { g.clear(); draw(); g.generateTexture(key, w, h); };
+    const prop = (key: string, w: number, h: number, draw: () => void) => { if (this.sharp(key)) return; g.clear(); draw(); g.generateTexture(key, w, h); };
+    WorldScene.TILES.forEach((k) => this.sharp(k));
     prop("tree", 60, 90, () => { g.fillStyle(0x000000, 0.2).fillEllipse(30, 84, 36, 10); g.fillStyle(0x6b4423).fillRect(26, 50, 8, 34); g.fillStyle(0x2f7a3a).fillCircle(30, 38, 24); g.fillStyle(0x4fa04f).fillCircle(22, 30, 14).fillCircle(38, 32, 13); g.fillStyle(0x7cc46a, 0.6).fillCircle(24, 24, 7); });
     prop("oldtree", 70, 110, () => { g.fillStyle(0x000000, 0.25).fillEllipse(35, 104, 44, 11); g.fillStyle(0x4a2f1a).fillRect(29, 55, 12, 50); g.fillStyle(0x1f4f2b).fillCircle(35, 42, 30); g.fillStyle(0x2f6b38).fillCircle(24, 34, 16).fillCircle(46, 36, 15); });
     prop("pine", 50, 96, () => { g.fillStyle(0x000000, 0.2).fillEllipse(25, 90, 30, 9); g.fillStyle(0x5a3a22).fillRect(22, 70, 6, 20); g.fillStyle(0x3d6e64).fillTriangle(25, 4, 4, 50, 46, 50).fillTriangle(25, 28, 2, 76, 48, 76); g.fillStyle(0xf4fbff).fillTriangle(25, 4, 16, 22, 34, 22).fillTriangle(25, 30, 14, 50, 36, 50); });
@@ -253,9 +264,17 @@ export class WorldScene extends Phaser.Scene {
     this.ambient = [];
     const g = this.ground.clear();
     const rnd = new Phaser.Math.RandomDataGenerator([z.id]);
+    const tiles = this.textures.exists(`tile_${z.id}_0`);
     for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
       const { x, y } = iso(i, j);
       const edge = i === 0 || j === 0 || i === N - 1 || j === N - 1;
+      if (tiles) {   // 픽셀 타일: 마름모 꼭대기가 (x, y)
+        const t = this.add.image(x, y, `tile_${z.id}_${rnd.between(0, 2)}`).setOrigin(0.5, 0).setDepth(-1);
+        if (edge) t.setTint(0xc8c8c8);
+        this.world.add(t);
+        this.props.push(t);
+        continue;
+      }
       const base = shade(z.ground, 0.92 + rnd.frac() * 0.16 - (edge ? 0.12 : 0));
       g.fillStyle(base).fillPoints([{ x, y }, { x: x + TW / 2, y: y + TH / 2 }, { x, y: y + TH }, { x: x - TW / 2, y: y + TH / 2 }], true);
       g.lineStyle(1, shade(z.ground, 0.8), 0.35).strokePoints([{ x, y }, { x: x + TW / 2, y: y + TH / 2 }, { x, y: y + TH }, { x: x - TW / 2, y: y + TH / 2 }], true);
