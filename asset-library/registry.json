@@ -5608,7 +5608,7 @@
       "id": "BP-PET-000001",
       "name": "Fox",
       "category": "PET",
-      "status": "processed",
+      "status": "approved",
       "author": "PixelMannen (model, CC0); tomkranis (rig and animation, CC-BY 4.0); @AsoboStudio and @scurest (glTF conversion, CC-BY 4.0)",
       "source": {
         "origin": "free-library",
@@ -5636,21 +5636,21 @@
           "committed": false
         },
         "glb": {
-          "path": "asset-library/AssetSource/Processed/BP-PET-000001/SK_Fox.glb",
+          "path": "asset-library/AssetSource/Approved/BP-PET-000001/SK_Fox.glb",
           "sha256": "dc0bedc52094e18b89a7b44369725ee3953bab17f9a55679c325895ec9c87838",
           "bytes": 231076,
           "format": "glb",
-          "committed": false
+          "committed": true
         },
         "fbx": {
-          "path": "asset-library/AssetSource/Processed/BP-PET-000001/SK_Fox.fbx",
+          "path": "asset-library/AssetSource/Approved/BP-PET-000001/SK_Fox.fbx",
           "sha256": "adacfbaea0ff486deceac4120dccb7e73b659fded4b8b69e236eee4f2dd062dd",
           "bytes": 870108,
           "format": "fbx",
-          "committed": false
+          "committed": true
         },
         "preview": {
-          "path": "asset-library/previews/BP-PET-000001.png",
+          "path": "asset-library/AssetSource/Approved/BP-PET-000001/BP-PET-000001.png",
           "sha256": "5e7e1244515f50f3213d675ba1d10dd6c75d4fb5f2c288797b02fe7fc5d83f5d",
           "bytes": 59371,
           "format": "png",
@@ -5720,13 +5720,22 @@
         "pc"
       ],
       "lods": 2,
-      "approval": null,
+      "approval": {
+        "by": "박종현",
+        "at": "2026-12-18"
+      },
       "versions": [
         {
           "v": 1,
           "sha256": "d97044e701822bac5a62696459b27d7b375aada5de8574ed4362edbba94771f7",
           "at": "2026-12-12",
           "note": "registered"
+        },
+        {
+          "v": 2,
+          "sha256": "dc0bedc52094e18b89a7b44369725ee3953bab17f9a55679c325895ec9c87838",
+          "at": "2026-12-18",
+          "note": "approved by 박종현"
         }
       ],
       "profile": "casual",
@@ -6066,7 +6075,7 @@
       "id": "BP-PRP-000001",
       "name": "Steel Barrel",
       "category": "PRP",
-      "status": "processed",
+      "status": "approved",
       "author": "Jorge Camacho",
       "source": {
         "origin": "free-library",
@@ -6094,21 +6103,21 @@
           "committed": false
         },
         "glb": {
-          "path": "asset-library/AssetSource/Processed/BP-PRP-000001/SM_SteelBarrel.glb",
+          "path": "asset-library/AssetSource/Approved/BP-PRP-000001/SM_SteelBarrel.glb",
           "sha256": "1be1ec419ce129b18b63c8ac77739aaf0199291bb8402b3b8c8f4e75e8a0dbd3",
           "bytes": 384900,
           "format": "glb",
-          "committed": false
+          "committed": true
         },
         "fbx": {
-          "path": "asset-library/AssetSource/Processed/BP-PRP-000001/SM_SteelBarrel.fbx",
+          "path": "asset-library/AssetSource/Approved/BP-PRP-000001/SM_SteelBarrel.fbx",
           "sha256": "718571db103f2cea662de52125d8a48d488023a4c418da6561a0bbef3f0440b0",
           "bytes": 667564,
           "format": "fbx",
-          "committed": false
+          "committed": true
         },
         "preview": {
-          "path": "asset-library/previews/BP-PRP-000001.png",
+          "path": "asset-library/AssetSource/Approved/BP-PRP-000001/BP-PRP-000001.png",
           "sha256": "ed6d78f0942c094821c07952676c324080e4556a9bc8cfc5eb07a1556b8f8dce",
           "bytes": 85415,
           "format": "png",
@@ -6152,13 +6161,22 @@
         "pc"
       ],
       "lods": 3,
-      "approval": null,
+      "approval": {
+        "by": "박종현",
+        "at": "2026-12-18"
+      },
       "versions": [
         {
           "v": 1,
           "sha256": "e084945dedd6a3379c6f3e97842cac89df7169797707e123a5e5b42c135d6888",
           "at": "2026-12-12",
           "note": "registered"
+        },
+        {
+          "v": 2,
+          "sha256": "1be1ec419ce129b18b63c8ac77739aaf0199291bb8402b3b8c8f4e75e8a0dbd3",
+          "at": "2026-12-18",
+          "note": "approved by 박종현"
         }
       ],
       "profile": "prop",
@@ -6180,7 +6198,7 @@
       "id": "BP-PRP-000002",
       "name": "Wooden Chair",
       "category": "PRP",
-      "status": "processed",
+      "status": "approved",
       "author": "Jake Mobley",
       "source": {
         "origin": "free-library",
@@ -6208,21 +6226,21 @@
           "committed": false
         },
         "glb": {
-          "path": "asset-library/AssetSource/Processed/BP-PRP-000002/SM_WoodenChair.glb",
+          "path": "asset-library/AssetSource/Approved/BP-PRP-000002/SM_WoodenChair.glb",
           "sha256": "7fb3e8ddbc71c97ea1f146f11eed2c7e47fddab33fa84065d380289630d52715",
           "bytes": 478028,
           "format": "glb",
-          "committed": false
+          "committed": true
         },
         "fbx": {
-          "path": "asset-library/AssetSource/Processed/BP-PRP-000002/SM_WoodenChair.fbx",
+          "path": "asset-library/AssetSource/Approved/BP-PRP-000002/SM_WoodenChair.fbx",
           "sha256": "440ec13491dd52e46bc6193749e11b0a042d93cc4c16aed123eff8b3294d3dcb",
           "bytes": 1495356,
           "format": "fbx",
-          "committed": false
+          "committed": true
         },
         "preview": {
-          "path": "asset-library/previews/BP-PRP-000002.png",
+          "path": "asset-library/AssetSource/Approved/BP-PRP-000002/BP-PRP-000002.png",
           "sha256": "77dfa4bbd5409226e9ba4b82d4d682e91e9cc9d0c96bdb5ca64a7be2ee689adc",
           "bytes": 67272,
           "format": "png",
@@ -6265,13 +6283,22 @@
         "pc"
       ],
       "lods": 3,
-      "approval": null,
+      "approval": {
+        "by": "박종현",
+        "at": "2026-12-18"
+      },
       "versions": [
         {
           "v": 1,
           "sha256": "68b9c75503cf8b86dc4cb8b30a13549088113addd02b047dfb9de23ee80f6184",
           "at": "2026-12-12",
           "note": "registered"
+        },
+        {
+          "v": 2,
+          "sha256": "7fb3e8ddbc71c97ea1f146f11eed2c7e47fddab33fa84065d380289630d52715",
+          "at": "2026-12-18",
+          "note": "approved by 박종현"
         }
       ],
       "profile": "prop",
@@ -6618,7 +6645,7 @@
       "id": "BP-PRP-000007",
       "name": "Wooden Crate 01",
       "category": "PRP",
-      "status": "processed",
+      "status": "approved",
       "author": "James Ray Cock",
       "source": {
         "origin": "free-library",
@@ -6646,21 +6673,21 @@
           "committed": false
         },
         "glb": {
-          "path": "asset-library/AssetSource/Processed/BP-PRP-000007/SM_WoodenCrate01.glb",
+          "path": "asset-library/AssetSource/Approved/BP-PRP-000007/SM_WoodenCrate01.glb",
           "sha256": "49e13707a6ea069b708938c5ebf051ab5d597c5b8063b2b56c478293679eb2c2",
           "bytes": 501772,
           "format": "glb",
-          "committed": false
+          "committed": true
         },
         "fbx": {
-          "path": "asset-library/AssetSource/Processed/BP-PRP-000007/SM_WoodenCrate01.fbx",
+          "path": "asset-library/AssetSource/Approved/BP-PRP-000007/SM_WoodenCrate01.fbx",
           "sha256": "bad2e8dd3ce54d5584f11ff0c2248c974c99927dd3beacf27e25dcb48c95ee46",
           "bytes": 1511148,
           "format": "fbx",
-          "committed": false
+          "committed": true
         },
         "preview": {
-          "path": "asset-library/previews/BP-PRP-000007.png",
+          "path": "asset-library/AssetSource/Approved/BP-PRP-000007/BP-PRP-000007.png",
           "sha256": "d5d0e3115d6be4f7cbbcb0ea74a4bfce386ad7f6a60140b02e2de3ff3730383d",
           "bytes": 76043,
           "format": "png",
@@ -6707,13 +6734,22 @@
         "pc"
       ],
       "lods": 3,
-      "approval": null,
+      "approval": {
+        "by": "박종현",
+        "at": "2026-12-18"
+      },
       "versions": [
         {
           "v": 1,
           "sha256": "fd9c6073acfc671e12b64666053f2805ae33aff5d3dbbcfe5c97c08c06644927",
           "at": "2026-12-12",
           "note": "registered"
+        },
+        {
+          "v": 2,
+          "sha256": "49e13707a6ea069b708938c5ebf051ab5d597c5b8063b2b56c478293679eb2c2",
+          "at": "2026-12-18",
+          "note": "approved by 박종현"
         }
       ],
       "profile": "prop",

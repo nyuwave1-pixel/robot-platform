@@ -3964,9 +3964,9 @@
       "name": "Fox",
       "category": "PET",
       "profile": "casual",
-      "stage": "processed",
-      "approval": "pending",
-      "approvedBy": null,
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "박종현",
       "author": "PixelMannen (model, CC0); tomkranis (rig and animation, CC-BY 4.0); @AsoboStudio and @scurest (glTF conversion, CC-BY 4.0)",
       "sourceUrl": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox",
       "origin": "free-library",
@@ -4013,30 +4013,28 @@
         {
           "role": "processed",
           "repo": "robot-platform",
-          "path": "AssetSource/Processed/BP-PET-000001/SK_Fox.fbx",
+          "path": "AssetSource/Approved/BP-PET-000001/SK_Fox.fbx",
           "format": "fbx",
           "bytes": 870108,
           "sha256": "adacfbaea0ff486deceac4120dccb7e73b659fded4b8b69e236eee4f2dd062dd",
-          "committed": false
+          "committed": true
         },
         {
           "role": "web-glb",
           "repo": "robot-platform",
-          "path": "AssetSource/Processed/BP-PET-000001/SK_Fox.glb",
+          "path": "AssetSource/Approved/BP-PET-000001/SK_Fox.glb",
           "format": "glb",
           "bytes": 231076,
           "sha256": "dc0bedc52094e18b89a7b44369725ee3953bab17f9a55679c325895ec9c87838",
-          "committed": false
+          "committed": true
         }
       ],
       "previews": [
-        "previews/BP-PET-000001.png"
+        "AssetSource/Approved/BP-PET-000001/BP-PET-000001.png"
       ],
-      "version": 1,
-      "blockers": [
-        "not approved (status processed)"
-      ],
-      "shippable": false
+      "version": 2,
+      "blockers": [],
+      "shippable": true
     },
     {
       "id": "BP-PET-000002",
@@ -4241,9 +4239,9 @@
       "name": "Steel Barrel",
       "category": "PRP",
       "profile": "prop",
-      "stage": "processed",
-      "approval": "pending",
-      "approvedBy": null,
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "박종현",
       "author": "Jorge Camacho",
       "sourceUrl": "https://polyhaven.com/a/Barrel_01",
       "origin": "free-library",
@@ -4281,39 +4279,37 @@
         {
           "role": "processed",
           "repo": "robot-platform",
-          "path": "AssetSource/Processed/BP-PRP-000001/SM_SteelBarrel.fbx",
+          "path": "AssetSource/Approved/BP-PRP-000001/SM_SteelBarrel.fbx",
           "format": "fbx",
           "bytes": 667564,
           "sha256": "718571db103f2cea662de52125d8a48d488023a4c418da6561a0bbef3f0440b0",
-          "committed": false
+          "committed": true
         },
         {
           "role": "web-glb",
           "repo": "robot-platform",
-          "path": "AssetSource/Processed/BP-PRP-000001/SM_SteelBarrel.glb",
+          "path": "AssetSource/Approved/BP-PRP-000001/SM_SteelBarrel.glb",
           "format": "glb",
           "bytes": 384900,
           "sha256": "1be1ec419ce129b18b63c8ac77739aaf0199291bb8402b3b8c8f4e75e8a0dbd3",
-          "committed": false
+          "committed": true
         }
       ],
       "previews": [
-        "previews/BP-PRP-000001.png"
+        "AssetSource/Approved/BP-PRP-000001/BP-PRP-000001.png"
       ],
-      "version": 1,
-      "blockers": [
-        "not approved (status processed)"
-      ],
-      "shippable": false
+      "version": 2,
+      "blockers": [],
+      "shippable": true
     },
     {
       "id": "BP-PRP-000002",
       "name": "Wooden Chair",
       "category": "PRP",
       "profile": "prop",
-      "stage": "processed",
-      "approval": "pending",
-      "approvedBy": null,
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "박종현",
       "author": "Jake Mobley",
       "sourceUrl": "https://polyhaven.com/a/WoodenChair_01",
       "origin": "free-library",
@@ -4350,30 +4346,28 @@
         {
           "role": "processed",
           "repo": "robot-platform",
-          "path": "AssetSource/Processed/BP-PRP-000002/SM_WoodenChair.fbx",
+          "path": "AssetSource/Approved/BP-PRP-000002/SM_WoodenChair.fbx",
           "format": "fbx",
           "bytes": 1495356,
           "sha256": "440ec13491dd52e46bc6193749e11b0a042d93cc4c16aed123eff8b3294d3dcb",
-          "committed": false
+          "committed": true
         },
         {
           "role": "web-glb",
           "repo": "robot-platform",
-          "path": "AssetSource/Processed/BP-PRP-000002/SM_WoodenChair.glb",
+          "path": "AssetSource/Approved/BP-PRP-000002/SM_WoodenChair.glb",
           "format": "glb",
           "bytes": 478028,
           "sha256": "7fb3e8ddbc71c97ea1f146f11eed2c7e47fddab33fa84065d380289630d52715",
-          "committed": false
+          "committed": true
         }
       ],
       "previews": [
-        "previews/BP-PRP-000002.png"
+        "AssetSource/Approved/BP-PRP-000002/BP-PRP-000002.png"
       ],
-      "version": 1,
-      "blockers": [
-        "not approved (status processed)"
-      ],
-      "shippable": false
+      "version": 2,
+      "blockers": [],
+      "shippable": true
     },
     {
       "id": "BP-PRP-000003",
@@ -4620,9 +4614,9 @@
       "name": "Wooden Crate 01",
       "category": "PRP",
       "profile": "prop",
-      "stage": "processed",
-      "approval": "pending",
-      "approvedBy": null,
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "박종현",
       "author": "James Ray Cock",
       "sourceUrl": "https://polyhaven.com/a/wooden_crate_01",
       "origin": "free-library",
@@ -4667,30 +4661,28 @@
         {
           "role": "processed",
           "repo": "robot-platform",
-          "path": "AssetSource/Processed/BP-PRP-000007/SM_WoodenCrate01.fbx",
+          "path": "AssetSource/Approved/BP-PRP-000007/SM_WoodenCrate01.fbx",
           "format": "fbx",
           "bytes": 1511148,
           "sha256": "bad2e8dd3ce54d5584f11ff0c2248c974c99927dd3beacf27e25dcb48c95ee46",
-          "committed": false
+          "committed": true
         },
         {
           "role": "web-glb",
           "repo": "robot-platform",
-          "path": "AssetSource/Processed/BP-PRP-000007/SM_WoodenCrate01.glb",
+          "path": "AssetSource/Approved/BP-PRP-000007/SM_WoodenCrate01.glb",
           "format": "glb",
           "bytes": 501772,
           "sha256": "49e13707a6ea069b708938c5ebf051ab5d597c5b8063b2b56c478293679eb2c2",
-          "committed": false
+          "committed": true
         }
       ],
       "previews": [
-        "previews/BP-PRP-000007.png"
+        "AssetSource/Approved/BP-PRP-000007/BP-PRP-000007.png"
       ],
-      "version": 1,
-      "blockers": [
-        "not approved (status processed)"
-      ],
-      "shippable": false
+      "version": 2,
+      "blockers": [],
+      "shippable": true
     },
     {
       "id": "BP-PRP-000008",
