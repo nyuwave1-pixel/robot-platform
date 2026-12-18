@@ -83,7 +83,9 @@ export function encodeRounds(rounds) {
 }
 export function decodeRounds(text) {
   if (typeof text !== 'string' || !/^[0-9.,*|-]*$/.test(text)) throw new Error('bad proof');
-  return text.split('|').map((part) => {
+  const parts = text.split('|');
+  if (parts.length > MAX_ROUNDS) throw new Error('too many rounds'); // before expanding anything: a long proof must not cost memory
+  return parts.map((part) => {
     const frames = [];
     if (part === '') return frames;
     for (const tok of part.split(',')) {

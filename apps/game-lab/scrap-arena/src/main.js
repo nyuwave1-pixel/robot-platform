@@ -15,7 +15,7 @@ const { tr, getLang, setLang } = createLang(SLUG, {
   '스테이지 {n}': 'Stage {n}', '봇 {n}명': '{n} bot(s)', '잠김': 'Locked', '소리 켜짐': 'Sound on', '소리 꺼짐': 'Sound off',
   '라운드 {n}': 'Round {n}', '승리!': 'Round won!', '패배': 'Round lost', '무승부': 'Draw', '서든 데스': 'SUDDEN DEATH',
   '클리어!': 'CLEARED!', '실패': 'DEFEATED', '등급 {g} · 점수 {s} · 진 라운드 {l} · {t}초': 'Grade {g} · Score {s} · Rounds lost {l} · {t}s',
-  '다시': 'Retry', '다음 스테이지': 'Next stage', '메뉴': 'Menu', '일시정지': 'PAUSED', '나': 'YOU',
+  '다시': 'Retry', '일시정지 — 탭하거나 P': 'PAUSED — tap or press P', '다음 스테이지': 'Next stage', '메뉴': 'Menu', '일시정지': 'PAUSED', '나': 'YOU',
 });
 const $ = (id) => document.getElementById(id);
 const canvas = $('game'), ctx = canvas.getContext('2d');
@@ -39,7 +39,7 @@ addEventListener('keydown', (e) => {
   if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space'].includes(e.code)) e.preventDefault();
   keys.add(e.code);
   if (e.code === 'KeyM') muteLabel(sfx.toggle());
-  if (e.code === 'KeyP' && (G.mode === 'play' || G.mode === 'paused')) G.mode = G.mode === 'play' ? 'paused' : 'play';
+  if (e.code === 'KeyP' && (G.mode === 'play' || G.mode === 'paused')) setPaused(G.mode === 'play');
 });
 addEventListener('keyup', (e) => keys.delete(e.code));
 addEventListener('blur', () => { keys.clear(); touch.clear(); mouseFire = false; });
@@ -195,7 +195,9 @@ function frame(now) {
   }
   draw(); hud();
 }
-document.addEventListener('visibilitychange', () => { if (document.hidden && G.mode === 'play') G.mode = 'paused'; });
+function setPaused(on) { if (on && G.mode === 'play') { G.mode = 'paused'; banner(tr('일시정지 — 탭하거나 P')); keys.clear(); touch.clear(); mouseFire = false; } else if (!on && G.mode === 'paused') { G.mode = 'play'; banner(''); } }
+document.addEventListener('visibilitychange', () => { if (document.hidden) setPaused(true); });
+addEventListener('pointerdown', () => setPaused(false)); // phones have no P key: any tap resumes
 
 // ---- menus ----
 function muteLabel(m = sfx.muted) { $('muteBtn').textContent = m ? tr('소리 꺼짐') : tr('소리 켜짐'); }

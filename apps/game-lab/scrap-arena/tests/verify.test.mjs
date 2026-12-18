@@ -30,3 +30,10 @@ test('refuses lost matches and malformed proofs', () => {
   assert.equal(verify(-1, { rounds: clear.record }).ok, false);
   assert.equal(verify(5, { rounds: clear.record }).ok, false);
 });
+
+test('a 200000-character proof with thousands of rounds is refused before it is expanded', () => {
+  const huge = Array(22222).fill('0.0*2400').join('|').slice(0, 200000);
+  const t = Date.now();
+  assert.equal(verify(0, { rounds: huge }).ok, false);
+  assert.ok(Date.now() - t < 500);
+});

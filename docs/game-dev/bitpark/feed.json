@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T09:18:32.880Z",
+  "generatedAt": "2026-12-18T09:26:44.361Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/confident-clarke-j238ry",
-    "commit": "fbe8fd3"
+    "commit": "6a262c1"
   },
   "section": {
     "id": "game-dev-lab",
@@ -1056,13 +1056,19 @@
             "status": "verify-ready (src/verify.js replays every round with the same wasm sim and seeded bots; score server registration pending)"
           }
         },
-        "tests": 8,
+        "tests": 9,
         "path": "apps/game-lab/scrap-arena",
         "screenshot": "docs/game-dev/screenshots/game-lab-scrap-arena.png"
       }
     ]
   },
   "devlog": [
+    {
+      "hash": "6a262c1",
+      "date": "2026-12-18",
+      "area": "general",
+      "subject": "game-lab: SCRAP ARENA — 2D arena brawler on the Chickenz Rust sim (MIT), with replay verifier"
+    },
     {
       "hash": "fbe8fd3",
       "date": "2026-12-18",
@@ -1296,12 +1302,6 @@
       "date": "2026-12-11",
       "area": "general",
       "subject": "STUDIO_HUB: claim world dressing (roadmap phase 7)"
-    },
-    {
-      "hash": "0ac7c4b",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "Merge pull request #74 from nyuwave1-pixel/claude/loving-keller-3s6key"
     }
   ]
 }
