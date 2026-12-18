@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { BOSS_ARENA, CLASSES, COMBAT_SKILL_MAP, WORLD_BOSS_MAP, ZONE_MAP, ZONES } from "../../../shared/data";
 import PhaserView from "../game/PhaserView";
 import { loadFxQuality, saveFxQuality, type FxQuality } from "../game/vfx";
+import { isMuted, setMuted } from "../game/audio";
 import { claimNow, loadBoss, loadMe, sendChat, useGame, type ChatChannel } from "../store";
 import { Bar, Panel, dur, fmt } from "./common";
 import { BossPanel, EnhanceDialog, GuildPanel } from "./features";
@@ -144,6 +145,7 @@ export default function GameScreen() {
             <button className="absolute top-14 left-1/2 -translate-x-1/2 btn btn-gold animate-pulse" onClick={() => setTab("activity")} data-testid="choose-activity">사냥터를 골라 모험을 시작하세요</button>
           )}
           <FxToggle />
+          <SoundToggle />
           <Chat />
         </main>
 
@@ -237,6 +239,21 @@ function FxToggle() {
       data-testid="fx-toggle"
     >
       ✨ 이펙트 {q === "high" ? "높음" : "낮음"}
+    </button>
+  );
+}
+
+/** 배경음 · 효과음 켜기/끄기 */
+function SoundToggle() {
+  const [m, setM] = useState(isMuted);
+  return (
+    <button
+      className="absolute bottom-2 right-28 panel px-2 py-1 text-[11px] text-white/70 hover:text-white"
+      onClick={() => { setMuted(!m); setM(!m); }}
+      aria-pressed={!m}
+      data-testid="sound-toggle"
+    >
+      {m ? "🔇 소리 끔" : "🔊 소리 켬"}
     </button>
   );
 }

@@ -13,6 +13,7 @@ ETERNAL WORLD 캐릭터 · 몬스터 모델 생성기 (Blender 5.x, 화면 없�
 만드는 것:
   hero_<직업>.fbx   (워리어 · 메이지 · 레인저 · 어쌔신)
   mon_<몬스터>.fbx  (데이터의 모든 몬스터)
+  prop_<이름>.fbx   (../sculta/*.glb — Sculta 로 만든 지형 장식을 FBX 로 옮긴다. 재질 이름 leaf · stone 은 Unity 가 지역 색으로 바꾼다)
 모든 모델은 발바닥이 원점(0,0,0), 앞이 -Y(Blender) → Unity 에서 +Z 가 앞이 되도록 내보낸다. 키 약 1.6m.
 """
 import argparse
@@ -255,6 +256,12 @@ def build_monster(m):
     return objs
 
 
+def import_glb(path):
+    """Sculta GLB 를 가져와 메시만 돌려준다 (glTF 의 Y-up 은 가져오기에서 Blender Z-up 으로 바뀐다)"""
+    bpy.ops.import_scene.gltf(filepath=path)
+    return [o for o in bpy.context.scene.objects if o.type == "MESH"]
+
+
 def main():
     a = parse_args()
     with open(a.data, encoding="utf-8") as f:
@@ -265,6 +272,10 @@ def main():
     only = set(x for x in a.only.split(",") if x)
     jobs = [("hero_" + c["id"], lambda c=c: build_hero(c)) for c in data["classes"]]
     jobs += [("mon_" + m["id"], lambda m=m: build_monster(m)) for m in data["monsters"]]
+    sculta = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sculta")
+    for fn in sorted(os.listdir(sculta)) if os.path.isdir(sculta) else []:
+        if fn.endswith(".glb"):
+            jobs.append((fn[:-4], lambda p=os.path.join(sculta, fn): import_glb(p)))
     report = []
     for name, build in jobs:
         if only and name not in only:

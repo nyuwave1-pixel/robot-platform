@@ -24,7 +24,7 @@ TEST_DATABASE_URL=postgres://postgres@127.0.0.1:5432/eternal_test npm test   # �
 
 ## 문서
 
-[분석](docs/ETERNAL_WORLD_ANALYSIS.md) · [아키텍처](docs/ETERNAL_WORLD_ARCHITECTURE.md) · [DB](docs/ETERNAL_WORLD_DATABASE.md) · [API](docs/ETERNAL_WORLD_API.md) · [경제](docs/ETERNAL_WORLD_ECONOMY.md) · [보안](docs/ETERNAL_WORLD_SECURITY.md) · [로드맵](docs/ETERNAL_WORLD_ROADMAP.md)
+[분석](docs/ETERNAL_WORLD_ANALYSIS.md) · [아키텍처](docs/ETERNAL_WORLD_ARCHITECTURE.md) · [DB](docs/ETERNAL_WORLD_DATABASE.md) · [API](docs/ETERNAL_WORLD_API.md) · [경제](docs/ETERNAL_WORLD_ECONOMY.md) · [보안](docs/ETERNAL_WORLD_SECURITY.md) · [로드맵](docs/ETERNAL_WORLD_ROADMAP.md) · [AI 도구 · 생성 에셋](docs/AI_TOOLS.md)
 
 ## 현재 상태 요약
 
