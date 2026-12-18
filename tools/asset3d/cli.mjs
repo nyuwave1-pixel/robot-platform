@@ -10,6 +10,7 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { searchPolyHaven, downloadPolyHaven, searchSketchfab } from './sources.mjs';
 import * as Tripo from './tripo.mjs';
+import { checkBudget, budgetStatus, defaultProfile } from './budget.mjs';
 
 const HELP = `BIT PARK 3D asset library (asset-library/registry.json)
 
@@ -36,6 +37,7 @@ const HELP = `BIT PARK 3D asset library (asset-library/registry.json)
   catalog                    write asset-library/catalog.json (bitpark-3d-catalog/1: every asset with its approval and
                              blockers; games and the Unity BITPARK menu use only entries with "shippable": true)
   blockers <ID>              why an asset may not ship yet (empty = it may)
+  budget [ID] [--over] [--json]  measured stats vs the profile budget per platform (information, not a blocker)
   tripo estimate [--image --rig --animations N --convert]       cost before spending anything (USD, credits)
   tripo text --prompt "..." --name N --category C --plan paid|free [--profile p] [--dry-run]
                              generate with the Tripo API (key only from TRIPO_API_KEY on this machine), then register
@@ -197,12 +199,6 @@ function cmdProcess(o) {
   console.log(`${a.id} processed with profile ${profile}: ${rep.glb} ${a.stats.triangles} tris, ${a.lods} LODs, rig ${a.rig.type}`);
   for (const p of rep.problems) console.log('  problem: ' + p);
   for (const w of rep.warnings) console.log('  warning: ' + w);
-}
-
-function defaultProfile(a) {
-  if (['CHR', 'MON', 'NPC', 'PET', 'MNT'].includes(a.category)) return 'casual';
-  if (a.category === 'WPN') return 'fps';
-  return 'prop';
 }
 
 function cmdPreview(o) {
@@ -397,6 +393,7 @@ function catalogEntry(a) {
     },
     files, previews: a.files?.preview ? [LIB_REL(a.files.preview.path)] : [],
     version: a.versions?.at(-1)?.v ?? 1, blockers: bl, shippable: bl.length === 0,
+    budget: budgetSummary(a),
   };
 }
 
@@ -410,6 +407,33 @@ function cmdCatalog() {
   };
   fs.writeFileSync(path.join(R.LIB, 'catalog.json'), JSON.stringify(out, null, 2) + '\n');
   console.log(`catalog.json: ${assets.length} asset(s), ${assets.filter((a) => a.shippable).length} shippable`);
+}
+
+// Measured stats against the profile budget per platform: information for the person who approves, not a blocker.
+function budgetSummary(a) {
+  const res = checkBudget(a);
+  return {
+    status: budgetStatus(res), profile: a.profile || defaultProfile(a), profileIsDefault: !a.profile,
+    platforms: res.map((r) => ({ platform: r.platform, maxTris: r.maxTris, ratio: r.ratio, over: r.over, unmeasured: r.unmeasured })),
+  };
+}
+
+function cmdBudget(o) {
+  const reg = R.load();
+  const targets = o._[1] ? [R.find(reg, o._[1])] : reg.assets;
+  const rows = targets.map((a) => ({ id: a.id, name: a.name, status: a.status, ...budgetSummary(a) }))
+    .filter((r) => !o.over || r.status === 'over');
+  if (o.json) { console.log(JSON.stringify(rows, null, 2)); return; }
+  for (const r of rows) {
+    const prof = r.profile + (r.profileIsDefault ? ' (default)' : '');
+    console.log(`${r.id} ${r.status.padEnd(10)} ${prof.padEnd(16)} ${r.name}`);
+    for (const p of r.platforms) {
+      const bits = [...p.over, ...p.unmeasured.map((u) => `${u} not measured`)];
+      if (bits.length) console.log(`    ${p.platform.padEnd(6)} ${bits.join('; ')}`);
+    }
+  }
+  const n = (s) => rows.filter((r) => r.status === s).length;
+  console.log(`${rows.length} asset(s): ${n('ok')} within budget, ${n('over')} over, ${n('unmeasured')} with unmeasured values`);
 }
 
 function cmdBlockers(o) {
@@ -472,6 +496,7 @@ try {
   else if (cmd === 'credits') { const t = R.credits(R.load()); if (o.write) { fs.writeFileSync(path.join(R.LIB, 'CREDITS.md'), t); console.log('wrote asset-library/CREDITS.md'); } else console.log(t); }
   else if (cmd === 'catalog') cmdCatalog();
   else if (cmd === 'blockers') cmdBlockers(o);
+  else if (cmd === 'budget') cmdBudget(o);
   else if (cmd === 'tripo') await cmdTripo(o);
   else throw new Error(`unknown command ${cmd}\n${HELP}`);
 } catch (e) {

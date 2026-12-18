@@ -402,3 +402,28 @@ test('registry: a file in a known game folder missing from this checkout is a wa
   ({ errors } = R.validate(reg, { root }));
   assert.ok(errors.some((e) => e.startsWith('BP-PRP-000001') && e.includes('missing')), errors.join('\n'));
 });
+
+test('budget: same limits as process.py (profile per platform, static fallback, prop budgets), unmeasured is not ok', async () => {
+  const B = await import('../budget.mjs');
+  const chr = { id: 'X', category: 'CHR', rig: { type: 'humanoid' }, platforms: ['web', 'pc'], stats: { triangles: 6000, textures: 1, maxTextureSize: 512, bones: 30, drawCalls: 3 } };
+  const [web, pc] = B.checkBudget(chr);
+  assert.equal(web.profile, 'casual');
+  assert.equal(web.maxTris, 5000);          // casual web
+  assert.equal(pc.maxTris, 8000);           // casual pc
+  assert.deepEqual(web.over, ['triangles 6000 > 5000']);
+  assert.equal(pc.status, 'ok');
+  // an unrigged character is held to the static fallback (hero), like process.py
+  const statue = { ...chr, rig: { type: 'none' }, platforms: ['pc'] };
+  assert.equal(B.budgetFor(statue, 'pc').category, 'hero');
+  assert.equal(B.budgetFor(statue, 'pc').maxBones, null);
+  // a profile's budgetsByCategory overrides budgets.json (mmorpg weapons: 6000 instead of 12000)
+  assert.equal(B.budgetFor({ category: 'WPN', profile: 'mmorpg', rig: { type: 'none' } }, 'pc').maxTris, 6000);
+  assert.equal(B.budgetFor({ category: 'WPN', profile: 'prop', rig: { type: 'none' } }, 'pc').maxTris, 12000);
+  // missing values are reported, never counted as within budget
+  const bare = { category: 'PRP', rig: { type: 'none' }, platforms: ['pc'], stats: { textures: 2 } };
+  const [r] = B.checkBudget(bare);
+  assert.equal(r.status, 'unmeasured');
+  assert.ok(r.unmeasured.includes('triangles') && r.unmeasured.includes('texture'));
+  assert.equal(B.budgetStatus([r, pc]), 'unmeasured');
+  assert.equal(B.budgetStatus([web, r]), 'over');
+});
