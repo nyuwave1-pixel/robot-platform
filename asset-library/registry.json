@@ -12089,7 +12089,7 @@
       "id": "BP-PRP-000068",
       "name": "BEAUTY LIFE sofa_2",
       "category": "PRP",
-      "status": "processed",
+      "status": "approved",
       "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
       "source": {
         "origin": "procedural",
@@ -12109,15 +12109,14 @@
       },
       "files": {
         "glb": {
-          "path": "apps/mediderma-lounge/public/models/sofa_2.glb",
-          "repo": "robot-platform-main",
+          "path": "asset-library/AssetSource/Approved/BP-PRP-000068/sofa_2.glb",
           "sha256": "c8149d1b9b1a4e2f73ba8cb1c3cb33f3c8e680ca7e7a6b51436311f7ad19a2a2",
           "bytes": 39796,
           "format": "glb",
           "committed": true
         },
         "preview": {
-          "path": "asset-library/previews/BP-PRP-000068.png",
+          "path": "asset-library/AssetSource/Approved/BP-PRP-000068/BP-PRP-000068.png",
           "sha256": "ba6b65cc493a5429e53169405ccd13a65354b767715d37ca0bdad4614128d649",
           "bytes": 67552,
           "format": "png",
@@ -12159,7 +12158,10 @@
         "pc"
       ],
       "lods": 0,
-      "approval": null,
+      "approval": {
+        "by": "박종현",
+        "at": "2026-12-18"
+      },
       "versions": [
         {
           "v": 1,
