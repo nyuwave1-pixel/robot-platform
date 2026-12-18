@@ -53,6 +53,10 @@ gltfpack 의 meshopt 압축(EXT_meshopt_compression, ATTRIBUTES·필터 없음)�
 크기를 비워 두고 `boundsNote` 에 이유를 적습니다(틀린 값을 적지 않음). 다른 저장소 파일은 `<repo>:<경로>` 로 기록하고,
 그 저장소를 이 폴더 옆에 체크아웃해 두면 `inspect <ID>` 로 다시 잴 수 있습니다.
 
+미리보기(`preview`)는 Blender 로 그립니다. pip 의 `bpy` 에는 meshopt 라이브러리가 없어서 gltfpack 파일을 못 여는데,
+그때는 `tools/asset3d/meshopt-unpack.mjs` 가 압축을 푼 임시 GLB 를 만들어 그것을 그립니다(디코더는 three.js 에 들어 있는
+meshoptimizer 기준 디코더 — `apps/special-soldier` 에서 `npm ci` 가 되어 있어야 함).
+
 ## 다른 문서
 
 [ASSET_LICENSE_POLICY](ASSET_LICENSE_POLICY.md) · [BLENDER_WORKFLOW](BLENDER_WORKFLOW.md) · [UNITY_WORKFLOW](UNITY_WORKFLOW.md) · [CHARACTER_STANDARD](CHARACTER_STANDARD.md) · [GAME_ASSET_GUIDE](GAME_ASSET_GUIDE.md) · [PERFORMANCE_STANDARD](PERFORMANCE_STANDARD.md) · [NEW_GAME_CHECKLIST](NEW_GAME_CHECKLIST.md) · [TRIPO_PLAN](TRIPO_PLAN.md) · [AVATAR_ECONOMY_DESIGN](AVATAR_ECONOMY_DESIGN.md)(제안, 미적용) · 조사: [EXISTING_ARCHITECTURE](EXISTING_ARCHITECTURE.md), [GAME_ASSET_INVENTORY](GAME_ASSET_INVENTORY.md), [UNITY_INTEGRATION](UNITY_INTEGRATION.md), [ASSET_MIGRATION_PLAN](ASSET_MIGRATION_PLAN.md)

@@ -30,8 +30,10 @@ def main(argv):
     pipeline.reset_scene()
     objs = pipeline.import_source(os.path.abspath(a.source))
     shown = []
+    # the glTF importer adds a bone-display shape (an "Icosphere") for armatures: not part of the model
+    bone_shapes = {pb.custom_shape for o in objs if o.type == "ARMATURE" for pb in o.pose.bones if pb.custom_shape}
     for o in objs:
-        if o.type != "MESH":
+        if o.type != "MESH" or o in bone_shapes:
             continue
         if HIDDEN.search(o.name):
             o.hide_render = True
