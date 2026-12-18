@@ -107,7 +107,7 @@
       "blockers": [],
       "shippable": true,
       "budget": {
-        "status": "unmeasured",
+        "status": "ok",
         "profile": "prop",
         "profileSource": "category",
         "platforms": [
@@ -116,30 +116,21 @@
             "maxTris": 40000,
             "ratio": 0.34,
             "over": [],
-            "unmeasured": [
-              "texture",
-              "draw calls"
-            ]
+            "unmeasured": []
           },
           {
             "platform": "mobile",
             "maxTris": 40000,
             "ratio": 0.34,
             "over": [],
-            "unmeasured": [
-              "texture",
-              "draw calls"
-            ]
+            "unmeasured": []
           },
           {
             "platform": "pc",
             "maxTris": 40000,
             "ratio": 0.34,
             "over": [],
-            "unmeasured": [
-              "texture",
-              "draw calls"
-            ]
+            "unmeasured": []
           }
         ]
       }
@@ -950,7 +941,7 @@
       "blockers": [],
       "shippable": true,
       "budget": {
-        "status": "unmeasured",
+        "status": "ok",
         "profile": "fps",
         "profileSource": "game",
         "platforms": [
@@ -959,30 +950,21 @@
             "maxTris": 20000,
             "ratio": 0.11,
             "over": [],
-            "unmeasured": [
-              "texture",
-              "draw calls"
-            ]
+            "unmeasured": []
           },
           {
             "platform": "mobile",
             "maxTris": 15000,
             "ratio": 0.15,
             "over": [],
-            "unmeasured": [
-              "texture",
-              "draw calls"
-            ]
+            "unmeasured": []
           },
           {
             "platform": "pc",
             "maxTris": 40000,
             "ratio": 0.05,
             "over": [],
-            "unmeasured": [
-              "texture",
-              "draw calls"
-            ]
+            "unmeasured": []
           }
         ]
       }
@@ -5028,7 +5010,7 @@
       "blockers": [],
       "shippable": true,
       "budget": {
-        "status": "unmeasured",
+        "status": "ok",
         "profile": "prop",
         "profileSource": "category",
         "platforms": [
@@ -5037,30 +5019,21 @@
             "maxTris": 15000,
             "ratio": 0.09,
             "over": [],
-            "unmeasured": [
-              "texture",
-              "draw calls"
-            ]
+            "unmeasured": []
           },
           {
             "platform": "mobile",
             "maxTris": 15000,
             "ratio": 0.09,
             "over": [],
-            "unmeasured": [
-              "texture",
-              "draw calls"
-            ]
+            "unmeasured": []
           },
           {
             "platform": "pc",
             "maxTris": 15000,
             "ratio": 0.09,
             "over": [],
-            "unmeasured": [
-              "texture",
-              "draw calls"
-            ]
+            "unmeasured": []
           }
         ]
       }
@@ -6228,7 +6201,7 @@
       },
       "stats": {
         "tris": 2682,
-        "textureMax": 0,
+        "textureMax": 1024,
         "rig": "none",
         "bones": 0,
         "clips": [],
@@ -6266,7 +6239,7 @@
       "blockers": [],
       "shippable": true,
       "budget": {
-        "status": "unmeasured",
+        "status": "ok",
         "profile": "prop",
         "profileSource": "asset",
         "platforms": [
@@ -6275,27 +6248,21 @@
             "maxTris": 5000,
             "ratio": 0.54,
             "over": [],
-            "unmeasured": [
-              "texture"
-            ]
+            "unmeasured": []
           },
           {
             "platform": "mobile",
             "maxTris": 5000,
             "ratio": 0.54,
             "over": [],
-            "unmeasured": [
-              "texture"
-            ]
+            "unmeasured": []
           },
           {
             "platform": "pc",
             "maxTris": 5000,
             "ratio": 0.54,
             "over": [],
-            "unmeasured": [
-              "texture"
-            ]
+            "unmeasured": []
           }
         ]
       }
@@ -6455,7 +6422,7 @@
       "blockers": [],
       "shippable": true,
       "budget": {
-        "status": "unmeasured",
+        "status": "ok",
         "profile": "prop",
         "profileSource": "category",
         "platforms": [
@@ -6464,30 +6431,21 @@
             "maxTris": 5000,
             "ratio": 0.24,
             "over": [],
-            "unmeasured": [
-              "texture",
-              "draw calls"
-            ]
+            "unmeasured": []
           },
           {
             "platform": "mobile",
             "maxTris": 5000,
             "ratio": 0.24,
             "over": [],
-            "unmeasured": [
-              "texture",
-              "draw calls"
-            ]
+            "unmeasured": []
           },
           {
             "platform": "pc",
             "maxTris": 5000,
             "ratio": 0.24,
             "over": [],
-            "unmeasured": [
-              "texture",
-              "draw calls"
-            ]
+            "unmeasured": []
           }
         ]
       }
@@ -6552,7 +6510,7 @@
       "blockers": [],
       "shippable": true,
       "budget": {
-        "status": "unmeasured",
+        "status": "ok",
         "profile": "prop",
         "profileSource": "category",
         "platforms": [
@@ -6561,30 +6519,21 @@
             "maxTris": 5000,
             "ratio": 0.06,
             "over": [],
-            "unmeasured": [
-              "texture",
-              "draw calls"
-            ]
+            "unmeasured": []
           },
           {
             "platform": "mobile",
             "maxTris": 5000,
             "ratio": 0.06,
             "over": [],
-            "unmeasured": [
-              "texture",
-              "draw calls"
-            ]
+            "unmeasured": []
           },
           {
             "platform": "pc",
             "maxTris": 5000,
             "ratio": 0.06,
             "over": [],
-            "unmeasured": [
-              "texture",
-              "draw calls"
-            ]
+            "unmeasured": []
           }
         ]
       }
@@ -6649,7 +6598,7 @@
       "blockers": [],
       "shippable": true,
       "budget": {
-        "status": "unmeasured",
+        "status": "ok",
         "profile": "prop",
         "profileSource": "category",
         "platforms": [
@@ -6658,30 +6607,21 @@
             "maxTris": 5000,
             "ratio": 0.04,
             "over": [],
-            "unmeasured": [
-              "texture",
-              "draw calls"
-            ]
+            "unmeasured": []
           },
           {
             "platform": "mobile",
             "maxTris": 5000,
             "ratio": 0.04,
             "over": [],
-            "unmeasured": [
-              "texture",
-              "draw calls"
-            ]
+            "unmeasured": []
           },
           {
             "platform": "pc",
             "maxTris": 5000,
             "ratio": 0.04,
             "over": [],
-            "unmeasured": [
-              "texture",
-              "draw calls"
-            ]
+            "unmeasured": []
           }
         ]
       }
@@ -6746,7 +6686,7 @@
       "blockers": [],
       "shippable": true,
       "budget": {
-        "status": "unmeasured",
+        "status": "ok",
         "profile": "prop",
         "profileSource": "category",
         "platforms": [
@@ -6755,30 +6695,21 @@
             "maxTris": 5000,
             "ratio": 0.01,
             "over": [],
-            "unmeasured": [
-              "texture",
-              "draw calls"
-            ]
+            "unmeasured": []
           },
           {
             "platform": "mobile",
             "maxTris": 5000,
             "ratio": 0.01,
             "over": [],
-            "unmeasured": [
-              "texture",
-              "draw calls"
-            ]
+            "unmeasured": []
           },
           {
             "platform": "pc",
             "maxTris": 5000,
             "ratio": 0.01,
             "over": [],
-            "unmeasured": [
-              "texture",
-              "draw calls"
-            ]
+            "unmeasured": []
           }
         ]
       }
