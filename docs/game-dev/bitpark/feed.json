@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T02:36:45.112Z",
+  "generatedAt": "2026-12-18T04:28:00.949Z",
   "source": {
     "repo": "nyuwave1-pixel/robot-platform",
     "branch": "claude/sharp-heisenberg-bd7pxt",
-    "commit": "4118735"
+    "commit": "7932a92"
   },
   "section": {
     "id": "game-dev-lab",
@@ -62,7 +62,9 @@
         "docs/game-dev/screenshots/game-lab-arena-tactics.png",
         "docs/game-dev/screenshots/game-lab-beat-lab.png",
         "docs/game-dev/screenshots/game-lab-brickstar.png",
+        "docs/game-dev/screenshots/game-lab-core-vault.png",
         "docs/game-dev/screenshots/game-lab-gearhop.png",
+        "docs/game-dev/screenshots/game-lab-harbor-reel.png",
         "docs/game-dev/screenshots/game-lab-hearthvale.png",
         "docs/game-dev/screenshots/game-lab-lumen.png",
         "docs/game-dev/screenshots/game-lab-nightbloom.png",
@@ -965,10 +967,130 @@
         "tests": 8,
         "path": "apps/game-lab/volthop",
         "screenshot": "docs/game-dev/screenshots/game-lab-volthop.png"
+      },
+      {
+        "slug": "core-vault",
+        "name": "CORE VAULT",
+        "genre": "dungeon-crawler",
+        "status": "playable",
+        "engine": "web (three.js r186 vendored, ES modules, Web Audio)",
+        "summary": "1인칭 던전 잠입 — 시드로 만든 5개 층에서 비트 코어를 모두 모아 게이트로 탈출. 해골 파수꾼(시야 추적)과 펄스 기절, 하트 3개, 미니맵, 휴대폰 터치 조작.",
+        "created": "2026-12-14",
+        "learnedFrom": [
+          {
+            "repo": "patch.gg creamy/dungeon-crawler (Patch 'Dungeons' block)",
+            "license": "MIT",
+            "what": "src/generator.js copied unchanged (seeded rooms, roles, corridors, spawns) — licenses/LICENSE-patch-dungeons.txt"
+          },
+          {
+            "repo": "majidmanzarpour/threejs-procedural-dungeon (Dungeon Forge)",
+            "license": "MIT",
+            "what": "original author of that generator — licenses/LICENSE-dungeon-forge.txt"
+          },
+          {
+            "repo": "mrdoob/three.js",
+            "license": "MIT",
+            "what": "renderer, GLTFLoader, SkeletonUtils (vendored r186, vendor/three/LICENSE.txt)"
+          }
+        ],
+        "portal": {
+          "airobotphysical": {
+            "message": "game_result",
+            "rpByGrade": {
+              "S": 30,
+              "A": 22,
+              "B": 15,
+              "C": 8
+            },
+            "rpReward": 30
+          },
+          "bitpark": {
+            "sdk": "1.0.0",
+            "status": "not registered (real-time 3D — no replay verifier yet)"
+          }
+        },
+        "tests": 6,
+        "path": "apps/game-lab/core-vault",
+        "screenshot": "docs/game-dev/screenshots/game-lab-core-vault.png"
+      },
+      {
+        "slug": "harbor-reel",
+        "name": "HARBOR REEL",
+        "genre": "fishing",
+        "status": "playable",
+        "engine": "web (ES modules, Canvas 2D, Web Audio)",
+        "summary": "버튼 하나로 하는 항구 낚시 — 누르고 떼서 던지고, 찌가 잠기면 채고, 줄 장력을 초록 칸에 두고 감아 올리기. 새벽 부두·한낮 산호초·해질녘 만·먼바다·밤 타폰 5개 스테이지, 18종 어종, 제한 시간 안에 목표 코인. 고정 틱 결정론, 입력 기록 리플레이 검증, 휴대폰 터치.",
+        "created": "2026-12-14",
+        "learnedFrom": [
+          {
+            "repo": "patch.gg blendi/tidewater (Tidewater by Dan Greenheck)",
+            "license": "MIT",
+            "what": "src/tidewater/{FishTable,Bites,CatchMinigame}.js copied unchanged (species data, bite odds, line-tension fight) — licenses/LICENSE-tidewater.txt"
+          }
+        ],
+        "portal": {
+          "airobotphysical": {
+            "message": "game_result",
+            "rpByGrade": {
+              "S": 30,
+              "A": 22,
+              "B": 15,
+              "C": 8
+            },
+            "rpReward": 30
+          },
+          "bitpark": {
+            "sdk": "1.0.0",
+            "verify": "src/verify.js",
+            "levels": "src/logic.js",
+            "status": "verify-ready (registered on the BIT PARK score server)",
+            "metric": "score (coins, higher is better)",
+            "proof": "{ inputs: run-length input bits per 1/60 s tick, whole trip }"
+          }
+        },
+        "tests": 7,
+        "path": "apps/game-lab/harbor-reel",
+        "screenshot": "docs/game-dev/screenshots/game-lab-harbor-reel.png"
       }
     ]
   },
   "devlog": [
+    {
+      "hash": "b3b4b69",
+      "date": "2026-12-12",
+      "area": "general",
+      "subject": "Merge remote-tracking branch 'origin/claude/relaxed-ramanujan-83okpi' into claude/sharp-heisenberg-bd7pxt"
+    },
+    {
+      "hash": "70c27b1",
+      "date": "2026-12-12",
+      "area": "general",
+      "subject": "Control Center: Gameplay and Characters tabs (roadmap phase 10)"
+    },
+    {
+      "hash": "db52344",
+      "date": "2026-12-12",
+      "area": "general",
+      "subject": "hub: claim Control Center Gameplay/Characters tabs"
+    },
+    {
+      "hash": "1d91cc3",
+      "date": "2026-12-12",
+      "area": "general",
+      "subject": "Screenshots: SPECIAL SOLDIER web edition, 7 frames (2026-12-12)"
+    },
+    {
+      "hash": "5f323af",
+      "date": "2026-12-12",
+      "area": "general",
+      "subject": "Unity Control Center: Rendering and World tabs (roadmap 10)"
+    },
+    {
+      "hash": "40794db",
+      "date": "2026-12-12",
+      "area": "general",
+      "subject": "STUDIO_HUB: claim Control Center Rendering/World tabs (roadmap 10)"
+    },
     {
       "hash": "8e89a13",
       "date": "2026-12-11",
@@ -1172,42 +1294,6 @@
       "date": "2026-12-11",
       "area": "general",
       "subject": "Merge claude/relaxed-ramanujan-83okpi into PR branch"
-    },
-    {
-      "hash": "10371eb",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "UnityCompileCheck: tar needs --wildcards to extract the managed DLLs"
-    },
-    {
-      "hash": "8c08174",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "Unity VFX runtime: VFXManager timing per quality, VfxDirector, starter particle prefab builder"
-    },
-    {
-      "hash": "8a54a28",
-      "date": "2026-12-11",
-      "area": "hub",
-      "subject": "docs(hub): BRICKSTAR deployed to airobotphysical.com"
-    },
-    {
-      "hash": "0259c66",
-      "date": "2026-12-11",
-      "area": "hub",
-      "subject": "docs(hub): BRICKSTAR registration requested, airobotverse PR #18"
-    },
-    {
-      "hash": "57e8da7",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "Merge claude/relaxed-ramanujan-83okpi into PR branch (feed.json regenerated)"
-    },
-    {
-      "hash": "2577cee",
-      "date": "2026-12-11",
-      "area": "general",
-      "subject": "BRICKSTAR: original brick breaker in the game lab, portal points and PP items"
     }
   ]
 }

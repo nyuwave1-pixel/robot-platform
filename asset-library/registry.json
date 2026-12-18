@@ -1,0 +1,3350 @@
+{
+  "schema": "bp-asset-registry/1",
+  "_note": "Edit with tools/asset3d/cli.mjs; validate with `node tools/asset3d/cli.mjs validate`.",
+  "counters": {
+    "PRP": 7,
+    "ENV": 3,
+    "CHR": 21,
+    "ANM": 1,
+    "ITM": 2,
+    "PET": 1
+  },
+  "assets": [
+    {
+      "id": "BP-ANM-000001",
+      "name": "Universal Animation Library [Standard] (43 clips)",
+      "category": "ANM",
+      "status": "approved",
+      "author": "Quaternius",
+      "source": {
+        "origin": "free-library",
+        "site": "Quaternius",
+        "pageUrl": "https://quaternius.com/packs/universalanimationlibrary.html",
+        "downloadUrl": null,
+        "originalFile": "UAL1_Standard.fbx",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "apps/unity-studio/ASSET_LICENSES.md"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "CC0-1.0",
+        "verifiedFrom": "https://quaternius.itch.io/universal-animation-library",
+        "credit": "Universal Animation Library by Quaternius (CC0)"
+      },
+      "files": {
+        "fbx": {
+          "path": "apps/unity-studio/Assets/ThirdParty/Quaternius/UAL/UAL1_Standard.fbx",
+          "sha256": "21b32d912da3cb93426d974fb945e86f5b2e86970acd2ce89905e0fbf9f1dcc2",
+          "bytes": 23754684,
+          "format": "fbx",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-ANM-000001.png",
+          "sha256": "ddf33e0d3abb586a0003330178ed26fd5529a0dd19889821be98eb100835d83f",
+          "bytes": 60723,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "bytes": 23754684,
+        "triangles": 13744,
+        "measuredBy": "blender",
+        "vertices": 6994,
+        "materials": 2,
+        "bones": 65,
+        "sizeMeters": [
+          1.9445,
+          1.8287,
+          0.3696
+        ],
+        "animations": [
+          "A_TPose",
+          "Crouch_Fwd_Loop",
+          "Crouch_Idle_Loop",
+          "Dance_Loop",
+          "Death01",
+          "Driving_Loop",
+          "Fixing_Kneeling",
+          "Hit_Chest",
+          "Hit_Head",
+          "Idle_Loop",
+          "Idle_Talking_Loop",
+          "Idle_Torch_Loop",
+          "Interact",
+          "Jog_Fwd_Loop",
+          "Jump_Land",
+          "Jump_Loop",
+          "Jump_Start",
+          "PickUp_Table",
+          "Pistol_Aim_Down",
+          "Pistol_Aim_Neutral",
+          "Pistol_Aim_Up",
+          "Pistol_Idle_Loop",
+          "Pistol_Reload",
+          "Pistol_Shoot",
+          "Punch_Cross",
+          "Punch_Jab",
+          "Push_Loop",
+          "Roll",
+          "Sitting_Enter",
+          "Sitting_Exit",
+          "Sitting_Idle_Loop",
+          "Sitting_Talking_Loop",
+          "Spell_Simple_Enter",
+          "Spell_Simple_Exit",
+          "Spell_Simple_Idle_Loop",
+          "Spell_Simple_Shoot",
+          "Sprint_Loop",
+          "Swim_Fwd_Loop",
+          "Swim_Idle_Loop",
+          "Sword_Attack",
+          "Sword_Idle",
+          "Walk_Formal_Loop",
+          "Walk_Loop"
+        ]
+      },
+      "rig": {
+        "type": "humanoid"
+      },
+      "games": [
+        "unity-island-slice"
+      ],
+      "tags": [
+        "animation",
+        "humanoid",
+        "locomotion"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": {
+        "by": "existing ledger",
+        "at": "2026-12-12",
+        "ledger": "apps/unity-studio/ASSET_LICENSES.md",
+        "licenseNote": null
+      },
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "21b32d912da3cb93426d974fb945e86f5b2e86970acd2ce89905e0fbf9f1dcc2",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ]
+    },
+    {
+      "id": "BP-CHR-000001",
+      "name": "SPECIAL SOLDIER Squad operator (Higgsfield)",
+      "category": "CHR",
+      "status": "processed",
+      "author": "Higgsfield image_to_3d (user account), rigged by tools/blender/hf_soldier.py",
+      "source": {
+        "origin": "ai-other",
+        "site": null,
+        "pageUrl": null,
+        "downloadUrl": null,
+        "originalFile": "soldier_hf.glb",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "apps/special-soldier/docs/ASSET_LICENSES.md"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "Higgsfield-Generated",
+        "verifiedFrom": "apps/special-soldier/docs/ASSET_LICENSES.md",
+        "note": "ledger says \"약관 확인 필요\" (terms not yet checked)"
+      },
+      "files": {
+        "glb": {
+          "path": "apps/special-soldier/src/assets/soldier_hf.glb",
+          "sha256": "c1349cfbd93efc1ae8a7c0831d4c6267fe21e45e51e660ffd2c32f6ba05f10f4",
+          "bytes": 1471536,
+          "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000001.png",
+          "sha256": "6cf49a1f10d714c53e73c72796e88182ebf8b03bf6fd5beb0b946529efe99ba0",
+          "bytes": 69762,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 16638,
+        "vertices": 26988,
+        "drawCalls": 5,
+        "materials": 1,
+        "textures": 4,
+        "maxTextureSize": 1024,
+        "textureBytes": 502211,
+        "bones": 0,
+        "animations": [],
+        "morphTargets": 0,
+        "bytes": 1471536,
+        "sizeMeters": [
+          0.6783,
+          1.84,
+          0.6052
+        ],
+        "measuredFrom": "apps/special-soldier/src/assets/soldier_hf.glb"
+      },
+      "rig": {
+        "type": "rigid"
+      },
+      "games": [
+        "special-soldier"
+      ],
+      "tags": [
+        "soldier",
+        "military",
+        "ai-generated"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": null,
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "c1349cfbd93efc1ae8a7c0831d4c6267fe21e45e51e660ffd2c32f6ba05f10f4",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ],
+      "note": "in use by SPECIAL SOLDIER although the Higgsfield terms are not recorded yet: needs a person to read them (licence review)"
+    },
+    {
+      "id": "BP-CHR-000002",
+      "name": "SPECIAL SOLDIER Guard (Higgsfield)",
+      "category": "CHR",
+      "status": "processed",
+      "author": "Higgsfield image_to_3d (user account), rigged by tools/blender/hf_soldier.py",
+      "source": {
+        "origin": "ai-other",
+        "site": null,
+        "pageUrl": null,
+        "downloadUrl": null,
+        "originalFile": "soldier_hf_guard.glb",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "apps/special-soldier/docs/ASSET_LICENSES.md"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "Higgsfield-Generated",
+        "verifiedFrom": "apps/special-soldier/docs/ASSET_LICENSES.md",
+        "note": "ledger says \"약관 확인 필요\" (terms not yet checked)"
+      },
+      "files": {
+        "glb": {
+          "path": "apps/special-soldier/src/assets/soldier_hf_guard.glb",
+          "sha256": "f0441378e707997f27b70747412974b50b861f010dbe191bf2943cc515f0e26f",
+          "bytes": 1015128,
+          "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000002.png",
+          "sha256": "1e608dc964cf72dda12df04bbb05d6141652601b03cbe85b66f00d272976da32",
+          "bytes": 68170,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 12486,
+        "vertices": 20257,
+        "drawCalls": 5,
+        "materials": 1,
+        "textures": 4,
+        "maxTextureSize": 768,
+        "textureBytes": 286120,
+        "bones": 0,
+        "animations": [],
+        "morphTargets": 0,
+        "bytes": 1015128,
+        "sizeMeters": [
+          0.7305,
+          1.84,
+          0.7241
+        ],
+        "measuredFrom": "apps/special-soldier/src/assets/soldier_hf_guard.glb"
+      },
+      "rig": {
+        "type": "rigid"
+      },
+      "games": [
+        "special-soldier"
+      ],
+      "tags": [
+        "soldier",
+        "military",
+        "ai-generated"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": null,
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "f0441378e707997f27b70747412974b50b861f010dbe191bf2943cc515f0e26f",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ],
+      "note": "in use by SPECIAL SOLDIER although the Higgsfield terms are not recorded yet: needs a person to read them (licence review)"
+    },
+    {
+      "id": "BP-CHR-000003",
+      "name": "SPECIAL SOLDIER Assault (Higgsfield)",
+      "category": "CHR",
+      "status": "processed",
+      "author": "Higgsfield image_to_3d (user account), rigged by tools/blender/hf_soldier.py",
+      "source": {
+        "origin": "ai-other",
+        "site": null,
+        "pageUrl": null,
+        "downloadUrl": null,
+        "originalFile": "soldier_hf_assault.glb",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "apps/special-soldier/docs/ASSET_LICENSES.md"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "Higgsfield-Generated",
+        "verifiedFrom": "apps/special-soldier/docs/ASSET_LICENSES.md",
+        "note": "ledger says \"약관 확인 필요\" (terms not yet checked)"
+      },
+      "files": {
+        "glb": {
+          "path": "apps/special-soldier/src/assets/soldier_hf_assault.glb",
+          "sha256": "89a3015e68bfae1d0c346f8125699120724cdb36558c2deb75e08673188946aa",
+          "bytes": 1032200,
+          "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000003.png",
+          "sha256": "b892006acd38be0863e7380d9a7d13463a145e3b252e2c04a3f33a46b1e692ae",
+          "bytes": 64919,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 12496,
+        "vertices": 20357,
+        "drawCalls": 5,
+        "materials": 1,
+        "textures": 4,
+        "maxTextureSize": 768,
+        "textureBytes": 299927,
+        "bones": 0,
+        "animations": [],
+        "morphTargets": 0,
+        "bytes": 1032200,
+        "sizeMeters": [
+          0.6584,
+          1.84,
+          0.5936
+        ],
+        "measuredFrom": "apps/special-soldier/src/assets/soldier_hf_assault.glb"
+      },
+      "rig": {
+        "type": "rigid"
+      },
+      "games": [
+        "special-soldier"
+      ],
+      "tags": [
+        "soldier",
+        "military",
+        "ai-generated"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": null,
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "89a3015e68bfae1d0c346f8125699120724cdb36558c2deb75e08673188946aa",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ],
+      "note": "in use by SPECIAL SOLDIER although the Higgsfield terms are not recorded yet: needs a person to read them (licence review)"
+    },
+    {
+      "id": "BP-CHR-000004",
+      "name": "SPECIAL SOLDIER Sniper (Higgsfield)",
+      "category": "CHR",
+      "status": "processed",
+      "author": "Higgsfield image_to_3d (user account), rigged by tools/blender/hf_soldier.py",
+      "source": {
+        "origin": "ai-other",
+        "site": null,
+        "pageUrl": null,
+        "downloadUrl": null,
+        "originalFile": "soldier_hf_sniper.glb",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "apps/special-soldier/docs/ASSET_LICENSES.md"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "Higgsfield-Generated",
+        "verifiedFrom": "apps/special-soldier/docs/ASSET_LICENSES.md",
+        "note": "ledger says \"약관 확인 필요\" (terms not yet checked)"
+      },
+      "files": {
+        "glb": {
+          "path": "apps/special-soldier/src/assets/soldier_hf_sniper.glb",
+          "sha256": "9f64743990fa264f82422a7193eee9ece1c05bf2bbb154efb66f67edc07635f5",
+          "bytes": 1195048,
+          "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000004.png",
+          "sha256": "c7026bac2a4fe36d2d25a60c012c7234b80d983fe05283cb517e8c9ceeb97280",
+          "bytes": 67488,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 12437,
+        "vertices": 25212,
+        "drawCalls": 5,
+        "materials": 1,
+        "textures": 4,
+        "maxTextureSize": 768,
+        "textureBytes": 307769,
+        "bones": 0,
+        "animations": [],
+        "morphTargets": 0,
+        "bytes": 1195048,
+        "sizeMeters": [
+          0.9349,
+          1.84,
+          0.846
+        ],
+        "measuredFrom": "apps/special-soldier/src/assets/soldier_hf_sniper.glb"
+      },
+      "rig": {
+        "type": "rigid"
+      },
+      "games": [
+        "special-soldier"
+      ],
+      "tags": [
+        "soldier",
+        "military",
+        "ai-generated"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": null,
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "9f64743990fa264f82422a7193eee9ece1c05bf2bbb154efb66f67edc07635f5",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ],
+      "note": "in use by SPECIAL SOLDIER although the Higgsfield terms are not recorded yet: needs a person to read them (licence review)"
+    },
+    {
+      "id": "BP-CHR-000005",
+      "name": "SPECIAL SOLDIER Heavy (Higgsfield)",
+      "category": "CHR",
+      "status": "processed",
+      "author": "Higgsfield image_to_3d (user account), rigged by tools/blender/hf_soldier.py",
+      "source": {
+        "origin": "ai-other",
+        "site": null,
+        "pageUrl": null,
+        "downloadUrl": null,
+        "originalFile": "soldier_hf_heavy.glb",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "apps/special-soldier/docs/ASSET_LICENSES.md"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "Higgsfield-Generated",
+        "verifiedFrom": "apps/special-soldier/docs/ASSET_LICENSES.md",
+        "note": "ledger says \"약관 확인 필요\" (terms not yet checked)"
+      },
+      "files": {
+        "glb": {
+          "path": "apps/special-soldier/src/assets/soldier_hf_heavy.glb",
+          "sha256": "9e893aa441ba8266802f6bba8a9472f52f1634a664841193fc00f5745753033a",
+          "bytes": 1063128,
+          "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000005.png",
+          "sha256": "7edc7e2d093e75b98b78b9a12b6e65432ef007ac8ad8ce0342a8f98f844fc87f",
+          "bytes": 68186,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 12454,
+        "vertices": 22170,
+        "drawCalls": 5,
+        "materials": 1,
+        "textures": 4,
+        "maxTextureSize": 768,
+        "textureBytes": 273089,
+        "bones": 0,
+        "animations": [],
+        "morphTargets": 0,
+        "bytes": 1063128,
+        "sizeMeters": [
+          0.9851,
+          1.84,
+          0.9984
+        ],
+        "measuredFrom": "apps/special-soldier/src/assets/soldier_hf_heavy.glb"
+      },
+      "rig": {
+        "type": "rigid"
+      },
+      "games": [
+        "special-soldier"
+      ],
+      "tags": [
+        "soldier",
+        "military",
+        "ai-generated"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": null,
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "9e893aa441ba8266802f6bba8a9472f52f1634a664841193fc00f5745753033a",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ],
+      "note": "in use by SPECIAL SOLDIER although the Higgsfield terms are not recorded yet: needs a person to read them (licence review)"
+    },
+    {
+      "id": "BP-CHR-000006",
+      "name": "SPECIAL SOLDIER Elite (Higgsfield)",
+      "category": "CHR",
+      "status": "processed",
+      "author": "Higgsfield image_to_3d (user account), rigged by tools/blender/hf_soldier.py",
+      "source": {
+        "origin": "ai-other",
+        "site": null,
+        "pageUrl": null,
+        "downloadUrl": null,
+        "originalFile": "soldier_hf_elite.glb",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "apps/special-soldier/docs/ASSET_LICENSES.md"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "Higgsfield-Generated",
+        "verifiedFrom": "apps/special-soldier/docs/ASSET_LICENSES.md",
+        "note": "ledger says \"약관 확인 필요\" (terms not yet checked)"
+      },
+      "files": {
+        "glb": {
+          "path": "apps/special-soldier/src/assets/soldier_hf_elite.glb",
+          "sha256": "3becb0557d5dd0584e8adb03511f105f7524674d10c4d6ed6ae7b99f5f1cd02c",
+          "bytes": 1026684,
+          "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000006.png",
+          "sha256": "80cbb67ed4dbb9b6dd6e1661a52414e49eac77cb519022a91c34e0ee26eda346",
+          "bytes": 60918,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 12453,
+        "vertices": 20970,
+        "drawCalls": 5,
+        "materials": 1,
+        "textures": 4,
+        "maxTextureSize": 768,
+        "textureBytes": 275057,
+        "bones": 0,
+        "animations": [],
+        "morphTargets": 0,
+        "bytes": 1026684,
+        "sizeMeters": [
+          0.6398,
+          1.84,
+          0.6142
+        ],
+        "measuredFrom": "apps/special-soldier/src/assets/soldier_hf_elite.glb"
+      },
+      "rig": {
+        "type": "rigid"
+      },
+      "games": [
+        "special-soldier"
+      ],
+      "tags": [
+        "soldier",
+        "military",
+        "ai-generated"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": null,
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "3becb0557d5dd0584e8adb03511f105f7524674d10c4d6ed6ae7b99f5f1cd02c",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ],
+      "note": "in use by SPECIAL SOLDIER although the Higgsfield terms are not recorded yet: needs a person to read them (licence review)"
+    },
+    {
+      "id": "BP-CHR-000007",
+      "name": "SPECIAL SOLDIER Boss (Higgsfield)",
+      "category": "CHR",
+      "status": "processed",
+      "author": "Higgsfield image_to_3d (user account), rigged by tools/blender/hf_soldier.py",
+      "source": {
+        "origin": "ai-other",
+        "site": null,
+        "pageUrl": null,
+        "downloadUrl": null,
+        "originalFile": "soldier_hf_boss.glb",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "apps/special-soldier/docs/ASSET_LICENSES.md"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "Higgsfield-Generated",
+        "verifiedFrom": "apps/special-soldier/docs/ASSET_LICENSES.md",
+        "note": "ledger says \"약관 확인 필요\" (terms not yet checked)"
+      },
+      "files": {
+        "glb": {
+          "path": "apps/special-soldier/src/assets/soldier_hf_boss.glb",
+          "sha256": "f6ed9dfcf7bd7d1c6cde85977813fb6f870fc6b18745a759d6098c654414f402",
+          "bytes": 1038424,
+          "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000007.png",
+          "sha256": "6508a76e3629cf1344dab67bc3a6ae6f9dd80f813bbf6817a8acb5e140bbc109",
+          "bytes": 67404,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 12336,
+        "vertices": 21402,
+        "drawCalls": 5,
+        "materials": 1,
+        "textures": 4,
+        "maxTextureSize": 768,
+        "textureBytes": 273676,
+        "bones": 0,
+        "animations": [],
+        "morphTargets": 0,
+        "bytes": 1038424,
+        "sizeMeters": [
+          0.9895,
+          1.84,
+          0.6696
+        ],
+        "measuredFrom": "apps/special-soldier/src/assets/soldier_hf_boss.glb"
+      },
+      "rig": {
+        "type": "rigid"
+      },
+      "games": [
+        "special-soldier"
+      ],
+      "tags": [
+        "soldier",
+        "military",
+        "ai-generated"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": null,
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "f6ed9dfcf7bd7d1c6cde85977813fb6f870fc6b18745a759d6098c654414f402",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ],
+      "note": "in use by SPECIAL SOLDIER although the Higgsfield terms are not recorded yet: needs a person to read them (licence review)"
+    },
+    {
+      "id": "BP-CHR-000008",
+      "name": "SK_Operator (procedural Humanoid soldier)",
+      "category": "CHR",
+      "status": "approved",
+      "author": "BIT PARK (BlenderPipeline~/characters.py)",
+      "source": {
+        "origin": "procedural",
+        "site": null,
+        "pageUrl": null,
+        "downloadUrl": null,
+        "originalFile": "SK_Operator.fbx",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "apps/unity-studio/ASSET_LICENSES.md"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "BITPARK-Original",
+        "verifiedFrom": "apps/unity-studio/ASSET_LICENSES.md"
+      },
+      "files": {
+        "fbx": {
+          "path": "apps/unity-studio/Assets/_Project/Art/Pipeline/SK_Operator/SK_Operator.fbx",
+          "sha256": "c304f49dc08cc1dd610327772ef9674b1d1d0f12ced321b84a496f3f1bd7a54d",
+          "bytes": 1601340,
+          "format": "fbx",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000008.png",
+          "sha256": "1c27b9ee5c62fc1db1a1cbfffaf16b2eb9d671eb3e778762fa0c0213a5dd225e",
+          "bytes": 58688,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "animations": [
+          "Idle",
+          "Walk",
+          "Run",
+          "CrouchIdle",
+          "CrouchWalk",
+          "ProneIdle",
+          "Crawl"
+        ],
+        "bytes": 1601340,
+        "triangles": 2176,
+        "measuredBy": "blender",
+        "vertices": 1145,
+        "materials": 4,
+        "bones": 21,
+        "sizeMeters": [
+          0.6401,
+          0.5175,
+          2.0115
+        ]
+      },
+      "rig": {
+        "type": "humanoid"
+      },
+      "games": [
+        "unity-island-slice"
+      ],
+      "tags": [
+        "soldier",
+        "humanoid",
+        "placeholder"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": {
+        "by": "existing ledger",
+        "at": "2026-12-12",
+        "ledger": "apps/unity-studio/ASSET_LICENSES.md",
+        "licenseNote": null
+      },
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "c304f49dc08cc1dd610327772ef9674b1d1d0f12ced321b84a496f3f1bd7a54d",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ]
+    },
+    {
+      "id": "BP-CHR-000009",
+      "name": "Alien (Cute Animated Monsters)",
+      "category": "CHR",
+      "status": "approved",
+      "author": "Quaternius",
+      "source": {
+        "origin": "free-library",
+        "site": "Quaternius",
+        "pageUrl": "https://quaternius.com/packs/cutemonsters.html",
+        "downloadUrl": null,
+        "originalFile": "Alien.glb",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "bitpark-portal:public/team-up/assets/chars/LICENSE.txt"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "CC0-1.0",
+        "verifiedFrom": "https://quaternius.com/packs/cutemonsters.html",
+        "credit": "Cute Animated Monsters by Quaternius (CC0)"
+      },
+      "files": {
+        "glb": {
+          "path": "public/team-up/assets/chars/Alien.glb",
+          "repo": "bitpark-portal",
+          "sha256": "34a0bab605d81cd516b0e7b5a96975809477711fcde99726da6d8bfa62c8dd61",
+          "bytes": 130920,
+          "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000009.png",
+          "sha256": "6d285faab58bdc9e7e89b40b484fbee21bd81c80fcc6592658dc2a2853cdd90a",
+          "bytes": 59618,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 1720,
+        "vertices": 1159,
+        "drawCalls": 2,
+        "materials": 1,
+        "textures": 1,
+        "maxTextureSize": 128,
+        "textureBytes": 22654,
+        "bones": 7,
+        "animations": [
+          "Dance",
+          "HitRecieve",
+          "Idle",
+          "Jump",
+          "Walk",
+          "Yes"
+        ],
+        "morphTargets": 0,
+        "bytes": 130920,
+        "sizeMeters": [
+          2.1894,
+          2.0573,
+          1.417
+        ],
+        "measuredFrom": "bitpark-portal:public/team-up/assets/chars/Alien.glb"
+      },
+      "rig": {
+        "type": "generic"
+      },
+      "games": [
+        "team-up"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "avatar-candidate"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": {
+        "by": "existing ledger",
+        "at": "2026-12-12",
+        "ledger": "bitpark-portal:public/team-up/assets/chars/LICENSE.txt",
+        "licenseNote": null
+      },
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "34a0bab605d81cd516b0e7b5a96975809477711fcde99726da6d8bfa62c8dd61",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ]
+    },
+    {
+      "id": "BP-CHR-000010",
+      "name": "Cactus (Cute Animated Monsters)",
+      "category": "CHR",
+      "status": "approved",
+      "author": "Quaternius",
+      "source": {
+        "origin": "free-library",
+        "site": "Quaternius",
+        "pageUrl": "https://quaternius.com/packs/cutemonsters.html",
+        "downloadUrl": null,
+        "originalFile": "Cactus.glb",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "bitpark-portal:public/team-up/assets/chars/LICENSE.txt"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "CC0-1.0",
+        "verifiedFrom": "https://quaternius.com/packs/cutemonsters.html",
+        "credit": "Cute Animated Monsters by Quaternius (CC0)"
+      },
+      "files": {
+        "glb": {
+          "path": "public/team-up/assets/chars/Cactus.glb",
+          "repo": "bitpark-portal",
+          "sha256": "56033847d6f51f6371ce31ad4774407811e523f2d3ec71eab3e9eee4aef1f8e9",
+          "bytes": 129048,
+          "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000010.png",
+          "sha256": "2c425560eaf1720d3dd647b2840054214eadd6297c7b79daa9b00a8722d1b258",
+          "bytes": 60152,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 1500,
+        "vertices": 1160,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 1,
+        "maxTextureSize": 128,
+        "textureBytes": 23632,
+        "bones": 7,
+        "animations": [
+          "Dance",
+          "HitRecieve",
+          "Idle",
+          "Jump",
+          "Walk",
+          "Yes"
+        ],
+        "morphTargets": 0,
+        "bytes": 129048,
+        "sizeMeters": [
+          2.3671,
+          2.2244,
+          1.4584
+        ],
+        "measuredFrom": "bitpark-portal:public/team-up/assets/chars/Cactus.glb"
+      },
+      "rig": {
+        "type": "generic"
+      },
+      "games": [
+        "team-up"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "avatar-candidate"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": {
+        "by": "existing ledger",
+        "at": "2026-12-12",
+        "ledger": "bitpark-portal:public/team-up/assets/chars/LICENSE.txt",
+        "licenseNote": null
+      },
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "56033847d6f51f6371ce31ad4774407811e523f2d3ec71eab3e9eee4aef1f8e9",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ]
+    },
+    {
+      "id": "BP-CHR-000011",
+      "name": "Chicken (Cute Animated Monsters)",
+      "category": "CHR",
+      "status": "approved",
+      "author": "Quaternius",
+      "source": {
+        "origin": "free-library",
+        "site": "Quaternius",
+        "pageUrl": "https://quaternius.com/packs/cutemonsters.html",
+        "downloadUrl": null,
+        "originalFile": "Chicken.glb",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "bitpark-portal:public/team-up/assets/chars/LICENSE.txt"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "CC0-1.0",
+        "verifiedFrom": "https://quaternius.com/packs/cutemonsters.html",
+        "credit": "Cute Animated Monsters by Quaternius (CC0)"
+      },
+      "files": {
+        "glb": {
+          "path": "public/team-up/assets/chars/Chicken.glb",
+          "repo": "bitpark-portal",
+          "sha256": "23a0808dd01604bc887820e6422cf4b4dda858672ee510fa7b44980fdc46aa6a",
+          "bytes": 103408,
+          "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000011.png",
+          "sha256": "aac006c4c445ad835b4e3a0403d7bb437577c7a45ddf2e4a0190a696b991b25a",
+          "bytes": 60298,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 1040,
+        "vertices": 842,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 1,
+        "maxTextureSize": 128,
+        "textureBytes": 20859,
+        "bones": 6,
+        "animations": [
+          "Dance",
+          "HitRecieve",
+          "Idle",
+          "Jump",
+          "Walk",
+          "Yes"
+        ],
+        "morphTargets": 0,
+        "bytes": 103408,
+        "sizeMeters": [
+          2.2691,
+          1.6133,
+          1.5549
+        ],
+        "measuredFrom": "bitpark-portal:public/team-up/assets/chars/Chicken.glb"
+      },
+      "rig": {
+        "type": "generic"
+      },
+      "games": [
+        "team-up"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "avatar-candidate"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": {
+        "by": "existing ledger",
+        "at": "2026-12-12",
+        "ledger": "bitpark-portal:public/team-up/assets/chars/LICENSE.txt",
+        "licenseNote": null
+      },
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "23a0808dd01604bc887820e6422cf4b4dda858672ee510fa7b44980fdc46aa6a",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ]
+    },
+    {
+      "id": "BP-CHR-000012",
+      "name": "Crab (Cute Animated Monsters)",
+      "category": "CHR",
+      "status": "approved",
+      "author": "Quaternius",
+      "source": {
+        "origin": "free-library",
+        "site": "Quaternius",
+        "pageUrl": "https://quaternius.com/packs/cutemonsters.html",
+        "downloadUrl": null,
+        "originalFile": "Crab.glb",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "bitpark-portal:public/team-up/assets/chars/LICENSE.txt"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "CC0-1.0",
+        "verifiedFrom": "https://quaternius.com/packs/cutemonsters.html",
+        "credit": "Cute Animated Monsters by Quaternius (CC0)"
+      },
+      "files": {
+        "glb": {
+          "path": "public/team-up/assets/chars/Crab.glb",
+          "repo": "bitpark-portal",
+          "sha256": "a5aa26c801695e315e5b44eadd6e854fe9107eccfebf013eaec434cde253b7a2",
+          "bytes": 138484,
+          "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000012.png",
+          "sha256": "f6d79cdca919dd9cfdd82c387d3ba1c41d4d32c3d4a4734946a64adb9641bb84",
+          "bytes": 59857,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 1820,
+        "vertices": 1337,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 1,
+        "maxTextureSize": 128,
+        "textureBytes": 21311,
+        "bones": 8,
+        "animations": [
+          "Dance",
+          "HitRecieve",
+          "Idle",
+          "Jump",
+          "Walk",
+          "Yes"
+        ],
+        "morphTargets": 0,
+        "bytes": 138484,
+        "sizeMeters": [
+          2.5668,
+          1.5668,
+          1.417
+        ],
+        "measuredFrom": "bitpark-portal:public/team-up/assets/chars/Crab.glb"
+      },
+      "rig": {
+        "type": "generic"
+      },
+      "games": [
+        "team-up"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "avatar-candidate"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": {
+        "by": "existing ledger",
+        "at": "2026-12-12",
+        "ledger": "bitpark-portal:public/team-up/assets/chars/LICENSE.txt",
+        "licenseNote": null
+      },
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "a5aa26c801695e315e5b44eadd6e854fe9107eccfebf013eaec434cde253b7a2",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ]
+    },
+    {
+      "id": "BP-CHR-000013",
+      "name": "Cyclops (Cute Animated Monsters)",
+      "category": "CHR",
+      "status": "approved",
+      "author": "Quaternius",
+      "source": {
+        "origin": "free-library",
+        "site": "Quaternius",
+        "pageUrl": "https://quaternius.com/packs/cutemonsters.html",
+        "downloadUrl": null,
+        "originalFile": "Cyclops.glb",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "bitpark-portal:public/team-up/assets/chars/LICENSE.txt"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "CC0-1.0",
+        "verifiedFrom": "https://quaternius.com/packs/cutemonsters.html",
+        "credit": "Cute Animated Monsters by Quaternius (CC0)"
+      },
+      "files": {
+        "glb": {
+          "path": "public/team-up/assets/chars/Cyclops.glb",
+          "repo": "bitpark-portal",
+          "sha256": "71d6a0d588e07afd5acc90d26a650a6282a062d79347c14be5b02fcc470715ee",
+          "bytes": 100388,
+          "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000013.png",
+          "sha256": "1746540845cea68be1d53600d809ce2e703c2c43b765a6183a8d5ea8788eef31",
+          "bytes": 59458,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 972,
+        "vertices": 696,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 1,
+        "maxTextureSize": 128,
+        "textureBytes": 21856,
+        "bones": 7,
+        "animations": [
+          "Dance",
+          "HitRecieve",
+          "Idle",
+          "Jump",
+          "Walk",
+          "Yes"
+        ],
+        "morphTargets": 0,
+        "bytes": 100388,
+        "sizeMeters": [
+          1.6367,
+          1.6674,
+          1.4727
+        ],
+        "measuredFrom": "bitpark-portal:public/team-up/assets/chars/Cyclops.glb"
+      },
+      "rig": {
+        "type": "generic"
+      },
+      "games": [
+        "team-up"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "avatar-candidate"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": {
+        "by": "existing ledger",
+        "at": "2026-12-12",
+        "ledger": "bitpark-portal:public/team-up/assets/chars/LICENSE.txt",
+        "licenseNote": null
+      },
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "71d6a0d588e07afd5acc90d26a650a6282a062d79347c14be5b02fcc470715ee",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ]
+    },
+    {
+      "id": "BP-CHR-000014",
+      "name": "Deer (Cute Animated Monsters)",
+      "category": "CHR",
+      "status": "approved",
+      "author": "Quaternius",
+      "source": {
+        "origin": "free-library",
+        "site": "Quaternius",
+        "pageUrl": "https://quaternius.com/packs/cutemonsters.html",
+        "downloadUrl": null,
+        "originalFile": "Deer.glb",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "bitpark-portal:public/team-up/assets/chars/LICENSE.txt"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "CC0-1.0",
+        "verifiedFrom": "https://quaternius.com/packs/cutemonsters.html",
+        "credit": "Cute Animated Monsters by Quaternius (CC0)"
+      },
+      "files": {
+        "glb": {
+          "path": "public/team-up/assets/chars/Deer.glb",
+          "repo": "bitpark-portal",
+          "sha256": "273f1f1dda18c7017f5e2c19349d334a1e8e2c380842657fc0be57a52c0cf1f5",
+          "bytes": 113224,
+          "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000014.png",
+          "sha256": "060206fb4daf1f4fcceee8b2a882e3490f138afee44508bb6bdae7769f0db21e",
+          "bytes": 58819,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 1180,
+        "vertices": 1088,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 1,
+        "maxTextureSize": 128,
+        "textureBytes": 24021,
+        "bones": 5,
+        "animations": [
+          "Dance",
+          "HitRecieve",
+          "Idle",
+          "Jump",
+          "Walk",
+          "Yes"
+        ],
+        "morphTargets": 0,
+        "bytes": 113224,
+        "sizeMeters": [
+          1.8915,
+          1.8976,
+          1.4457
+        ],
+        "measuredFrom": "bitpark-portal:public/team-up/assets/chars/Deer.glb"
+      },
+      "rig": {
+        "type": "generic"
+      },
+      "games": [
+        "team-up"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "avatar-candidate"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": {
+        "by": "existing ledger",
+        "at": "2026-12-12",
+        "ledger": "bitpark-portal:public/team-up/assets/chars/LICENSE.txt",
+        "licenseNote": null
+      },
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "273f1f1dda18c7017f5e2c19349d334a1e8e2c380842657fc0be57a52c0cf1f5",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ]
+    },
+    {
+      "id": "BP-CHR-000015",
+      "name": "Ghost (Cute Animated Monsters)",
+      "category": "CHR",
+      "status": "approved",
+      "author": "Quaternius",
+      "source": {
+        "origin": "free-library",
+        "site": "Quaternius",
+        "pageUrl": "https://quaternius.com/packs/cutemonsters.html",
+        "downloadUrl": null,
+        "originalFile": "Ghost.glb",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "bitpark-portal:public/team-up/assets/chars/LICENSE.txt"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "CC0-1.0",
+        "verifiedFrom": "https://quaternius.com/packs/cutemonsters.html",
+        "credit": "Cute Animated Monsters by Quaternius (CC0)"
+      },
+      "files": {
+        "glb": {
+          "path": "public/team-up/assets/chars/Ghost.glb",
+          "repo": "bitpark-portal",
+          "sha256": "246a1a728fceef58b83ae01b85900faf84a98c9bb929051bd2ae9828e9891076",
+          "bytes": 104180,
+          "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000015.png",
+          "sha256": "eb086fd10313c785e40ce555c7fd729bb51fb84c6ba30b97ed84efb65f19e8d4",
+          "bytes": 55709,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 1000,
+        "vertices": 877,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 1,
+        "maxTextureSize": 128,
+        "textureBytes": 16199,
+        "bones": 7,
+        "animations": [
+          "Dance",
+          "HitRecieve",
+          "Idle",
+          "Jump",
+          "Walk",
+          "Yes"
+        ],
+        "morphTargets": 0,
+        "bytes": 104180,
+        "sizeMeters": [
+          1.4517,
+          1.3976,
+          1.4623
+        ],
+        "measuredFrom": "bitpark-portal:public/team-up/assets/chars/Ghost.glb"
+      },
+      "rig": {
+        "type": "generic"
+      },
+      "games": [
+        "team-up"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "avatar-candidate"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": {
+        "by": "existing ledger",
+        "at": "2026-12-12",
+        "ledger": "bitpark-portal:public/team-up/assets/chars/LICENSE.txt",
+        "licenseNote": null
+      },
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "246a1a728fceef58b83ae01b85900faf84a98c9bb929051bd2ae9828e9891076",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ]
+    },
+    {
+      "id": "BP-CHR-000016",
+      "name": "Mushroom (Cute Animated Monsters)",
+      "category": "CHR",
+      "status": "approved",
+      "author": "Quaternius",
+      "source": {
+        "origin": "free-library",
+        "site": "Quaternius",
+        "pageUrl": "https://quaternius.com/packs/cutemonsters.html",
+        "downloadUrl": null,
+        "originalFile": "Mushroom.glb",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "bitpark-portal:public/team-up/assets/chars/LICENSE.txt"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "CC0-1.0",
+        "verifiedFrom": "https://quaternius.com/packs/cutemonsters.html",
+        "credit": "Cute Animated Monsters by Quaternius (CC0)"
+      },
+      "files": {
+        "glb": {
+          "path": "public/team-up/assets/chars/Mushroom.glb",
+          "repo": "bitpark-portal",
+          "sha256": "562866dc603368d8804a21ce3d4e2c6dfc26c957cbb4ad2c25b72b7112b5ac78",
+          "bytes": 86720,
+          "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000016.png",
+          "sha256": "07d9b8950cea973c653d0fe69bc9cfaa4f6df60e4e8823f2fb077c39face71aa",
+          "bytes": 61869,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 868,
+        "vertices": 662,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 1,
+        "maxTextureSize": 128,
+        "textureBytes": 21543,
+        "bones": 5,
+        "animations": [
+          "Dance",
+          "HitRecieve",
+          "Idle",
+          "Jump",
+          "Walk",
+          "Yes"
+        ],
+        "morphTargets": 0,
+        "bytes": 86720,
+        "sizeMeters": [
+          1.9229,
+          2.0708,
+          1.9253
+        ],
+        "measuredFrom": "bitpark-portal:public/team-up/assets/chars/Mushroom.glb"
+      },
+      "rig": {
+        "type": "generic"
+      },
+      "games": [
+        "team-up"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "avatar-candidate"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": {
+        "by": "existing ledger",
+        "at": "2026-12-12",
+        "ledger": "bitpark-portal:public/team-up/assets/chars/LICENSE.txt",
+        "licenseNote": null
+      },
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "562866dc603368d8804a21ce3d4e2c6dfc26c957cbb4ad2c25b72b7112b5ac78",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ]
+    },
+    {
+      "id": "BP-CHR-000017",
+      "name": "Panda (Cute Animated Monsters)",
+      "category": "CHR",
+      "status": "approved",
+      "author": "Quaternius",
+      "source": {
+        "origin": "free-library",
+        "site": "Quaternius",
+        "pageUrl": "https://quaternius.com/packs/cutemonsters.html",
+        "downloadUrl": null,
+        "originalFile": "Panda.glb",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "bitpark-portal:public/team-up/assets/chars/LICENSE.txt"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "CC0-1.0",
+        "verifiedFrom": "https://quaternius.com/packs/cutemonsters.html",
+        "credit": "Cute Animated Monsters by Quaternius (CC0)"
+      },
+      "files": {
+        "glb": {
+          "path": "public/team-up/assets/chars/Panda.glb",
+          "repo": "bitpark-portal",
+          "sha256": "c9c5063212661d57aa42ebfa23bc171a60f7886dcd9a083838914bd6e4b634ba",
+          "bytes": 131336,
+          "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000017.png",
+          "sha256": "fd6d4ca3bec87756e9e4beb40e12eba5fd62ca51cb5c1ed82cd0ca0cf85d9cf5",
+          "bytes": 55446,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 1428,
+        "vertices": 1313,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 1,
+        "maxTextureSize": 128,
+        "textureBytes": 17942,
+        "bones": 7,
+        "animations": [
+          "Dance",
+          "HitRecieve",
+          "Idle",
+          "Jump",
+          "Walk",
+          "Yes"
+        ],
+        "morphTargets": 0,
+        "bytes": 131336,
+        "sizeMeters": [
+          1.8297,
+          1.6412,
+          1.4729
+        ],
+        "measuredFrom": "bitpark-portal:public/team-up/assets/chars/Panda.glb"
+      },
+      "rig": {
+        "type": "generic"
+      },
+      "games": [
+        "team-up"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "avatar-candidate"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": {
+        "by": "existing ledger",
+        "at": "2026-12-12",
+        "ledger": "bitpark-portal:public/team-up/assets/chars/LICENSE.txt",
+        "licenseNote": null
+      },
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "c9c5063212661d57aa42ebfa23bc171a60f7886dcd9a083838914bd6e4b634ba",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ]
+    },
+    {
+      "id": "BP-CHR-000018",
+      "name": "Penguin (Cute Animated Monsters)",
+      "category": "CHR",
+      "status": "approved",
+      "author": "Quaternius",
+      "source": {
+        "origin": "free-library",
+        "site": "Quaternius",
+        "pageUrl": "https://quaternius.com/packs/cutemonsters.html",
+        "downloadUrl": null,
+        "originalFile": "Penguin.glb",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "bitpark-portal:public/team-up/assets/chars/LICENSE.txt"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "CC0-1.0",
+        "verifiedFrom": "https://quaternius.com/packs/cutemonsters.html",
+        "credit": "Cute Animated Monsters by Quaternius (CC0)"
+      },
+      "files": {
+        "glb": {
+          "path": "public/team-up/assets/chars/Penguin.glb",
+          "repo": "bitpark-portal",
+          "sha256": "bde764fe6b0cb672e4d9e6be5e47eaea142cdbcf48a3869f24a5f51e2f9cd0d9",
+          "bytes": 97932,
+          "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000018.png",
+          "sha256": "36ae88839755877ad203a2252e9146695f60f39a097aa8186179af5817cbe2b6",
+          "bytes": 55206,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 1040,
+        "vertices": 842,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 1,
+        "maxTextureSize": 128,
+        "textureBytes": 15381,
+        "bones": 6,
+        "animations": [
+          "Dance",
+          "HitRecieve",
+          "Idle",
+          "Jump",
+          "Walk",
+          "Yes"
+        ],
+        "morphTargets": 0,
+        "bytes": 97932,
+        "sizeMeters": [
+          2.2691,
+          1.6133,
+          1.5549
+        ],
+        "measuredFrom": "bitpark-portal:public/team-up/assets/chars/Penguin.glb"
+      },
+      "rig": {
+        "type": "generic"
+      },
+      "games": [
+        "team-up"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "avatar-candidate"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": {
+        "by": "existing ledger",
+        "at": "2026-12-12",
+        "ledger": "bitpark-portal:public/team-up/assets/chars/LICENSE.txt",
+        "licenseNote": null
+      },
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "bde764fe6b0cb672e4d9e6be5e47eaea142cdbcf48a3869f24a5f51e2f9cd0d9",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ]
+    },
+    {
+      "id": "BP-CHR-000019",
+      "name": "Pig (Cute Animated Monsters)",
+      "category": "CHR",
+      "status": "approved",
+      "author": "Quaternius",
+      "source": {
+        "origin": "free-library",
+        "site": "Quaternius",
+        "pageUrl": "https://quaternius.com/packs/cutemonsters.html",
+        "downloadUrl": null,
+        "originalFile": "Pig.glb",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "bitpark-portal:public/team-up/assets/chars/LICENSE.txt"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "CC0-1.0",
+        "verifiedFrom": "https://quaternius.com/packs/cutemonsters.html",
+        "credit": "Cute Animated Monsters by Quaternius (CC0)"
+      },
+      "files": {
+        "glb": {
+          "path": "public/team-up/assets/chars/Pig.glb",
+          "repo": "bitpark-portal",
+          "sha256": "b0c69ec11aea56c6a7133c3b3245ec131f02836783e4091aa82ed01311f55b11",
+          "bytes": 114048,
+          "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000019.png",
+          "sha256": "15abc9e033fe32f9d962d1aa81f9a7b219e2f66c238373d9f1eca4ebd6b9888c",
+          "bytes": 59054,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 1316,
+        "vertices": 1168,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 1,
+        "maxTextureSize": 128,
+        "textureBytes": 19873,
+        "bones": 5,
+        "animations": [
+          "Dance",
+          "HitRecieve",
+          "Idle",
+          "Jump",
+          "Walk",
+          "Yes"
+        ],
+        "morphTargets": 0,
+        "bytes": 114048,
+        "sizeMeters": [
+          1.9019,
+          1.6424,
+          1.8909
+        ],
+        "measuredFrom": "bitpark-portal:public/team-up/assets/chars/Pig.glb"
+      },
+      "rig": {
+        "type": "generic"
+      },
+      "games": [
+        "team-up"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "avatar-candidate"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": {
+        "by": "existing ledger",
+        "at": "2026-12-12",
+        "ledger": "bitpark-portal:public/team-up/assets/chars/LICENSE.txt",
+        "licenseNote": null
+      },
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "b0c69ec11aea56c6a7133c3b3245ec131f02836783e4091aa82ed01311f55b11",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ]
+    },
+    {
+      "id": "BP-CHR-000020",
+      "name": "Yeti (Cute Animated Monsters)",
+      "category": "CHR",
+      "status": "approved",
+      "author": "Quaternius",
+      "source": {
+        "origin": "free-library",
+        "site": "Quaternius",
+        "pageUrl": "https://quaternius.com/packs/cutemonsters.html",
+        "downloadUrl": null,
+        "originalFile": "Yeti.glb",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "bitpark-portal:public/team-up/assets/chars/LICENSE.txt"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "CC0-1.0",
+        "verifiedFrom": "https://quaternius.com/packs/cutemonsters.html",
+        "credit": "Cute Animated Monsters by Quaternius (CC0)"
+      },
+      "files": {
+        "glb": {
+          "path": "public/team-up/assets/chars/Yeti.glb",
+          "repo": "bitpark-portal",
+          "sha256": "df69b6c0a5b672f4f656983142bf8cd883ab54005d6cde27e1e85d00f6cb1a6c",
+          "bytes": 122656,
+          "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000020.png",
+          "sha256": "5252596b0dd7f4412677c91891168a0d87a20a83c04e1b9fcdc62027fba27e6e",
+          "bytes": 59728,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 1292,
+        "vertices": 1113,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 1,
+        "maxTextureSize": 128,
+        "textureBytes": 20509,
+        "bones": 7,
+        "animations": [
+          "Dance",
+          "HitRecieve",
+          "Idle",
+          "Jump",
+          "Walk",
+          "Yes"
+        ],
+        "morphTargets": 0,
+        "bytes": 122656,
+        "sizeMeters": [
+          1.6843,
+          1.6668,
+          1.4409
+        ],
+        "measuredFrom": "bitpark-portal:public/team-up/assets/chars/Yeti.glb"
+      },
+      "rig": {
+        "type": "generic"
+      },
+      "games": [
+        "team-up"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "avatar-candidate"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": {
+        "by": "existing ledger",
+        "at": "2026-12-12",
+        "ledger": "bitpark-portal:public/team-up/assets/chars/LICENSE.txt",
+        "licenseNote": null
+      },
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "df69b6c0a5b672f4f656983142bf8cd883ab54005d6cde27e1e85d00f6cb1a6c",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ]
+    },
+    {
+      "id": "BP-CHR-000021",
+      "name": "Cesium Man",
+      "category": "CHR",
+      "status": "quarantine",
+      "author": "Cesium",
+      "source": {
+        "origin": "free-library",
+        "site": "Khronos glTF-Sample-Assets",
+        "pageUrl": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CesiumMan",
+        "downloadUrl": null,
+        "originalFile": "CesiumMan.glb",
+        "version": null,
+        "remoteId": null,
+        "resolution": null,
+        "downloadedAt": "2026-12-12"
+      },
+      "license": {
+        "id": "LicenseRef-LegalMark-Cesium",
+        "verifiedFrom": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CesiumMan/metadata.json",
+        "verifiedAt": "2026-12-12",
+        "note": "Mesh CC-BY-4.0 but the texture carries the Cesium logo (trademark): not cleared for a commercial game"
+      },
+      "files": {
+        "source": {
+          "path": "asset-library/AssetSource/Original/BP-CHR-000021/CesiumMan.glb",
+          "sha256": "b7001eaeea8254bd44773bcd247e78696d94169388fbb2a1800fc69434e777d9",
+          "bytes": 438044,
+          "format": "glb",
+          "committed": false
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000021.png",
+          "sha256": "fe0d4ac8041f8c50922a68b8dd1bd249c4c440ef5dd762ab063ca4da90587a39",
+          "bytes": 53928,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 4672,
+        "vertices": 3273,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 1,
+        "maxTextureSize": 1024,
+        "textureBytes": 157013,
+        "bones": 19,
+        "animations": [
+          "clip0"
+        ],
+        "clipSeconds": {
+          "clip0": 2
+        },
+        "morphTargets": 0,
+        "bytes": 438044,
+        "sizeMeters": [
+          1.1383,
+          1.5065,
+          0.312
+        ],
+        "measuredFrom": "asset-library/AssetSource/Original/BP-CHR-000021/CesiumMan.glb"
+      },
+      "rig": {
+        "type": "generic"
+      },
+      "games": [],
+      "tags": [],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": null,
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "b7001eaeea8254bd44773bcd247e78696d94169388fbb2a1800fc69434e777d9",
+          "at": "2026-12-12",
+          "note": "registered"
+        }
+      ],
+      "profile": "mmorpg"
+    },
+    {
+      "id": "BP-ENV-000001",
+      "name": "SPECIAL SOLDIER world pack (53 procedural models)",
+      "category": "ENV",
+      "status": "approved",
+      "author": "BIT PARK (tools/blender/build.py)",
+      "source": {
+        "origin": "procedural",
+        "site": null,
+        "pageUrl": null,
+        "downloadUrl": null,
+        "originalFile": "assets.glb",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "apps/special-soldier/docs/ASSET_LICENSES.md"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "BITPARK-Original",
+        "verifiedFrom": "apps/special-soldier/docs/ASSET_LICENSES.md"
+      },
+      "files": {
+        "glb": {
+          "path": "apps/special-soldier/src/assets/assets.glb",
+          "sha256": "a81f409d9a1554e7b757ad8324a90a5c94ee659e7e05e84061505609e0f304d6",
+          "bytes": 7115696,
+          "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-ENV-000001.png",
+          "sha256": "cb4226058d5300654be374a1c7cf13adb65c3de22368b151b50730653d0c0192",
+          "bytes": 52051,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 104528,
+        "vertices": 154311,
+        "drawCalls": 358,
+        "materials": 150,
+        "textures": 0,
+        "maxTextureSize": null,
+        "textureBytes": 0,
+        "bones": 0,
+        "animations": [],
+        "morphTargets": 0,
+        "bytes": 7115696,
+        "sizeMeters": [
+          419.28,
+          48.6,
+          96.1566
+        ],
+        "measuredFrom": "apps/special-soldier/src/assets/assets.glb"
+      },
+      "rig": {
+        "type": "rigid"
+      },
+      "games": [
+        "special-soldier"
+      ],
+      "tags": [
+        "pack",
+        "military",
+        "island",
+        "weapons",
+        "vehicles"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": {
+        "by": "existing ledger",
+        "at": "2026-12-12",
+        "ledger": "apps/special-soldier/docs/ASSET_LICENSES.md",
+        "licenseNote": null
+      },
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "a81f409d9a1554e7b757ad8324a90a5c94ee659e7e05e84061505609e0f304d6",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ]
+    },
+    {
+      "id": "BP-ENV-000002",
+      "name": "SURVIVAL WORLD pack (procedural)",
+      "category": "ENV",
+      "status": "approved",
+      "author": "BIT PARK (apps/game-lab/survival-world/blender/build_assets.py)",
+      "source": {
+        "origin": "procedural",
+        "site": null,
+        "pageUrl": null,
+        "downloadUrl": null,
+        "originalFile": "survival.glb",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "apps/game-lab/survival-world/ASSET_LICENSES.md"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "BITPARK-Original",
+        "verifiedFrom": "apps/game-lab/survival-world/ASSET_LICENSES.md"
+      },
+      "files": {
+        "glb": {
+          "path": "apps/game-lab/survival-world/assets/survival.glb",
+          "sha256": "ca8f4c5b5c7486800d74d974e3cc9e332da73540b39d5df2abf092baf061ecc1",
+          "bytes": 124364,
+          "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-ENV-000002.png",
+          "sha256": "7dfb61ab4d9406bd1caa74aa088c969d358cb2e8dfb9d96a1885d4ec7ac9c0db",
+          "bytes": 55498,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 1262,
+        "vertices": 2972,
+        "drawCalls": 72,
+        "materials": 15,
+        "textures": 0,
+        "maxTextureSize": null,
+        "textureBytes": 0,
+        "bones": 0,
+        "animations": [],
+        "morphTargets": 0,
+        "bytes": 124364,
+        "sizeMeters": [
+          26.769,
+          7.2919,
+          3.3243
+        ],
+        "measuredFrom": "apps/game-lab/survival-world/assets/survival.glb"
+      },
+      "rig": {
+        "type": "none"
+      },
+      "games": [
+        "survival-world",
+        "unity-island-slice"
+      ],
+      "tags": [
+        "pack",
+        "survival",
+        "nature"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": {
+        "by": "existing ledger",
+        "at": "2026-12-12",
+        "ledger": "apps/game-lab/survival-world/ASSET_LICENSES.md",
+        "licenseNote": null
+      },
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "ca8f4c5b5c7486800d74d974e3cc9e332da73540b39d5df2abf092baf061ecc1",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ]
+    },
+    {
+      "id": "BP-ENV-000003",
+      "name": "SM_BasaltRock",
+      "category": "ENV",
+      "status": "approved",
+      "author": "BIT PARK (BlenderPipeline~/samples.py)",
+      "source": {
+        "origin": "procedural",
+        "site": null,
+        "pageUrl": null,
+        "downloadUrl": null,
+        "originalFile": "SM_BasaltRock.fbx",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "apps/unity-studio/ASSET_LICENSES.md"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "BITPARK-Original",
+        "verifiedFrom": "apps/unity-studio/ASSET_LICENSES.md"
+      },
+      "files": {
+        "fbx": {
+          "path": "apps/unity-studio/Assets/_Project/Art/Pipeline/SM_BasaltRock/SM_BasaltRock.fbx",
+          "sha256": "df7aa58fa75aa7b9cd96d5a773a1ad728b8840ad3608af42301c4441a26d241a",
+          "bytes": 380268,
+          "format": "fbx",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-ENV-000003.png",
+          "sha256": "22eb8a4ef5ed80cb463fb84c7c93977edb1b4d1861676e4e5d289173710618b2",
+          "bytes": 61073,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "bytes": 380268,
+        "triangles": 1280,
+        "measuredBy": "blender",
+        "vertices": 642,
+        "materials": 1,
+        "bones": 0,
+        "sizeMeters": [
+          2.3244,
+          1.1,
+          1.8262
+        ]
+      },
+      "rig": {
+        "type": "none"
+      },
+      "games": [
+        "unity-island-slice"
+      ],
+      "tags": [
+        "military",
+        "island"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": {
+        "by": "existing ledger",
+        "at": "2026-12-12",
+        "ledger": "apps/unity-studio/ASSET_LICENSES.md",
+        "licenseNote": null
+      },
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "df7aa58fa75aa7b9cd96d5a773a1ad728b8840ad3608af42301c4441a26d241a",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ]
+    },
+    {
+      "id": "BP-ITM-000001",
+      "name": "Store 3D trophy (gold)",
+      "category": "ITM",
+      "status": "quarantine",
+      "author": "3dj.app (account not recorded)",
+      "source": {
+        "origin": "ai-other",
+        "site": null,
+        "pageUrl": null,
+        "downloadUrl": null,
+        "originalFile": "trophy_gold.glb",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "bitpark-portal:docs/OPEN_SOURCE_LICENSES.md"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "UNKNOWN",
+        "verifiedFrom": "",
+        "note": "docs/OPEN_SOURCE_LICENSES.md says \"3dj.app GLB\"; no licence or account record found"
+      },
+      "files": {
+        "glb": {
+          "path": "public/media/bp/3d/trophy_gold.glb",
+          "repo": "bitpark-portal",
+          "sha256": "9491c1f100436474e1ceee5514dc843edd7bc9fcf08e1ba63550fc6d5d899f80",
+          "bytes": 391480,
+          "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-ITM-000001.png",
+          "sha256": "da502dff89997eb50ec76726cf534f728f80b266292df1a528df7356b8e6be3f",
+          "bytes": 58903,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 13360,
+        "vertices": 9545,
+        "drawCalls": 2,
+        "materials": 2,
+        "textures": 0,
+        "maxTextureSize": null,
+        "textureBytes": 0,
+        "bones": 0,
+        "animations": [],
+        "morphTargets": 0,
+        "bytes": 391480,
+        "sizeMeters": [
+          0.0812,
+          0.082,
+          0.056
+        ],
+        "measuredFrom": "bitpark-portal:public/media/bp/3d/trophy_gold.glb"
+      },
+      "rig": {
+        "type": "none"
+      },
+      "games": [
+        "bitpark-portal"
+      ],
+      "tags": [
+        "trophy",
+        "store",
+        "trophy3d"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": null,
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "9491c1f100436474e1ceee5514dc843edd7bc9fcf08e1ba63550fc6d5d899f80",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ],
+      "note": "sold in the portal store (kind trophy3d) without a licence record: record the 3dj.app terms and account, then re-check"
+    },
+    {
+      "id": "BP-ITM-000002",
+      "name": "Store 3D trophy (neon)",
+      "category": "ITM",
+      "status": "quarantine",
+      "author": "3dj.app (account not recorded)",
+      "source": {
+        "origin": "ai-other",
+        "site": null,
+        "pageUrl": null,
+        "downloadUrl": null,
+        "originalFile": "trophy_neon.glb",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "bitpark-portal:docs/OPEN_SOURCE_LICENSES.md"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "UNKNOWN",
+        "verifiedFrom": "",
+        "note": "docs/OPEN_SOURCE_LICENSES.md says \"3dj.app GLB\"; no licence or account record found"
+      },
+      "files": {
+        "glb": {
+          "path": "public/media/bp/3d/trophy_neon.glb",
+          "repo": "bitpark-portal",
+          "sha256": "649e8917cdbcf64822ea55bdef27dad99b27b93720a0a14717fac56416a41bcb",
+          "bytes": 391484,
+          "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-ITM-000002.png",
+          "sha256": "010e16152d8adcc849daee23bc1469b2d49dccb05a72553a50f9049b27ca39dd",
+          "bytes": 59090,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 13360,
+        "vertices": 9545,
+        "drawCalls": 2,
+        "materials": 2,
+        "textures": 0,
+        "maxTextureSize": null,
+        "textureBytes": 0,
+        "bones": 0,
+        "animations": [],
+        "morphTargets": 0,
+        "bytes": 391484,
+        "sizeMeters": [
+          0.0812,
+          0.082,
+          0.056
+        ],
+        "measuredFrom": "bitpark-portal:public/media/bp/3d/trophy_neon.glb"
+      },
+      "rig": {
+        "type": "none"
+      },
+      "games": [
+        "bitpark-portal"
+      ],
+      "tags": [
+        "trophy",
+        "store",
+        "trophy3d"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": null,
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "649e8917cdbcf64822ea55bdef27dad99b27b93720a0a14717fac56416a41bcb",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ],
+      "note": "sold in the portal store (kind trophy3d) without a licence record: record the 3dj.app terms and account, then re-check"
+    },
+    {
+      "id": "BP-PET-000001",
+      "name": "Fox",
+      "category": "PET",
+      "status": "processed",
+      "author": "PixelMannen (model, CC0); tomkranis (rig and animation, CC-BY 4.0); @AsoboStudio and @scurest (glTF conversion, CC-BY 4.0)",
+      "source": {
+        "origin": "free-library",
+        "site": "Khronos glTF-Sample-Assets",
+        "pageUrl": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox",
+        "downloadUrl": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Fox/glTF-Binary/Fox.glb",
+        "originalFile": "Fox.glb",
+        "version": null,
+        "remoteId": null,
+        "resolution": null,
+        "downloadedAt": "2026-12-12"
+      },
+      "license": {
+        "id": "CC-BY-4.0",
+        "verifiedFrom": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Fox/metadata.json",
+        "verifiedAt": "2026-12-12",
+        "credit": "Fox: model by PixelMannen (CC0), rigging and animation by tomkranis (CC BY 4.0), glTF conversion by @AsoboStudio and @scurest (CC BY 4.0)"
+      },
+      "files": {
+        "source": {
+          "path": "asset-library/AssetSource/Licensed/BP-PET-000001/Fox.glb",
+          "sha256": "d97044e701822bac5a62696459b27d7b375aada5de8574ed4362edbba94771f7",
+          "bytes": 162852,
+          "format": "glb",
+          "committed": false
+        },
+        "glb": {
+          "path": "asset-library/AssetSource/Processed/BP-PET-000001/SK_Fox.glb",
+          "sha256": "dc0bedc52094e18b89a7b44369725ee3953bab17f9a55679c325895ec9c87838",
+          "bytes": 231076,
+          "format": "glb",
+          "committed": false
+        },
+        "fbx": {
+          "path": "asset-library/AssetSource/Processed/BP-PET-000001/SK_Fox.fbx",
+          "sha256": "adacfbaea0ff486deceac4120dccb7e73b659fded4b8b69e236eee4f2dd062dd",
+          "bytes": 870108,
+          "format": "fbx",
+          "committed": false
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PET-000001.png",
+          "sha256": "1775ec80d192e65b1a70912a90d91cff4d8322572ed0b99102de5ebedfd788d5",
+          "bytes": 51590,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 576,
+        "vertices": 1728,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 1,
+        "maxTextureSize": 1024,
+        "textureBytes": 26764,
+        "bones": 24,
+        "animations": [
+          "Run",
+          "Survey",
+          "Walk"
+        ],
+        "clipSeconds": {
+          "Run": 1.125,
+          "Survey": 3.417,
+          "Walk": 0.708
+        },
+        "morphTargets": 0,
+        "bytes": 231076,
+        "sizeMeters": [
+          0.1912,
+          0.6,
+          1.1747
+        ],
+        "measuredFrom": "asset-library/AssetSource/Processed/BP-PET-000001/SK_Fox.glb"
+      },
+      "rig": {
+        "type": "generic",
+        "bones": 24,
+        "humanoidMissing": [
+          "Hips",
+          "Spine",
+          "Head",
+          "LeftUpperLeg",
+          "LeftLowerLeg",
+          "LeftFoot",
+          "RightUpperLeg",
+          "RightLowerLeg",
+          "RightFoot",
+          "LeftUpperArm",
+          "LeftLowerArm",
+          "LeftHand",
+          "RightUpperArm",
+          "RightLowerArm",
+          "RightHand"
+        ]
+      },
+      "games": [
+        "team-up"
+      ],
+      "tags": [
+        "animal",
+        "quadruped",
+        "animated"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 2,
+      "approval": null,
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "d97044e701822bac5a62696459b27d7b375aada5de8574ed4362edbba94771f7",
+          "at": "2026-12-12",
+          "note": "registered"
+        }
+      ],
+      "profile": "casual",
+      "check": {
+        "at": "2026-12-12",
+        "platform": "pc",
+        "problems": [],
+        "warnings": [
+          "generated UVs: UV1",
+          "Humanoid bones not found: Hips, Spine, Head, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperLeg, RightLowerLeg, RightFoot, LeftUpperArm, LeftLowerArm, LeftHand, RightUpperArm, RightLowerArm, RightHand",
+          "casual profile clips missing: Idle, Jump, Celebrate, Emote"
+        ],
+        "budget": {
+          "maxTrisLod0": 8000,
+          "maxTexture": 1024,
+          "lods": 2
+        },
+        "lodTris": [
+          576,
+          288
+        ],
+        "clipsMissing": [
+          "Idle",
+          "Jump",
+          "Celebrate",
+          "Emote"
+        ]
+      }
+    },
+    {
+      "id": "BP-PRP-000001",
+      "name": "Steel Barrel",
+      "category": "PRP",
+      "status": "processed",
+      "author": "Jorge Camacho",
+      "source": {
+        "origin": "free-library",
+        "site": "Poly Haven",
+        "pageUrl": "https://polyhaven.com/a/Barrel_01",
+        "downloadUrl": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Barrel_01/Barrel_01_1k.gltf",
+        "originalFile": "Barrel_01_1k.gltf",
+        "version": null,
+        "remoteId": "Barrel_01",
+        "resolution": "1k",
+        "downloadedAt": "2026-12-12"
+      },
+      "license": {
+        "id": "CC0-1.0",
+        "verifiedFrom": "https://polyhaven.com/license",
+        "verifiedAt": "2026-12-12",
+        "credit": "Barrel_01 by Jorge Camacho, Poly Haven (CC0)"
+      },
+      "files": {
+        "source": {
+          "path": "asset-library/AssetSource/Licensed/BP-PRP-000001/Barrel_01_1k.gltf",
+          "sha256": "e084945dedd6a3379c6f3e97842cac89df7169797707e123a5e5b42c135d6888",
+          "bytes": 2711,
+          "format": "gltf",
+          "committed": false
+        },
+        "glb": {
+          "path": "asset-library/AssetSource/Processed/BP-PRP-000001/SM_SteelBarrel.glb",
+          "sha256": "1be1ec419ce129b18b63c8ac77739aaf0199291bb8402b3b8c8f4e75e8a0dbd3",
+          "bytes": 384900,
+          "format": "glb",
+          "committed": false
+        },
+        "fbx": {
+          "path": "asset-library/AssetSource/Processed/BP-PRP-000001/SM_SteelBarrel.fbx",
+          "sha256": "718571db103f2cea662de52125d8a48d488023a4c418da6561a0bbef3f0440b0",
+          "bytes": 667564,
+          "format": "fbx",
+          "committed": false
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000001.png",
+          "sha256": "ed6d78f0942c094821c07952676c324080e4556a9bc8cfc5eb07a1556b8f8dce",
+          "bytes": 85415,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 2682,
+        "vertices": 2683,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 3,
+        "maxTextureSize": null,
+        "textureBytes": 259384,
+        "bones": 0,
+        "animations": [],
+        "clipSeconds": {},
+        "morphTargets": 0,
+        "bytes": 384900,
+        "sizeMeters": [
+          0.563,
+          0.88,
+          0.563
+        ],
+        "measuredFrom": "asset-library/AssetSource/Processed/BP-PRP-000001/SM_SteelBarrel.glb"
+      },
+      "rig": {
+        "type": "none",
+        "bones": 0,
+        "humanoidMissing": []
+      },
+      "games": [],
+      "tags": [
+        "barrel",
+        "metal",
+        "industrial"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 3,
+      "approval": null,
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "e084945dedd6a3379c6f3e97842cac89df7169797707e123a5e5b42c135d6888",
+          "at": "2026-12-12",
+          "note": "registered"
+        }
+      ],
+      "profile": "prop",
+      "check": {
+        "at": "2026-12-12",
+        "problems": [],
+        "warnings": [
+          "cleanup removed 47 vertices",
+          "generated UVs: UV1"
+        ],
+        "budget": {
+          "maxTrisLod0": 5000,
+          "maxTexture": 1024,
+          "lods": 3
+        }
+      }
+    },
+    {
+      "id": "BP-PRP-000002",
+      "name": "Wooden Chair",
+      "category": "PRP",
+      "status": "processed",
+      "author": "Jake Mobley",
+      "source": {
+        "origin": "free-library",
+        "site": "Poly Haven",
+        "pageUrl": "https://polyhaven.com/a/WoodenChair_01",
+        "downloadUrl": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/1k/WoodenChair_01/WoodenChair_01_1k.fbx",
+        "originalFile": "WoodenChair_01_1k.fbx",
+        "version": null,
+        "remoteId": "WoodenChair_01",
+        "resolution": "1k",
+        "downloadedAt": "2026-12-12"
+      },
+      "license": {
+        "id": "CC0-1.0",
+        "verifiedFrom": "https://polyhaven.com/license",
+        "verifiedAt": "2026-12-12",
+        "credit": "Wooden Chair 01 by Jake Mobley, Poly Haven (CC0)"
+      },
+      "files": {
+        "source": {
+          "path": "asset-library/AssetSource/Licensed/BP-PRP-000002/WoodenChair_01_1k.fbx",
+          "sha256": "68b9c75503cf8b86dc4cb8b30a13549088113addd02b047dfb9de23ee80f6184",
+          "bytes": 744092,
+          "format": "fbx",
+          "committed": false
+        },
+        "glb": {
+          "path": "asset-library/AssetSource/Processed/BP-PRP-000002/SM_WoodenChair.glb",
+          "sha256": "7fb3e8ddbc71c97ea1f146f11eed2c7e47fddab33fa84065d380289630d52715",
+          "bytes": 478028,
+          "format": "glb",
+          "committed": false
+        },
+        "fbx": {
+          "path": "asset-library/AssetSource/Processed/BP-PRP-000002/SM_WoodenChair.fbx",
+          "sha256": "440ec13491dd52e46bc6193749e11b0a042d93cc4c16aed123eff8b3294d3dcb",
+          "bytes": 1495356,
+          "format": "fbx",
+          "committed": false
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000002.png",
+          "sha256": "77dfa4bbd5409226e9ba4b82d4d682e91e9cc9d0c96bdb5ca64a7be2ee689adc",
+          "bytes": 67272,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 4899,
+        "vertices": 6577,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 3,
+        "maxTextureSize": 1024,
+        "textureBytes": 183436,
+        "bones": 0,
+        "animations": [],
+        "clipSeconds": {},
+        "morphTargets": 0,
+        "bytes": 478028,
+        "sizeMeters": [
+          0.6876,
+          2.2739,
+          0.6602
+        ],
+        "measuredFrom": "asset-library/AssetSource/Processed/BP-PRP-000002/SM_WoodenChair.glb"
+      },
+      "rig": {
+        "type": "none",
+        "bones": 0,
+        "humanoidMissing": []
+      },
+      "games": [],
+      "tags": [
+        "chair",
+        "furniture"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 3,
+      "approval": null,
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "68b9c75503cf8b86dc4cb8b30a13549088113addd02b047dfb9de23ee80f6184",
+          "at": "2026-12-12",
+          "note": "registered"
+        }
+      ],
+      "profile": "prop",
+      "check": {
+        "at": "2026-12-12",
+        "problems": [],
+        "warnings": [
+          "decimated to the prop budget: 19992 -> 4899 tris (--fit-budget)",
+          "cleanup removed 120 vertices",
+          "generated UVs: UV1"
+        ],
+        "budget": {
+          "maxTrisLod0": 5000,
+          "maxTexture": 1024,
+          "lods": 3
+        }
+      }
+    },
+    {
+      "id": "BP-PRP-000003",
+      "name": "SM_SandbagWall",
+      "category": "PRP",
+      "status": "approved",
+      "author": "BIT PARK (BlenderPipeline~/samples.py)",
+      "source": {
+        "origin": "procedural",
+        "site": null,
+        "pageUrl": null,
+        "downloadUrl": null,
+        "originalFile": "SM_SandbagWall.fbx",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "apps/unity-studio/ASSET_LICENSES.md"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "BITPARK-Original",
+        "verifiedFrom": "apps/unity-studio/ASSET_LICENSES.md"
+      },
+      "files": {
+        "fbx": {
+          "path": "apps/unity-studio/Assets/_Project/Art/Pipeline/SM_SandbagWall/SM_SandbagWall.fbx",
+          "sha256": "df527f9729782239301894584e921fbb1e645a39eb39c52f641534eeae749c1e",
+          "bytes": 241404,
+          "format": "fbx",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000003.png",
+          "sha256": "e387a82382a2440920fda61ee8dbd6bd247337f4e6243254c31f55afd447d56c",
+          "bytes": 61203,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "bytes": 241404,
+        "triangles": 1188,
+        "measuredBy": "blender",
+        "vertices": 616,
+        "materials": 1,
+        "bones": 0,
+        "sizeMeters": [
+          2.2176,
+          0.48,
+          0.34
+        ]
+      },
+      "rig": {
+        "type": "none"
+      },
+      "games": [
+        "unity-island-slice"
+      ],
+      "tags": [
+        "military",
+        "island"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": {
+        "by": "existing ledger",
+        "at": "2026-12-12",
+        "ledger": "apps/unity-studio/ASSET_LICENSES.md",
+        "licenseNote": null
+      },
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "df527f9729782239301894584e921fbb1e645a39eb39c52f641534eeae749c1e",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ]
+    },
+    {
+      "id": "BP-PRP-000004",
+      "name": "SM_SteelDrum",
+      "category": "PRP",
+      "status": "approved",
+      "author": "BIT PARK (BlenderPipeline~/samples.py)",
+      "source": {
+        "origin": "procedural",
+        "site": null,
+        "pageUrl": null,
+        "downloadUrl": null,
+        "originalFile": "SM_SteelDrum.fbx",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "apps/unity-studio/ASSET_LICENSES.md"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "BITPARK-Original",
+        "verifiedFrom": "apps/unity-studio/ASSET_LICENSES.md"
+      },
+      "files": {
+        "fbx": {
+          "path": "apps/unity-studio/Assets/_Project/Art/Pipeline/SM_SteelDrum/SM_SteelDrum.fbx",
+          "sha256": "7d5c675456cc3e21a94920ac5a0442ee39c8171e716f2f389c168220eab8c146",
+          "bytes": 103132,
+          "format": "fbx",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000004.png",
+          "sha256": "1212a42af75f4ce71eb8a4e31d6b0f48f7818474ad7d61940ba3c572081482ba",
+          "bytes": 60255,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "bytes": 103132,
+        "triangles": 276,
+        "measuredBy": "blender",
+        "vertices": 144,
+        "materials": 1,
+        "bones": 0,
+        "sizeMeters": [
+          0.604,
+          0.88,
+          0.604
+        ]
+      },
+      "rig": {
+        "type": "none"
+      },
+      "games": [
+        "unity-island-slice"
+      ],
+      "tags": [
+        "military",
+        "island"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": {
+        "by": "existing ledger",
+        "at": "2026-12-12",
+        "ledger": "apps/unity-studio/ASSET_LICENSES.md",
+        "licenseNote": null
+      },
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "7d5c675456cc3e21a94920ac5a0442ee39c8171e716f2f389c168220eab8c146",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ]
+    },
+    {
+      "id": "BP-PRP-000005",
+      "name": "SM_SupplyCrate",
+      "category": "PRP",
+      "status": "approved",
+      "author": "BIT PARK (BlenderPipeline~/samples.py)",
+      "source": {
+        "origin": "procedural",
+        "site": null,
+        "pageUrl": null,
+        "downloadUrl": null,
+        "originalFile": "SM_SupplyCrate.fbx",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "apps/unity-studio/ASSET_LICENSES.md"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "BITPARK-Original",
+        "verifiedFrom": "apps/unity-studio/ASSET_LICENSES.md"
+      },
+      "files": {
+        "fbx": {
+          "path": "apps/unity-studio/Assets/_Project/Art/Pipeline/SM_SupplyCrate/SM_SupplyCrate.fbx",
+          "sha256": "e34e0a1b724ee61f56f1c56dad50dc1d6853a24ffe26ba1c74576c65ad93b033",
+          "bytes": 56092,
+          "format": "fbx",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000005.png",
+          "sha256": "c77264f71e59eee4f2d89ff15079586928e4da752dd77b09a15f61350cb389ff",
+          "bytes": 69444,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "bytes": 56092,
+        "triangles": 180,
+        "measuredBy": "blender",
+        "vertices": 120,
+        "materials": 1,
+        "bones": 0,
+        "sizeMeters": [
+          0.912,
+          0.916,
+          0.94
+        ]
+      },
+      "rig": {
+        "type": "none"
+      },
+      "games": [
+        "unity-island-slice"
+      ],
+      "tags": [
+        "military",
+        "island"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": {
+        "by": "existing ledger",
+        "at": "2026-12-12",
+        "ledger": "apps/unity-studio/ASSET_LICENSES.md",
+        "licenseNote": null
+      },
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "e34e0a1b724ee61f56f1c56dad50dc1d6853a24ffe26ba1c74576c65ad93b033",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ]
+    },
+    {
+      "id": "BP-PRP-000006",
+      "name": "SM_JerseyBarrier",
+      "category": "PRP",
+      "status": "approved",
+      "author": "BIT PARK (BlenderPipeline~/samples.py)",
+      "source": {
+        "origin": "procedural",
+        "site": null,
+        "pageUrl": null,
+        "downloadUrl": null,
+        "originalFile": "SM_JerseyBarrier.fbx",
+        "version": null,
+        "downloadedAt": null,
+        "existingLedger": "apps/unity-studio/ASSET_LICENSES.md"
+      },
+      "license": {
+        "verifiedAt": "2026-12-12",
+        "id": "BITPARK-Original",
+        "verifiedFrom": "apps/unity-studio/ASSET_LICENSES.md"
+      },
+      "files": {
+        "fbx": {
+          "path": "apps/unity-studio/Assets/_Project/Art/Pipeline/SM_JerseyBarrier/SM_JerseyBarrier.fbx",
+          "sha256": "a3f02bb39cb4bc9f49425c0c8bd0195ab83074f6dddf5a04aa846f84d393b21a",
+          "bytes": 19068,
+          "format": "fbx",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000006.png",
+          "sha256": "14c278cb882855e2a612b88788bef31ece34467adc57ba942a0b93969a36f34a",
+          "bytes": 57211,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "bytes": 19068,
+        "triangles": 28,
+        "measuredBy": "blender",
+        "vertices": 16,
+        "materials": 1,
+        "bones": 0,
+        "sizeMeters": [
+          3,
+          0.81,
+          0.6
+        ]
+      },
+      "rig": {
+        "type": "none"
+      },
+      "games": [
+        "unity-island-slice"
+      ],
+      "tags": [
+        "military",
+        "island"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 0,
+      "approval": {
+        "by": "existing ledger",
+        "at": "2026-12-12",
+        "ledger": "apps/unity-studio/ASSET_LICENSES.md",
+        "licenseNote": null
+      },
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "a3f02bb39cb4bc9f49425c0c8bd0195ab83074f6dddf5a04aa846f84d393b21a",
+          "at": "2026-12-12",
+          "note": "registered from the file already in use"
+        }
+      ]
+    },
+    {
+      "id": "BP-PRP-000007",
+      "name": "Wooden Crate 01",
+      "category": "PRP",
+      "status": "processed",
+      "author": "James Ray Cock",
+      "source": {
+        "origin": "free-library",
+        "site": "Poly Haven",
+        "pageUrl": "https://polyhaven.com/a/wooden_crate_01",
+        "downloadUrl": "https://api.polyhaven.com/files/wooden_crate_01",
+        "originalFile": "wooden_crate_01_1k.gltf",
+        "version": null,
+        "remoteId": null,
+        "resolution": null,
+        "downloadedAt": "2026-12-12"
+      },
+      "license": {
+        "id": "CC0-1.0",
+        "verifiedFrom": "https://polyhaven.com/license",
+        "verifiedAt": "2026-12-12",
+        "credit": "wooden_crate_01 by James Ray Cock, Poly Haven (CC0)"
+      },
+      "files": {
+        "source": {
+          "path": "asset-library/AssetSource/Licensed/BP-PRP-000007/wooden_crate_01_1k.gltf",
+          "sha256": "fd9c6073acfc671e12b64666053f2805ae33aff5d3dbbcfe5c97c08c06644927",
+          "bytes": 5612,
+          "format": "gltf",
+          "committed": false
+        },
+        "glb": {
+          "path": "asset-library/AssetSource/Processed/BP-PRP-000007/SM_WoodenCrate01.glb",
+          "sha256": "49e13707a6ea069b708938c5ebf051ab5d597c5b8063b2b56c478293679eb2c2",
+          "bytes": 501772,
+          "format": "glb",
+          "committed": false
+        },
+        "fbx": {
+          "path": "asset-library/AssetSource/Processed/BP-PRP-000007/SM_WoodenCrate01.fbx",
+          "sha256": "bad2e8dd3ce54d5584f11ff0c2248c974c99927dd3beacf27e25dcb48c95ee46",
+          "bytes": 1511148,
+          "format": "fbx",
+          "committed": false
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000007.png",
+          "sha256": "d5d0e3115d6be4f7cbbcb0ea74a4bfce386ad7f6a60140b02e2de3ff3730383d",
+          "bytes": 76043,
+          "format": "png",
+          "committed": true
+        }
+      },
+      "stats": {
+        "triangles": 6576,
+        "vertices": 6242,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 3,
+        "maxTextureSize": 1024,
+        "textureBytes": 210540,
+        "bones": 0,
+        "animations": [],
+        "clipSeconds": {},
+        "morphTargets": 0,
+        "bytes": 501772,
+        "sizeMeters": [
+          0.8253,
+          0.3496,
+          0.409
+        ],
+        "measuredFrom": "asset-library/AssetSource/Processed/BP-PRP-000007/SM_WoodenCrate01.glb"
+      },
+      "rig": {
+        "type": "none",
+        "bones": 0,
+        "humanoidMissing": []
+      },
+      "games": [
+        "survival-world",
+        "special-soldier"
+      ],
+      "tags": [
+        "wood",
+        "crate",
+        "container"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "lods": 3,
+      "approval": null,
+      "versions": [
+        {
+          "v": 1,
+          "sha256": "fd9c6073acfc671e12b64666053f2805ae33aff5d3dbbcfe5c97c08c06644927",
+          "at": "2026-12-12",
+          "note": "registered"
+        }
+      ],
+      "profile": "prop",
+      "check": {
+        "at": "2026-12-12",
+        "platform": "pc",
+        "problems": [],
+        "warnings": [
+          "cleanup removed 184 vertices",
+          "LOD0 6576 tris over budget 5000",
+          "generated UVs: UV1"
+        ],
+        "budget": {
+          "maxTrisLod0": 5000,
+          "maxTexture": 1024,
+          "lods": 3
+        },
+        "lodTris": [
+          6576,
+          3288,
+          1643
+        ],
+        "clipsMissing": []
+      }
+    }
+  ]
+}
