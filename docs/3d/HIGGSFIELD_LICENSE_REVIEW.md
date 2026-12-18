@@ -106,11 +106,11 @@ node tools/asset3d/cli.mjs validate
 - 이 17개 파일은 게임 폴더에 있어 `fetch` 가 필요 없습니다. 게임 브랜치 체크아웃에서 실행하세요.
 - `approve` 는 게임 파일을 옮기지 않고 `asset-library/AssetSource/Approved/<ID>/` 로 **복사**해 커밋 대상에 넣습니다(17개 모두 승인 시 약 17.8 MB 증가).
 
-## 5. 함께 남은 격리 에셋 4개 (Higgsfield 아님, 참고)
+## 5. 함께 남은 격리 에셋 (Higgsfield 아님, 참고)
 
 | ID | 이름 | 막힌 이유 |
 |---|---|---|
 | BP-CHR-000021 | Cesium Man | 텍스처에 Cesium 로고(상표) — 상업 게임 불가 |
-| BP-ITM-000001 | 상점 3D 트로피(금) | "3dj.app GLB" 라고만 기록, 라이선스·계정 기록 없음 |
+| BP-ITM-000001 | 상점 3D 트로피(금) | 출처 확인(2026-12-18): 파일 안에 "3DJ parametric CAD (3dj.app)", "Made with 3dj.app (Neural Deep Network Ltd)", 포털 CHANGELOG 2026-12-01. 하지만 3dj.app 약관(2026-11-22)에 결과물 소유·상업 사용 조항이 없음 → Neural Deep Network Ltd 에 서면 문의 또는 Blender 로 다시 만들기 |
 | BP-ITM-000002 | 상점 3D 트로피(네온) | 위와 같음 |
-| BP-PRP-000068 | BEAUTY LIFE sofa_2 | 대장에 없고 Blender 스크립트로 만든 것도 아님 — 출처 증명 필요 |
+| BP-PRP-000068 | BEAUTY LIFE sofa_2 | ~~출처 증명 필요~~ 2026-12-18 증명 찾음: `apps/mediderma-lounge/tools/blender/build_assets.py` 의 `sofa(2)`(커밋 82581f25), `LICENSE_AUDIT.md` "자체 제작" — sofa_1·3 과 같은 근거. 이제 `processed`, 사람의 `approve` 대기 |
