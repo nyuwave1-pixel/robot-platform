@@ -2,7 +2,7 @@
 
 `node tools/asset3d/cli.mjs process <ID> --profile <casual|idle|mmorpg|fps|prop> [--platform pc|mobile|web] [--height 1.8] [--fit-budget]`
 
-Blender 찾는 순서: `--blender <exe>` → `BLENDER_EXE` → bpy가 깔린 python → PATH의 blender. PC 경로를 코드에 적지 않습니다.
+Blender 찾는 순서: `--blender <exe>` → `BLENDER_EXE` → 기본 설치 폴더(Windows `%ProgramFiles%\Blender Foundation\Blender <버전>\blender.exe` — `tools/dev-env/versions.json` 의 고정 버전 먼저, 없으면 최신; macOS `/Applications/Blender.app`) → bpy가 깔린 python → PATH의 blender. PC마다 다른 경로를 코드에 적지 않습니다.
 
 ## 하는 일
 
