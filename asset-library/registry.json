@@ -2623,11 +2623,19 @@
           "Walk",
           "Sit"
         ],
+        "clipSeconds": {
+          "Idle": 4,
+          "Walk": 0.958,
+          "Sit": 11.333
+        },
         "morphTargets": 0,
         "bytes": 941312,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_casual.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          0.8196,
+          1.68,
+          0.3087
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_casual.glb"
       },
       "rig": {
         "type": "humanoid"
@@ -2704,11 +2712,20 @@
           "Sit",
           "Wave"
         ],
+        "clipSeconds": {
+          "Idle": 4,
+          "Walk": 4.125,
+          "Sit": 11.333,
+          "Wave": 5.333
+        },
         "morphTargets": 0,
         "bytes": 911024,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_coral.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          0.9242,
+          1.62,
+          0.4017
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_coral.glb"
       },
       "rig": {
         "type": "humanoid"
@@ -2784,11 +2801,19 @@
           "Walk",
           "Sit"
         ],
+        "clipSeconds": {
+          "Idle": 4,
+          "Walk": 4.125,
+          "Sit": 10.667
+        },
         "morphTargets": 0,
         "bytes": 857112,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_elder.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          0.798,
+          1.7,
+          0.3447
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_elder.glb"
       },
       "rig": {
         "type": "humanoid"
@@ -2865,11 +2890,20 @@
           "Sit",
           "Wave"
         ],
+        "clipSeconds": {
+          "Idle": 4,
+          "Walk": 4.125,
+          "Sit": 11.333,
+          "Wave": 5.333
+        },
         "morphTargets": 0,
         "bytes": 682836,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_gentle.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          0.9233,
+          1.76,
+          0.3186
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_gentle.glb"
       },
       "rig": {
         "type": "humanoid"
@@ -2946,11 +2980,20 @@
           "Sit",
           "Wave"
         ],
+        "clipSeconds": {
+          "Idle": 4,
+          "Walk": 4.125,
+          "Sit": 11.333,
+          "Wave": 5.333
+        },
         "morphTargets": 0,
         "bytes": 717580,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_lavender.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          0.707,
+          1.63,
+          0.3005
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_lavender.glb"
       },
       "rig": {
         "type": "humanoid"
@@ -3027,11 +3070,20 @@
           "Sit",
           "Wave"
         ],
+        "clipSeconds": {
+          "Idle": 4,
+          "Walk": 4.125,
+          "Sit": 11.333,
+          "Wave": 5.333
+        },
         "morphTargets": 0,
         "bytes": 959460,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_mint.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          0.7252,
+          1.65,
+          0.3609
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_mint.glb"
       },
       "rig": {
         "type": "humanoid"
@@ -3107,11 +3159,19 @@
           "Walk",
           "Sit"
         ],
+        "clipSeconds": {
+          "Idle": 4,
+          "Walk": 0.958,
+          "Sit": 11.333
+        },
         "morphTargets": 0,
         "bytes": 845360,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_office.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          0.7357,
+          1.63,
+          0.2822
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_office.glb"
       },
       "rig": {
         "type": "humanoid"
@@ -3187,11 +3247,19 @@
           "Walk",
           "Sit"
         ],
+        "clipSeconds": {
+          "Idle": 4,
+          "Walk": 4.125,
+          "Sit": 10.667
+        },
         "morphTargets": 0,
         "bytes": 1006968,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_resort.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          0.9253,
+          1.78,
+          0.3431
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_resort.glb"
       },
       "rig": {
         "type": "humanoid"
@@ -3267,11 +3335,19 @@
           "Walk",
           "Sit"
         ],
+        "clipSeconds": {
+          "Idle": 4,
+          "Walk": 4.125,
+          "Sit": 10.667
+        },
         "morphTargets": 0,
         "bytes": 939776,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_street.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          0.8531,
+          1.8,
+          0.3542
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_street.glb"
       },
       "rig": {
         "type": "humanoid"
@@ -3343,11 +3419,15 @@
         "textureBytes": 228956,
         "bones": 65,
         "animations": [],
+        "clipSeconds": {},
         "morphTargets": 0,
         "bytes": 720892,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/real_female.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          1.6689,
+          1.8541,
+          1.0229
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/real_female.glb"
       },
       "rig": {
         "type": "humanoid"
@@ -3422,11 +3502,15 @@
         "textureBytes": 243468,
         "bones": 65,
         "animations": [],
+        "clipSeconds": {},
         "morphTargets": 0,
         "bytes": 656764,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/real_male.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          1.8589,
+          1.8551,
+          0.3067
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/real_male.glb"
       },
       "rig": {
         "type": "humanoid"
@@ -3507,11 +3591,21 @@
           "Wave",
           "Dance"
         ],
+        "clipSeconds": {
+          "Idle": 4,
+          "Walk": 0.958,
+          "Sit": 11.333,
+          "Wave": 4.083,
+          "Dance": 15.667
+        },
         "morphTargets": 0,
         "bytes": 1050100,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/signature.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          0.6688,
+          1.65,
+          0.3636
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/signature.glb"
       },
       "rig": {
         "type": "humanoid"
@@ -4665,11 +4759,21 @@
           "Jump_ToIdle",
           "Walk"
         ],
+        "clipSeconds": {
+          "Eating": 2.533,
+          "Idle": 3.333,
+          "Idle_2_HeadLow": 4,
+          "Jump_ToIdle": 1.333,
+          "Walk": 1.067
+        },
         "morphTargets": 0,
         "bytes": 507108,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/pet_fox.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          0.1587,
+          0.4003,
+          0.8798
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/pet_fox.glb"
       },
       "rig": {
         "type": "generic"
@@ -4750,11 +4854,21 @@
           "Jump_ToIdle",
           "Walk"
         ],
+        "clipSeconds": {
+          "Eating": 2.667,
+          "Idle": 3.333,
+          "Idle_2_HeadLow": 4,
+          "Jump_ToIdle": 1.333,
+          "Walk": 1.067
+        },
         "morphTargets": 0,
         "bytes": 485344,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/pet_husky.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          0.1426,
+          0.4596,
+          0.5601
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/pet_husky.glb"
       },
       "rig": {
         "type": "generic"
@@ -4835,11 +4949,21 @@
           "Jump_ToIdle",
           "Walk"
         ],
+        "clipSeconds": {
+          "Eating": 2.667,
+          "Idle": 3.333,
+          "Idle_2_HeadLow": 4,
+          "Jump_ToIdle": 1.333,
+          "Walk": 1.067
+        },
         "morphTargets": 0,
         "bytes": 455236,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/pet_shiba.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          0.1451,
+          0.4194,
+          0.5349
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/pet_shiba.glb"
       },
       "rig": {
         "type": "generic"

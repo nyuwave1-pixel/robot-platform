@@ -48,6 +48,11 @@ python3 tools/asset3d/blender/test_process.py
 
 validate는 ID 형식·중복, 상태와 라이선스 판정의 모순, 승인자 누락, 크레딧 누락, 파일 존재와 SHA-256 변경을 검사하고 오류가 있으면 exit 1 입니다.
 
+크기(`sizeMeters`)는 `tools/asset3d/gltf.mjs` 가 GLB 를 직접 읽어 잽니다. 양자화된 위치(KHR_mesh_quantization)와
+gltfpack 의 meshopt 압축(EXT_meshopt_compression, ATTRIBUTES·필터 없음)은 풀어서 재고, 풀 수 없는 형식이면
+크기를 비워 두고 `boundsNote` 에 이유를 적습니다(틀린 값을 적지 않음). 다른 저장소 파일은 `<repo>:<경로>` 로 기록하고,
+그 저장소를 이 폴더 옆에 체크아웃해 두면 `inspect <ID>` 로 다시 잴 수 있습니다.
+
 ## 다른 문서
 
 [ASSET_LICENSE_POLICY](ASSET_LICENSE_POLICY.md) · [BLENDER_WORKFLOW](BLENDER_WORKFLOW.md) · [UNITY_WORKFLOW](UNITY_WORKFLOW.md) · [CHARACTER_STANDARD](CHARACTER_STANDARD.md) · [GAME_ASSET_GUIDE](GAME_ASSET_GUIDE.md) · [PERFORMANCE_STANDARD](PERFORMANCE_STANDARD.md) · [NEW_GAME_CHECKLIST](NEW_GAME_CHECKLIST.md) · [TRIPO_PLAN](TRIPO_PLAN.md) · [AVATAR_ECONOMY_DESIGN](AVATAR_ECONOMY_DESIGN.md)(제안, 미적용) · 조사: [EXISTING_ARCHITECTURE](EXISTING_ARCHITECTURE.md), [GAME_ASSET_INVENTORY](GAME_ASSET_INVENTORY.md), [UNITY_INTEGRATION](UNITY_INTEGRATION.md), [ASSET_MIGRATION_PLAN](ASSET_MIGRATION_PLAN.md)
