@@ -4,7 +4,7 @@ import { ARENA_MIN_LEVEL, ARENA_SAME_TARGET_PER_DAY, CLASSES, ClassId, arenaGold
 import { api } from "../api";
 import { act, useGame } from "../store";
 import type { arenaInfo, arenaRanking, challenge } from "../../../server/arena";
-import { Bar, fmt } from "./common";
+import { Bar, Pix, fmt } from "./common";
 
 type Info = Awaited<ReturnType<typeof arenaInfo>>;
 type Battle = Awaited<ReturnType<typeof challenge>>;
@@ -37,7 +37,7 @@ export function ArenaPanel() {
   return (
     <div className="space-y-3" data-testid="arena-view">
       <div className="flex items-center gap-3 rounded-xl bg-ink-800 px-4 py-3">
-        <div className="text-3xl">{info?.tier.icon ?? "⚔️"}</div>
+        <div className="text-3xl">{info ? <Pix name={`tier_${info.tier.id}`} alt={info.tier.name} emoji={info.tier.icon} size={36} /> : "⚔️"}</div>
         <div className="flex-1">
           <div className="text-[11px] text-white/50">{info?.tier.name ?? "…"} · {info ? `${info.wins}승 ${info.losses}패` : ""}</div>
           <b className="text-xl text-gold-300" data-testid="arena-rating">{info?.rating ?? "…"}</b> <span className="text-xs text-white/45">점</span>
@@ -65,7 +65,7 @@ export function ArenaPanel() {
               const diff = o.power - ch.derived.power;
               return (
                 <div key={o.id} className="flex items-center gap-3 rounded-xl border border-white/10 bg-ink-800 px-3 py-2" data-testid="arena-opponent">
-                  <div className="text-2xl">{o.tier.icon}</div>
+                  <Pix name={`tier_${o.tier.id}`} alt={o.tier.name} emoji={o.tier.icon} size={28} />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5"><b className="truncate">{o.name}</b><span className="text-xs text-white/50">Lv.{o.level} {className(o.classId)}</span></div>
                     <div className="text-xs text-white/60">레이팅 {o.rating} · 전투력 {fmt(o.power)}
@@ -98,7 +98,7 @@ export function ArenaPanel() {
           {rank.ranking.map((r, i) => (
             <div key={r.id} className={`flex text-xs py-1 border-b border-white/5 gap-2 ${r.id === ch.id ? "text-gold-300" : ""}`}>
               <span className="w-6 text-white/50">{i + 1}</span>
-              <span>{r.tier.icon}</span>
+              <Pix name={`tier_${r.tier.id}`} alt={r.tier.name} emoji={r.tier.icon} size={16} />
               <span className="flex-1 truncate">{r.name} <span className="text-white/40">Lv.{r.level} {className(r.classId)}</span></span>
               <span className="text-white/50">{r.wins}승 {r.losses}패</span>
               <b className="w-12 text-right">{r.rating}</b>

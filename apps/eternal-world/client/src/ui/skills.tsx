@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { COMBAT_SKILLS, COMBAT_SKILL_MAX, CombatSkillDef, HEAL_THRESHOLD, combatSkillValue } from "../../../shared/data";
 import { charAction, useGame } from "../store";
-import { fmt } from "./common";
+import { Pix, fmt } from "./common";
 
 const pct = (v: number) => `${(Math.round(v * 1000) / 10).toString()}%`;
 
@@ -58,7 +58,7 @@ export function SkillPanel() {
           return (
             <div key={s.id} className={`rounded-xl p-3 border ${lv > 0 ? "border-aether-400/50 bg-aether-500/10" : "border-white/10 bg-ink-800"} ${locked ? "opacity-60" : ""}`} data-testid="skill-card">
               <div className="flex items-center gap-3">
-                <div className="text-2xl w-11 h-11 grid place-items-center rounded-lg bg-black/30">{s.icon}</div>
+                <div className="text-2xl w-11 h-11 grid place-items-center rounded-lg bg-black/30"><Pix name={`skill_${s.id}`} alt={s.name} emoji={s.icon} size={32} /></div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <b>{s.name}</b>
