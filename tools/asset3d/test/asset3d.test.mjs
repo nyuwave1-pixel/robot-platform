@@ -356,3 +356,21 @@ test('the committed library registry is valid', () => {
   const { errors } = R.validate(R.load());
   assert.deepEqual(errors, []);
 });
+
+test('registry: a file in a known game folder missing from this checkout is a warning; a typo folder is still an error', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'bp-apps-'));
+  const asset = (id, p) => ({
+    id, name: id, category: 'PRP', status: 'processed', source: { origin: 'procedural' },
+    license: { id: 'CC0-1.0', verifiedFrom: V }, files: { glb: { path: p, sha256: 'x' } }, versions: [],
+  });
+  const reg = R.emptyRegistry();
+  reg.assets.push(asset('BP-PRP-000001', 'apps/special-soldier/src/assets/a.glb'), asset('BP-PRP-000002', 'apps/special-soldir/src/assets/a.glb'));
+  let { errors, warnings } = R.validate(reg, { root });
+  assert.ok(warnings.some((w) => w.startsWith('BP-PRP-000001') && w.includes('not in this checkout')), warnings.join('\n'));
+  assert.ok(!errors.some((e) => e.startsWith('BP-PRP-000001')), errors.join('\n'));
+  assert.ok(errors.some((e) => e.startsWith('BP-PRP-000002') && e.includes('missing')), errors.join('\n'));
+  // once the game folder is checked out, a missing file inside it is an error again
+  fs.mkdirSync(path.join(root, 'apps/special-soldier'), { recursive: true });
+  ({ errors } = R.validate(reg, { root }));
+  assert.ok(errors.some((e) => e.startsWith('BP-PRP-000001') && e.includes('missing')), errors.join('\n'));
+});
