@@ -5574,7 +5574,7 @@
       "stage": "quarantine",
       "approval": "pending",
       "approvedBy": null,
-      "author": "3dj.app (account not recorded)",
+      "author": "BIT PARK portal session, designed with 3dj.app parametric CAD (Neural Deep Network Ltd)",
       "sourceUrl": "",
       "origin": "ai-other",
       "games": [
@@ -5672,7 +5672,7 @@
       "stage": "quarantine",
       "approval": "pending",
       "approvedBy": null,
-      "author": "3dj.app (account not recorded)",
+      "author": "BIT PARK portal session, designed with 3dj.app parametric CAD (Neural Deep Network Ltd)",
       "sourceUrl": "",
       "origin": "ai-other",
       "games": [
@@ -12186,10 +12186,10 @@
       "name": "BEAUTY LIFE sofa_2",
       "category": "PRP",
       "profile": "",
-      "stage": "quarantine",
+      "stage": "processed",
       "approval": "pending",
       "approvedBy": null,
-      "author": "unknown",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
       "sourceUrl": "",
       "origin": "procedural",
       "games": [
@@ -12205,8 +12205,8 @@
         "stylized"
       ],
       "license": {
-        "spdx": "UNKNOWN",
-        "decision": "quarantine",
+        "spdx": "BITPARK-Original",
+        "decision": "allow",
         "attribution": false,
         "text": ""
       },
@@ -12239,8 +12239,7 @@
       ],
       "version": 1,
       "blockers": [
-        "not approved (status quarantine)",
-        "licence UNKNOWN: quarantine (licence unknown)"
+        "not approved (status processed)"
       ],
       "shippable": false,
       "budget": {

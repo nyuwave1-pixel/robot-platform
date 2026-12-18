@@ -261,7 +261,8 @@ function cmdApprove(o) {
     const from = R.fileAbs(a.files[k]);
     const to = path.join(dir, path.basename(from));
     fs.copyFileSync(from, to);
-    a.files[k] = { ...a.files[k], path: rel(to), committed: true };
+    const { repo, ...kept } = a.files[k]; // the copy lives in this repo now, even when the source was in a sibling repo
+    a.files[k] = { ...kept, path: rel(to), committed: true };
   }
   const last = a.versions[a.versions.length - 1];
   if (last.sha256 !== a.files.glb?.sha256) a.versions.push({ v: last.v + 1, sha256: a.files.glb.sha256, at: a.approval.at, note: `approved by ${o.by}` });

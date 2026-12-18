@@ -5443,10 +5443,10 @@
       "name": "Store 3D trophy (gold)",
       "category": "ITM",
       "status": "quarantine",
-      "author": "3dj.app (account not recorded)",
+      "author": "BIT PARK portal session, designed with 3dj.app parametric CAD (Neural Deep Network Ltd)",
       "source": {
         "origin": "ai-other",
-        "site": null,
+        "site": "3dj.app",
         "pageUrl": null,
         "downloadUrl": null,
         "originalFile": "trophy_gold.glb",
@@ -5455,10 +5455,10 @@
         "existingLedger": "bitpark-portal:docs/OPEN_SOURCE_LICENSES.md"
       },
       "license": {
-        "verifiedAt": "2026-12-12",
+        "verifiedAt": "2026-12-18",
         "id": "UNKNOWN",
-        "verifiedFrom": "",
-        "note": "docs/OPEN_SOURCE_LICENSES.md says \"3dj.app GLB\"; no licence or account record found"
+        "verifiedFrom": "bitpark-portal:CHANGELOG.md",
+        "note": "Found 2026-12-18: GLB asset.generator \"3DJ parametric CAD (3dj.app)\", extras.attribution \"Made with 3dj.app (Neural Deep Network Ltd)\"; CHANGELOG 2026-12-01 says the trophy was designed in 3dj.app. 3dj.app Terms (22 Nov 2026, https://www.3dj.app/terms) do not say who owns exports or whether commercial use is allowed: ask Neural Deep Network Ltd in writing, or rebuild the trophy in Blender, before approval"
       },
       "files": {
         "glb": {
@@ -5522,17 +5522,17 @@
           "note": "registered from the file already in use"
         }
       ],
-      "note": "sold in the portal store (kind trophy3d) without a licence record: record the 3dj.app terms and account, then re-check"
+      "note": "sold in the portal store (kind trophy3d); origin now known (3dj.app), licence terms still unanswered"
     },
     {
       "id": "BP-ITM-000002",
       "name": "Store 3D trophy (neon)",
       "category": "ITM",
       "status": "quarantine",
-      "author": "3dj.app (account not recorded)",
+      "author": "BIT PARK portal session, designed with 3dj.app parametric CAD (Neural Deep Network Ltd)",
       "source": {
         "origin": "ai-other",
-        "site": null,
+        "site": "3dj.app",
         "pageUrl": null,
         "downloadUrl": null,
         "originalFile": "trophy_neon.glb",
@@ -5541,10 +5541,10 @@
         "existingLedger": "bitpark-portal:docs/OPEN_SOURCE_LICENSES.md"
       },
       "license": {
-        "verifiedAt": "2026-12-12",
+        "verifiedAt": "2026-12-18",
         "id": "UNKNOWN",
-        "verifiedFrom": "",
-        "note": "docs/OPEN_SOURCE_LICENSES.md says \"3dj.app GLB\"; no licence or account record found"
+        "verifiedFrom": "bitpark-portal:CHANGELOG.md",
+        "note": "Found 2026-12-18: GLB asset.generator \"3DJ parametric CAD (3dj.app)\", extras.attribution \"Made with 3dj.app (Neural Deep Network Ltd)\"; CHANGELOG 2026-12-01 says the trophy was designed in 3dj.app. 3dj.app Terms (22 Nov 2026, https://www.3dj.app/terms) do not say who owns exports or whether commercial use is allowed: ask Neural Deep Network Ltd in writing, or rebuild the trophy in Blender, before approval"
       },
       "files": {
         "glb": {
@@ -5608,7 +5608,7 @@
           "note": "registered from the file already in use"
         }
       ],
-      "note": "sold in the portal store (kind trophy3d) without a licence record: record the 3dj.app terms and account, then re-check"
+      "note": "sold in the portal store (kind trophy3d); origin now known (3dj.app), licence terms still unanswered"
     },
     {
       "id": "BP-PET-000001",
@@ -12089,8 +12089,8 @@
       "id": "BP-PRP-000068",
       "name": "BEAUTY LIFE sofa_2",
       "category": "PRP",
-      "status": "quarantine",
-      "author": "unknown",
+      "status": "processed",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
       "source": {
         "origin": "procedural",
         "site": null,
@@ -12102,9 +12102,10 @@
         "existingLedger": "robot-platform-main:apps/mediderma-lounge/docs/ASSET_LICENSES.md"
       },
       "license": {
-        "id": "UNKNOWN",
-        "verifiedFrom": "",
-        "note": "not in the licence ledger and not built by tools/blender: needs licence proof"
+        "verifiedAt": "2026-12-18",
+        "id": "BITPARK-Original",
+        "verifiedFrom": "robot-platform-main:apps/mediderma-lounge/docs/LICENSE_AUDIT.md",
+        "note": "built by apps/mediderma-lounge/tools/blender/build_assets.py sofa(2) in commit 82581f25 (2026-11-11) with sofa_1/sofa_3; LICENSE_AUDIT.md lists public/models sofas as self-made; meshopt-compressed in cb42575e"
       },
       "files": {
         "glb": {
@@ -12166,7 +12167,8 @@
           "at": "2026-12-12",
           "note": "registered from the file already in use"
         }
-      ]
+      ],
+      "note": "licence proof found 2026-12-18 (same script and ledger row as sofa_1 BP-PRP-000067 and sofa_3 BP-PRP-000069); waiting for a person to approve"
     },
     {
       "id": "BP-PRP-000069",
