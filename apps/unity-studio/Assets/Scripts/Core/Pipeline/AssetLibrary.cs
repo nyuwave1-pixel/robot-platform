@@ -5,8 +5,8 @@ using SpecialSoldier.Core.Net;
 
 namespace SpecialSoldier.Core.Pipeline
 {
-    /// <summary>One asset of the BIT PARK 3D library catalog (<c>assets3d/catalog-all.json</c>, written by
-    /// <c>tools/asset-library/cli.mjs catalog --all</c>). Read-only in Unity: the library CLI owns the registry.</summary>
+    /// <summary>One asset of the BIT PARK 3D library catalog (<c>asset-library/catalog.json</c>, written by
+    /// <c>tools/asset3d/cli.mjs catalog</c>). Read-only in Unity: the library CLI owns the registry.</summary>
     public sealed class LibraryAsset
     {
         public string Id = "", Name = "", Category = "", Profile = "", Stage = "", Approval = "";
@@ -44,7 +44,7 @@ namespace SpecialSoldier.Core.Pipeline
         {
             ["CHR"] = "Characters", ["MON"] = "Monsters", ["NPC"] = "NPC", ["WPN"] = "Weapons", ["ARM"] = "Armor",
             ["PET"] = "Pets", ["VEH"] = "Vehicles", ["BLD"] = "Buildings", ["ENV"] = "Environment", ["PRP"] = "Props",
-            ["ITM"] = "Items", ["FX"] = "Effects", ["ANM"] = "Animations", ["UI"] = "UI",
+            ["ITM"] = "Items", ["FX"] = "Effects", ["ANM"] = "Animations", ["UI"] = "UI", ["MNT"] = "Mounts", ["MAT"] = "Materials",
         };
 
         public static AssetLibrary Parse(string json)
@@ -124,7 +124,7 @@ namespace SpecialSoldier.Core.Pipeline
         }
     }
 
-    /// <summary><c>tools/asset-library/profiles.json</c>: per-profile triangle/texture budgets, required clips (with aliases),
+    /// <summary><c>tools/asset3d/profiles.json</c>: per-profile triangle/texture budgets, required clips (with aliases),
     /// heights and per-platform LOD screen heights. The same file the library CLI checks against.</summary>
     public sealed class AssetProfiles
     {
