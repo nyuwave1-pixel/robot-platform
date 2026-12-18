@@ -10429,8 +10429,8 @@
       "id": "BP-PRP-000068",
       "name": "BEAUTY LIFE sofa_2",
       "category": "PRP",
-      "status": "approved",
-      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
+      "status": "quarantine",
+      "author": "unknown",
       "source": {
         "origin": "procedural",
         "site": null,
@@ -10442,9 +10442,9 @@
         "existingLedger": "robot-platform-main:apps/mediderma-lounge/docs/ASSET_LICENSES.md"
       },
       "license": {
-        "verifiedAt": "2026-12-12",
-        "id": "BITPARK-Original",
-        "verifiedFrom": "robot-platform-main:apps/mediderma-lounge/docs/ASSET_LICENSES.md"
+        "id": "UNKNOWN",
+        "verifiedFrom": "",
+        "note": "not in the licence ledger and not built by tools/blender: needs licence proof"
       },
       "files": {
         "glb": {
@@ -10491,12 +10491,7 @@
         "pc"
       ],
       "lods": 0,
-      "approval": {
-        "by": "existing ledger",
-        "at": "2026-12-12",
-        "ledger": "robot-platform-main:apps/mediderma-lounge/docs/ASSET_LICENSES.md",
-        "licenseNote": null
-      },
+      "approval": null,
       "versions": [
         {
           "v": 1,
