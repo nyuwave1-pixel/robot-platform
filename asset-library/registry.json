@@ -5642,42 +5642,25 @@
           "committed": false
         },
         "glb": {
-<<<<<<< HEAD
-          "path": "asset-library/AssetSource/Processed/BP-PET-000001/SK_Fox.glb",
-          "sha256": "2a433015255154f91cfa64fbbdadf6e614caebb9e877980d997d7297a6cb5559",
-          "bytes": 230832,
-=======
           "path": "asset-library/AssetSource/Approved/BP-PET-000001/SK_Fox.glb",
           "sha256": "dc0bedc52094e18b89a7b44369725ee3953bab17f9a55679c325895ec9c87838",
           "bytes": 231076,
->>>>>>> 355570a77e1ba00df3cd1bb4e2b067e5876771aa
           "format": "glb",
           "committed": true
         },
         "fbx": {
-<<<<<<< HEAD
-          "path": "asset-library/AssetSource/Processed/BP-PET-000001/SK_Fox.fbx",
-          "sha256": "8f50c9b26eb4efb5e8e232f96ea9c0d5d9bd655930fa67bc648888fd45716980",
-          "bytes": 870764,
-=======
           "path": "asset-library/AssetSource/Approved/BP-PET-000001/SK_Fox.fbx",
           "sha256": "adacfbaea0ff486deceac4120dccb7e73b659fded4b8b69e236eee4f2dd062dd",
           "bytes": 870108,
->>>>>>> 355570a77e1ba00df3cd1bb4e2b067e5876771aa
           "format": "fbx",
           "committed": true
         },
         "preview": {
-<<<<<<< HEAD
-          "path": "asset-library/AssetSource/Processed/BP-PET-000001/preview.png",
-          "sha256": "5049ade7f6629eb500541e170446a052ce0c5e9c299beb64afc1a2659180983f",
-=======
           "path": "asset-library/AssetSource/Approved/BP-PET-000001/BP-PET-000001.png",
           "sha256": "5e7e1244515f50f3213d675ba1d10dd6c75d4fb5f2c288797b02fe7fc5d83f5d",
           "bytes": 59371,
->>>>>>> 355570a77e1ba00df3cd1bb4e2b067e5876771aa
           "format": "png",
-          "committed": false
+          "committed": true
         }
       },
       "stats": {
@@ -5700,11 +5683,11 @@
           "Walk": 0.708
         },
         "morphTargets": 0,
-        "bytes": 230832,
+        "bytes": 231076,
         "sizeMeters": [
-          25.1854,
-          79.0289,
-          154.7199
+          0.1912,
+          0.6,
+          1.1747
         ],
         "measuredFrom": "asset-library/AssetSource/Processed/BP-PET-000001/SK_Fox.glb"
       },
@@ -5763,15 +5746,12 @@
       ],
       "profile": "casual",
       "check": {
-        "at": "2026-12-18",
+        "at": "2026-12-12",
         "platform": "pc",
-        "problems": [
-          "height 79.03 m is outside the casual range 0.3-2.5 m (scale it with --height)"
-        ],
+        "problems": [],
         "warnings": [
           "generated UVs: UV1",
           "Humanoid bones not found: Hips, Spine, Head, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperLeg, RightLowerLeg, RightFoot, LeftUpperArm, LeftLowerArm, LeftHand, RightUpperArm, RightLowerArm, RightHand",
-          "feet are -0.122 m from the origin (pivot should be at the feet)",
           "casual profile clips missing: Idle, Jump, Celebrate, Emote"
         ],
         "budget": {
@@ -6130,36 +6110,22 @@
         },
         "glb": {
           "path": "asset-library/AssetSource/Approved/BP-PRP-000001/SM_SteelBarrel.glb",
-<<<<<<< HEAD
-          "sha256": "158fef1ae5b48214e4d731ad764a01c730bfef1d2df383b1b78fdb1e9b27909e",
-=======
           "sha256": "1be1ec419ce129b18b63c8ac77739aaf0199291bb8402b3b8c8f4e75e8a0dbd3",
->>>>>>> 355570a77e1ba00df3cd1bb4e2b067e5876771aa
           "bytes": 384900,
           "format": "glb",
           "committed": true
         },
         "fbx": {
           "path": "asset-library/AssetSource/Approved/BP-PRP-000001/SM_SteelBarrel.fbx",
-<<<<<<< HEAD
-          "sha256": "4b34a4383a413ce9104f90da1bee4aa801ad68d37b23e93f5037eeb4a23d460c",
-          "bytes": 668076,
-=======
           "sha256": "718571db103f2cea662de52125d8a48d488023a4c418da6561a0bbef3f0440b0",
           "bytes": 667564,
->>>>>>> 355570a77e1ba00df3cd1bb4e2b067e5876771aa
           "format": "fbx",
           "committed": true
         },
         "preview": {
-<<<<<<< HEAD
-          "path": "asset-library/AssetSource/Approved/BP-PRP-000001/preview.png",
-          "sha256": "1ab853c30b5efc5199fbdf5549bb11c7c0278241df8c01e2080448f3cf18d3b9",
-=======
           "path": "asset-library/AssetSource/Approved/BP-PRP-000001/BP-PRP-000001.png",
           "sha256": "ed6d78f0942c094821c07952676c324080e4556a9bc8cfc5eb07a1556b8f8dce",
           "bytes": 85415,
->>>>>>> 355570a77e1ba00df3cd1bb4e2b067e5876771aa
           "format": "png",
           "committed": true
         }
@@ -6202,11 +6168,7 @@
       ],
       "lods": 3,
       "approval": {
-<<<<<<< HEAD
-        "by": "박종",
-=======
         "by": "박종현",
->>>>>>> 355570a77e1ba00df3cd1bb4e2b067e5876771aa
         "at": "2026-12-18"
       },
       "versions": [
@@ -6218,21 +6180,14 @@
         },
         {
           "v": 2,
-<<<<<<< HEAD
-          "sha256": "158fef1ae5b48214e4d731ad764a01c730bfef1d2df383b1b78fdb1e9b27909e",
-          "at": "2026-12-18",
-          "note": "approved by 박종"
-=======
           "sha256": "1be1ec419ce129b18b63c8ac77739aaf0199291bb8402b3b8c8f4e75e8a0dbd3",
           "at": "2026-12-18",
           "note": "approved by 박종현"
->>>>>>> 355570a77e1ba00df3cd1bb4e2b067e5876771aa
         }
       ],
       "profile": "prop",
       "check": {
-        "at": "2026-12-18",
-        "platform": "pc",
+        "at": "2026-12-12",
         "problems": [],
         "warnings": [
           "cleanup removed 47 vertices",
@@ -6242,13 +6197,7 @@
           "maxTrisLod0": 5000,
           "maxTexture": 1024,
           "lods": 3
-        },
-        "lodTris": [
-          2682,
-          1341,
-          670
-        ],
-        "clipsMissing": []
+        }
       }
     },
     {
@@ -6283,61 +6232,44 @@
           "committed": false
         },
         "glb": {
-<<<<<<< HEAD
-          "path": "asset-library/AssetSource/Processed/BP-PRP-000002/SM_WoodenChair.glb",
-          "sha256": "368e80c1fc178de4686a78ed5986beaf24be63f6e64e22f59d33ed3b4193131d",
-          "bytes": 1015504,
-=======
           "path": "asset-library/AssetSource/Approved/BP-PRP-000002/SM_WoodenChair.glb",
           "sha256": "7fb3e8ddbc71c97ea1f146f11eed2c7e47fddab33fa84065d380289630d52715",
           "bytes": 478028,
->>>>>>> 355570a77e1ba00df3cd1bb4e2b067e5876771aa
           "format": "glb",
           "committed": true
         },
         "fbx": {
-<<<<<<< HEAD
-          "path": "asset-library/AssetSource/Processed/BP-PRP-000002/SM_WoodenChair.fbx",
-          "sha256": "9fd862e19953bca9ec5688a176f55d549991d241497b2996aca89ec09926b8cc",
-          "bytes": 4647436,
-=======
           "path": "asset-library/AssetSource/Approved/BP-PRP-000002/SM_WoodenChair.fbx",
           "sha256": "440ec13491dd52e46bc6193749e11b0a042d93cc4c16aed123eff8b3294d3dcb",
           "bytes": 1495356,
->>>>>>> 355570a77e1ba00df3cd1bb4e2b067e5876771aa
           "format": "fbx",
           "committed": true
         },
         "preview": {
-<<<<<<< HEAD
-          "path": "asset-library/AssetSource/Processed/BP-PRP-000002/preview.png",
-          "sha256": "5c624fd3171f1661ab1c7f21167e82d3fb47f3563f625d5e0b33c700ecb22dca",
-=======
           "path": "asset-library/AssetSource/Approved/BP-PRP-000002/BP-PRP-000002.png",
           "sha256": "77dfa4bbd5409226e9ba4b82d4d682e91e9cc9d0c96bdb5ca64a7be2ee689adc",
           "bytes": 67272,
->>>>>>> 355570a77e1ba00df3cd1bb4e2b067e5876771aa
           "format": "png",
-          "committed": false
+          "committed": true
         }
       },
       "stats": {
-        "triangles": 19982,
-        "vertices": 17751,
+        "triangles": 4899,
+        "vertices": 6577,
         "drawCalls": 1,
         "materials": 1,
         "textures": 3,
         "maxTextureSize": 1024,
-        "textureBytes": 183450,
+        "textureBytes": 183436,
         "bones": 0,
         "animations": [],
         "clipSeconds": {},
         "morphTargets": 0,
-        "bytes": 1015504,
+        "bytes": 478028,
         "sizeMeters": [
-          0.6882,
-          2.2735,
-          0.6585
+          0.6876,
+          2.2739,
+          0.6602
         ],
         "measuredFrom": "asset-library/AssetSource/Processed/BP-PRP-000002/SM_WoodenChair.glb"
       },
@@ -6377,27 +6309,18 @@
       ],
       "profile": "prop",
       "check": {
-        "at": "2026-12-18",
-        "platform": "pc",
-        "problems": [
-          "LOD0 19982 tris is more than twice the prop budget 5000"
-        ],
+        "at": "2026-12-12",
+        "problems": [],
         "warnings": [
-          "cleanup removed 5 vertices",
-          "LOD0 19982 tris over budget 5000",
+          "decimated to the prop budget: 19992 -> 4899 tris (--fit-budget)",
+          "cleanup removed 120 vertices",
           "generated UVs: UV1"
         ],
         "budget": {
           "maxTrisLod0": 5000,
           "maxTexture": 1024,
           "lods": 3
-        },
-        "lodTris": [
-          19982,
-          9990,
-          4995
-        ],
-        "clipsMissing": []
+        }
       }
     },
     {
