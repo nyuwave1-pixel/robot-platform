@@ -1,5 +1,5 @@
 """아이콘 16×16 픽셀 PNG → client/public/sprites/: item_<id> (아이템) · skill_<id> (전투 스킬) · life_<id> (생활 기술)
-· tier_<id> (아레나 등급) · peticon_<id> (펫 시트 pet_<id>.png 의 첫 칸을 잘라 씀)
+· tier_<id> (아레나 등급) · tab_<id> (하단 탭) · peticon_<id> (펫 시트 pet_<id>.png 의 첫 칸을 잘라 씀) · ui_frame (패널 틀)
 도형을 그린 뒤 자동 음영(왼쪽 위 밝게 · 오른쪽 아래 어둡게)과 1px 외곽선을 입힌다.
 python3 tools/pixelcore/icons.py [out_dir]   (기본: client/public/sprites)
 새 아이템 · 스킬을 shared/data.ts 에 넣으면 여기 표에도 넣는다 (테스트가 빠진 파일을 잡는다)."""
@@ -321,6 +321,87 @@ TIERS = {"grandmaster": (crown, "#f0c84a"), "diamond": (gem, "#7ae0f0"), "gold":
          "silver": (medal, "#d0d8e0"), "bronze": (medal, "#c0804a")}
 
 
+
+# ── 하단 탭 · UI 틀 ──
+def book(d, c):
+    d.rectangle([3, 2, 13, 14], fill=c)
+    d.rectangle([3, 2, 4, 14], fill=shade(c, 0.6))
+    d.rectangle([6, 5, 11, 6], fill=hexc("#f0e8d0"))
+
+
+def bag(d, c):
+    d.arc([5, 1, 11, 8], 180, 360, fill=hexc("#5a3a22"), width=2)
+    d.ellipse([2, 4, 14, 15], fill=c)
+    d.rectangle([6, 8, 10, 10], fill=hexc("#f0c84a"))
+
+
+def coin(d, c):
+    d.ellipse([2, 2, 14, 14], fill=c)
+    d.rectangle([7, 5, 9, 11], fill=shade(c, 0.7))
+
+
+def coins(d, c):
+    for y in (11, 8, 5):
+        d.ellipse([3, y, 13, y + 4], fill=c)
+        d.line([(4, y + 2), (12, y + 2)], fill=shade(c, 0.75))
+
+
+def gate(d, c):
+    d.rectangle([2, 3, 14, 14], fill=c)
+    for x in (2, 6, 10):
+        d.rectangle([x, 1, x + 2, 3], fill=c)
+    d.chord([5, 7, 11, 17], 180, 360, fill=INK)
+
+
+def swords(d, c):
+    d.line([(3, 13), (13, 3)], fill=c, width=2)
+    d.line([(3, 3), (13, 13)], fill=c, width=2)
+    d.line([(2, 10), (6, 14)], fill=hexc("#8a6a3a"))
+    d.line([(10, 14), (14, 10)], fill=hexc("#8a6a3a"))
+
+
+def skull(d, c):
+    d.ellipse([2, 1, 14, 12], fill=c)
+    d.rectangle([5, 10, 11, 14], fill=c)
+    d.rectangle([4, 5, 6, 7], fill=INK)
+    d.rectangle([10, 5, 12, 7], fill=INK)
+
+
+def trophy(d, c):
+    d.chord([3, -2, 13, 10], 0, 180, fill=c)
+    d.rectangle([7, 9, 9, 11], fill=c)
+    d.rectangle([4, 12, 12, 14], fill=shade(c, 0.75))
+    d.arc([0, 1, 5, 7], 90, 270, fill=c)
+    d.arc([11, 1, 16, 7], 270, 90, fill=c)
+
+
+def scroll(d, c):
+    d.rectangle([3, 3, 13, 13], fill=c)
+    d.rectangle([2, 2, 14, 3], fill=shade(c, 0.7))
+    d.rectangle([2, 13, 14, 14], fill=shade(c, 0.7))
+    d.line([(5, 6), (11, 6)], fill=shade(c, 0.6))
+    d.line([(5, 9), (10, 9)], fill=shade(c, 0.6))
+
+
+TABS = {"activity": (scroll, "#e8d8a8"), "skill": (book, "#4a7ad0"), "bag": (bag, "#a8703a"), "craft": (hammer, "#a8b0c0"),
+        "shop": (coin, "#f0c84a"), "dungeon": (gate, "#8a8a98"), "arena": (swords, "#c8d0e0"), "boss": (skull, "#e8e0d0"),
+        "guild": (shield, "#4a7ad0"), "wallet": (gem, "#5ae0e0"), "sales": (coins, "#f0c84a"), "rank": (trophy, "#f0c84a")}
+
+
+def frame():
+    """패널 틀 12×12 (border-image slice 4): 둥근 모서리 1px · 금테 · 짙은 안쪽선 · 가운데 투명."""
+    img = Image.new("RGBA", (12, 12))
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, 11, 11], outline=INK)
+    d.rectangle([1, 1, 10, 10], outline=hexc("#f7c75b"))
+    d.rectangle([2, 2, 9, 9], outline=hexc("#8a5d08"))
+    d.rectangle([3, 3, 8, 8], outline=(0, 0, 0, 140))
+    for x, y in ((0, 0), (11, 0), (0, 11), (11, 11)):
+        img.putpixel((x, y), (0, 0, 0, 0))
+    for x, y in ((1, 1), (10, 1), (1, 10), (10, 10)):
+        img.putpixel((x, y), INK)
+    return img
+
 def finish(img):
     """자동 음영 + 외곽선. 투명 이웃 쪽 가장자리로 빛 방향을 정한다."""
     px, out = img.load(), img.copy()
@@ -348,17 +429,20 @@ icons = {f"item_{k}": v for k, v in MATS.items()}
 for t, col in enumerate(TIER):
     for key, f in GEAR.items():
         icons[f"item_t{t + 1}_{key}"] = (f, col)
+icons |= {f"tab_{k}": v for k, v in TABS.items()}
 icons |= {f"skill_{k}": v for k, v in SKILLS.items()} | {f"life_{k}": v for k, v in LIFE.items()} | {f"tier_{k}": v for k, v in TIERS.items()}
 os.makedirs(OUT, exist_ok=True)
 for name, (f, c) in icons.items():
     draw(f, c).save(os.path.join(OUT, f"{name}.png"))
-pets = [p for p in os.listdir(OUT) if p.startswith("pet_")]
-for p in pets:   # 펫 시트 첫 칸 (40×40), 투명 여백을 잘라 정사각형으로
+frame().save(os.path.join(OUT, "ui_frame.png"))
+crops = {"peticon_" + p[4:]: p for p in os.listdir(OUT) if p.startswith("pet_")} | {"tab_character.png": "hero_warrior.png", "tab_pet.png": "pet_ember_fox.png"}
+for out_name, p in crops.items():   # 시트 첫 칸, 투명 여백을 잘라 정사각형으로 (펫 아이콘 · 캐릭터 탭)
     sheet = Image.open(os.path.join(OUT, p))
-    cell = sheet.crop((0, 0, sheet.height, sheet.height))
+    cw = sheet.width // 4
+    cell = sheet.crop((0, 0, cw, sheet.height))
     box = cell.getbbox()
     side = max(box[2] - box[0], box[3] - box[1])
     sq = Image.new("RGBA", (side, side))
     sq.paste(cell.crop(box), ((side - box[2] + box[0]) // 2, side - box[3] + box[1]))
-    sq.save(os.path.join(OUT, "peticon_" + p[4:]))
-print(len(icons) + len(pets), "icons →", os.path.abspath(OUT))
+    sq.save(os.path.join(OUT, out_name))
+print(len(icons) + len(crops), "icons + ui_frame →", os.path.abspath(OUT))
