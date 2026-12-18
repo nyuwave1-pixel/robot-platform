@@ -4,6 +4,8 @@
 import { makeChart, Session } from './logic.js';
 import { LEVELS } from './levels.js';
 
+// Stars are graded here, from the replay, so the portal never has to trust the number the page sends (S 3 · A 2 · B 1).
+const STARS = { S: 3, A: 2, B: 1 };
 export function encodeEvents(list) { return list.map((e) => `${e.up ? 'u' : 'd'}${e.lane}:${e.ms}`).join(','); }
 export function decodeEvents(s) {
   if (typeof s !== 'string' || s.length > 60000) return null;
@@ -32,5 +34,5 @@ export function verify(levelIndex0, proof) {
   if (!s.done) return { ok: false };
   // metric: misses + broken holds (lower is better; BIT PARK keeps metrics small)
   return { ok: true, metric: s.counts.MISS + s.holds.BREAK, score: Math.round(s.score), accuracy: +s.accuracy.toFixed(2), rank: s.rank, maxCombo: s.maxCombo,
-    cleared: s.cleared, lamp: s.lamp, gauge: +s.gauge.toFixed(2) };
+    cleared: s.cleared, lamp: s.lamp, gauge: +s.gauge.toFixed(2), stars: STARS[s.rank] || 0 };
 }

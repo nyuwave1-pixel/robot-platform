@@ -25,7 +25,7 @@ test('bot clears every stage and verify agrees on the score', () => {
     const { S, codes } = play(s.id, (S) => botInput(S));
     assert.ok(S.result.won, s.id);
     const v = verify(i, { inputs: encodeInputs(codes) });
-    assert.ok(v.ok, s.id); assert.equal(v.score, S.result.score); assert.equal(v.grade, S.result.grade);
+    assert.ok(v.ok, s.id); assert.equal(v.score, S.result.score); assert.equal(v.grade, S.result.grade); assert.equal(v.stars, { S: 3, A: 2, B: 1 }[v.grade] || 0, s.id);
   });
 });
 test('doing nothing loses all lives; verify refuses a lost run', () => {

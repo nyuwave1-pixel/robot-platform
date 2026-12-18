@@ -3,6 +3,8 @@
 import { newHole, shoot, settle, replayRound, HOLES, MAX_STROKES } from './logic.js';
 import { LEVELS } from './levels.js';
 
+// Stars are graded here, from the replay, so the portal never has to trust the number the page sends (S 3 · A 2 · B 1).
+const STARS = { S: 3, A: 2, B: 1 };
 export function replay(holeId, shots) {
   const S = newHole(holeId);
   for (const s of shots) { if (S.result) break; if (!shoot(S, s[0], s[1])) return null; settle(S); }
@@ -15,7 +17,7 @@ export function verify(levelIndex0, proof) {
   const S = replay(L.level, proof.shots);
   if (!S || !S.result || !S.result.holed || S.shots.length !== proof.shots.length) return { ok: false };
   const r = S.result;
-  return { ok: true, metric: r.strokes, strokes: r.strokes, par: r.par, grade: r.grade };
+  return { ok: true, metric: r.strokes, strokes: r.strokes, par: r.par, grade: r.grade, stars: STARS[r.grade] || 0 };
 }
 export { HOLES };
 

@@ -6,6 +6,8 @@ import { LEVELS } from './levels.js';
 
 const MAX_TICKS = 30 * 60 * 9;   // the longest night is 5 minutes + the boss; level-up pauses add ticks too
 
+// Stars are graded here, from the replay, so the portal never has to trust the number the page sends (S 3 · A 2 · B 1).
+const STARS = { S: 3, A: 2, B: 1 };
 export function replay(nightId, codes) {
   const S = newGame(nightId);
   for (const c of codes) if (!step(S, c)) break;
@@ -19,6 +21,6 @@ export function verify(levelIndex0, proof) {
   const S = replay(L.level, codes);
   if (!S.result) return { ok: false };
   const r = S.result;
-  return { ok: r.won, metric: r.won ? r.score : 0, won: r.won, score: r.score, grade: r.grade, kills: r.kills, level: r.level, seconds: r.seconds, hp: r.hp, evolved: r.evolved };
+  return { ok: r.won, metric: r.won ? r.score : 0, won: r.won, score: r.score, grade: r.grade, stars: r.won ? STARS[r.grade] || 0 : 0, kills: r.kills, level: r.level, seconds: r.seconds, hp: r.hp, evolved: r.evolved };
 }
 export { NIGHTS };

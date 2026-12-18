@@ -22,6 +22,7 @@ export function decodeInputs(s) {
   return masks;
 }
 
+// stars = podium place (1st 3 · 2nd 2 · 3rd 1), graded here from the replay — the page's own number is not trusted
 export function verify(levelIndex0, proof) {
   const L = LEVELS[levelIndex0]; if (!L || !proof || typeof proof !== 'object') return { ok: false };
   const masks = decodeInputs(proof.inputs); if (!masks) return { ok: false };
@@ -29,5 +30,5 @@ export function verify(levelIndex0, proof) {
   for (const m of masks) { raceTick(race, m); if (race.player.finished) break; }
   if (!race.player.finished) return { ok: false };
   const position = finishOrder(race).indexOf(race.player) + 1;
-  return { ok: true, metric: position, seconds: +(race.time).toFixed(2), bestLap: +race.player.bestLap.toFixed(2), ticks: race.tick, tick: TICK };
+  return { ok: true, metric: position, stars: Math.max(0, 4 - position), seconds: +(race.time).toFixed(2), bestLap: +race.player.bestLap.toFixed(2), ticks: race.tick, tick: TICK };
 }

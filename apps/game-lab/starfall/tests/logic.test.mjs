@@ -31,5 +31,6 @@ for (const st of STAGES) test(`bot run on ${st.id} verifies to the same result`,
   const v = verify(STAGES.indexOf(st), { inputs: encodeInputs(codes) });
   assert.ok(S.result, 'run ended');
   assert.equal(v.ok, S.result.won); if (S.result.won) assert.equal(v.metric, S.result.score);
+  assert.equal(v.stars, S.result.won ? ({ S: 3, A: 2, B: 1 }[S.result.grade] || 0) : 0);
   console.log(`  ${st.id}: won=${S.result.won} score=${S.result.score} grade=${S.result.grade} misses=${S.result.misses} bombs=${S.result.bombs} graze=${S.result.graze} ticks=${S.t} tokens=${encodeInputs(codes).split(',').length}`);
 });

@@ -7,7 +7,7 @@ import { LEVELS } from '../src/levels.js';
 test('a won mission verifies; tampered or unfinished proofs do not', () => {
   LEVELS.forEach((L, i) => {
     const S = bestRun(L.mission), proof = { actions: S.actions.join(',') }, r = verify(i, proof);
-    assert.equal(r.ok, true, L.id); assert.equal(r.metric, S.result.turns);
+    assert.equal(r.ok, true, L.id); assert.equal(r.metric, S.result.turns); assert.equal(r.stars, { S: 3, A: 2, B: 1 }[r.grade] || 0, L.id);
   });
   const good = bestRun('m1').actions.join(',');
   assert.equal(verify(0, { actions: good.split(',').slice(0, -1).join(',') }).ok, false, 'unfinished');

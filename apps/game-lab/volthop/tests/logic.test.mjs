@@ -19,7 +19,7 @@ test('input encoding round-trips and rejects junk', () => {
 test('every room has a stored solution that collects all cores, verify agrees, S within par', () => {
   ROOMS.forEach((r, i) => {
     const v = verify(i, { inputs: SOL[r.id] });
-    assert.ok(v.ok, r.id); assert.equal(v.cores, parse(r).cores.length, r.id); assert.equal(v.deaths, 0, r.id); assert.equal(v.grade, 'S', r.id);
+    assert.ok(v.ok, r.id); assert.equal(v.cores, parse(r).cores.length, r.id); assert.equal(v.deaths, 0, r.id); assert.equal(v.grade, 'S', r.id); assert.equal(v.stars, 3, r.id);
   });
 });
 test('replays are deterministic', () => {

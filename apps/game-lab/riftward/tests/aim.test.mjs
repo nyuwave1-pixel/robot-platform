@@ -85,8 +85,8 @@ test('verify replays aim tokens: same score as the live game, and the priority r
   assert.equal(verify(3, { actions: base.join(',') }).ok, true);
   // a thin l1 defence: the same build order ends differently under each priority, and verify reports each one
   const thin = (aim) => verify(0, { actions: ['b4.2a,b6.5a', aim, 'w,u4.2,w,u6.5,w,b4.5c,w,w'].filter(Boolean).join(',') });
-  assert.deepEqual(thin(''), { ok: true, metric: 1504, won: true, score: 1504, lives: 2, leaks: 16, kills: 48, grade: 'C' });
-  assert.deepEqual(thin('t4.2w,t6.5w'), { ok: true, metric: 1819, won: true, score: 1819, lives: 5, leaks: 13, kills: 51, grade: 'C' });
+  assert.deepEqual(thin(''), { ok: true, metric: 1504, won: true, score: 1504, lives: 2, leaks: 16, kills: 48, grade: 'C', stars: 0 });
+  assert.deepEqual(thin('t4.2w,t6.5w'), { ok: true, metric: 1819, won: true, score: 1819, lives: 5, leaks: 13, kills: 51, grade: 'C', stars: 0 });
   assert.equal(thin('t4.2s,t6.5s').ok, false); assert.equal(thin('t4.2l,t6.5l').ok, false);
   assert.deepEqual(thin('t4.2w,t4.2f,t6.5l,t6.5f'), thin(''), 'switching back to "first" is the v1 rule again');
   // illegal aim tokens void the proof
