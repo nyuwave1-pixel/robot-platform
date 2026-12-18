@@ -58,9 +58,21 @@ export class WorldScene extends Phaser.Scene {
 
   constructor() { super("world"); }
 
-  // pixelcore 로 만든 직업 스프라이트 (tools/pixelcore). 못 불러오면 makeTextures 의 코드 그림이 대신한다
+  // pixelcore 로 만든 스프라이트 (tools/pixelcore). 못 불러오면 makeTextures 의 코드 그림이 대신한다
+  private static readonly SPRITES = [
+    ...Object.keys(CLASSES).map((id) => `hero_${id}`),
+    ...Object.keys(MONSTERS).map((id) => `mon_${id}`),
+    ...WORLD_BOSSES.map((b) => `boss_${b.id}`),
+    ...PETS.map((p) => `pet_${p.id}`),
+  ];
   preload() {
-    for (const id of Object.keys(CLASSES)) this.load.image(`hero_${id}`, `/sprites/hero_${id}.png`);
+    for (const key of WorldScene.SPRITES) this.load.image(key, `/sprites/${key}.png`);
+  }
+  /** 불러온 픽셀 스프라이트가 있으면 선명하게(NEAREST) 두고 true — 코드 그림을 건너뛴다 */
+  private loaded(key: string) {
+    if (!this.textures.exists(key)) return false;
+    this.textures.get(key).setFilter(Phaser.Textures.FilterMode.NEAREST);
+    return true;
   }
 
   create() {
@@ -127,7 +139,7 @@ export class WorldScene extends Phaser.Scene {
   private makeTextures() {
     const g = this.make.graphics({}, false);
     for (const c of Object.values(CLASSES)) {
-      if (this.textures.exists(`hero_${c.id}`)) { this.textures.get(`hero_${c.id}`).setFilter(Phaser.Textures.FilterMode.NEAREST); continue; }
+      if (this.loaded(`hero_${c.id}`)) continue;
       g.clear();
       g.fillStyle(0x000000, 0.25).fillEllipse(24, 60, 30, 9);
       g.fillStyle(0x2b2b3a).fillRoundedRect(15, 42, 7, 16, 3).fillRoundedRect(26, 42, 7, 16, 3); // 다리
@@ -148,6 +160,7 @@ export class WorldScene extends Phaser.Scene {
     }
     // 몬스터 (부드러운 덩어리 + 눈)
     for (const m of Object.values(MONSTERS)) {
+      if (this.loaded(`mon_${m.id}`)) continue;
       g.clear();
       g.fillStyle(0x000000, 0.25).fillEllipse(30, 50, 40, 10);
       g.fillStyle(shade(m.color, 0.75)).fillEllipse(30, 34, 46, 34);
@@ -160,6 +173,7 @@ export class WorldScene extends Phaser.Scene {
     }
     // 월드 보스 (크고 위압적인 덩어리 + 뿔 + 빛나는 눈)
     for (const b of WORLD_BOSSES) {
+      if (this.loaded(`boss_${b.id}`)) continue;
       g.clear();
       g.fillStyle(0x000000, 0.3).fillEllipse(80, 150, 130, 26);
       g.fillStyle(shade(b.color, 0.55)).fillEllipse(80, 100, 140, 104);
@@ -175,6 +189,7 @@ export class WorldScene extends Phaser.Scene {
     }
     // 펫 (작고 동그란 몸 + 귀 + 눈, 종류별 색)
     for (const p of PETS) {
+      if (this.loaded(`pet_${p.id}`)) continue;
       g.clear();
       g.fillStyle(0x000000, 0.28).fillEllipse(20, 37, 26, 7);
       g.fillStyle(shade(p.color, 0.75)).fillTriangle(8, 14, 11, 2, 17, 12).fillTriangle(32, 14, 29, 2, 23, 12);

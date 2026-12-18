@@ -11,23 +11,30 @@ ETERNAL WORLD 개발에 쓰는 AI 도구 10종 (BEAUTY LIFE 와 같은 묶음). 
 | 2 | [Game-Anything](https://github.com/HKUDS/Game-Anything) | MIT | 이벤트용 미니게임을 별도 폴더에서 만들어 볼 때: `npx --yes game-anything@latest init` → `npx --no-install ga serve <이름>` | 설치 없음 (npx) |
 | 3 | [Godot AI](https://github.com/hi-godot/godot-ai) | MIT | **Godot 전용**. 이 게임은 웹(Phaser) + Unity 라 해당 없음 | — |
 | 4 | [raea](https://github.com/shinyobjectz/raea) | FSL-1.1-ALv2 (도구 사용은 자유, 경쟁 제품 재배포 금지) | 홍보 영상·컷신 렌더. `raea guide` 로 작업 기준 확인 | `ai` 단계 (DirectX 12/Vulkan GPU) |
-| 5 | [pixelcore](https://github.com/xikhar/pixelcore) | MIT | 웹 클라이언트 픽셀 스프라이트. 아래 "직업 스프라이트" 참고 | 저장소에 포함 |
+| 5 | [pixelcore](https://github.com/xikhar/pixelcore) | MIT | 웹 클라이언트 픽셀 스프라이트 (직업 · 몬스터 · 보스 · 펫). 아래 "픽셀 스프라이트" 참고 | 저장소에 포함 |
 | 6 | [Sculta](https://github.com/wrong-nebula/sculta) | GPL-3.0-or-later (도구. 만든 모델에는 적용 안 됨) | Unity 지형 장식 3D 모델. 아래 "Unity 장식 모델" 참고 | 저장소에 포함 (`.mcp.json`, npx) |
 | 7 | [Blender MCP](https://github.com/ahujasid/mcp-for-blender) (커뮤니티, 공식 아님) | GPL-3.0-or-later (일부 MIT) | Claude 가 Blender 를 직접 조작해 모델 수정. Blender 를 켜 둔 상태에서 사용 | `ai` 단계 (`uvx mcp-for-blender setup`) |
 | 8 | [Just Add Z](https://github.com/lurkar/just-add-z) | MIT | `/3d` 스튜디오: FBX/GLB 열기, Mixamo 동작 붙이기 (Unity 캐릭터 애니메이션). **Windows 10/11 정식** | `ai` 단계 (Claude Code 플러그인) |
 | 9 | [MengTo Skills](https://github.com/MengTo/Skills) | MIT | 웹 게임 스킬 3종: build-game-audio-feedback · test-playable-web-games · ship-web-games | 저장소에 포함 |
 | 10 | [ACE-Step 1.5](https://github.com/ACE-Step/ACE-Step-1.5) | MIT (모델 가중치는 HuggingFace 카드 따름. 생성물 상업 이용 가능) | 배경음악. 아래 "BGM" 참고 | `ai` 단계 (`tools/ace-step`, NVIDIA GPU 권장) |
 
-## 직업 스프라이트 (pixelcore)
+## 픽셀 스프라이트 (pixelcore)
 
-`client/public/sprites/hero_<직업>.png` (50×66, 실제 픽셀 25×33 을 2배). 원본 페이지는 `tools/pixelcore/heroes.js`.
+`client/public/sprites/` — 실제 픽셀을 2배로 키운 PNG. 원본 페이지는 `tools/pixelcore/` 의 `heroes.js` (직업 4) 와 `creatures.js` (몬스터 12 · 월드 보스 3 · 펫 6, `?set=mon|boss|pet`).
+
+| 묶음 | 칸 (실제 픽셀) | 텍스처 | 방향 |
+|---|---|---|---|
+| hero | 25×33 | 50×66 | 오른쪽 (몬스터를 봄) |
+| mon · boss | 30×28 · 80×80 | 60×56 · 160×160 | 왼쪽 (주인공을 봄) |
+| pet | 20×20 | 40×40 | 오른쪽 |
 
 ```bash
 S=.claude/skills/pixelcore
-node $S/scripts/new-project.mjs /tmp/ew_heroes --kind character && cp tools/pixelcore/heroes.js /tmp/ew_heroes/main.js
-(cd /tmp/ew_heroes && node $OLDPWD/$S/scripts/shot.mjs index.html --out shots/h1.png --view final,depth --scale 1 --t 0)
-python3 tools/pixelcore/cutout.py /tmp/ew_heroes/shots/h1.png /tmp/ew_heroes/shots/h1_depth.png client/public/sprites warrior mage ranger assassin
+node $S/scripts/new-project.mjs /tmp/ew_px --kind character && cp tools/pixelcore/creatures.js /tmp/ew_px/main.js
+(cd /tmp/ew_px && node $OLDPWD/$S/scripts/shot.mjs "index.html?set=mon" --out shots/mon.png --view final,depth --scale 1 --t 0)
+python3 tools/pixelcore/cutout.py /tmp/ew_px/shots/mon.png /tmp/ew_px/shots/mon_depth.png client/public/sprites mon 30 28 keep slime boar goblin wolf treant shade_archer cave_bat kobold golem frost_wolf ice_troll frost_wyrm
 ```
+직업은 `heroes.js` 를 main.js 로 두고 `cutout.py … hero 25 33 flip warrior mage ranger assassin`. id 순서는 각 페이지의 목록과 같아야 한다.
 스프라이트를 못 불러오면 `WorldScene.makeTextures` 의 코드 그림이 대신 쓰인다.
 
 ## Unity 장식 모델 (Sculta)
