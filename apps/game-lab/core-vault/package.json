@@ -1,0 +1,10 @@
+{
+  "name": "game-lab-core-vault",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server 5181",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

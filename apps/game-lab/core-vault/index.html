@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>CORE VAULT — BIT PARK GAME LAB</title>
+  <link rel="stylesheet" href="src/style.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <canvas id="c" aria-label="CORE VAULT 게임 화면"></canvas>
+  <div id="flash" aria-hidden="true"></div>
+  <div class="hud" aria-live="polite">
+    <span id="h-floor"></span><span id="h-hearts" class="hearts"></span><span id="h-cores"></span><span id="h-time"></span><span id="h-pulse"></span>
+  </div>
+  <p id="h-hint" class="hint" aria-live="polite"></p>
+  <canvas id="map" width="180" height="180" aria-hidden="true"></canvas>
+  <div class="crosshair" aria-hidden="true"></div>
+  <button id="pulse-btn" type="button" aria-label="펄스 (파수꾼 기절)">PULSE</button>
+  <section id="overlay" role="dialog" aria-modal="true" aria-labelledby="ov-t">
+    <div class="card">
+      <h1 id="ov-t">CORE VAULT</h1>
+      <p id="ov-p"></p>
+      <div id="ov-b" class="buttons"></div>
+      <p class="keys">WASD 이동 · Shift 달리기 · 마우스 둘러보기 · Space/클릭 펄스 · M 소리 · 휴대폰: 왼쪽 이동, 오른쪽 둘러보기</p>
+      <p class="credit">BIT PARK 오리지널 · 던전 생성기 Dungeon Forge(MIT) · 해골 모델 KayKit(CC0) · <a href="THIRD_PARTY.md" target="_blank" rel="noopener">출처</a></p>
+    </div>
+  </section>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

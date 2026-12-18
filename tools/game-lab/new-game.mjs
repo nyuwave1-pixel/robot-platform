@@ -28,7 +28,7 @@ export function listGames() {
 
 export function writeIndex() {
   const games = listGames();
-  const rows = games.map((g) => `| ${g.name} | ${g.genre} | ${g.status} | \`${g.dir}\` | ${g.summary} | ${(g.learnedFrom || []).join(', ') || '—'} |`);
+  const rows = games.map((g) => `| ${g.name} | ${g.genre} | ${g.status} | \`${g.dir}\` | ${g.summary} | ${(g.learnedFrom || []).map((x) => x.repo || x).join(', ') || '—'} |`);
   mkdirSync(dirname(INDEX), { recursive: true });
   writeFileSync(INDEX, `# 장르 게임 랩 — 하부 섹션 목록
 
