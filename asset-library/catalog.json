@@ -2591,6 +2591,620 @@
       "shippable": false
     },
     {
+      "id": "BP-CHR-000039",
+      "name": "Bat (Cute Animated Monsters)",
+      "category": "CHR",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Quaternius",
+      "sourceUrl": "https://quaternius.com/packs/cutemonsters.html",
+      "origin": "free-library",
+      "games": [
+        "bitpark-portal"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "profile-avatar",
+        "store"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Cute Animated Monsters by Quaternius (CC0)"
+      },
+      "stats": {
+        "tris": 1200,
+        "textureMax": 128,
+        "rig": "generic",
+        "bones": 15,
+        "clips": [
+          "HitRecieve",
+          "Idle"
+        ],
+        "lods": [],
+        "size": [
+          3.2063,
+          1.754,
+          1.417
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "bitpark-portal",
+          "path": "public/media/bp/3d/avatars/Bat.glb",
+          "format": "glb",
+          "bytes": 108620,
+          "sha256": "398bd164cd1fbab12d75ea6ed6beda3a57c42bfec7c38f98e597b6d013dd17f1",
+          "committed": true
+        }
+      ],
+      "previews": [
+        "previews/BP-CHR-000039.png"
+      ],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-CHR-000040",
+      "name": "Bee (Cute Animated Monsters)",
+      "category": "CHR",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Quaternius",
+      "sourceUrl": "https://quaternius.com/packs/cutemonsters.html",
+      "origin": "free-library",
+      "games": [
+        "bitpark-portal"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "profile-avatar",
+        "store"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Cute Animated Monsters by Quaternius (CC0)"
+      },
+      "stats": {
+        "tris": 1492,
+        "textureMax": 128,
+        "rig": "generic",
+        "bones": 9,
+        "clips": [
+          "HitRecieve",
+          "Idle"
+        ],
+        "lods": [],
+        "size": [
+          2.8901,
+          1.8972,
+          1.4854
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "bitpark-portal",
+          "path": "public/media/bp/3d/avatars/Bee.glb",
+          "format": "glb",
+          "bytes": 119468,
+          "sha256": "73af699bf2c59555c69e9d8f118baade2ddc340e991483c805faa00f680f566c",
+          "committed": true
+        }
+      ],
+      "previews": [
+        "previews/BP-CHR-000040.png"
+      ],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-CHR-000041",
+      "name": "Skull (Cute Animated Monsters)",
+      "category": "CHR",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Quaternius",
+      "sourceUrl": "https://quaternius.com/packs/cutemonsters.html",
+      "origin": "free-library",
+      "games": [
+        "bitpark-portal"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "profile-avatar",
+        "store"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Cute Animated Monsters by Quaternius (CC0)"
+      },
+      "stats": {
+        "tris": 450,
+        "textureMax": 128,
+        "rig": "generic",
+        "bones": 5,
+        "clips": [
+          "Dance",
+          "HitRecieve",
+          "Idle",
+          "Jump",
+          "Walk",
+          "Yes"
+        ],
+        "lods": [],
+        "size": [
+          1.4609,
+          1.5501,
+          1.4648
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "bitpark-portal",
+          "path": "public/media/bp/3d/avatars/Skull.glb",
+          "format": "glb",
+          "bytes": 80212,
+          "sha256": "eb3b568cc3b5d8160c62d594b8fd528b9607e888120d79042a85647655cb92cf",
+          "committed": true
+        }
+      ],
+      "previews": [
+        "previews/BP-CHR-000041.png"
+      ],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-CHR-000042",
+      "name": "Tree (Cute Animated Monsters)",
+      "category": "CHR",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Quaternius",
+      "sourceUrl": "https://quaternius.com/packs/cutemonsters.html",
+      "origin": "free-library",
+      "games": [
+        "bitpark-portal"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "profile-avatar",
+        "store"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Cute Animated Monsters by Quaternius (CC0)"
+      },
+      "stats": {
+        "tris": 1368,
+        "textureMax": 128,
+        "rig": "generic",
+        "bones": 7,
+        "clips": [
+          "Dance",
+          "HitRecieve",
+          "Idle",
+          "Jump",
+          "Walk",
+          "Yes"
+        ],
+        "lods": [],
+        "size": [
+          2.8114,
+          2.846,
+          1.7269
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "bitpark-portal",
+          "path": "public/media/bp/3d/avatars/Tree.glb",
+          "format": "glb",
+          "bytes": 146220,
+          "sha256": "40a0b46a18bcc35e9f5b5d0c84643499dfd5a3a85d4177027025a30334fab07b",
+          "committed": true
+        }
+      ],
+      "previews": [
+        "previews/BP-CHR-000042.png"
+      ],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-CHR-000043",
+      "name": "Alien_Tall (Cute Animated Monsters)",
+      "category": "CHR",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Quaternius",
+      "sourceUrl": "https://quaternius.com/packs/cutemonsters.html",
+      "origin": "free-library",
+      "games": [
+        "bitpark-portal"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "profile-avatar",
+        "store"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Cute Animated Monsters by Quaternius (CC0)"
+      },
+      "stats": {
+        "tris": 1592,
+        "textureMax": 128,
+        "rig": "generic",
+        "bones": 5,
+        "clips": [
+          "Dance",
+          "HitRecieve",
+          "Idle",
+          "Jump",
+          "Walk",
+          "Yes"
+        ],
+        "lods": [],
+        "size": [
+          2.0295,
+          2.1077,
+          1.5746
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "bitpark-portal",
+          "path": "public/media/bp/3d/avatars/Alien_Tall.glb",
+          "format": "glb",
+          "bytes": 114044,
+          "sha256": "7fd75973f2589937fb7e8acca1c7f35278411d83348220fae9bde5086f13d833",
+          "committed": true
+        }
+      ],
+      "previews": [
+        "previews/BP-CHR-000043.png"
+      ],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-CHR-000044",
+      "name": "GreenDemon (Cute Animated Monsters)",
+      "category": "CHR",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Quaternius",
+      "sourceUrl": "https://quaternius.com/packs/cutemonsters.html",
+      "origin": "free-library",
+      "games": [
+        "bitpark-portal"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "profile-avatar",
+        "store"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Cute Animated Monsters by Quaternius (CC0)"
+      },
+      "stats": {
+        "tris": 1280,
+        "textureMax": 128,
+        "rig": "generic",
+        "bones": 7,
+        "clips": [
+          "Dance",
+          "HitRecieve",
+          "Idle",
+          "Jump",
+          "Walk",
+          "Yes"
+        ],
+        "lods": [],
+        "size": [
+          1.6843,
+          1.6243,
+          1.417
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "bitpark-portal",
+          "path": "public/media/bp/3d/avatars/GreenDemon.glb",
+          "format": "glb",
+          "bytes": 127108,
+          "sha256": "fcd6ebf530c0bcff0c5674185cd9fc3ae0cb783b89e29cbe364d9464fc536e6c",
+          "committed": true
+        }
+      ],
+      "previews": [
+        "previews/BP-CHR-000044.png"
+      ],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-CHR-000045",
+      "name": "Cthulhu (Cute Animated Monsters)",
+      "category": "CHR",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Quaternius",
+      "sourceUrl": "https://quaternius.com/packs/cutemonsters.html",
+      "origin": "free-library",
+      "games": [
+        "bitpark-portal"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "profile-avatar",
+        "store"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Cute Animated Monsters by Quaternius (CC0)"
+      },
+      "stats": {
+        "tris": 1576,
+        "textureMax": 128,
+        "rig": "generic",
+        "bones": 16,
+        "clips": [
+          "HitRecieve",
+          "Idle"
+        ],
+        "lods": [],
+        "size": [
+          3.2063,
+          1.5648,
+          1.4899
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "bitpark-portal",
+          "path": "public/media/bp/3d/avatars/Cthulhu.glb",
+          "format": "glb",
+          "bytes": 122380,
+          "sha256": "49a841f4247d052b22642022763bed621019c8be196d57b5faf54fc8242cf303",
+          "committed": true
+        }
+      ],
+      "previews": [
+        "previews/BP-CHR-000045.png"
+      ],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-CHR-000046",
+      "name": "Demon (Cute Animated Monsters)",
+      "category": "CHR",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Quaternius",
+      "sourceUrl": "https://quaternius.com/packs/cutemonsters.html",
+      "origin": "free-library",
+      "games": [
+        "bitpark-portal"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "profile-avatar",
+        "store"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Cute Animated Monsters by Quaternius (CC0)"
+      },
+      "stats": {
+        "tris": 1640,
+        "textureMax": 128,
+        "rig": "generic",
+        "bones": 7,
+        "clips": [
+          "Dance",
+          "HitRecieve",
+          "Idle",
+          "Jump",
+          "Walk",
+          "Yes"
+        ],
+        "lods": [],
+        "size": [
+          1.9781,
+          1.6243,
+          1.417
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "bitpark-portal",
+          "path": "public/media/bp/3d/avatars/Demon.glb",
+          "format": "glb",
+          "bytes": 144960,
+          "sha256": "1a7b7864bc0805e6f827853ea1be4d5d662f79ebdb1aff8e7d93310a488c4d65",
+          "committed": true
+        }
+      ],
+      "previews": [
+        "previews/BP-CHR-000046.png"
+      ],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
+      "id": "BP-CHR-000047",
+      "name": "YellowDragon (Cute Animated Monsters)",
+      "category": "CHR",
+      "profile": "",
+      "stage": "approved",
+      "approval": "approved",
+      "approvedBy": "existing ledger",
+      "author": "Quaternius",
+      "sourceUrl": "https://quaternius.com/packs/cutemonsters.html",
+      "origin": "free-library",
+      "games": [
+        "bitpark-portal"
+      ],
+      "platforms": [
+        "web",
+        "mobile",
+        "pc"
+      ],
+      "tags": [
+        "monster",
+        "cute",
+        "stylized",
+        "profile-avatar",
+        "store"
+      ],
+      "license": {
+        "spdx": "CC0-1.0",
+        "decision": "allow",
+        "attribution": false,
+        "text": "Cute Animated Monsters by Quaternius (CC0)"
+      },
+      "stats": {
+        "tris": 1592,
+        "textureMax": 128,
+        "rig": "generic",
+        "bones": 17,
+        "clips": [
+          "HitRecieve",
+          "Idle"
+        ],
+        "lods": [],
+        "size": [
+          3.2063,
+          1.6469,
+          1.417
+        ]
+      },
+      "files": [
+        {
+          "role": "other-repo",
+          "repo": "bitpark-portal",
+          "path": "public/media/bp/3d/avatars/YellowDragon.glb",
+          "format": "glb",
+          "bytes": 139292,
+          "sha256": "9ad9088c609f1f0b56db0af50ff76bbea239f8d220d102b94aabaa4b32fc3732",
+          "committed": true
+        }
+      ],
+      "previews": [
+        "previews/BP-CHR-000047.png"
+      ],
+      "version": 1,
+      "blockers": [],
+      "shippable": true
+    },
+    {
       "id": "BP-ENV-000001",
       "name": "SPECIAL SOLDIER world pack (53 procedural models)",
       "category": "ENV",
