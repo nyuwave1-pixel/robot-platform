@@ -65,14 +65,35 @@ export class WorldScene extends Phaser.Scene {
     ...WORLD_BOSSES.map((b) => `boss_${b.id}`),
     ...PETS.map((p) => `pet_${p.id}`),
   ];
+  /** 한 칸 크기: 시트는 4칸 가로 — 0 쉼 · 1 들숨 · 2 공격 준비 · 3 공격 (tools/pixelcore/cutout.py) */
+  private static readonly CELL: Record<string, [number, number]> = { hero: [50, 66], mon: [60, 56], boss: [160, 160], pet: [40, 40] };
   preload() {
-    for (const key of WorldScene.SPRITES) this.load.image(key, `/sprites/${key}.png`);
+    for (const key of WorldScene.SPRITES) {
+      const [frameWidth, frameHeight] = WorldScene.CELL[key.slice(0, key.indexOf("_"))];
+      this.load.spritesheet(key, `/sprites/${key}.png`, { frameWidth, frameHeight });
+    }
   }
-  /** 불러온 픽셀 스프라이트가 있으면 선명하게(NEAREST) 두고 true — 코드 그림을 건너뛴다 */
+  /** 불러온 픽셀 시트가 있으면 선명하게(NEAREST) 두고 숨쉬기 · 공격 동작을 만든 뒤 true — 코드 그림을 건너뛴다 */
   private loaded(key: string) {
     if (!this.textures.exists(key)) return false;
     this.textures.get(key).setFilter(Phaser.Textures.FilterMode.NEAREST);
+    if (!this.anims.exists(`${key}_idle`)) {
+      this.anims.create({ key: `${key}_idle`, frames: this.anims.generateFrameNumbers(key, { frames: [0, 1] }), frameRate: 1.6, repeat: -1 });
+      this.anims.create({ key: `${key}_atk`, frames: this.anims.generateFrameNumbers(key, { frames: [2, 3, 3, 0] }), frameRate: 14 });
+    }
     return true;
+  }
+  /** 숨쉬는 스프라이트 (코드 그림이면 동작 없이 정지) */
+  private sprite(x: number, y: number, tex: string) {
+    const s = this.add.sprite(x, y, tex);
+    if (this.anims.exists(`${tex}_idle`)) s.play({ key: `${tex}_idle`, startFrame: Phaser.Math.Between(0, 1) });
+    return s;
+  }
+  /** 공격 동작 한 번 → 다시 숨쉬기 */
+  private attack(o: Phaser.GameObjects.GameObject | undefined) {
+    if (!(o instanceof Phaser.GameObjects.Sprite)) return;
+    const k = o.texture.key;
+    if (this.anims.exists(`${k}_atk`)) o.play(`${k}_atk`).chain(`${k}_idle`);
   }
 
   create() {
@@ -298,7 +319,7 @@ export class WorldScene extends Phaser.Scene {
     this.hero.setPosition(center.x - 50, center.y + 10).setDepth(center.y + 10);
     // 함께하는 펫: 캐릭터 옆에서 따라다니며 통통 튄다
     if (self.pet && PET_MAP[self.pet]) {
-      const pet = this.add.image(-30, 6, `pet_${self.pet}`).setOrigin(0.5, 0.9);
+      const pet = this.sprite(-30, 6, `pet_${self.pet}`).setOrigin(0.5, 0.9);
       this.hero.add(pet);
       this.tweens.add({ targets: pet, y: 0, duration: 380 + Math.random() * 120, yoyo: true, repeat: -1, ease: "Sine.easeInOut" });
     }
@@ -398,7 +419,7 @@ export class WorldScene extends Phaser.Scene {
       return;
     }
     const def = WORLD_BOSS_MAP[b.bossId];
-    const img = this.add.image(0, 0, `boss_${b.bossId}`).setOrigin(0.5, 0.92);
+    const img = this.sprite(0, 0, `boss_${b.bossId}`).setOrigin(0.5, 0.92);
     const name = this.add.text(0, -170, `${b.name}  Lv.${b.level}`, { fontFamily: "Noto Sans KR", fontStyle: "800", fontSize: "16px", color: "#ffd0d0", stroke: "#000", strokeThickness: 5 }).setResolution(DPR).setOrigin(0.5);
     this.bossHp = this.add.graphics();
     this.target = this.add.container(center.x + 50, center.y + 10, [img, this.bossHp, name]).setDepth(center.y + 10);
@@ -424,7 +445,7 @@ export class WorldScene extends Phaser.Scene {
           });
         }
         // 가끔 보스의 광역 공격 연출
-        if (Math.random() < 0.12) this.fx.bossSlam({ x: tg.x, y: tg.y });
+        if (Math.random() < 0.12) { this.attack(img); this.fx.bossSlam({ x: tg.x, y: tg.y }); }
       },
     });
   }
@@ -436,7 +457,7 @@ export class WorldScene extends Phaser.Scene {
   }
 
   private unit(tex: string, name: string, sub: string, color: string) {
-    const img = this.add.image(0, 0, tex).setOrigin(0.5, 0.92);
+    const img = this.sprite(0, 0, tex).setOrigin(0.5, 0.92);
     const label = this.add.text(0, -img.height * 0.92 - 10, name, { fontFamily: "Noto Sans KR", fontSize: "13px", color, stroke: "#000", strokeThickness: 4 }).setResolution(DPR).setOrigin(0.5);
     const lv = this.add.text(0, -img.height * 0.92 + 4, sub, { fontFamily: "Noto Sans KR", fontSize: "10px", color: "#cfd6ff", stroke: "#000", strokeThickness: 3 }).setResolution(DPR).setOrigin(0.5);
     return this.add.container(0, 0, [img, label, lv]);
@@ -444,10 +465,12 @@ export class WorldScene extends Phaser.Scene {
 
   private bob(o: Phaser.GameObjects.Container) {
     const img = o.list[0] as Phaser.GameObjects.Image;
+    if (img instanceof Phaser.GameObjects.Sprite && img.anims.isPlaying) return;   // 시트가 숨쉬고 있다
     this.tweens.add({ targets: img, scaleY: 1.04, y: -1, duration: 700 + Math.random() * 300, yoyo: true, repeat: -1, ease: "Sine.easeInOut" });
   }
 
   private lunge(o: Phaser.GameObjects.Container, f: number) {
+    this.attack(o.list[0]);
     this.tweens.add({ targets: o, x: o.x + 16 * f, y: o.y - 6 * f, duration: 90, yoyo: true, ease: "Quad.easeOut" });
   }
 

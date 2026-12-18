@@ -20,22 +20,22 @@ ETERNAL WORLD 개발에 쓰는 AI 도구 10종 (BEAUTY LIFE 와 같은 묶음). 
 
 ## 픽셀 스프라이트 (pixelcore)
 
-`client/public/sprites/` — 실제 픽셀을 2배로 키운 PNG. 원본 페이지는 `tools/pixelcore/` 의 `heroes.js` (직업 4) 와 `creatures.js` (몬스터 12 · 월드 보스 3 · 펫 6, `?set=mon|boss|pet`).
+`client/public/sprites/` — 실제 픽셀을 2배로 키운 PNG. 한 장이 **4칸 가로 시트**: 0 쉼 · 1 들숨 · 2 공격 준비 · 3 공격. 게임은 0↔1 을 숨쉬기로 반복하고, 공격 때 2→3→0 을 한 번 튼다 (영웅은 때릴 때마다, 월드 보스는 내려찍기 때). 원본 페이지는 `tools/pixelcore/` 의 `heroes.js` (직업 4) 와 `creatures.js` (몬스터 12 · 월드 보스 3 · 펫 6, `?set=mon|boss|pet`). 프레임은 `&f=0..3` 으로 고른다.
 
-| 묶음 | 칸 (실제 픽셀) | 텍스처 | 방향 |
+| 묶음 | 칸 (실제 픽셀) | 한 칸 텍스처 | 방향 |
 |---|---|---|---|
 | hero | 25×33 | 50×66 | 오른쪽 (몬스터를 봄) |
 | mon · boss | 30×28 · 80×80 | 60×56 · 160×160 | 왼쪽 (주인공을 봄) |
 | pet | 20×20 | 40×40 | 오른쪽 |
 
 ```bash
-S=.claude/skills/pixelcore
-node $S/scripts/new-project.mjs /tmp/ew_px --kind character && cp tools/pixelcore/creatures.js /tmp/ew_px/main.js
-(cd /tmp/ew_px && node $OLDPWD/$S/scripts/shot.mjs "index.html?set=mon" --out shots/mon.png --view final,depth --scale 1 --t 0)
-python3 tools/pixelcore/cutout.py /tmp/ew_px/shots/mon.png /tmp/ew_px/shots/mon_depth.png client/public/sprites mon 30 28 keep slime boar goblin wolf treant shade_archer cave_bat kobold golem frost_wolf ice_troll frost_wyrm
+S=$PWD/.claude/skills/pixelcore P=/tmp/ew_px
+node $S/scripts/new-project.mjs $P --kind character && cp tools/pixelcore/creatures.js $P/main.js
+for f in 0 1 2 3; do (cd $P && node $S/scripts/shot.mjs "index.html?set=mon&f=$f" --out shots/mon_f$f.png --view final,depth --scale 1 --t 0); done
+python3 tools/pixelcore/cutout.py $P/shots/mon client/public/sprites mon 30 28 keep slime boar goblin wolf treant shade_archer cave_bat kobold golem frost_wolf ice_troll frost_wyrm
 ```
-직업은 `heroes.js` 를 main.js 로 두고 `cutout.py … hero 25 33 flip warrior mage ranger assassin`. id 순서는 각 페이지의 목록과 같아야 한다.
-스프라이트를 못 불러오면 `WorldScene.makeTextures` 의 코드 그림이 대신 쓰인다.
+직업은 `heroes.js` 를 main.js 로 두고 `cutout.py $P/shots/hero … hero 25 33 flip warrior mage ranger assassin`. id 순서는 각 페이지의 목록과 같아야 한다.
+스프라이트를 못 불러오면 `WorldScene.makeTextures` 의 코드 그림이 대신 쓰인다 (동작 없이 위아래로만 흔들림).
 
 ## Unity 장식 모델 (Sculta)
 
