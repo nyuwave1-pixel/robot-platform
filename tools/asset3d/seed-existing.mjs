@@ -12,6 +12,12 @@ const SS_LEDGER = 'apps/special-soldier/docs/ASSET_LICENSES.md';
 const UNITY_LEDGER = 'apps/unity-studio/ASSET_LICENSES.md';
 const TEAMUP_LEDGER = 'bitpark-portal:public/team-up/assets/chars/LICENSE.txt';
 
+// Paid 3D profile avatars sold in the portal store (shop_items avatar_tu*, 2026-12-18): 9 more characters of the same CC0
+// pack, converted to GLB. `portalId` is the id the portal's own ledger (content/assets3d/registry.json) and the shop rows'
+// data.model use; this library numbers them itself.
+const AVATAR_LEDGER = 'bitpark-portal:public/media/bp/3d/avatars/LICENSE.txt';
+const AVATARS = [['Bat', 'BP-CHR-000013'], ['Bee', 'BP-CHR-000014'], ['Skull', 'BP-CHR-000015'], ['Tree', 'BP-CHR-000016'], ['Alien_Tall', 'BP-CHR-000017'],
+  ['GreenDemon', 'BP-CHR-000018'], ['Cthulhu', 'BP-CHR-000019'], ['Demon', 'BP-CHR-000020'], ['YellowDragon', 'BP-CHR-000021']];
 const TEAMUP = ['Alien', 'Cactus', 'Chicken', 'Crab', 'Cyclops', 'Deer', 'Ghost', 'Mushroom', 'Panda', 'Penguin', 'Pig', 'Yeti'];
 const HF = [['', 'Squad operator'], ['_guard', 'Guard'], ['_assault', 'Assault'], ['_sniper', 'Sniper'], ['_heavy', 'Heavy'], ['_elite', 'Elite'], ['_boss', 'Boss']];
 
@@ -56,6 +62,13 @@ const seeds = [
     license: { id: 'CC0-1.0', verifiedFrom: 'https://quaternius.com/packs/cutemonsters.html', credit: 'Cute Animated Monsters by Quaternius (CC0)' },
     origin: 'free-library', site: 'Quaternius', pageUrl: 'https://quaternius.com/packs/cutemonsters.html', author: 'Quaternius',
     games: ['team-up'], tags: ['monster', 'cute', 'stylized', 'avatar-candidate'], status: 'approved', ledger: TEAMUP_LEDGER, rig: 'generic',
+  })),
+  ...AVATARS.map(([n, portalId]) => ({
+    repo: 'bitpark-portal', file: `public/media/bp/3d/avatars/${n}.glb`, category: 'CHR', name: `${n} (Cute Animated Monsters)`,
+    license: { id: 'CC0-1.0', verifiedFrom: 'https://opengameart.org/content/textured-cute-monster-pack', credit: 'Cute Animated Monsters by Quaternius (CC0)' },
+    origin: 'free-library', site: 'Quaternius', pageUrl: 'https://quaternius.com/packs/cutemonsters.html', author: 'Quaternius',
+    games: ['bitpark-portal'], tags: ['monster', 'cute', 'stylized', 'profile-avatar', 'store'], status: 'approved', ledger: AVATAR_LEDGER, rig: 'generic',
+    note: `paid 3D profile avatar in the portal store; portal ledger id ${portalId} (owner approval 2026-12-18)`,
   })),
   ...['trophy_gold', 'trophy_neon'].map((n) => ({
     repo: 'bitpark-portal', file: `public/media/bp/3d/${n}.glb`, category: 'ITM', name: `Store 3D trophy (${n.split('_')[1]})`,

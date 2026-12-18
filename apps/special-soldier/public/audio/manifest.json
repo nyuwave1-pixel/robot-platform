@@ -1,0 +1,172 @@
+{
+ "files": {
+  "shot": "shot",
+  "explosion": "explosion",
+  "heli": "heli",
+  "battle": "battle",
+  "step_concrete": [
+   "step_concrete1",
+   "step_concrete2",
+   "step_concrete3",
+   "step_concrete4"
+  ],
+  "step_gravel": [
+   "step_gravel1",
+   "step_gravel2",
+   "step_gravel3",
+   "step_gravel4"
+  ],
+  "music_menu": "music_menu",
+  "music_combat": "music_combat",
+  "music_stealth": "music_stealth",
+  "hold_horn": "hold_horn",
+  "hold_siren": "hold_siren",
+  "mortar_fire": "mortar_fire",
+  "crate_open": "crate_open",
+  "ammo_pick": "ammo_pick",
+  "hold_medal": "hold_medal"
+ },
+ "sources": [
+  {
+   "key": "gunshot",
+   "freesound_id": "166191",
+   "author": "ShawnyBoy",
+   "title": "Gunshot 4.wav",
+   "url": "https://freesound.org/people/ShawnyBoy/sounds/166191/",
+   "license": "CC0 1.0",
+   "sha256": "5ba94bfc1ec09a7bea726022acf830c777389182cec1bbd5ae4cce689dec2b36"
+  },
+  {
+   "key": "explosion",
+   "freesound_id": "235968",
+   "author": "tommccann",
+   "title": "Explosion_01.wav",
+   "url": "https://freesound.org/people/tommccann/sounds/235968/",
+   "license": "CC0 1.0",
+   "sha256": "363b19fb2898e10ea865d61e7a00e7444e77261e547cc6f1b961c031fd7f1c05"
+  },
+  {
+   "key": "heli",
+   "freesound_id": "413655",
+   "author": "alegemaate",
+   "title": "Helicopter",
+   "url": "https://freesound.org/people/alegemaate/sounds/413655/",
+   "license": "CC0 1.0",
+   "sha256": "56d6431eb6f744f7eb313ddc54daf3bb5ce8f6dc779aee1882b75808494eed09"
+  },
+  {
+   "key": "war",
+   "freesound_id": "387140",
+   "author": "frankum",
+   "title": "Sounds of war 01 (Explosions, shots and more)",
+   "url": "https://freesound.org/people/frankum/sounds/387140/",
+   "license": "CC0 1.0",
+   "sha256": "9229637825604e0f8caedd7b1e331626bfa0b2aafaf68b467829649e0cf2cb58"
+  },
+  {
+   "key": "concrete",
+   "freesound_id": "459964",
+   "author": "florianreichelt",
+   "title": "Footsteps on concrete",
+   "url": "https://freesound.org/people/florianreichelt/sounds/459964/",
+   "license": "CC0 1.0",
+   "sha256": "a212ad7c507cfae371b92568c511e82e03c7014006ac0cd6704a07c67f9ad486"
+  },
+  {
+   "key": "gravel",
+   "freesound_id": "352870",
+   "author": "PotatokingXII",
+   "title": "Footsteps Dirt Gravel",
+   "url": "https://freesound.org/people/PotatokingXII/sounds/352870/",
+   "license": "CC0 1.0",
+   "sha256": "75dc7fc5cb4fe225eab27070e6b6b6771f8aa8ef00884b0028e13b767348b3a6"
+  },
+  {
+   "key": "m_menu",
+   "freesound_id": "155139",
+   "author": "burning-mir",
+   "title": "Action music loop with dark ambient drones",
+   "url": "https://freesound.org/people/burning-mir/sounds/155139/",
+   "license": "CC0 1.0",
+   "sha256": "63d959c9578fd51fc696dce390b5ea9ab86f04dedec972b8290ab788e7b743b9"
+  },
+  {
+   "key": "m_combat",
+   "freesound_id": "716157",
+   "author": "Lumamorph",
+   "title": "Loop. An intense cinematic track for an active episode of your movie",
+   "url": "https://freesound.org/people/Lumamorph/sounds/716157/",
+   "license": "CC0 1.0",
+   "sha256": "d1bb2725ffbb9576c36bec2aa7f379d56a8040fefa10769c5f54bef193ea9d01"
+  },
+  {
+   "key": "m_stealth",
+   "freesound_id": "730224",
+   "author": "Ncone",
+   "title": "Suspense Music Loop",
+   "url": "https://freesound.org/people/Ncone/sounds/730224/",
+   "license": "CC0 1.0",
+   "sha256": "a917a62561d7a40e876a322992a518332b2d8f79cea65a9c1a6b436db8586894"
+  },
+  {
+   "key": "horn",
+   "source": "opengameart",
+   "author": "lfa",
+   "title": "Their Coming (generic horn sound)",
+   "url": "https://opengameart.org/content/their-coming-generic-horn-sound",
+   "file": "https://opengameart.org/sites/default/files/theircoming_0.ogg",
+   "license": "CC0 1.0",
+   "sha256": "949975ecdd9bece552aebf3e7823f785f686e56886a6b8dfc7a0f9b9692aa6ec"
+  },
+  {
+   "key": "siren",
+   "source": "opengameart",
+   "author": "looneybits",
+   "title": "Sirens and Alarm Noise",
+   "url": "https://opengameart.org/content/sirens-and-alarm-noise",
+   "file": "https://opengameart.org/sites/default/files/siren_0.mp3",
+   "license": "CC0 1.0",
+   "sha256": "fabe96ad2116d310b38acc143780e1c47c3cb27227deda13f84ce8e3cfb2248b"
+  },
+  {
+   "key": "cannon",
+   "source": "opengameart",
+   "author": "Bobjt",
+   "title": "Battle at sea (cannon_fire_1)",
+   "url": "https://opengameart.org/content/battle-at-sea",
+   "file": "https://opengameart.org/sites/default/files/cannon_fire_1.ogg",
+   "license": "CC0 1.0",
+   "sha256": "2b21ffa41e5c3be4eecdfbd3490544f5aa8b6d1581787265863e13de1a8e599d"
+  },
+  {
+   "key": "clicks",
+   "source": "opengameart",
+   "author": "Anonymous (OpenGameArt)",
+   "title": "Equipment Clicks II",
+   "url": "https://opengameart.org/content/equipment-clicks-ii",
+   "file": "https://opengameart.org/sites/default/files/equipmentclicks.wav",
+   "license": "CC0 1.0",
+   "sha256": "42d40e4970fcee45b86088dab9c6a6e7f87b6dc29a6dd9dbbf4d98da7a4e3a47"
+  },
+  {
+   "key": "box",
+   "source": "opengameart",
+   "author": "rubberduck",
+   "title": "100 CC0 SFX (wooded_box_open.ogg)",
+   "url": "https://opengameart.org/content/100-cc0-sfx",
+   "file": "https://opengameart.org/sites/default/files/100-CC0-SFX_0.zip",
+   "license": "CC0 1.0",
+   "sha256": "a5c135878c132f1c59cca54e60061c296cd0ac27ad031ca2c41b8cd5cab3c706"
+  },
+  {
+   "key": "gong",
+   "source": "opengameart",
+   "author": "rubberduck",
+   "title": "100 CC0 SFX (gong_01.ogg)",
+   "url": "https://opengameart.org/content/100-cc0-sfx",
+   "file": "https://opengameart.org/sites/default/files/100-CC0-SFX_0.zip",
+   "license": "CC0 1.0",
+   "sha256": "a5c135878c132f1c59cca54e60061c296cd0ac27ad031ca2c41b8cd5cab3c706"
+  }
+ ]
+}

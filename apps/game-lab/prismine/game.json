@@ -1,0 +1,57 @@
+{
+  "id": "prismine",
+  "name": "PRISMINE",
+  "genre": "match3",
+  "status": "playable",
+  "engine": "web (ES modules, Canvas 2D, Web Audio, shared FX engine)",
+  "created": "2026-12-11",
+  "summary": "오리지널 매치-3 퍼즐 — 광부 로봇과 결정을 바꿔 3개 이상을 맞춥니다. 광선·폭탄·프리즘 특수 결정과 특수끼리 조합, 얼음·바위 장애물, 점수·색 모으기·얼음·바위 목표의 단계 12개(봇 40판으로 난이도 보정). 색과 모양을 함께 구분, 시드 결정론, 교환 기록 리플레이 검증, 끌기·두 번 누르기·키보드, 한국어/영어.",
+  "learnedFrom": [],
+  "portal": {
+    "airobotphysical": {
+      "message": "game_result",
+      "rpByGrade": {
+        "S": 30,
+        "A": 22,
+        "B": 15,
+        "C": 8
+      },
+      "rpReward": 30
+    },
+    "bitpark": {
+      "sdk": "1.0.0",
+      "verify": "src/verify.js",
+      "levels": "src/levels.js",
+      "status": "verify-ready (not registered)",
+      "metric": "score (higher is better)",
+      "proof": "{ moves: two base-36 chars per swap (cell*2 + 0 right / 1 down) }"
+    }
+  },
+  "items": [
+    {
+      "id": "prismine-skin-aurora",
+      "name": "오로라 결정",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 150,
+      "effect": "cosmetic"
+    },
+    {
+      "id": "prismine-board-deep",
+      "name": "심층 광산 보드",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 120,
+      "effect": "cosmetic"
+    },
+    {
+      "id": "prismine-moves5",
+      "name": "이동 +5",
+      "kind": "game_item",
+      "currency": "PP",
+      "price": 40,
+      "effect": "unranked",
+      "consumable": true
+    }
+  ]
+}

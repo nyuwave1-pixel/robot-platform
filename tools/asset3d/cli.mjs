@@ -139,6 +139,7 @@ function cmdInspect(o) {
     const a = R.find(reg, t);
     const f = a.files.glb || a.files.source;
     a.stats = statsOf(R.fileAbs(f));
+    if (f.repo) a.stats.measuredFrom = `${f.repo}:${f.path}`; // same form as seed-existing, not a ../ path
     save(reg);
     console.log(JSON.stringify(a.stats, null, 2));
     return;

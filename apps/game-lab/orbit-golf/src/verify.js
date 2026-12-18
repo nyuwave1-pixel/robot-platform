@@ -1,0 +1,20 @@
+// Replay verifier (BIT PARK score server, airobotphysical RP check): replays the shots from the tee.
+// proof = { shots: [[angle 0..719, power 1..100], ...] }. metric = strokes incl. penalties — LOWER is better; only a holed ball counts.
+import { newHole, shoot, settle, HOLES, MAX_STROKES } from './logic.js';
+import { LEVELS } from './levels.js';
+
+export function replay(holeId, shots) {
+  const S = newHole(holeId);
+  for (const s of shots) { if (S.result) break; if (!shoot(S, s[0], s[1])) return null; settle(S); }
+  return S;
+}
+export function verify(levelIndex0, proof) {
+  const L = LEVELS[levelIndex0];
+  if (!L || !proof || !Array.isArray(proof.shots) || proof.shots.length < 1 || proof.shots.length > MAX_STROKES) return { ok: false };
+  if (!proof.shots.every((s) => Array.isArray(s) && s.length === 2 && Number.isInteger(s[0]) && Number.isInteger(s[1]))) return { ok: false };
+  const S = replay(L.level, proof.shots);
+  if (!S || !S.result || !S.result.holed || S.shots.length !== proof.shots.length) return { ok: false };
+  const r = S.result;
+  return { ok: true, metric: r.strokes, strokes: r.strokes, par: r.par, grade: r.grade };
+}
+export { HOLES };

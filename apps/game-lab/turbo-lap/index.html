@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TURBO LAP</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0b0f14; color: #e8ecef; font-family: system-ui, sans-serif; overflow: hidden; }
+    canvas { display: block; width: 100vw; height: 100vh; touch-action: none; }
+    #hud { position: fixed; left: 16px; top: 12px; font-size: 14px; letter-spacing: .08em; text-shadow: 0 1px 2px #000; pointer-events: none; white-space: pre; }
+    /* touch controls: shown on phones/tablets (coarse pointer) or with ?touch=1 */
+    #pad { position: fixed; inset: auto 0 18px 0; display: none; justify-content: space-between; padding: 0 16px; pointer-events: none; }
+    body.touch #pad { display: flex; }
+    #pad .grp { display: flex; gap: 10px; pointer-events: auto; }
+    #pad button { width: min(72px, 17vw); height: min(72px, 17vw); border-radius: 18px; border: 2px solid #ffffff44; background: #0b0f14aa; color: #e8ecef; font: 700 22px system-ui; touch-action: none; user-select: none; -webkit-user-select: none; }
+    #pad button.on { background: #5ad1ffaa; }
+    #pad .misc { position: fixed; top: 12px; right: 12px; }
+    #pad .small { width: 48px; height: 48px; font-size: 18px; }
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="hud"></div>
+  <div id="pad">
+    <div class="grp"><button data-k="ArrowLeft" aria-label="left">◀</button><button data-k="ArrowRight" aria-label="right">▶</button></div>
+    <div class="grp misc"><button class="small" data-act="restart" aria-label="restart">↻</button><button class="small" data-act="shop" aria-label="shop">🛒</button></div>
+    <div class="grp"><button data-k="Space" aria-label="drift">⤾</button><button data-k="ArrowDown" aria-label="brake">▼</button><button data-k="ArrowUp" aria-label="throttle">▲</button></div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

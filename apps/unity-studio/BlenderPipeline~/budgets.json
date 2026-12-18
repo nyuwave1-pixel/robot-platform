@@ -1,0 +1,24 @@
+{
+  "_note": "Asset budgets shared by the Blender pipeline (pipeline.py) and Unity (Core/Pipeline/AssetRules.cs, checked by PipelineRulesTests). Change both together.",
+  "schema": "ss-asset-budgets/1",
+  "unityScale": 1.0,
+  "lodRatios": [1.0, 0.5, 0.25, 0.1],
+  "lodMinTris": 64,
+  "lodScreenHeights": [0.5, 0.22, 0.08, 0.02],
+  "rig": {
+    "_note": "Characters (category character). Unity Humanoid needs the 15 required bones; mobile-friendly caps.",
+    "humanoidRequired": ["Hips", "Spine", "Head", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "RightUpperLeg", "RightLowerLeg",
+                         "RightFoot", "LeftUpperArm", "LeftLowerArm", "LeftHand", "RightUpperArm", "RightLowerArm", "RightHand"],
+    "maxBones": 75,
+    "maxInfluences": 4,
+    "loopClipKeywords": ["idle", "walk", "run", "sprint", "crawl", "strafe", "loop"]
+  },
+  "categories": {
+    "prop":        { "prefix": "SM_",  "maxTrisLod0": 5000,   "maxTexture": 1024, "lods": 3, "collision": "convex" },
+    "hero":        { "prefix": "SM_",  "maxTrisLod0": 30000,  "maxTexture": 2048, "lods": 4, "collision": "convex" },
+    "environment": { "prefix": "SM_",  "maxTrisLod0": 15000,  "maxTexture": 2048, "lods": 4, "collision": "mesh" },
+    "character":   { "prefix": "SK_",  "maxTrisLod0": 40000,  "maxTexture": 2048, "lods": 2, "collision": "none" },
+    "weapon":      { "prefix": "SM_",  "maxTrisLod0": 12000,  "maxTexture": 2048, "lods": 3, "collision": "none" },
+    "vfx":         { "prefix": "FX_",  "maxTrisLod0": 800,    "maxTexture": 512,  "lods": 1, "collision": "none" }
+  }
+}

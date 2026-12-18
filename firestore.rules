@@ -2,11 +2,13 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // 사용자 문서: 본인만 쓰기, 로그인 사용자는 읽기 가능
+    // 사용자 문서: 본인만 읽기/쓰기. rpBalance는 가입 시 100, 이후 본인이 바꿀 수 없음 (이메일 목록 유출, 포인트 임의 수정 방지)
     match /users/{userId} {
-      allow read: if request.auth != null;
-      allow create: if request.auth != null && request.auth.uid == userId;
-      allow update: if request.auth != null && request.auth.uid == userId;
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId
+        && request.resource.data.rpBalance == 100;
+      allow update: if request.auth != null && request.auth.uid == userId
+        && request.resource.data.rpBalance == resource.data.rpBalance;
       allow delete: if false;
     }
 

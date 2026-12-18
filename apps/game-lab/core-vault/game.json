@@ -1,0 +1,38 @@
+{
+  "id": "core-vault",
+  "name": "CORE VAULT",
+  "genre": "dungeon-crawler",
+  "status": "playable",
+  "engine": "web (three.js r186 vendored, ES modules, Web Audio)",
+  "created": "2026-12-14",
+  "summary": "1인칭 던전 잠입 — 시드로 만든 5개 층에서 비트 코어를 모두 모아 게이트로 탈출. 해골 파수꾼(시야 추적)과 펄스 기절, 하트 3개, 미니맵, 휴대폰 터치 조작.",
+  "learnedFrom": [
+    {
+      "repo": "patch.gg creamy/dungeon-crawler (Patch 'Dungeons' block)",
+      "license": "MIT",
+      "what": "src/generator.js copied unchanged (seeded rooms, roles, corridors, spawns) — licenses/LICENSE-patch-dungeons.txt"
+    },
+    {
+      "repo": "majidmanzarpour/threejs-procedural-dungeon (Dungeon Forge)",
+      "license": "MIT",
+      "what": "original author of that generator — licenses/LICENSE-dungeon-forge.txt"
+    },
+    {
+      "repo": "mrdoob/three.js",
+      "license": "MIT",
+      "what": "renderer, GLTFLoader, SkeletonUtils (vendored r186, vendor/three/LICENSE.txt)"
+    }
+  ],
+  "portal": {
+    "airobotphysical": {
+      "message": "game_result",
+      "rpByGrade": { "S": 30, "A": 22, "B": 15, "C": 8 },
+      "rpReward": 30
+    },
+    "bitpark": {
+      "sdk": "1.0.0",
+      "status": "not registered (real-time 3D — no replay verifier yet)"
+    }
+  },
+  "items": []
+}

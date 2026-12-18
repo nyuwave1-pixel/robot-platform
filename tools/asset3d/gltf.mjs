@@ -98,12 +98,74 @@ function dequant(a, v) {
   if (!a.normalized || !NORM[a.componentType]) return v;
   return v.map((x) => Math.max(x / NORM[a.componentType], a.componentType === 5120 || a.componentType === 5122 ? -1 : 0));
 }
-// one MAT4 of a float accessor, or null when it cannot be read here (no buffer, meshopt-compressed, sparse)
+// EXT_meshopt_compression, ATTRIBUTES mode, vertex codec version 0, filter NONE only
+// (the meshoptimizer bitstream, MIT); anything else returns null and the size stays unmeasured
+export function meshoptDecodeAttributes(src, count, stride) {
+  if (!src || src.length < 1 || src[0] !== 0xa0 || stride <= 0 || stride > 256 || stride % 4) return null;
+  const tailSize = Math.max(stride, 32);
+  if (src.length < 1 + tailSize) return null;
+  const out = new Uint8Array(count * stride);
+  const last = Uint8Array.from(src.subarray(src.length - stride)); // tail: zero padding to 32 bytes, then the first vertex (a copy: Buffer.slice would share and corrupt src)
+  const end = src.length - tailSize;
+  let p = 1;
+  const blockSize = Math.min((8192 / stride) & ~15, 256);
+  const bytes = new Uint8Array(256);
+  const group = (dst, at, bits) => {
+    if (bits === 0) { dst.fill(0, at, at + 16); return true; }
+    if (bits === 3) { if (p + 16 > end) return false; dst.set(src.subarray(p, p + 16), at); p += 16; return true; }
+    const w = bits === 1 ? 2 : 4, per = 8 / w, mask = (1 << w) - 1, head = 16 / per;
+    if (p + head > end) return false;
+    let extra = p + head;
+    for (let i = 0; i < 16; i++) {
+      const v = (src[p + Math.floor(i / per)] >> (8 - w - (i % per) * w)) & mask;
+      if (v === mask) { if (extra >= end) return false; dst[at + i] = src[extra++]; } else dst[at + i] = v;
+    }
+    p = extra;
+    return true;
+  };
+  for (let off = 0; off < count; off += blockSize) {
+    const n = Math.min(blockSize, count - off), aligned = (n + 15) & ~15;
+    for (let k = 0; k < stride; k++) {
+      const headerSize = ((aligned / 16) + 3) >> 2;
+      if (p + headerSize > end) return null;
+      const header = p; p += headerSize;
+      for (let i = 0; i < aligned; i += 16) {
+        const gi = i / 16;
+        if (!group(bytes, i, (src[header + (gi >> 2)] >> ((gi & 3) * 2)) & 3)) return null;
+      }
+      let prev = last[k];
+      for (let i = 0; i < n; i++) {
+        const z = bytes[i];
+        prev = (prev + ((z & 1) ? ~(z >> 1) : (z >> 1))) & 255;
+        out[(off + i) * stride + k] = prev;
+      }
+      last[k] = prev;
+    }
+  }
+  return out;
+}
+
+// one MAT4 of a float accessor, or null when it cannot be read here (no buffer, sparse, unsupported compression)
 function readMat4(g, idx, k) {
   const a = g.json.accessors[idx];
   if (!a || a.sparse || a.componentType !== 5126 || a.bufferView === undefined) return null;
   const bv = g.json.bufferViews[a.bufferView];
-  if (bv.extensions?.EXT_meshopt_compression) return null;
+  const mx = bv.extensions?.EXT_meshopt_compression;
+  if (mx) {
+    if (mx.mode !== 'ATTRIBUTES' || (mx.filter && mx.filter !== 'NONE')) return null;
+    const cb = g.buffers[mx.buffer];
+    if (!cb) return null;
+    g.decoded ??= new Map();
+    if (!g.decoded.has(a.bufferView)) {
+      const raw = meshoptDecodeAttributes(cb.subarray(mx.byteOffset || 0, (mx.byteOffset || 0) + mx.byteLength), mx.count, mx.byteStride);
+      g.decoded.set(a.bufferView, raw && Buffer.from(raw.buffer, raw.byteOffset, raw.byteLength));
+    }
+    const dv = g.decoded.get(a.bufferView);
+    if (!dv) return null;
+    const o = (a.byteOffset || 0) + k * (bv.byteStride || mx.byteStride);
+    if (o + 64 > dv.length) return null;
+    return Array.from({ length: 16 }, (_, i) => dv.readFloatLE(o + i * 4));
+  }
   const b = g.buffers[bv.buffer];
   if (!b) return null;
   const stride = bv.byteStride || 64;

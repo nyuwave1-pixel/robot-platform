@@ -1,0 +1,15 @@
+:root { --bg: #10140f; --panel: #1a2119; --line: #2f3b2c; --ink: #edf3e6; --dim: #93a28c; --gold: #ffd35a; --go: #e0553a; }
+* { box-sizing: border-box; } [hidden] { display: none !important; }
+html, body { margin: 0; min-height: 100vh; background: radial-gradient(900px 500px at 50% -10%, #2a1f2e, var(--bg) 60%); color: var(--ink); font: 15px/1.45 system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+button { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; cursor: pointer; text-align: left; }
+button:disabled { opacity: .4; cursor: default; } small { display: block; font-size: 11px; color: var(--dim); } .dim { color: var(--dim); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; justify-content: center; }
+.title { max-width: 760px; margin: 0 auto; padding: 40px 16px; text-align: center; } .title h1 { font-size: 42px; letter-spacing: .16em; margin: 0; color: #c9a8ff; text-shadow: 0 0 24px #7a3cff66; }
+.big { font-size: 48px; color: var(--gold); margin: 8px 0; }
+.levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 22px 0; } .levels span { display: block; font-size: 12px; color: var(--dim); }
+.bar { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.field { display: flex; gap: 14px; padding: 12px; justify-content: center; flex-wrap: wrap; align-items: flex-start; }
+#board { border-radius: 8px; touch-action: manipulation; box-shadow: 0 10px 30px #0008; }
+aside { width: min(280px, 100%); display: grid; gap: 8px; } aside p { margin: 4px 0; }
+.go { background: var(--go); border-color: var(--go); color: #fff; font-weight: 700; text-align: center; }
+#flash { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #000c; padding: 8px 14px; border-radius: 10px; opacity: 0; transition: opacity .2s; pointer-events: none; } #flash.on { opacity: 1; }

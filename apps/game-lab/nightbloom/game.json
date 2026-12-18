@@ -1,0 +1,19 @@
+{
+  "id": "nightbloom",
+  "name": "NIGHTBLOOM",
+  "genre": "survivor",
+  "status": "playable",
+  "engine": "web (ES modules, Canvas 2D, Web Audio, shared FX engine)",
+  "created": "2026-12-07",
+  "summary": "오리지널 서바이버 액션 — 등불지기가 밤의 정원에서 몰려오는 생물을 버팁니다. 무기 5종·부적 5종(레벨업마다 3개 중 선택), 밤 3개·보스 3종(씨앗 탄막·분노·새벽 제한), 정예. 결정적 시뮬레이션(자체 sin/cos), 틱 입력 기록 리플레이 검증, 키보드·터치 스틱, 한국어/영어.",
+  "learnedFrom": [],
+  "portal": {
+    "airobotphysical": { "message": "game_result", "rpByGrade": { "S": 30, "A": 22, "B": 15, "C": 8 }, "rpReward": 30 },
+    "bitpark": { "sdk": "1.0.0", "verify": "src/verify.js", "levels": "src/levels.js", "status": "verify-ready (not registered)", "metric": "score (higher is better)", "proof": "{ inputs: run-length per-tick input codes }" }
+  },
+  "items": [
+    { "id": "nightbloom-lantern-moon", "name": "달빛 등불", "kind": "game_item", "currency": "PP", "price": 200, "effect": "cosmetic" },
+    { "id": "nightbloom-sparks-firefly", "name": "반딧불 불티", "kind": "game_item", "currency": "PP", "price": 150, "effect": "cosmetic" },
+    { "id": "nightbloom-dawn-seed", "name": "새벽 씨앗", "kind": "game_item", "currency": "PP", "price": 60, "effect": "unranked", "consumable": true }
+  ]
+}
