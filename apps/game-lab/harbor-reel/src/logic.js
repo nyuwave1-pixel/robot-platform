@@ -13,8 +13,8 @@ const q = (x) => Math.round(x * 1e9) / 1e9;   // per-tick rounding: last-bit Mat
 
 // depth: [ metres from the pier end, water depth ] points; reef: [ from, to ] metres or null
 export const STAGES = [
-  { id: 'dawn-pier', name: '새벽 부두', hour: 6.5, seed: 101, limit: 90, goal: 50, maxCast: 24, lineKg: 4, reel: 1.5,
-    depth: [[0, 2.5], [8, 3.5], [24, 6]], reef: null, tip: '눌렀다 떼면 던집니다. 찌가 잠기면 바로 누르세요!' },
+  { id: 'dawn-pier', name: '새벽 부두', hour: 6.5, seed: 101, limit: 90, goal: 50, maxCast: 16, lineKg: 4, reel: 1.5,
+    depth: [[0, 2.5], [8, 3.5], [24, 6]], reef: null, tip: '눌렀다 떼면 던집니다. 찌가 잠기면 바로 누르고, 줄이 너무 팽팽하면 잠깐 떼세요!' },
   { id: 'noon-reef', name: '한낮 산호초', hour: 12.5, seed: 202, limit: 100, goal: 90, maxCast: 30, lineKg: 4, reel: 1.5,
     depth: [[0, 2], [10, 4], [30, 9]], reef: [12, 22], tip: '산호초 위로 던지면 색이 고운 물고기가 뭅니다' },
   { id: 'dusk-bay', name: '해질녘 만', hour: 18.5, seed: 303, limit: 110, goal: 65, maxCast: 36, lineKg: 2, reel: 1.6,
