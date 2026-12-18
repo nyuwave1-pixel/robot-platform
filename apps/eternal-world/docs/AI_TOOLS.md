@@ -1,0 +1,61 @@
+# AI 게임 개발 도구
+
+ETERNAL WORLD 개발에 쓰는 AI 도구 10종 (BEAUTY LIFE 와 같은 묶음). 라이선스·버전은 2026-12-18 에 각 저장소에서 확인했다.
+
+- **저장소에 들어 있는 것** (clone 만 하면 바로 사용): Sculta MCP · Blender MCP 설정(`.mcp.json`), pixelcore · MengTo 스킬(`.claude/skills/`, 버전은 `skills-lock.json`)
+- **PC 마다 설치하는 것** (Windows): `powershell -ExecutionPolicy Bypass -File unity\Tools\setup-pc.ps1 -Steps ai`
+
+| # | 도구 | 라이선스 | 이 게임에서 쓰는 방법 | 설치 |
+|---|---|---|---|---|
+| 1 | [Claude Code Game Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) | MIT | 새 콘텐츠(던전·이벤트) 기획·프로토타입. `tools/game-studios` 에서 `claude` → `/prototype …` | `ai` 단계 (clone) |
+| 2 | [Game-Anything](https://github.com/HKUDS/Game-Anything) | MIT | 이벤트용 미니게임을 별도 폴더에서 만들어 볼 때: `npx --yes game-anything@latest init` → `npx --no-install ga serve <이름>` | 설치 없음 (npx) |
+| 3 | [Godot AI](https://github.com/hi-godot/godot-ai) | MIT | **Godot 전용**. 이 게임은 웹(Phaser) + Unity 라 해당 없음 | — |
+| 4 | [raea](https://github.com/shinyobjectz/raea) | FSL-1.1-ALv2 (도구 사용은 자유, 경쟁 제품 재배포 금지) | 홍보 영상·컷신 렌더. `raea guide` 로 작업 기준 확인 | `ai` 단계 (DirectX 12/Vulkan GPU) |
+| 5 | [pixelcore](https://github.com/xikhar/pixelcore) | MIT | 웹 클라이언트 픽셀 스프라이트. 아래 "직업 스프라이트" 참고 | 저장소에 포함 |
+| 6 | [Sculta](https://github.com/wrong-nebula/sculta) | GPL-3.0-or-later (도구. 만든 모델에는 적용 안 됨) | Unity 지형 장식 3D 모델. 아래 "Unity 장식 모델" 참고 | 저장소에 포함 (`.mcp.json`, npx) |
+| 7 | [Blender MCP](https://github.com/ahujasid/mcp-for-blender) (커뮤니티, 공식 아님) | GPL-3.0-or-later (일부 MIT) | Claude 가 Blender 를 직접 조작해 모델 수정. Blender 를 켜 둔 상태에서 사용 | `ai` 단계 (`uvx mcp-for-blender setup`) |
+| 8 | [Just Add Z](https://github.com/lurkar/just-add-z) | MIT | `/3d` 스튜디오: FBX/GLB 열기, Mixamo 동작 붙이기 (Unity 캐릭터 애니메이션). **Windows 10/11 정식** | `ai` 단계 (Claude Code 플러그인) |
+| 9 | [MengTo Skills](https://github.com/MengTo/Skills) | MIT | 웹 게임 스킬 3종: build-game-audio-feedback · test-playable-web-games · ship-web-games | 저장소에 포함 |
+| 10 | [ACE-Step 1.5](https://github.com/ACE-Step/ACE-Step-1.5) | MIT (모델 가중치는 HuggingFace 카드 따름. 생성물 상업 이용 가능) | 배경음악. 아래 "BGM" 참고 | `ai` 단계 (`tools/ace-step`, NVIDIA GPU 권장) |
+
+## 직업 스프라이트 (pixelcore)
+
+`client/public/sprites/hero_<직업>.png` (50×66, 실제 픽셀 25×33 을 2배). 원본 페이지는 `tools/pixelcore/heroes.js`.
+
+```bash
+S=.claude/skills/pixelcore
+node $S/scripts/new-project.mjs /tmp/ew_heroes --kind character && cp tools/pixelcore/heroes.js /tmp/ew_heroes/main.js
+(cd /tmp/ew_heroes && node $OLDPWD/$S/scripts/shot.mjs index.html --out shots/h1.png --view final,depth --scale 1 --t 0)
+python3 tools/pixelcore/cutout.py /tmp/ew_heroes/shots/h1.png /tmp/ew_heroes/shots/h1_depth.png client/public/sprites warrior mage ranger assassin
+```
+스프라이트를 못 불러오면 `WorldScene.makeTextures` 의 코드 그림이 대신 쓰인다.
+
+## Unity 장식 모델 (Sculta)
+
+`unity/Tools/sculta/prop_*.sculta` → `prop_*.glb` (저장소에 포함) → `setup-pc.ps1 -Steps models` 가 Blender 로 FBX 로 바꿔 `Assets/Resources/Models/` 에 넣는다.
+재질 이름 `leaf`(나무 잎) · `stone`(바위)은 `WorldView` 가 지역 색으로 바꾼다. 모델이 없으면 기본 도형을 쓴다.
+
+```bash
+cd unity/Tools/sculta
+npx -y sculta-3d@0.4.7 eval --strict --scene --out prop_tree.glb --render prop_tree.png prop_tree.sculta
+```
+Sculta 기본 도형은 중심이 원점이라 `move(0, 0, 높이/2)` 로 바닥에 올린다.
+
+## BGM (ACE-Step)
+
+`client/public/audio/bgm_field.mp3` (필드·던전), `bgm_boss.mp3` (월드 보스). 효과음은 `client/src/game/audio.ts` 에서 WebAudio 로 합성한다 (파일 없음).
+`tools/ace-step` 에서 `uv run python cli.py --config bgm.toml`. 필드 BGM 설정:
+
+```toml
+caption = "Heroic orchestral fantasy adventure field theme for a pixel MMORPG. Bright strings, french horn melody, harp arpeggios, light snare and timpani, hopeful and adventurous, seamless loop feel, no vocals."
+instrumental = true
+lyrics = "[Instrumental]"
+duration = 60
+bpm = 110
+keyscale = "D major"
+timesignature = "4"
+thinking = false
+audio_format = "mp3"
+```
+보스 BGM 은 caption 을 `"Epic dark fantasy boss battle music. Driving low strings ostinato, pounding taiko and orchestral drums, brass stabs, choir pads, tense and powerful, seamless loop feel, no vocals."`, `bpm = 140`, `keyscale = "D minor"` 로 바꾼다.
+GPU 없이 16GB 이하 PC 에서는 `ACESTEP_VAE_DECODE_CHUNK_SIZE=32` 를 앞에 붙이고 `use_cot_metas/caption/lyrics/language = false`, `use_format = false`, `device = "cpu"` 를 넣는다 (지금 들어 있는 두 곡을 이렇게 CPU 에서 만들었다).

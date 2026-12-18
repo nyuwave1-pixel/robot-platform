@@ -1,0 +1,14 @@
+{
+  "name": "EternalWorld.Editor",
+  "rootNamespace": "EternalWorld.EditorTools",
+  "references": [
+    "EternalWorld.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "autoReferenced": false,
+  "noEngineReferences": false
+}
