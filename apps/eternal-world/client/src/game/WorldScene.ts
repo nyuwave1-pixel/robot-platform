@@ -158,7 +158,7 @@ export class WorldScene extends Phaser.Scene {
     if (this.pendingLevelUp && !s.paused && this.hero) {
       this.fx.levelUp({ x: this.hero.x, y: this.hero.y });
       sfx.levelUp();
-      this.floatText(this.hero.x, this.hero.y - 96, `LEVEL UP! Lv.${this.pendingLevelUp}`, "#ffe27a", 22);
+      this.floatText(this.hero.x, this.hero.y - 96, `LEVEL UP! Lv.${this.pendingLevelUp}`, "#ffe27a", 24, true);
       this.pendingLevelUp = 0;
     }
     this.lastSelf = s.self ? { name: s.self.name, level: s.self.level } : null;
@@ -516,10 +516,11 @@ export class WorldScene extends Phaser.Scene {
     this.tweens.add({ targets: img, x: 6, duration: 60, yoyo: true, ease: "Quad.easeOut" });
   }
 
-  private floatText(x: number, y: number, text: string, color: string, size: number) {
-    const t = this.add.text(x + Phaser.Math.Between(-10, 10), y, text, { fontFamily: "Noto Sans KR", fontStyle: "800", fontSize: `${size}px`, color, stroke: "#000", strokeThickness: 4 }).setResolution(DPR).setOrigin(0.5).setDepth(9600);
-    this.world.add(t);
-    this.tweens.add({ targets: t, y: y - 34, alpha: 0, duration: 900, ease: "Cubic.easeOut", onComplete: () => t.destroy() });
+  /** top: 이펙트(가산 광선) 위에 그리고 오래 남김 — 레벨 업처럼 꼭 읽혀야 하는 글 */
+  private floatText(x: number, y: number, text: string, color: string, size: number, top = false) {
+    const t = this.add.text(x + (top ? 0 : Phaser.Math.Between(-10, 10)), y, text, { fontFamily: "Noto Sans KR", fontStyle: "800", fontSize: `${size}px`, color, stroke: "#000", strokeThickness: top ? 6 : 4 }).setResolution(DPR).setOrigin(0.5).setDepth(9600);
+    if (!top) this.world.add(t); // world 컨테이너는 (0,0) 고정이라 좌표는 같음; 밖에 두면 vfx 깊이(9100)보다 위
+    this.tweens.add({ targets: t, y: y - 34, alpha: 0, delay: top ? 900 : 0, duration: 900, ease: "Cubic.easeOut", onComplete: () => t.destroy() });
   }
 
   // ───────── 같은 지역의 다른 플레이어 ─────────
