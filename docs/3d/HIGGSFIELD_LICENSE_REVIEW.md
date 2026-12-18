@@ -50,6 +50,8 @@
 
 ## 3. 에셋별 목록
 
+문의 초안: [HIGGSFIELD_LICENSE_INQUIRY.md](HIGGSFIELD_LICENSE_INQUIRY.md).
+
 생성 기록 출처: `apps/special-soldier/docs/ASSET_LICENSES.md`, main 의 `apps/mediderma-lounge/docs/ASSET_LICENSES.md`.
 
 ### SPECIAL SOLDIER — 7개 (대장: "Ultra 플랜 계정", 상태 "약관 확인 필요")
