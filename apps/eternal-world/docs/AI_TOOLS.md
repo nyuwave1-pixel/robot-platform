@@ -49,6 +49,12 @@ python3 tools/pixelcore/cutout.py $P/shots/tiles client/public/sprites tile 36 1
 ```
 `trim` 은 그림만 남기되 발끝을 높이의 0.92 에 둔다 (게임의 origin · 이름표 높이와 맞음). 장식은 코드 그림과 같은 키 (`tree` …) 로, 타일은 `tile_<지역>_<0..2>` 로 불러오고, 없으면 이전 코드 그림 · 단색 마름모가 쓰인다.
 
+## 아이콘 (픽셀): 아이템 · 스킬 · 생활 · 아레나 등급 · 펫
+
+`python3 tools/pixelcore/icons.py` 가 아이템마다 16×16 PNG `client/public/sprites/item_<id>.png` 를 그린다 (PIL 도형 + 자동 음영 · 외곽선, 장비는 단계별 금속색).
+같은 스크립트가 `skill_<id>` · `life_<id>` · `tier_<id>` · 하단 탭 `tab_<id>` · 패널 틀 `ui_frame` (index.css 의 `.panel` border-image) 도 그리고, 펫 시트 `pet_<id>.png` 첫 칸을 잘라 `peticon_<id>` 를 만든다.
+UI 의 `Pix` (`ItemIcon` 도 이걸 씀) 가 이 그림을 pixelated 로 키워 쓰고, 파일이 없으면 `shared/data.ts` 의 이모지를 쓴다. 아이템을 새로 넣으면 이 스크립트의 표에도 넣는다 (`tests/item_icons.test.ts` 가 빠진 그림을 잡는다).
+
 ## Unity 장식 모델 (Sculta)
 
 `unity/Tools/sculta/prop_*.sculta` → `prop_*.glb` (저장소에 포함) → `setup-pc.ps1 -Steps models` 가 Blender 로 FBX 로 바꿔 `Assets/Resources/Models/` 에 넣는다.

@@ -15,3 +15,6 @@ button:disabled { opacity: .4; cursor: default; } .dim { color: var(--dim); }
 .hud span:first-child { overflow: hidden; text-overflow: ellipsis; }
 .tip { position: absolute; left: 0; right: 0; top: 52%; text-align: center; font-size: 13px; color: var(--dim); pointer-events: none; padding: 0 12px; }
 #flash { position: fixed; left: 50%; top: 56px; transform: translateX(-50%); background: #000c; padding: 8px 14px; border-radius: 10px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 60; } #flash.on { opacity: 1; }
+.stars { color: var(--gold); font-weight: 700; letter-spacing: .08em; margin: 10px 0 0; } .levels .st { font-style: normal; color: var(--gold); font-size: 12px; letter-spacing: 0; }
+.levels button.next { border-color: var(--gold); box-shadow: 0 0 0 1px #ffd35a40; }
+button.sv { display: block; width: 100%; text-align: left; border-color: #ff5ab4; margin: 4px 0 2px; } button.sv span { display: block; font-size: 12px; color: var(--dim); }

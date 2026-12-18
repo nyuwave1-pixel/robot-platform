@@ -17,3 +17,8 @@ button:disabled { opacity: .4; cursor: default; } small { display: block; font-s
 .acts button { padding: 6px 12px; font-size: 13px; background: #12162ccc; }
 #flash { position: fixed; left: 50%; top: 56px; transform: translateX(-50%); background: #000c; padding: 8px 14px; border-radius: 10px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 60; } #flash.on { opacity: 1; }
 @media (orientation: landscape) and (max-height: 559px) { .acts { left: auto; right: max(8px, env(safe-area-inset-right)); top: 44px; bottom: auto; flex-direction: column; padding: 0; width: 132px; } .acts button { width: 100%; } .tip { left: max(8px, env(safe-area-inset-left)); right: auto; top: 44px; bottom: auto; width: 132px; text-align: left; padding: 0; } .hud { padding-top: 8px; } }
+.prog { max-width: 420px; margin: 18px auto 0; font-size: 13px; color: var(--dim); } .prog .bar { height: 8px; border-radius: 6px; background: #ffffff14; overflow: hidden; margin-bottom: 6px; } .prog .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), #fff0b0); }
+button.go { border-color: var(--go); color: var(--go); font-weight: 600; } .gold { color: var(--gold); }
+.levels { margin-top: 8px; } .levels button { position: relative; } .levels button.next { border-color: var(--go); box-shadow: 0 0 0 1px var(--go) inset; } .levels button.locked { border-style: dashed; }
+.stars { font-style: normal; color: var(--gold); letter-spacing: 1px; } .levels .stars { position: absolute; right: 10px; top: 8px; font-size: 13px; } .stars.lg { font-size: 26px; margin: 0; }
+.acts button.on, button[data-cb][aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }

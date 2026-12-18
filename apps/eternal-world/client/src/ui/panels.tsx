@@ -6,7 +6,7 @@ import {
 import { createRng, enhancedStats, fight, type Activity } from "../../../shared/engine";
 import { api } from "../api";
 import { act, charAction, loadMe, setActivity, toast, useGame, type CharacterView } from "../store";
-import { Bar, ItemIcon, RarityName, dur, fmt, statLine } from "./common";
+import { Bar, ItemIcon, Pix, RarityName, dur, fmt, statLine } from "./common";
 
 const openEnhance = (uid: string) => useGame.setState({ enhanceUid: uid });
 export function activityLabel(a: Activity) {
@@ -65,7 +65,7 @@ export function ActivityPanel() {
                 return (
                   <button key={id} disabled={locked || low} onClick={() => setActivity({ type: "gather", nodeId: id })} data-testid={`gather-${id}`}
                     className={`rounded-lg p-2 text-left border disabled:opacity-50 ${active ? "border-gold-400 bg-gold-500/15" : "border-white/10 bg-ink-800 hover:border-white/30"}`}>
-                    <div className="text-sm font-bold">{LIFE_SKILLS.find((s) => s.id === n.skill)?.icon} {n.name}</div>
+                    <div className="text-sm font-bold"><Pix name={`life_${n.skill}`} alt="" emoji={LIFE_SKILLS.find((s) => s.id === n.skill)?.icon} size={16} /> {n.name}</div>
                     <div className="text-[11px] text-white/50">{ITEMS[n.item].name} · {n.actionSec}초</div>
                     <div className={`text-[11px] ${low ? "text-red-400" : "text-white/45"}`}>{SKILL_NAMES[n.skill]} Lv.{n.reqLevel} 필요</div>
                   </button>
@@ -136,7 +136,7 @@ export function CharacterPanel() {
           const v = ch.skills[s.id as LifeSkill];
           return (
             <div key={s.id} className="mb-2 text-sm">
-              <div className="flex justify-between"><span>{s.icon} {s.name}</span><b>Lv.{v.level}</b></div>
+              <div className="flex justify-between"><span><Pix name={`life_${s.id}`} alt="" emoji={s.icon} size={16} /> {s.name}</span><b>Lv.{v.level}</b></div>
               <Bar value={v.xp} max={v.toNext} color="#5ad16b" />
             </div>
           );

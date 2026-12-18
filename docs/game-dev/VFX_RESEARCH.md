@@ -44,7 +44,7 @@ GC 후 JS 힙: 워밍업 후 1.02MB → 60초 후 1.24MB. 효과가 끝난 뒤 4
 
 기능 확인(같은 실행): 효과 종료 후 루프 정지 ✓, `?fx=off` 에서 파티클 0 ✓, FX off 에서도 `transition()` 의 mid() 실행 ✓, 페이지 오류 0.
 
-단위 테스트: `node --test tools/game-lab/test-fx.mjs` — 풀 재사용·상한, 플래시 초당 3회, off 동작, 히트스톱·슬로모션 시계 복귀,
+단위 테스트(당시 평면 엔진, 기록용): `node --test tools/game-lab/test-fx.mjs` — 이 파일은 2026-12-04 병합 결정으로 삭제됐고, 현재 `fx/` 엔진 테스트는 `node --test tools/game-lab/fx-tests/*.test.mjs`, 사본 일치 확인은 `node tools/game-lab/sync-fx.mjs --check` — 풀 재사용·상한, 플래시 초당 3회, off 동작, 히트스톱·슬로모션 시계 복귀,
 전환 정리, 프리셋 완비, FX 코드에 `Math.random` 없음(게임 시드 난수 미사용) — 7/7 통과.
 
 측정하지 못한 것: 실제 휴대폰 기기(실측은 에뮬레이션뿐), 120Hz 화면, iOS Safari.
@@ -52,6 +52,8 @@ GC 후 JS 힙: 워밍업 후 1.02MB → 60초 후 1.24MB. 효과가 끝난 뒤 4
 ## 게임별 적용
 
 각 게임 연결 내용과 테스트 결과는 아래 표에 기록합니다.
+
+> 아래 결과는 2026-12-04 평면 파일 엔진(`src/fx*.js`)으로 측정한 기록입니다. 이 7종은 지금 `src/fx/` 엔진을 씁니다(`docs/game-dev/VFX_GUIDE.md` 맨 위 결정, 사용법 `docs/game-dev/VFX_SYSTEM.md`). `fx/` 엔진에는 떠 있는 설정 패널이 없고 게임마다 품질 순환 버튼(`cycleQuality`)을 쓰므로, 마지막 줄의 "설정 패널이 아래로 열림" 수정은 `fx/` 엔진에 옮길 대상이 없습니다(lumen·nightbloom·prismine·orbit-golf 등 자체 `src/fx.js` 게임에는 이미 들어 있음).
 
 | 게임 | 기존 효과(유지) | 추가한 FX | 실행 검증(headless Chromium, 2026-12-04) |
 |---|---|---|---|

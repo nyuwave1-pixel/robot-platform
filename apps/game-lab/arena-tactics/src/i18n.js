@@ -28,6 +28,11 @@ const UI = {
   '임무 완료': 'Mission complete', '임무 실패': 'Mission failed', '{n}점': '{n} pts', '{t}턴 · 생존 {a}/3 · 남은 체력 {h}': '{t} turns · {a}/3 alive · {h} HP left',
   'BIT PARK에 검증 기록을 보냈습니다. ': 'Sent to BIT PARK for verification. ', '등급 RP {rp}': 'grade RP {rp}', '포털에서 플레이하면 기록과 포인트가 쌓입니다': 'Play on a portal to keep records and earn points',
   '다시': 'Retry', '다음 임무': 'Next mission', '소리 끔 (M)': 'Sound off (M)', '소리 켬 (M)': 'Sound on (M)', 'English': '한국어',
+  '👁 경계 (G)': '👁 Guard (G)', '경계 중': 'on guard', '⚠ 위험 범위 보기 (T)': '⚠ Show danger zone (T)', '⚠ 위험 범위 끄기 (T)': '⚠ Hide danger zone (T)',
+  '경계 태세 — 적 턴에 사거리 안으로 들어오는 첫 적을 공격합니다': 'On guard — hits the first enemy that enters range during the enemy turn',
+  '공격 대신 지켜보다가 적 턴에 사거리 안으로 들어온 첫 적을 먼저 공격': 'Instead of attacking, watch: hits the first enemy that enters range during the enemy turn, before it acts',
+  '👁 경계(G): 공격 대신 지켜보다가 적 턴에 사거리 안으로 들어온 첫 적을 먼저 공격 · ⚠ 위험 범위(T): 모든 적이 다음 턴에 닿는 칸':
+    '👁 Guard (G): instead of attacking, hit the first enemy that enters range during the enemy turn · ⚠ Danger zone (T): every square the enemies can hit next turn',
   '진홍 분대 깃발': 'Crimson squad banner', '내 분대의 표시 색이 진홍빛으로 바뀝니다.': 'Your squad is marked in crimson.',
   '야간 전장': 'Night battlefield', '전장 보드가 달빛 야간 테마로 바뀝니다.': 'The board turns to a moonlit night theme.',
 };

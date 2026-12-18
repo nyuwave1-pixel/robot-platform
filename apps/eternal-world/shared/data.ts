@@ -473,9 +473,9 @@ export function arenaDelta(attacker: number, defender: number, attackerWon: bool
   return Math.round(ARENA_K * ((attackerWon ? 1 : 0) - expect));
 }
 export function arenaTier(rating: number) {
-  if (rating >= 1600) return { name: "그랜드마스터", icon: "👑" };
-  if (rating >= 1400) return { name: "다이아몬드", icon: "💎" };
-  if (rating >= 1250) return { name: "골드", icon: "🥇" };
-  if (rating >= 1100) return { name: "실버", icon: "🥈" };
-  return { name: "브론즈", icon: "🥉" };
+  if (rating >= 1600) return { id: "grandmaster", name: "그랜드마스터", icon: "👑" };
+  if (rating >= 1400) return { id: "diamond", name: "다이아몬드", icon: "💎" };
+  if (rating >= 1250) return { id: "gold", name: "골드", icon: "🥇" };
+  if (rating >= 1100) return { id: "silver", name: "실버", icon: "🥈" };
+  return { id: "bronze", name: "브론즈", icon: "🥉" };
 }

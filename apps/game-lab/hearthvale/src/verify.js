@@ -13,6 +13,7 @@ export function replay(L, seed, tokens) {
   return S;
 }
 
+// stars are graded here from the replay (S 3 · A 2 · any other cleared season 1) — the page's own number is not trusted
 export function verify(levelIndex0, proof) {
   const L = LEVELS[levelIndex0];
   if (!L || !proof || typeof proof !== 'object') return { ok: false };
@@ -24,5 +25,5 @@ export function verify(levelIndex0, proof) {
   try { S = replay(L, seed, tokens); } catch { return { ok: false }; }
   if (!S.result) return { ok: false };                       // the season has to be over
   const r = S.result;
-  return { ok: r.won, metric: r.won ? r.score : 0, won: r.won, score: r.score, grade: r.grade, coins: r.coins, hearts: r.hearts, target: LEVEL_RULES[L.level].target };
+  return { ok: r.won, metric: r.won ? r.score : 0, won: r.won, score: r.score, grade: r.grade, stars: r.won ? (r.grade === 'S' ? 3 : r.grade === 'A' ? 2 : 1) : 0, coins: r.coins, hearts: r.hearts, target: LEVEL_RULES[L.level].target };
 }

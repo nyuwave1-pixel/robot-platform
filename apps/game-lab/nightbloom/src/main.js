@@ -1,7 +1,7 @@
 // NIGHTBLOOM — browser side: fixed 30 Hz steps of ./logic.js, keyboard / touch-stick input, canvas drawing, FX, portal.
 // Every tick's input (moves and level-up picks) is recorded; that list is the BIT PARK proof (verify.js) and decides the
 // airobotphysical RP (portal.js). Effects (./fx.js) only draw on top — they read the tick's events and never feed back.
-import { newGame, step, encodeInputs, continueRun, NIGHTS, FOES, WEAPONS, CHARMS, TICK, BOSS_DAWN, BOSS_ENRAGE } from './logic.js';
+import { newGame, step, encodeInputs, continueRun, NIGHTS, FOES, WEAPONS, CHARMS, EVOLVES, weaponStats, canEvolve, MAX_LV, TICK, BOSS_DAWN, BOSS_ENRAGE } from './logic.js';
 import { createPortal } from './portal.js';
 import { createShop } from './shop.js';
 import { createCloud } from './cloud.js';
@@ -14,6 +14,7 @@ const { tr, getLang, setLang } = createLang('nightbloom', {
     'Be the lantern keeper and hold the night garden. Your weapons fire on their own — move to dodge and gather dew gems to level up. When the night ends, the boss comes. No dice — the same inputs always play out the same.',
   '보스 {b} · 최고 {g} ({s}점)': 'boss {b} · best {g} ({s} pts)', '보스 {b} · 기록 없음': 'boss {b} · not cleared yet', '{m}분 + 보스': '{m} min + boss',
   '이동 ←↑→↓ / WASD · 레벨업 1·2·3 · P 일시정지 · M 소리': 'Move ←↑→↓ / WASD · level-up 1·2·3 · P pause · M sound',
+  '게임패드: 스틱·십자키 이동 · 레벨업 ←→ 고르고 A · Start 일시정지': 'Gamepad: stick / d-pad move · level-up ←→ then A · Start pause',
   '터치: 화면 어디든 누르고 끌면 그 방향으로 이동': 'Touch: press anywhere and drag toward where you want to go',
   '🛒 PP 상점': '🛒 PP shop', '일시정지': 'Paused', '계속': 'Resume', '처음으로': 'Nights', '다시': 'Retry', '다음 밤': 'Next night',
   '새벽이 밝았습니다!': 'Dawn has come!', '등불이 꺼졌습니다': 'The lantern went out', '보스를 놓쳤습니다 — 새벽': 'The boss got away — dawn',
@@ -26,10 +27,22 @@ const { tr, getLang, setLang } = createLang('nightbloom', {
   '반딧불 불티': 'Firefly sparks', '불티 지팡이의 탄이 반딧불로 바뀝니다.': 'Spark Wand shots turn into fireflies.',
   '새벽 씨앗': 'Dawn seed', '쓰러진 밤을 체력 절반으로 이어 합니다 (그 판은 순위·포인트 제외).': 'Revive a lost night at half health (that night is unranked, no points).',
   '보스까지 {t}': 'boss in {t}', '새벽까지 {t}': 'dawn in {t}',
+  '진화': 'EVOLUTION', '진화! {n}': 'Evolved! {n}', '진화 준비 완료': 'ready to evolve', '진화 짝: {a}': 'evolves with {a}', '{w} 진화 재료': 'evolves {w}',
+  '진화 도감': 'Evolutions', '무기를 Lv {m}까지 올리고 짝 부적을 가지면 다음 레벨업에 진화가 반드시 나옵니다.': 'Raise a weapon to Lv {m} and own its paired charm: the evolution is then always offered at the next level-up.',
+  '무기별 피해': 'Damage by weapon', '진화 {n}개': '{n} evolved',
 });
 const SLUG = 'nightbloom', BEST = 'nightbloom.best', SEED = 'nightbloom-dawn-seed';
 const en = () => getLang() === 'en';
 const nname = (n) => (en() ? n.en : n.name), bname = (n) => (en() ? n.boss.en : n.boss.name);
+const wname = (k) => (en() ? WEAPONS[k].en : WEAPONS[k].name), cname = (k) => (en() ? CHARMS[k].en : CHARMS[k].name), ename = (k) => (en() ? EVOLVES[k].en : EVOLVES[k].name);
+const pairOf = (charm) => Object.keys(EVOLVES).find((k) => EVOLVES[k].charm === charm);
+// Evolution book: every recipe, with the current night's progress when a night is running.
+function recipes(G) {
+  return `<div class="evo-book"><h3>${tr('진화 도감')}</h3><p class="dim">${tr('무기를 Lv {m}까지 올리고 짝 부적을 가지면 다음 레벨업에 진화가 반드시 나옵니다.', { m: MAX_LV })}</p><ul>${Object.keys(EVOLVES).map((k) => {
+    const E = EVOLVES[k], wl = G ? G.weapons[k] || 0 : 0, has = G ? (G.charms[E.charm] || 0) > 0 : false, done = G && G.evolved[k];
+    return `<li class="${done ? 'done' : G && canEvolve(G, k) ? 'ready' : ''}"><span class="${wl >= MAX_LV ? 'ok' : ''}">${WEAPONS[k].icon} ${wname(k)}${G ? ` Lv ${wl}/${MAX_LV}` : ` Lv ${MAX_LV}`}</span> + <span class="${has ? 'ok' : ''}">${CHARMS[E.charm].icon} ${cname(E.charm)}</span> → <b>${E.icon} ${ename(k)}</b>${done ? ' ✓' : ''}</li>`;
+  }).join('')}</ul></div>`;
+}
 const sfx = createSfx(SLUG);
 const portal = createPortal(SLUG); portal.ready(); portal.captureErrors(SLUG);
 const cloud = createCloud(portal, SLUG, [BEST]);
@@ -60,6 +73,7 @@ function eventFx(e) {
   else if (e.hurt) { fx.hit({ x: e.x, y: e.y }, { type: 'light', color: '#ff5a7a' }); fx.vignette({ color: '#a00', strength: 0.35, duration: 300 }); sfx.play('hurt'); }
   else if (e.heal) { fx.heal({ x: e.x, y: e.y }, e.heal); sfx.play('heal'); }
   else if (e.levelUp) { fx.burst({ x: S.p.x, y: S.p.y }, 'energy', { count: 0.8, color: '#5affd1' }); fx.shockwave({ x: S.p.x, y: S.p.y }, { radius: 90, ms: 420, color: '#5affd1' }); sfx.play('coin'); }   // no big text: the level-up cards already say it
+  else if (e.evolve) { const E = EVOLVES[e.evolve]; fx.burst({ x: e.x, y: e.y }, 'energy', { count: 1, color: '#ffd35a' }); fx.shockwave({ x: e.x, y: e.y }, { radius: 180, ms: 600, width: 5, color: '#ffd35a' }); fx.flash({ color: '#ffd35a', alpha: 0.25, duration: 260 }); flash(tr('진화! {n}', { n: `${E.icon} ${en() ? E.en : E.name}` })); sfx.play('win'); }
   else if (e.elite) flash(tr('정예 출현'));
   else if (e.boss === 'enter') { const n = NIGHTS[ni]; fx.vignette({ color: '#a00', strength: 0.5, duration: 1400 }); flash(tr('보스 등장! {b}', { b: bname(n) })); sfx.play('deny'); }
   else if (e.enrage) { fx.flash({ color: '#ff3a3a', alpha: 0.3, duration: 240 }); fx.shockwave({ x: e.x, y: e.y }, { radius: 220, ms: 600, width: 6, color: '#ff5a5a' }); flash(tr('보스가 분노했습니다!')); }
@@ -72,7 +86,7 @@ function title() {
   app.innerHTML = `<section class="title"><h1>NIGHTBLOOM</h1><p class="dim">${tr('등불지기가 되어 밤의 정원을 지키세요. 무기는 저절로 공격합니다 — 움직여서 피하고 이슬 보석을 모아 레벨을 올리세요. 밤이 끝나면 보스가 옵니다. 확률 없음 — 같은 조작이면 언제나 같은 결과.')}</p>
     <div class="levels">${NIGHTS.map((n, i) => `<button data-n="${i}"><b>${i + 1}. ${nname(n)}</b><span>${tr('{m}분 + 보스', { m: n.minutes })} · ${best[n.id] ? tr('보스 {b} · 최고 {g} ({s}점)', { b: bname(n), g: best[n.id].grade, s: best[n.id].score }) : tr('보스 {b} · 기록 없음', { b: bname(n) })}</span></button>`).join('')}</div>
     <div class="row"><button data-shop>${tr('🛒 PP 상점')}</button><button data-lang>${en() ? '한국어' : 'English'}</button></div>
-    <p class="dim">${tr('이동 ←↑→↓ / WASD · 레벨업 1·2·3 · P 일시정지 · M 소리')}<br>${tr('터치: 화면 어디든 누르고 끌면 그 방향으로 이동')}</p></section>`;
+    <p class="dim">${tr('이동 ←↑→↓ / WASD · 레벨업 1·2·3 · P 일시정지 · M 소리')}<br>${tr('터치: 화면 어디든 누르고 끌면 그 방향으로 이동')}<br>${tr('게임패드: 스틱·십자키 이동 · 레벨업 ←→ 고르고 A · Start 일시정지')}</p>${recipes(null)}</section>`;
 }
 function playScreen() {
   app.innerHTML = `<div class="play"><div id="view"><canvas id="game"></canvas><div class="hud"></div></div></div><div id="flash"></div>`;
@@ -101,7 +115,29 @@ function inputCode() {
     const ex = stick.x - stick.ox, ey = stick.y - stick.oy;
     if (ex * ex + ey * ey > 14 * 14) { const a = Math.atan2(ey, ex), o = Math.round(a / (Math.PI / 4)); dx = Math.round(Math.cos(o * Math.PI / 4)); dy = Math.round(Math.sin(o * Math.PI / 4)); }
   }
+  if (!dx && !dy) { const g = pad(); if (g) { dx = g.dx; dy = g.dy; } }
   return [[8, 1, 2], [7, 0, 3], [6, 5, 4]][dy + 1][dx + 1];
+}
+// ---- gamepad (standard mapping): left stick / d-pad move · on level-up ←→ (or ↑↓) choose a card, A takes it · Start pauses.
+// It only produces the same recorded codes as the keyboard, so the proof does not care which device was used.
+let padPrev = {}, padFocus = 0;
+function pad() {
+  const g = [...(navigator.getGamepads?.() || [])].find((q) => q && q.connected); if (!g) return null;
+  const b = (i) => !!g.buttons[i]?.pressed, ax = g.axes[0] || 0, ay = g.axes[1] || 0;
+  let dx = b(14) ? -1 : b(15) ? 1 : 0, dy = b(12) ? -1 : b(13) ? 1 : 0;
+  if (!dx && !dy && ax * ax + ay * ay > 0.35 * 0.35) { const o = Math.round(Math.atan2(ay, ax) / (Math.PI / 4)); dx = Math.round(Math.cos(o * Math.PI / 4)); dy = Math.round(Math.sin(o * Math.PI / 4)); }
+  return { dx, dy, a: b(0), start: b(9) };
+}
+function padMenu() {   // edge-triggered buttons: called once per frame while a night is on screen
+  const g = pad(); if (!g) { padPrev = {}; return; }
+  const hit = (k, v) => v && !padPrev[k], step2 = g.dx || g.dy;
+  if (hit('start', g.start)) pause(!paused);
+  else if (S.offer && !paused) {
+    if (hit('mv', step2)) padFocus = (padFocus + (step2 > 0 ? 1 : S.offer.length - 1)) % S.offer.length;
+    if (hit('a', g.a)) choose(padFocus);
+    document.querySelectorAll('.lvl button').forEach((el, i) => el.classList.toggle('focus', i === padFocus));
+  } else if (paused && hit('a', g.a)) pause(false);
+  padPrev = { start: g.start, mv: step2, a: g.a };
 }
 function bindTouch() {
   canvas.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') return; e.preventDefault(); stick = { id: e.pointerId, ox: e.clientX, oy: e.clientY, x: e.clientX, y: e.clientY }; try { canvas.setPointerCapture(e.pointerId); } catch { /* old browsers */ } });
@@ -114,9 +150,13 @@ function bindTouch() {
 function showOffer() {
   const v = $('#view'); if (!v || v.querySelector('.lvl')) return;
   const cards = S.offer.map((o, i) => {
+    if (o.kind === 'e') { const E = EVOLVES[o.k]; return `<button data-pick="${i}" class="evo"><i>${E.icon}</i><b>${ename(o.k)}</b><em>★ ${tr('진화')} · ${WEAPONS[o.k].icon} ${wname(o.k)} + ${CHARMS[E.charm].icon} ${cname(E.charm)}</em><span>${en() ? E.aboutEn : E.about}</span><kbd>${i + 1}</kbd></button>`; }
     const D = o.kind === 'w' ? WEAPONS[o.k] : CHARMS[o.k], cur = o.kind === 'w' ? S.weapons[o.k] || 0 : S.charms[o.k] || 0;
-    return `<button data-pick="${i}"><i>${D.icon}</i><b>${en() ? D.en : D.name}</b><em>${cur ? `Lv ${cur} → ${cur + 1}` : tr('새로 얻음')} · ${tr(o.kind === 'w' ? '무기' : '부적')}</em><span>${en() ? D.aboutEn : D.about}</span><kbd>${i + 1}</kbd></button>`;
+    const pw = o.kind === 'c' ? pairOf(o.k) : null;   // the evolution this card works toward (shown only where it is still possible)
+    const hint = o.kind === 'w' ? (S.evolved[o.k] ? '' : tr('진화 짝: {a}', { a: `${CHARMS[EVOLVES[o.k].charm].icon} ${cname(EVOLVES[o.k].charm)}` })) : pw && S.weapons[pw] && !S.evolved[pw] ? tr('{w} 진화 재료', { w: `${WEAPONS[pw].icon} ${wname(pw)}` }) : '';
+    return `<button data-pick="${i}"><i>${D.icon}</i><b>${en() ? D.en : D.name}</b><em>${cur ? `Lv ${cur} → ${cur + 1}` : tr('새로 얻음')} · ${tr(o.kind === 'w' ? '무기' : '부적')}</em><span>${en() ? D.aboutEn : D.about}</span>${hint ? `<small class="pair">★ ${hint}</small>` : ''}<kbd>${i + 1}</kbd></button>`;
   }).join('');
+  padFocus = 0;
   v.insertAdjacentHTML('beforeend', `<div class="lvl"><div><h2>${tr('레벨 업! 하나를 고르세요')}</h2><div class="cards">${cards}</div></div></div>`);
 }
 function choose(i) { if (S?.offer && S.offer[i]) pick = 9 + i; }
@@ -126,6 +166,7 @@ function loop(now) {
   if (!S || !canvas || !document.body.contains(canvas)) return;
   requestAnimationFrame(loop);
   const dt = Math.min(0.1, (now - last) / 1000); last = now; killFx = 0;
+  if (!S.result) padMenu();
   if (!paused && !S.result) {
     rect = canvas.getBoundingClientRect();
     if (S.offer) {
@@ -174,7 +215,7 @@ function draw(t) {
     ctx.beginPath(); const r = big ? 6 : 4; ctx.moveTo(g.x, g.y - r); ctx.lineTo(g.x + r * 0.7, g.y); ctx.lineTo(g.x, g.y + r); ctx.lineTo(g.x - r * 0.7, g.y); ctx.closePath(); ctx.fill();
   }
   // aura ring (drawn under foes)
-  if (S.weapons.aura) { const R = WEAPONS.aura.r[S.weapons.aura - 1]; ctx.fillStyle = 'rgba(255,200,90,0.08)'; ctx.strokeStyle = `rgba(255,200,90,${0.25 + 0.1 * Math.sin(t * 6)})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p.x, p.y, R, 0, 7); ctx.fill(); ctx.stroke(); }
+  if (S.weapons.aura) { const R = weaponStats(S, 'aura').r; ctx.fillStyle = S.evolved.aura ? 'rgba(255,220,120,0.13)' : 'rgba(255,200,90,0.08)'; ctx.strokeStyle = `rgba(255,200,90,${0.25 + 0.1 * Math.sin(t * 6)})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p.x, p.y, R, 0, 7); ctx.fill(); ctx.stroke(); }
   // comet shadows
   for (const b of S.blasts) { ctx.strokeStyle = '#ffb35a'; ctx.lineWidth = 2; ctx.setLineDash([6, 6]); ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 7); ctx.stroke(); ctx.setLineDash([]); const k2 = b.t / 0.35; ctx.drawImage(glow('#ff8a3a', 10), b.x - 30 + k2 * 120, b.y - 30 - k2 * 220, 60, 60); }
   // foes
@@ -199,11 +240,11 @@ function draw(t) {
   }
   // keeper's shots
   for (const s of S.shots) {
-    if (s.k === 'spark') ctx.drawImage(glow(firefly ? '#c8ff5a' : '#ffb35a', 4), s.x - 12, s.y - 12, 24, 24);
-    else { ctx.fillStyle = '#7aff9a'; ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(Math.atan2(s.vy, s.vx)); ctx.fillRect(-6, -1.5, 12, 3); ctx.restore(); }
+    if (s.k === 'spark') { const h = s.evo ? 18 : 12; ctx.drawImage(glow(firefly ? '#c8ff5a' : s.evo ? '#fff1b0' : '#ffb35a', 4), s.x - h, s.y - h, h * 2, h * 2); }
+    else { ctx.fillStyle = s.evo ? '#ffb35a' : '#7aff9a'; ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(Math.atan2(s.vy, s.vx)); ctx.fillRect(-6, -1.5, 12, 3); ctx.restore(); }
   }
   // moths
-  if (S.weapons.moths) { const L = S.weapons.moths - 1, W = WEAPONS.moths; for (let i = 0; i < W.n[L]; i++) { const a = S.orbitA + (2 * Math.PI * i) / W.n[L], x = p.x + Math.cos(a) * W.r[L], y = p.y + Math.sin(a) * W.r[L], fl = Math.abs(Math.sin(t * 20 + i)) * 5 + 2; ctx.fillStyle = '#e8e4ff'; ctx.beginPath(); ctx.ellipse(x - 3, y, fl, 4, 0, 0, 7); ctx.ellipse(x + 3, y, fl, 4, 0, 0, 7); ctx.fill(); } }
+  if (S.weapons.moths) { const W = weaponStats(S, 'moths'); for (let i = 0; i < W.n; i++) { const a = S.orbitA + (2 * Math.PI * i) / W.n, x = p.x + Math.cos(a) * W.r, y = p.y + Math.sin(a) * W.r, fl = Math.abs(Math.sin(t * 20 + i)) * 5 + 2; ctx.fillStyle = W.evo ? '#ffe9a8' : '#e8e4ff'; ctx.beginPath(); ctx.ellipse(x - 3, y, fl, 4, 0, 0, 7); ctx.ellipse(x + 3, y, fl, 4, 0, 0, 7); ctx.fill(); } }
   // keeper
   if (moon && (trail.length === 0 || Math.hypot(trail[trail.length - 1].x - p.x, trail[trail.length - 1].y - p.y) > 14)) { trail.push({ x: p.x, y: p.y + 10, t }); if (trail.length > 18) trail.shift(); }
   for (const q of trail) { const a = Math.max(0, 1 - (t - q.t) / 1.6); if (a > 0) { ctx.fillStyle = `rgba(210,225,255,${a * 0.6})`; ctx.beginPath(); ctx.ellipse(q.x, q.y, 3, 1.6, q.x, 0, 7); ctx.fill(); } }
@@ -226,7 +267,7 @@ function hud() {
   h.innerHTML = `<div class="xp"><i style="width:${(100 * S.xp / S.need).toFixed(1)}%"></i></div>
     <span>Lv ${S.level} · ✦${S.kills}</span><span>${timer}${S.unranked ? ' ⓤ' : ''}</span>
     <div class="hp"><i style="width:${Math.max(0, 100 * S.p.hp / S.p.max).toFixed(1)}%"></i><b>${Math.max(0, Math.ceil(S.p.hp))}/${S.p.max}</b></div>
-    <div class="weps">${Object.entries(S.weapons).map(([k, l]) => `<span>${WEAPONS[k].icon}${l}</span>`).join('')}${Object.entries(S.charms).map(([k, l]) => `<span class="c">${CHARMS[k].icon}${l}</span>`).join('')}</div>`
+    <div class="weps">${Object.entries(S.weapons).map(([k, l]) => (S.evolved[k] ? `<span class="e">${EVOLVES[k].icon}★</span>` : `<span${canEvolve(S, k) ? ' class="r"' : ''}>${WEAPONS[k].icon}${l}</span>`)).join('')}${Object.entries(S.charms).map(([k, l]) => `<span class="c">${CHARMS[k].icon}${l}</span>`).join('')}</div>`
     + (B ? `<div class="boss${(S.t - S.bossAt) / 30 >= BOSS_ENRAGE ? ' angry' : ''}"><i style="width:${(100 * B.hp / B.max).toFixed(1)}%"></i><b>${bname(N)}</b></div>` : '');
 }
 
@@ -240,10 +281,13 @@ function finish() {
     rp = portal.result({ level: ni + 1, score: r.score, grade: r.grade, mode: N.id, seconds: Math.round((Date.now() - started) / 1000), stars: { S: 3, A: 2, B: 1 }[r.grade] || 0, proof: { inputs: encodeInputs(codes) }, clear: r.won });
     const best = store.get(BEST) || {}; if (r.won && (!best[N.id] || r.score > best[N.id].score)) { best[N.id] = { score: r.score, grade: r.grade }; store.set(BEST, best); cloud.push(); }
   }
+  const by = Object.entries(r.dmgBy || {}).sort((a, b) => b[1] - a[1]), top = by.length ? by[0][1] : 1;
+  const dmgRows = by.map(([k, d]) => `<li><span>${S.evolved[k] ? `${EVOLVES[k].icon} ${ename(k)}` : `${WEAPONS[k].icon} ${wname(k)}`}</span><i><u style="width:${(100 * d / top).toFixed(1)}%"></u></i><b>${d.toLocaleString()}</b></li>`).join('');
   const dawn = !r.won && S.p.hp > 0, seeds = !r.won && !dawn ? shop.count(SEED) : 0;
   canvas = null;
   app.innerHTML = `<section class="title"><h1>${tr(r.won ? '새벽이 밝았습니다!' : dawn ? '보스를 놓쳤습니다 — 새벽' : '등불이 꺼졌습니다')}</h1><p class="big">${r.grade}</p>
-    <p>${tr('{s}점 · 처치 {k} · 레벨 {l} · 체력 {h}', { s: r.score.toLocaleString(), k: r.kills, l: r.level, h: r.hp })}</p>
+    <p>${tr('{s}점 · 처치 {k} · 레벨 {l} · 체력 {h}', { s: r.score.toLocaleString(), k: r.kills, l: r.level, h: r.hp })}${r.evolved ? ` · ${tr('진화 {n}개', { n: r.evolved })}` : ''}</p>
+    ${dmgRows ? `<div class="dmg"><h3>${tr('무기별 피해')}</h3><ul>${dmgRows}</ul></div>` : ''}
     <p class="dim">${S.unranked ? tr('연습 판 — 기록 안 함') : portal.embedded ? `${r.won ? tr('BIT PARK에 검증 기록을 보냈습니다. ') : ''}${tr('등급 RP {rp}', { rp })}` : tr('포털에서 플레이하면 기록과 포인트가 쌓입니다')}</p>
     <div class="row">${seeds ? `<button data-revive>${tr('되살리기 (남은 {n})', { n: seeds })}<small>${tr('되살린 판은 순위·포인트에 들어가지 않습니다')}</small></button>` : ''}
     <button data-n="${ni}">${tr('다시')}</button>${r.won && ni + 1 < NIGHTS.length ? `<button data-n="${ni + 1}">${tr('다음 밤')}</button>` : ''}<button data-title>${tr('처음으로')}</button></div></section>`;
@@ -255,7 +299,7 @@ async function revive() {
 }
 function pause(on) {
   paused = on; const v = $('#view'); if (!v) return; v.querySelector('.pause')?.remove();
-  if (on) v.insertAdjacentHTML('beforeend', `<div class="pause"><div><h2>${tr('일시정지')}</h2><div class="row"><button data-resume>${tr('계속')}</button><button data-title>${tr('처음으로')}</button></div></div></div>`);
+  if (on) v.insertAdjacentHTML('beforeend', `<div class="pause"><div><h2>${tr('일시정지')}</h2><div class="row"><button data-resume>${tr('계속')}</button><button data-title>${tr('처음으로')}</button></div>${recipes(S)}</div></div>`);
   else last = performance.now();
 }
 function flash(t) { const f = $('#flash'); if (!f) return; f.textContent = t; f.className = 'on'; clearTimeout(f._t); f._t = setTimeout(() => (f.className = ''), 1600); }

@@ -1,4 +1,6 @@
-# 공용 VFX 엔진 사용 가이드 (lab games)
+# 공용 VFX 엔진 사용 가이드 (lab games) — 대체됨
+
+> **2026-12-04 병합 결정(사용자 선택):** 같은 날 두 세션이 각각 공용 FX 엔진을 만들었고, 사용자가 `tools/game-lab/templates/common/src/fx/` 엔진(포털도 사용)을 남기기로 했다. 이 문서가 설명하는 평면 파일 엔진(`src/fx*.js`, `test-fx.mjs`)은 삭제됐다. 현재 사용법은 `docs/game-dev/VFX_SYSTEM.md`. 아래는 기록용.
 
 모든 GAME DEV LAB 게임이 같은 FX 코드를 씁니다. 원본은 한 곳뿐입니다.
 
