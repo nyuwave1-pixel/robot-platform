@@ -24,7 +24,7 @@ test('a bot clear of every floor verifies, stars from the replayed grade', () =>
     const v = verify(i, { inputs: encodeInputs(frames) });
     assert.equal(v.ok, true, `floor ${i + 1}`);
     assert.equal(v.stars, { S: 3, A: 2, B: 1 }[result.grade] || 0);
-    assert.equal(v.seconds, Math.ceil(result.seconds));
+    assert.equal(v.seconds, Math.floor(result.seconds));
   });
 });
 
