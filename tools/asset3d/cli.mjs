@@ -190,7 +190,8 @@ function cmdProcess(o) {
   a.rig = { type: rep.rig.type, bones: rep.rig.bones, humanoidMissing: rep.rig.humanoidMissing };
   a.profile = profile;
   a.check = { at: new Date().toISOString().slice(0, 10), platform: rep.platform, problems: rep.problems, warnings: rep.warnings, budget: rep.budget, lodTris: rep.lodTris || [], clipsMissing: rep.clipsMissing || [] };
-  if (a.status === 'licensed') a.status = 'processed';
+  if (a.status === 'approved') { a.approval = null; console.log(`${a.id}: new files, approval cleared - a person must run approve again`); }
+  if (a.status === 'licensed' || a.status === 'approved') a.status = 'processed';
   save(reg);
   console.log(`${a.id} processed with profile ${profile}: ${rep.glb} ${a.stats.triangles} tris, ${a.lods} LODs, rig ${a.rig.type}`);
   for (const p of rep.problems) console.log('  problem: ' + p);

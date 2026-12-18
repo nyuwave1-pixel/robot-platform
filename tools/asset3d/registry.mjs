@@ -116,7 +116,9 @@ export function validate(reg, { checkFiles = true, root = ROOT } = {}) {
       if (!f.sha256) errors.push(at(`files.${k} has no sha256`));
       const abs = fileAbs(f, root);
       if (!fs.existsSync(abs)) {
+        const app = !f.repo && /^apps\/[^/]+/.exec(f.path)?.[0]; // e.g. main has the library but not every game's folder yet
         if (f.repo && !fs.existsSync(path.resolve(root, '..', f.repo))) warnings.push(at(`files.${k} is in ${f.repo}, which is not checked out next to this repo`));
+        else if (app && !fs.existsSync(path.join(root, app))) warnings.push(at(`files.${k} is in ${app}, which is not in this checkout`));
         else if (f.committed !== false) errors.push(at(`files.${k} missing: ${f.repo ? f.repo + ':' : ''}${f.path}`));
         continue;
       }
