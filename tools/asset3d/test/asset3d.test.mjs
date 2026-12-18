@@ -428,6 +428,18 @@ test('budget: same limits as process.py (profile per platform, static fallback, 
   assert.equal(B.budgetStatus([web, r]), 'over');
 });
 
+test('budget: profile comes from the asset, else its games (when they agree), else the category', async () => {
+  const B = await import('../budget.mjs');
+  assert.deepEqual(B.profileFor({ category: 'CHR', profile: 'mmorpg', games: ['special-soldier'] }), { name: 'mmorpg', source: 'asset' });
+  assert.deepEqual(B.profileFor({ category: 'CHR', games: ['special-soldier'] }), { name: 'fps', source: 'game' });
+  assert.deepEqual(B.profileFor({ category: 'CHR', games: ['team-up', 'not-listed'] }), { name: 'casual', source: 'game' });
+  assert.equal(B.profileFor({ category: 'CHR', games: ['special-soldier', 'team-up'] }).source, 'category (games disagree)');
+  assert.deepEqual(B.profileFor({ category: 'CHR', games: [] }), { name: 'casual', source: 'category' });
+  // props are not moved onto a game's character profile
+  assert.deepEqual(B.profileFor({ category: 'PRP', games: ['special-soldier'] }), { name: 'prop', source: 'category' });
+  assert.equal(B.budgetFor({ category: 'CHR', games: ['special-soldier'], rig: { type: 'humanoid' } }, 'web').maxTris, 20000);
+});
+
 test('find-blender: default Windows install is found, pinned version first, then newest; nothing when not installed', async () => {
   const { defaultBlenderPaths } = await import('../find-blender.mjs');
   const pf = 'C:\\Program Files';

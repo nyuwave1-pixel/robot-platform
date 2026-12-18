@@ -21,16 +21,31 @@ export function loadBudgetSources() {
   return cache;
 }
 
-export function defaultProfile(a) {
+export function categoryProfile(a) {
   if (['CHR', 'MON', 'NPC', 'PET', 'MNT'].includes(a.category)) return 'casual';
   if (a.category === 'WPN') return 'fps';
   return 'prop';
 }
 
+/** Which profile an asset is held to, and why: its own (set by `process --profile`), else the profile of its games
+ *  (profiles.gameProfiles, used only when every listed game that has one agrees), else its category default. Static
+ *  categories stay on prop: a game's character profile says nothing about its props. */
+export function profileFor(a, src = loadBudgetSources()) {
+  if (a.profile) return { name: a.profile, source: 'asset' };
+  const fallback = categoryProfile(a);
+  if (fallback === 'prop') return { name: fallback, source: 'category' };
+  const gp = src.profiles.gameProfiles || {};
+  const named = [...new Set((a.games || []).map((g) => gp[g]).filter(Boolean))];
+  if (named.length === 1) return { name: named[0], source: 'game' };
+  return { name: fallback, source: named.length > 1 ? 'category (games disagree)' : 'category' };
+}
+
+export const defaultProfile = (a) => profileFor(a).name;
+
 /** The limits an asset is held to on one platform (mirrors budgets_for + the category pick in process.py run()). */
 export function budgetFor(a, platform, src = loadBudgetSources()) {
   const { profiles, budgets } = src;
-  const profileName = a.profile || defaultProfile(a);
+  const profileName = profileFor(a, src).name;
   const prof = profiles.characterProfiles[profileName];
   if (!prof) throw new Error(`unknown profile ${profileName}`);
   if (!profiles.platforms[platform]) throw new Error(`unknown platform ${platform}`);

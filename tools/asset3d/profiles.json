@@ -192,6 +192,12 @@
       }
     }
   },
+  "gameProfiles": {
+    "_note": "Profile per game for assets that name no profile of their own (cli process, cli budget, catalog). Only games whose genre is settled are listed; an asset in games that disagree falls back to its category default.",
+    "special-soldier": "fps",
+    "unity-island-slice": "fps",
+    "team-up": "casual"
+  },
   "clipAliases": {
     "Idle": [
       "idle",
