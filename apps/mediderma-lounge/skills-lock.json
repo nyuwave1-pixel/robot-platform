@@ -1,0 +1,61 @@
+{
+  "skills": {
+    "build-game-audio-feedback": {
+      "commit": "d78598e2100ea55bae02f509e84ed9a31c154fd4",
+      "computedHash": "80fad632da978194758698c9f8e75ad0c8d45bf3a7ba267fcd75e30f7a1c1391",
+      "skillPath": "agent-skills/game-development/build-game-audio-feedback/SKILL.md",
+      "source": "MengTo/Skills",
+      "sourceType": "github"
+    },
+    "build-mobile-threejs-games": {
+      "commit": "d78598e2100ea55bae02f509e84ed9a31c154fd4",
+      "computedHash": "a3e8f2342f5bdedf95df02a3514f26151277d03836acfc030dd2bc100d3241f6",
+      "skillPath": "agent-skills/game-development/build-mobile-threejs-games/SKILL.md",
+      "source": "MengTo/Skills",
+      "sourceType": "github"
+    },
+    "build-ultra-realistic-game-interiors": {
+      "commit": "d78598e2100ea55bae02f509e84ed9a31c154fd4",
+      "computedHash": "b5e04634a0ddf09c24cf2eee9899e03083c958e21aa0637393386a928f005c9d",
+      "skillPath": "agent-skills/game-development/build-ultra-realistic-game-interiors/SKILL.md",
+      "source": "MengTo/Skills",
+      "sourceType": "github"
+    },
+    "design-glass-game-hud": {
+      "commit": "d78598e2100ea55bae02f509e84ed9a31c154fd4",
+      "computedHash": "bd15fc13aa6a4d64b145a55c0cf99d8013ba3824700f257ca57597957f4cb896",
+      "skillPath": "agent-skills/game-development/design-glass-game-hud/SKILL.md",
+      "source": "MengTo/Skills",
+      "sourceType": "github"
+    },
+    "optimize-threejs-games": {
+      "commit": "d78598e2100ea55bae02f509e84ed9a31c154fd4",
+      "computedHash": "cd499511ccecb8bf60fe6832b14b371702a02511a7ff53b4ce31846852a088bf",
+      "skillPath": "agent-skills/game-development/optimize-threejs-games/SKILL.md",
+      "source": "MengTo/Skills",
+      "sourceType": "github"
+    },
+    "pixelcore": {
+      "commit": "d6ed15e496217985402e6ef0f6c37bb6d35d7b42",
+      "computedHash": "8e444b7b3e7c7ed7417aa3eaa4dd3542426abb6f3bdc2c64f806c199a4dd097a",
+      "skillPath": "skills/pixelcore/SKILL.md",
+      "source": "xikhar/pixelcore",
+      "sourceType": "github"
+    },
+    "ship-web-games": {
+      "commit": "d78598e2100ea55bae02f509e84ed9a31c154fd4",
+      "computedHash": "356de856369d398d6d39a575d5b60f0a008bc5fd655e607a66600693f1b9db63",
+      "skillPath": "agent-skills/game-development/ship-web-games/SKILL.md",
+      "source": "MengTo/Skills",
+      "sourceType": "github"
+    },
+    "test-playable-web-games": {
+      "commit": "d78598e2100ea55bae02f509e84ed9a31c154fd4",
+      "computedHash": "60509138b102acbc8cac4ebe23458f8a673fbb5deeeb9c75176cd3bd689a5c90",
+      "skillPath": "agent-skills/game-development/test-playable-web-games/SKILL.md",
+      "source": "MengTo/Skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

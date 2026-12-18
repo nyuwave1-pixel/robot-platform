@@ -42,8 +42,8 @@
         },
         "preview": {
           "path": "asset-library/previews/BP-ANM-000001.png",
-          "sha256": "ddf33e0d3abb586a0003330178ed26fd5529a0dd19889821be98eb100835d83f",
-          "bytes": 60723,
+          "sha256": "4d85445d83eee36edb0cd22fc8a5c2903135eeeee9a7092aa3b78454b1c858b3",
+          "bytes": 60216,
           "format": "png",
           "committed": true
         }
@@ -104,7 +104,9 @@
           "Sword_Idle",
           "Walk_Formal_Loop",
           "Walk_Loop"
-        ]
+        ],
+        "drawCalls": 2,
+        "textures": 0
       },
       "rig": {
         "type": "humanoid"
@@ -851,8 +853,8 @@
         },
         "preview": {
           "path": "asset-library/previews/BP-CHR-000008.png",
-          "sha256": "1c27b9ee5c62fc1db1a1cbfffaf16b2eb9d671eb3e778762fa0c0213a5dd225e",
-          "bytes": 58688,
+          "sha256": "7aa4c05dfcbc9e4199ff802752e3ecbdf351b1695fe2285a67a396429531fe20",
+          "bytes": 58002,
           "format": "png",
           "committed": true
         }
@@ -877,7 +879,9 @@
           0.6401,
           0.5175,
           2.0115
-        ]
+        ],
+        "drawCalls": 4,
+        "textures": 0
       },
       "rig": {
         "type": "humanoid"
@@ -944,8 +948,8 @@
         },
         "preview": {
           "path": "asset-library/previews/BP-CHR-000009.png",
-          "sha256": "6d285faab58bdc9e7e89b40b484fbee21bd81c80fcc6592658dc2a2853cdd90a",
-          "bytes": 59618,
+          "sha256": "58cfb0bfa525dedd822be7376e4b4cc3d7c83c1e016b248f6e1c55e3593cb766",
+          "bytes": 63187,
           "format": "png",
           "committed": true
         }
@@ -1042,8 +1046,8 @@
         },
         "preview": {
           "path": "asset-library/previews/BP-CHR-000010.png",
-          "sha256": "2c425560eaf1720d3dd647b2840054214eadd6297c7b79daa9b00a8722d1b258",
-          "bytes": 60152,
+          "sha256": "bb40f39c68fea971271fa8c3ce0fbe0b0d36c33759566c4766f968d550b77cc8",
+          "bytes": 63711,
           "format": "png",
           "committed": true
         }
@@ -1140,8 +1144,8 @@
         },
         "preview": {
           "path": "asset-library/previews/BP-CHR-000011.png",
-          "sha256": "aac006c4c445ad835b4e3a0403d7bb437577c7a45ddf2e4a0190a696b991b25a",
-          "bytes": 60298,
+          "sha256": "635ff29194316e11dd8a10194e630a531482a81b77e0d56be2eed982ea0c76ec",
+          "bytes": 63037,
           "format": "png",
           "committed": true
         }
@@ -1238,8 +1242,8 @@
         },
         "preview": {
           "path": "asset-library/previews/BP-CHR-000012.png",
-          "sha256": "f6d79cdca919dd9cfdd82c387d3ba1c41d4d32c3d4a4734946a64adb9641bb84",
-          "bytes": 59857,
+          "sha256": "91913dfbb5103af64f8afb45fa45ed1f42f42f00bed8693975e26d82d3462d34",
+          "bytes": 63498,
           "format": "png",
           "committed": true
         }
@@ -1336,8 +1340,8 @@
         },
         "preview": {
           "path": "asset-library/previews/BP-CHR-000013.png",
-          "sha256": "1746540845cea68be1d53600d809ce2e703c2c43b765a6183a8d5ea8788eef31",
-          "bytes": 59458,
+          "sha256": "0df7ef18877115a2ff44be5bb78067169120244f3f2fa7e22dc01612d6b8e4ae",
+          "bytes": 63574,
           "format": "png",
           "committed": true
         }
@@ -1434,8 +1438,8 @@
         },
         "preview": {
           "path": "asset-library/previews/BP-CHR-000014.png",
-          "sha256": "060206fb4daf1f4fcceee8b2a882e3490f138afee44508bb6bdae7769f0db21e",
-          "bytes": 58819,
+          "sha256": "2ac3f34ab5e2b2d52be552d77bd2c1d94d7d23adb1c1bea8316fa03b0af091f6",
+          "bytes": 62894,
           "format": "png",
           "committed": true
         }
@@ -1532,8 +1536,8 @@
         },
         "preview": {
           "path": "asset-library/previews/BP-CHR-000015.png",
-          "sha256": "eb086fd10313c785e40ce555c7fd729bb51fb84c6ba30b97ed84efb65f19e8d4",
-          "bytes": 55709,
+          "sha256": "a48796046fda8df2ae75dfbd0f27844ac92f69ada77cb26a5b4c014aea86845b",
+          "bytes": 59777,
           "format": "png",
           "committed": true
         }
@@ -1630,8 +1634,8 @@
         },
         "preview": {
           "path": "asset-library/previews/BP-CHR-000016.png",
-          "sha256": "07d9b8950cea973c653d0fe69bc9cfaa4f6df60e4e8823f2fb077c39face71aa",
-          "bytes": 61869,
+          "sha256": "92f0346eb1c10deec4d36322dac18bd715a713990a65597f05589e276a50c589",
+          "bytes": 65403,
           "format": "png",
           "committed": true
         }
@@ -1728,8 +1732,8 @@
         },
         "preview": {
           "path": "asset-library/previews/BP-CHR-000017.png",
-          "sha256": "fd6d4ca3bec87756e9e4beb40e12eba5fd62ca51cb5c1ed82cd0ca0cf85d9cf5",
-          "bytes": 55446,
+          "sha256": "eb73f2109915b2d11d949381a55275c5476d5344a76977346e23bf1c758b46d8",
+          "bytes": 58230,
           "format": "png",
           "committed": true
         }
@@ -1826,8 +1830,8 @@
         },
         "preview": {
           "path": "asset-library/previews/BP-CHR-000018.png",
-          "sha256": "36ae88839755877ad203a2252e9146695f60f39a097aa8186179af5817cbe2b6",
-          "bytes": 55206,
+          "sha256": "f1b7822cf6b779e010707913738afa2359198f60bf492ac335593160d7c5bbda",
+          "bytes": 57431,
           "format": "png",
           "committed": true
         }
@@ -1924,8 +1928,8 @@
         },
         "preview": {
           "path": "asset-library/previews/BP-CHR-000019.png",
-          "sha256": "15abc9e033fe32f9d962d1aa81f9a7b219e2f66c238373d9f1eca4ebd6b9888c",
-          "bytes": 59054,
+          "sha256": "960b4a400b2e664f7afe8f4b48444f5fd9a4d3d55441b4a8ce5508b69371ea49",
+          "bytes": 60851,
           "format": "png",
           "committed": true
         }
@@ -2022,8 +2026,8 @@
         },
         "preview": {
           "path": "asset-library/previews/BP-CHR-000020.png",
-          "sha256": "5252596b0dd7f4412677c91891168a0d87a20a83c04e1b9fcdc62027fba27e6e",
-          "bytes": 59728,
+          "sha256": "61ef402a532aeae7c8e50fa2ed778e97ae8c9ea7a660c28c76f0f0b8203ee297",
+          "bytes": 64389,
           "format": "png",
           "committed": true
         }
@@ -2120,8 +2124,8 @@
         },
         "preview": {
           "path": "asset-library/previews/BP-CHR-000021.png",
-          "sha256": "fe0d4ac8041f8c50922a68b8dd1bd249c4c440ef5dd762ab063ca4da90587a39",
-          "bytes": 53928,
+          "sha256": "ad3cd5661b2d1ffeebb9e14702fc0549f0ef49efb464a12d9cfe8db1fce5c409",
+          "bytes": 61610,
           "format": "png",
           "committed": true
         }
@@ -2200,6 +2204,13 @@
           "sha256": "be74bb0eb45fe06a7607289c640a3f18d31ce428eda2ea48825e054f481b4093",
           "bytes": 15284,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000022.png",
+          "sha256": "3ccde3a069c5fff975485dcb0835ebbcaf4714a2c72b1c3b8d6f0f7fc613e7ce",
+          "bytes": 53489,
+          "format": "png",
           "committed": true
         }
       },
@@ -2282,6 +2293,13 @@
           "bytes": 14564,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000023.png",
+          "sha256": "97c8b3e5621996c0e9ca7cb1199f7dbdd09be0e78c34eed6df7ae10d139e1045",
+          "bytes": 61937,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -2362,6 +2380,13 @@
           "sha256": "06ab003f0db54bad3c4d37fa225340662698dc826975a7ae466771b58aa4e35c",
           "bytes": 31572,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000024.png",
+          "sha256": "a0d8685715f9b6fd9b20a0ec315af9f2a76a36bb2873c10a51c096671ab2720f",
+          "bytes": 58225,
+          "format": "png",
           "committed": true
         }
       },
@@ -2444,6 +2469,13 @@
           "bytes": 9576,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000025.png",
+          "sha256": "185cb1fb32250c74c12db46a8b320930c3056ad6c2ae47a03a0031f50ae53a3c",
+          "bytes": 53076,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -2524,6 +2556,13 @@
           "sha256": "d10e0bce70bec76558ca348e643ce29e37b6fd3ba126478c4615add80a9d24a4",
           "bytes": 22524,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000026.png",
+          "sha256": "7a723b539d6ab1d4c2662a796d04267fd2141e7ecad081c502411dc3c7f5b829",
+          "bytes": 62798,
+          "format": "png",
           "committed": true
         }
       },
@@ -2607,6 +2646,13 @@
           "bytes": 941312,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000027.png",
+          "sha256": "18a136becbf8e62c76a488108c089b79afc865e7b44695ac23e98e375e0c7bd4",
+          "bytes": 62233,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -2623,11 +2669,19 @@
           "Walk",
           "Sit"
         ],
+        "clipSeconds": {
+          "Idle": 4,
+          "Walk": 0.958,
+          "Sit": 11.333
+        },
         "morphTargets": 0,
         "bytes": 941312,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_casual.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          0.8196,
+          1.68,
+          0.3087
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_casual.glb"
       },
       "rig": {
         "type": "humanoid"
@@ -2687,6 +2741,13 @@
           "bytes": 911024,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000028.png",
+          "sha256": "0bf4c2f1b6e679369ba7e3d7198ba70e279ba1d671030c5b73f0f5672b02cecb",
+          "bytes": 64079,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -2704,11 +2765,20 @@
           "Sit",
           "Wave"
         ],
+        "clipSeconds": {
+          "Idle": 4,
+          "Walk": 4.125,
+          "Sit": 11.333,
+          "Wave": 5.333
+        },
         "morphTargets": 0,
         "bytes": 911024,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_coral.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          0.9242,
+          1.62,
+          0.4017
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_coral.glb"
       },
       "rig": {
         "type": "humanoid"
@@ -2768,6 +2838,13 @@
           "bytes": 857112,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000029.png",
+          "sha256": "5f4917ae8c0a1294a2e425cc7df9edc036a0d026d742b432b4fe4caf99c8fa14",
+          "bytes": 61146,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -2784,11 +2861,19 @@
           "Walk",
           "Sit"
         ],
+        "clipSeconds": {
+          "Idle": 4,
+          "Walk": 4.125,
+          "Sit": 10.667
+        },
         "morphTargets": 0,
         "bytes": 857112,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_elder.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          0.798,
+          1.7,
+          0.3447
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_elder.glb"
       },
       "rig": {
         "type": "humanoid"
@@ -2848,6 +2933,13 @@
           "bytes": 682836,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000030.png",
+          "sha256": "6c81baf423964bcb0af97a07f5f9b83696b3814a28be548f7e8fccd30ce4e4aa",
+          "bytes": 60255,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -2865,11 +2957,20 @@
           "Sit",
           "Wave"
         ],
+        "clipSeconds": {
+          "Idle": 4,
+          "Walk": 4.125,
+          "Sit": 11.333,
+          "Wave": 5.333
+        },
         "morphTargets": 0,
         "bytes": 682836,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_gentle.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          0.9233,
+          1.76,
+          0.3186
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_gentle.glb"
       },
       "rig": {
         "type": "humanoid"
@@ -2929,6 +3030,13 @@
           "bytes": 717580,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000031.png",
+          "sha256": "148739d4cd3b84388eef98a30b900f77e94154a863cb665dc332b7af1aaea38b",
+          "bytes": 61896,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -2946,11 +3054,20 @@
           "Sit",
           "Wave"
         ],
+        "clipSeconds": {
+          "Idle": 4,
+          "Walk": 4.125,
+          "Sit": 11.333,
+          "Wave": 5.333
+        },
         "morphTargets": 0,
         "bytes": 717580,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_lavender.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          0.707,
+          1.63,
+          0.3005
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_lavender.glb"
       },
       "rig": {
         "type": "humanoid"
@@ -3010,6 +3127,13 @@
           "bytes": 959460,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000032.png",
+          "sha256": "1afc59f4298efb2003f04a00b9ef9e4f2081feceec8fe46b4db2a7967f6fe2f2",
+          "bytes": 61303,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -3027,11 +3151,20 @@
           "Sit",
           "Wave"
         ],
+        "clipSeconds": {
+          "Idle": 4,
+          "Walk": 4.125,
+          "Sit": 11.333,
+          "Wave": 5.333
+        },
         "morphTargets": 0,
         "bytes": 959460,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_mint.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          0.7252,
+          1.65,
+          0.3609
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_mint.glb"
       },
       "rig": {
         "type": "humanoid"
@@ -3091,6 +3224,13 @@
           "bytes": 845360,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000033.png",
+          "sha256": "6c080fe4cddda27840d86254425fd5e186e281cb300115bf0fa51733a976273f",
+          "bytes": 60660,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -3107,11 +3247,19 @@
           "Walk",
           "Sit"
         ],
+        "clipSeconds": {
+          "Idle": 4,
+          "Walk": 0.958,
+          "Sit": 11.333
+        },
         "morphTargets": 0,
         "bytes": 845360,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_office.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          0.7357,
+          1.63,
+          0.2822
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_office.glb"
       },
       "rig": {
         "type": "humanoid"
@@ -3171,6 +3319,13 @@
           "bytes": 1006968,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000034.png",
+          "sha256": "466c1cda0d0a9d7fa5c86b62b7ec838de571f1a3063f9a3e6d2f9a5cd36147bd",
+          "bytes": 65646,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -3187,11 +3342,19 @@
           "Walk",
           "Sit"
         ],
+        "clipSeconds": {
+          "Idle": 4,
+          "Walk": 4.125,
+          "Sit": 10.667
+        },
         "morphTargets": 0,
         "bytes": 1006968,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_resort.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          0.9253,
+          1.78,
+          0.3431
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_resort.glb"
       },
       "rig": {
         "type": "humanoid"
@@ -3251,6 +3414,13 @@
           "bytes": 939776,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000035.png",
+          "sha256": "f96ac85e50d7b713d56abbfa6e58081ddcb30220b31b667d4040dbcf692107e4",
+          "bytes": 62236,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -3267,11 +3437,19 @@
           "Walk",
           "Sit"
         ],
+        "clipSeconds": {
+          "Idle": 4,
+          "Walk": 4.125,
+          "Sit": 10.667
+        },
         "morphTargets": 0,
         "bytes": 939776,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_street.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          0.8531,
+          1.8,
+          0.3542
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/guest_street.glb"
       },
       "rig": {
         "type": "humanoid"
@@ -3331,6 +3509,13 @@
           "bytes": 720892,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000036.png",
+          "sha256": "172a77c4277f502f63c68e113436c86acf99c431e1b85792d78e12f3587e804b",
+          "bytes": 59218,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -3343,11 +3528,15 @@
         "textureBytes": 228956,
         "bones": 65,
         "animations": [],
+        "clipSeconds": {},
         "morphTargets": 0,
         "bytes": 720892,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/real_female.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          1.6689,
+          1.8541,
+          1.0229
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/real_female.glb"
       },
       "rig": {
         "type": "humanoid"
@@ -3410,6 +3599,13 @@
           "bytes": 656764,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000037.png",
+          "sha256": "45cf3bcc4a835fc5896f6efa87e28b4c7b37fc988d2daf6c486462c1ff231d78",
+          "bytes": 58934,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -3422,11 +3618,15 @@
         "textureBytes": 243468,
         "bones": 65,
         "animations": [],
+        "clipSeconds": {},
         "morphTargets": 0,
         "bytes": 656764,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/real_male.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          1.8589,
+          1.8551,
+          0.3067
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/real_male.glb"
       },
       "rig": {
         "type": "humanoid"
@@ -3489,6 +3689,13 @@
           "bytes": 1050100,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-CHR-000038.png",
+          "sha256": "6fbec65c7793ab62df1437d7c7aa3b8d871137082808d454be65392b0beb9578",
+          "bytes": 61763,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -3507,11 +3714,21 @@
           "Wave",
           "Dance"
         ],
+        "clipSeconds": {
+          "Idle": 4,
+          "Walk": 0.958,
+          "Sit": 11.333,
+          "Wave": 4.083,
+          "Dance": 15.667
+        },
         "morphTargets": 0,
         "bytes": 1050100,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/signature.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          0.6688,
+          1.65,
+          0.3636
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/signature.glb"
       },
       "rig": {
         "type": "humanoid"
@@ -4652,7 +4869,9 @@
           2.3244,
           1.1,
           1.8262
-        ]
+        ],
+        "drawCalls": 1,
+        "textures": 0
       },
       "rig": {
         "type": "none"
@@ -4714,6 +4933,13 @@
           "sha256": "f252f49b8fff2d7f61977943630f5eda6c404f676e3fca0b586d7e31fb278d80",
           "bytes": 61832,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-ENV-000004.png",
+          "sha256": "61672c9271f55401e4b49c93a26061c4035eb2465c0bcb9a2434d1f72d6b68a3",
+          "bytes": 71753,
+          "format": "png",
           "committed": true
         }
       },
@@ -4797,6 +5023,13 @@
           "bytes": 59640,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-ENV-000005.png",
+          "sha256": "b0a1bc501e9b253cc16fe2ce88e10373dea9a556f7da841bcecacb72281cdefa",
+          "bytes": 65065,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -4878,6 +5111,13 @@
           "sha256": "76f7cc1623b72cf4a40dff6dd9ad5d29ab3354228dd407efbc3b70a59b037f5f",
           "bytes": 56256,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-ENV-000006.png",
+          "sha256": "93fe0871f6affe83a4d1dc99f592055deecdc4d4c82cd82e7a3aeb29279631c1",
+          "bytes": 64195,
+          "format": "png",
           "committed": true
         }
       },
@@ -4961,6 +5201,13 @@
           "bytes": 57528,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-ENV-000007.png",
+          "sha256": "6b70b4b79802bf0e8e5d26137a161efd195a98e0655ca5fa968d7413ba6401d7",
+          "bytes": 67245,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -5042,6 +5289,13 @@
           "sha256": "0c23332adca7c13f971d08dfed138c66b27ddb36c54046c8752a5f6a038b3831",
           "bytes": 10700,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-ENV-000008.png",
+          "sha256": "e757355efd2ce8fe20c1aa7b36957706457710b2e0975d0e852b653e462670b5",
+          "bytes": 62920,
+          "format": "png",
           "committed": true
         }
       },
@@ -5125,6 +5379,13 @@
           "bytes": 27064,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-ENV-000009.png",
+          "sha256": "40c7dfa9c42324356bb5d30944a2b37a6b6cfa26bca5b886798f3fa35fb78f76",
+          "bytes": 65546,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -5182,10 +5443,10 @@
       "name": "Store 3D trophy (gold)",
       "category": "ITM",
       "status": "quarantine",
-      "author": "3dj.app (account not recorded)",
+      "author": "BIT PARK portal session, designed with 3dj.app parametric CAD (Neural Deep Network Ltd)",
       "source": {
         "origin": "ai-other",
-        "site": null,
+        "site": "3dj.app",
         "pageUrl": null,
         "downloadUrl": null,
         "originalFile": "trophy_gold.glb",
@@ -5194,10 +5455,10 @@
         "existingLedger": "bitpark-portal:docs/OPEN_SOURCE_LICENSES.md"
       },
       "license": {
-        "verifiedAt": "2026-12-12",
+        "verifiedAt": "2026-12-18",
         "id": "UNKNOWN",
-        "verifiedFrom": "",
-        "note": "docs/OPEN_SOURCE_LICENSES.md says \"3dj.app GLB\"; no licence or account record found"
+        "verifiedFrom": "bitpark-portal:CHANGELOG.md",
+        "note": "Found 2026-12-18: GLB asset.generator \"3DJ parametric CAD (3dj.app)\", extras.attribution \"Made with 3dj.app (Neural Deep Network Ltd)\"; CHANGELOG 2026-12-01 says the trophy was designed in 3dj.app. 3dj.app Terms (22 Nov 2026, https://www.3dj.app/terms) do not say who owns exports or whether commercial use is allowed: ask Neural Deep Network Ltd in writing, or rebuild the trophy in Blender, before approval"
       },
       "files": {
         "glb": {
@@ -5261,17 +5522,17 @@
           "note": "registered from the file already in use"
         }
       ],
-      "note": "sold in the portal store (kind trophy3d) without a licence record: record the 3dj.app terms and account, then re-check"
+      "note": "sold in the portal store (kind trophy3d); origin now known (3dj.app), licence terms still unanswered"
     },
     {
       "id": "BP-ITM-000002",
       "name": "Store 3D trophy (neon)",
       "category": "ITM",
       "status": "quarantine",
-      "author": "3dj.app (account not recorded)",
+      "author": "BIT PARK portal session, designed with 3dj.app parametric CAD (Neural Deep Network Ltd)",
       "source": {
         "origin": "ai-other",
-        "site": null,
+        "site": "3dj.app",
         "pageUrl": null,
         "downloadUrl": null,
         "originalFile": "trophy_neon.glb",
@@ -5280,10 +5541,10 @@
         "existingLedger": "bitpark-portal:docs/OPEN_SOURCE_LICENSES.md"
       },
       "license": {
-        "verifiedAt": "2026-12-12",
+        "verifiedAt": "2026-12-18",
         "id": "UNKNOWN",
-        "verifiedFrom": "",
-        "note": "docs/OPEN_SOURCE_LICENSES.md says \"3dj.app GLB\"; no licence or account record found"
+        "verifiedFrom": "bitpark-portal:CHANGELOG.md",
+        "note": "Found 2026-12-18: GLB asset.generator \"3DJ parametric CAD (3dj.app)\", extras.attribution \"Made with 3dj.app (Neural Deep Network Ltd)\"; CHANGELOG 2026-12-01 says the trophy was designed in 3dj.app. 3dj.app Terms (22 Nov 2026, https://www.3dj.app/terms) do not say who owns exports or whether commercial use is allowed: ask Neural Deep Network Ltd in writing, or rebuild the trophy in Blender, before approval"
       },
       "files": {
         "glb": {
@@ -5347,13 +5608,13 @@
           "note": "registered from the file already in use"
         }
       ],
-      "note": "sold in the portal store (kind trophy3d) without a licence record: record the 3dj.app terms and account, then re-check"
+      "note": "sold in the portal store (kind trophy3d); origin now known (3dj.app), licence terms still unanswered"
     },
     {
       "id": "BP-PET-000001",
       "name": "Fox",
       "category": "PET",
-      "status": "processed",
+      "status": "approved",
       "author": "PixelMannen (model, CC0); tomkranis (rig and animation, CC-BY 4.0); @AsoboStudio and @scurest (glTF conversion, CC-BY 4.0)",
       "source": {
         "origin": "free-library",
@@ -5381,22 +5642,40 @@
           "committed": false
         },
         "glb": {
+<<<<<<< HEAD
           "path": "asset-library/AssetSource/Processed/BP-PET-000001/SK_Fox.glb",
           "sha256": "2a433015255154f91cfa64fbbdadf6e614caebb9e877980d997d7297a6cb5559",
           "bytes": 230832,
+=======
+          "path": "asset-library/AssetSource/Approved/BP-PET-000001/SK_Fox.glb",
+          "sha256": "dc0bedc52094e18b89a7b44369725ee3953bab17f9a55679c325895ec9c87838",
+          "bytes": 231076,
+>>>>>>> 355570a77e1ba00df3cd1bb4e2b067e5876771aa
           "format": "glb",
-          "committed": false
+          "committed": true
         },
         "fbx": {
+<<<<<<< HEAD
           "path": "asset-library/AssetSource/Processed/BP-PET-000001/SK_Fox.fbx",
           "sha256": "8f50c9b26eb4efb5e8e232f96ea9c0d5d9bd655930fa67bc648888fd45716980",
           "bytes": 870764,
+=======
+          "path": "asset-library/AssetSource/Approved/BP-PET-000001/SK_Fox.fbx",
+          "sha256": "adacfbaea0ff486deceac4120dccb7e73b659fded4b8b69e236eee4f2dd062dd",
+          "bytes": 870108,
+>>>>>>> 355570a77e1ba00df3cd1bb4e2b067e5876771aa
           "format": "fbx",
-          "committed": false
+          "committed": true
         },
         "preview": {
+<<<<<<< HEAD
           "path": "asset-library/AssetSource/Processed/BP-PET-000001/preview.png",
           "sha256": "5049ade7f6629eb500541e170446a052ce0c5e9c299beb64afc1a2659180983f",
+=======
+          "path": "asset-library/AssetSource/Approved/BP-PET-000001/BP-PET-000001.png",
+          "sha256": "5e7e1244515f50f3213d675ba1d10dd6c75d4fb5f2c288797b02fe7fc5d83f5d",
+          "bytes": 59371,
+>>>>>>> 355570a77e1ba00df3cd1bb4e2b067e5876771aa
           "format": "png",
           "committed": false
         }
@@ -5464,13 +5743,22 @@
         "pc"
       ],
       "lods": 2,
-      "approval": null,
+      "approval": {
+        "by": "박종현",
+        "at": "2026-12-18"
+      },
       "versions": [
         {
           "v": 1,
           "sha256": "d97044e701822bac5a62696459b27d7b375aada5de8574ed4362edbba94771f7",
           "at": "2026-12-12",
           "note": "registered"
+        },
+        {
+          "v": 2,
+          "sha256": "dc0bedc52094e18b89a7b44369725ee3953bab17f9a55679c325895ec9c87838",
+          "at": "2026-12-18",
+          "note": "approved by 박종현"
         }
       ],
       "profile": "casual",
@@ -5533,6 +5821,13 @@
           "bytes": 507108,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PET-000002.png",
+          "sha256": "a27ec3c00247ba4c3857e3523407ccc43979aefced75752641720f77a67dabca",
+          "bytes": 58278,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -5551,11 +5846,21 @@
           "Jump_ToIdle",
           "Walk"
         ],
+        "clipSeconds": {
+          "Eating": 2.533,
+          "Idle": 3.333,
+          "Idle_2_HeadLow": 4,
+          "Jump_ToIdle": 1.333,
+          "Walk": 1.067
+        },
         "morphTargets": 0,
         "bytes": 507108,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/pet_fox.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          0.1587,
+          0.4003,
+          0.8798
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/pet_fox.glb"
       },
       "rig": {
         "type": "generic"
@@ -5618,6 +5923,13 @@
           "bytes": 485344,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PET-000003.png",
+          "sha256": "5fbef8c62dde0d04670514a0ce8e75eb44c489a34a62fe872e8445c2cdc5ea24",
+          "bytes": 60023,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -5636,11 +5948,21 @@
           "Jump_ToIdle",
           "Walk"
         ],
+        "clipSeconds": {
+          "Eating": 2.667,
+          "Idle": 3.333,
+          "Idle_2_HeadLow": 4,
+          "Jump_ToIdle": 1.333,
+          "Walk": 1.067
+        },
         "morphTargets": 0,
         "bytes": 485344,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/pet_husky.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          0.1426,
+          0.4596,
+          0.5601
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/pet_husky.glb"
       },
       "rig": {
         "type": "generic"
@@ -5703,6 +6025,13 @@
           "bytes": 455236,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PET-000004.png",
+          "sha256": "186f9a489979c8a6486e9688f8bd6f2427d78516d086dab83a4deda52db4bf43",
+          "bytes": 62706,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -5721,11 +6050,21 @@
           "Jump_ToIdle",
           "Walk"
         ],
+        "clipSeconds": {
+          "Eating": 2.667,
+          "Idle": 3.333,
+          "Idle_2_HeadLow": 4,
+          "Jump_ToIdle": 1.333,
+          "Walk": 1.067
+        },
         "morphTargets": 0,
         "bytes": 455236,
-        "sizeMeters": null,
-        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/pet_shiba.glb",
-        "boundsNote": "skinned mesh with a compressed or missing inverse bind matrix: size not measured"
+        "sizeMeters": [
+          0.1451,
+          0.4194,
+          0.5349
+        ],
+        "measuredFrom": "robot-platform-main:apps/mediderma-lounge/public/models/pet_shiba.glb"
       },
       "rig": {
         "type": "generic"
@@ -5791,21 +6130,36 @@
         },
         "glb": {
           "path": "asset-library/AssetSource/Approved/BP-PRP-000001/SM_SteelBarrel.glb",
+<<<<<<< HEAD
           "sha256": "158fef1ae5b48214e4d731ad764a01c730bfef1d2df383b1b78fdb1e9b27909e",
+=======
+          "sha256": "1be1ec419ce129b18b63c8ac77739aaf0199291bb8402b3b8c8f4e75e8a0dbd3",
+>>>>>>> 355570a77e1ba00df3cd1bb4e2b067e5876771aa
           "bytes": 384900,
           "format": "glb",
           "committed": true
         },
         "fbx": {
           "path": "asset-library/AssetSource/Approved/BP-PRP-000001/SM_SteelBarrel.fbx",
+<<<<<<< HEAD
           "sha256": "4b34a4383a413ce9104f90da1bee4aa801ad68d37b23e93f5037eeb4a23d460c",
           "bytes": 668076,
+=======
+          "sha256": "718571db103f2cea662de52125d8a48d488023a4c418da6561a0bbef3f0440b0",
+          "bytes": 667564,
+>>>>>>> 355570a77e1ba00df3cd1bb4e2b067e5876771aa
           "format": "fbx",
           "committed": true
         },
         "preview": {
+<<<<<<< HEAD
           "path": "asset-library/AssetSource/Approved/BP-PRP-000001/preview.png",
           "sha256": "1ab853c30b5efc5199fbdf5549bb11c7c0278241df8c01e2080448f3cf18d3b9",
+=======
+          "path": "asset-library/AssetSource/Approved/BP-PRP-000001/BP-PRP-000001.png",
+          "sha256": "ed6d78f0942c094821c07952676c324080e4556a9bc8cfc5eb07a1556b8f8dce",
+          "bytes": 85415,
+>>>>>>> 355570a77e1ba00df3cd1bb4e2b067e5876771aa
           "format": "png",
           "committed": true
         }
@@ -5828,7 +6182,7 @@
           0.88,
           0.563
         ],
-        "measuredFrom": "asset-library/AssetSource/Processed/BP-PRP-000001/SM_SteelBarrel.glb"
+        "measuredFrom": "asset-library/AssetSource/Approved/BP-PRP-000001/SM_SteelBarrel.glb"
       },
       "rig": {
         "type": "none",
@@ -5848,7 +6202,11 @@
       ],
       "lods": 3,
       "approval": {
+<<<<<<< HEAD
         "by": "박종",
+=======
+        "by": "박종현",
+>>>>>>> 355570a77e1ba00df3cd1bb4e2b067e5876771aa
         "at": "2026-12-18"
       },
       "versions": [
@@ -5860,9 +6218,15 @@
         },
         {
           "v": 2,
+<<<<<<< HEAD
           "sha256": "158fef1ae5b48214e4d731ad764a01c730bfef1d2df383b1b78fdb1e9b27909e",
           "at": "2026-12-18",
           "note": "approved by 박종"
+=======
+          "sha256": "1be1ec419ce129b18b63c8ac77739aaf0199291bb8402b3b8c8f4e75e8a0dbd3",
+          "at": "2026-12-18",
+          "note": "approved by 박종현"
+>>>>>>> 355570a77e1ba00df3cd1bb4e2b067e5876771aa
         }
       ],
       "profile": "prop",
@@ -5891,7 +6255,7 @@
       "id": "BP-PRP-000002",
       "name": "Wooden Chair",
       "category": "PRP",
-      "status": "processed",
+      "status": "approved",
       "author": "Jake Mobley",
       "source": {
         "origin": "free-library",
@@ -5919,22 +6283,40 @@
           "committed": false
         },
         "glb": {
+<<<<<<< HEAD
           "path": "asset-library/AssetSource/Processed/BP-PRP-000002/SM_WoodenChair.glb",
           "sha256": "368e80c1fc178de4686a78ed5986beaf24be63f6e64e22f59d33ed3b4193131d",
           "bytes": 1015504,
+=======
+          "path": "asset-library/AssetSource/Approved/BP-PRP-000002/SM_WoodenChair.glb",
+          "sha256": "7fb3e8ddbc71c97ea1f146f11eed2c7e47fddab33fa84065d380289630d52715",
+          "bytes": 478028,
+>>>>>>> 355570a77e1ba00df3cd1bb4e2b067e5876771aa
           "format": "glb",
-          "committed": false
+          "committed": true
         },
         "fbx": {
+<<<<<<< HEAD
           "path": "asset-library/AssetSource/Processed/BP-PRP-000002/SM_WoodenChair.fbx",
           "sha256": "9fd862e19953bca9ec5688a176f55d549991d241497b2996aca89ec09926b8cc",
           "bytes": 4647436,
+=======
+          "path": "asset-library/AssetSource/Approved/BP-PRP-000002/SM_WoodenChair.fbx",
+          "sha256": "440ec13491dd52e46bc6193749e11b0a042d93cc4c16aed123eff8b3294d3dcb",
+          "bytes": 1495356,
+>>>>>>> 355570a77e1ba00df3cd1bb4e2b067e5876771aa
           "format": "fbx",
-          "committed": false
+          "committed": true
         },
         "preview": {
+<<<<<<< HEAD
           "path": "asset-library/AssetSource/Processed/BP-PRP-000002/preview.png",
           "sha256": "5c624fd3171f1661ab1c7f21167e82d3fb47f3563f625d5e0b33c700ecb22dca",
+=======
+          "path": "asset-library/AssetSource/Approved/BP-PRP-000002/BP-PRP-000002.png",
+          "sha256": "77dfa4bbd5409226e9ba4b82d4d682e91e9cc9d0c96bdb5ca64a7be2ee689adc",
+          "bytes": 67272,
+>>>>>>> 355570a77e1ba00df3cd1bb4e2b067e5876771aa
           "format": "png",
           "committed": false
         }
@@ -5975,13 +6357,22 @@
         "pc"
       ],
       "lods": 3,
-      "approval": null,
+      "approval": {
+        "by": "박종현",
+        "at": "2026-12-18"
+      },
       "versions": [
         {
           "v": 1,
           "sha256": "68b9c75503cf8b86dc4cb8b30a13549088113addd02b047dfb9de23ee80f6184",
           "at": "2026-12-12",
           "note": "registered"
+        },
+        {
+          "v": 2,
+          "sha256": "7fb3e8ddbc71c97ea1f146f11eed2c7e47fddab33fa84065d380289630d52715",
+          "at": "2026-12-18",
+          "note": "approved by 박종현"
         }
       ],
       "profile": "prop",
@@ -6057,7 +6448,9 @@
           2.2176,
           0.48,
           0.34
-        ]
+        ],
+        "drawCalls": 1,
+        "textures": 0
       },
       "rig": {
         "type": "none"
@@ -6138,7 +6531,9 @@
           0.604,
           0.88,
           0.604
-        ]
+        ],
+        "drawCalls": 1,
+        "textures": 0
       },
       "rig": {
         "type": "none"
@@ -6219,7 +6614,9 @@
           0.912,
           0.916,
           0.94
-        ]
+        ],
+        "drawCalls": 1,
+        "textures": 0
       },
       "rig": {
         "type": "none"
@@ -6300,7 +6697,9 @@
           3,
           0.81,
           0.6
-        ]
+        ],
+        "drawCalls": 1,
+        "textures": 0
       },
       "rig": {
         "type": "none"
@@ -6337,7 +6736,7 @@
       "id": "BP-PRP-000007",
       "name": "Wooden Crate 01",
       "category": "PRP",
-      "status": "processed",
+      "status": "approved",
       "author": "James Ray Cock",
       "source": {
         "origin": "free-library",
@@ -6365,21 +6764,21 @@
           "committed": false
         },
         "glb": {
-          "path": "asset-library/AssetSource/Processed/BP-PRP-000007/SM_WoodenCrate01.glb",
+          "path": "asset-library/AssetSource/Approved/BP-PRP-000007/SM_WoodenCrate01.glb",
           "sha256": "49e13707a6ea069b708938c5ebf051ab5d597c5b8063b2b56c478293679eb2c2",
           "bytes": 501772,
           "format": "glb",
-          "committed": false
+          "committed": true
         },
         "fbx": {
-          "path": "asset-library/AssetSource/Processed/BP-PRP-000007/SM_WoodenCrate01.fbx",
+          "path": "asset-library/AssetSource/Approved/BP-PRP-000007/SM_WoodenCrate01.fbx",
           "sha256": "bad2e8dd3ce54d5584f11ff0c2248c974c99927dd3beacf27e25dcb48c95ee46",
           "bytes": 1511148,
           "format": "fbx",
-          "committed": false
+          "committed": true
         },
         "preview": {
-          "path": "asset-library/previews/BP-PRP-000007.png",
+          "path": "asset-library/AssetSource/Approved/BP-PRP-000007/BP-PRP-000007.png",
           "sha256": "d5d0e3115d6be4f7cbbcb0ea74a4bfce386ad7f6a60140b02e2de3ff3730383d",
           "bytes": 76043,
           "format": "png",
@@ -6426,13 +6825,22 @@
         "pc"
       ],
       "lods": 3,
-      "approval": null,
+      "approval": {
+        "by": "박종현",
+        "at": "2026-12-18"
+      },
       "versions": [
         {
           "v": 1,
           "sha256": "fd9c6073acfc671e12b64666053f2805ae33aff5d3dbbcfe5c97c08c06644927",
           "at": "2026-12-12",
           "note": "registered"
+        },
+        {
+          "v": 2,
+          "sha256": "49e13707a6ea069b708938c5ebf051ab5d597c5b8063b2b56c478293679eb2c2",
+          "at": "2026-12-18",
+          "note": "approved by 박종현"
         }
       ],
       "profile": "prop",
@@ -6486,6 +6894,13 @@
           "sha256": "9db32c95c0946902b87a4a24c5adcaaae90b2d1659dda2344bb2150c38c57486",
           "bytes": 36004,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000008.png",
+          "sha256": "b264536053804cd9bcabe3e448781ef0141811efacd1a71827ebcb6f857910c4",
+          "bytes": 60104,
+          "format": "png",
           "committed": true
         }
       },
@@ -6567,6 +6982,13 @@
           "sha256": "d9e654bd43dc49f292adc058563d5d68e7cb6fe94dff6abfea21915263c0f1df",
           "bytes": 65864,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000009.png",
+          "sha256": "3efeb17ebb212bbd829df432aa09a2a473f5e05ebd6b8a8e2c77b3cc74f7fef3",
+          "bytes": 69920,
+          "format": "png",
           "committed": true
         }
       },
@@ -6650,6 +7072,13 @@
           "bytes": 6612,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000010.png",
+          "sha256": "47e20ef30b1a15c024ea55350f16e4632443113d26fe1a5397b8d63493628040",
+          "bytes": 58777,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -6730,6 +7159,13 @@
           "sha256": "1322435cea6d3a90f67c88b3f8d3188b88861376641b461350f7628fa28cb80c",
           "bytes": 68856,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000011.png",
+          "sha256": "f6f858100c4fb9e42b6a19c8b057ef9770d76914d4ddc57fef20519a494d9e0f",
+          "bytes": 70224,
+          "format": "png",
           "committed": true
         }
       },
@@ -6812,6 +7248,13 @@
           "bytes": 192656,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000012.png",
+          "sha256": "16c4e393a090defea998e13d73c9a58e7a373d8e2a3a32385041542f0c59dd3a",
+          "bytes": 66711,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -6892,6 +7335,13 @@
           "sha256": "b26ab2ef5f5a1eb99ccf05bb831a6d7aaf03993e85c34f52d186ce9ec45f7d5a",
           "bytes": 81668,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000013.png",
+          "sha256": "caefb319d085b4d2c422f114125d2bac876f3b5d0710922c0547ce857c66185b",
+          "bytes": 76168,
+          "format": "png",
           "committed": true
         }
       },
@@ -6975,6 +7425,13 @@
           "bytes": 6468,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000014.png",
+          "sha256": "3ac147e1bc8d2f1a1d6606c0e02ed4fa48ea0fc0d85c660f727871cb6d3229bd",
+          "bytes": 59405,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -7055,6 +7512,13 @@
           "sha256": "6b81c118e5bbcb8a1153335b771a60a1f23d543c9ad6e25792e69a3f8fdf5889",
           "bytes": 64000,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000015.png",
+          "sha256": "c440d9b2bc7dda8ac0ab4764662ffd37da9ea3a61bc515c2005e57be7b71acea",
+          "bytes": 68375,
+          "format": "png",
           "committed": true
         }
       },
@@ -7138,6 +7602,13 @@
           "bytes": 6280,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000016.png",
+          "sha256": "683bb577948347b1eee878958a5361ca471c3c0eef0bc0de33be147686c661fe",
+          "bytes": 56906,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -7218,6 +7689,13 @@
           "sha256": "54d672f14d11ad400fa767872861ff30178b3d4202dac652ed76cb59108fd167",
           "bytes": 37356,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000017.png",
+          "sha256": "e7d7d1c3cb7b84abf825b40c39dfcf007ebf7f590193e19da7b9191217c878e9",
+          "bytes": 59030,
+          "format": "png",
           "committed": true
         }
       },
@@ -7301,6 +7779,13 @@
           "bytes": 8304,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000018.png",
+          "sha256": "45e3a89cdbdc2d5ce97e04a0103296f6d426b6c28a144798f6c2319d443b133b",
+          "bytes": 60888,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -7383,6 +7868,13 @@
           "bytes": 8084,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000019.png",
+          "sha256": "5d808bc4ae8843df9f4133b825ba400e13fff5e4c4e92ab0638b0192471fad59",
+          "bytes": 68654,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -7464,6 +7956,13 @@
           "bytes": 29556,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000020.png",
+          "sha256": "f22466832121cae6efc2e526f01f6d350b13b77a314cdda9ec16300dcaf307de",
+          "bytes": 59607,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -7544,6 +8043,13 @@
           "sha256": "51953e4df6ab5b71b574c592e83604062d99c2b76713a3961c8260f03f3304b5",
           "bytes": 40556,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000021.png",
+          "sha256": "5f84f2c5c4d50697c2e6fde01f5855108b60f64b2697a76eced704b3d888fa09",
+          "bytes": 64890,
+          "format": "png",
           "committed": true
         }
       },
@@ -7627,6 +8133,13 @@
           "bytes": 10672,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000022.png",
+          "sha256": "69452c5954b22e7eab4944d75d7a66437bb7ee8a9d70b2546b0828c826c8c0a1",
+          "bytes": 63051,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -7709,6 +8222,13 @@
           "bytes": 3992,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000023.png",
+          "sha256": "d399549779521c65585be0babc44b35534ed7e545b8ec27550379a04b4d1d450",
+          "bytes": 57624,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -7789,6 +8309,13 @@
           "sha256": "1bdafa94c3ac33304a132653d94f12ec3bfbc19661f04bdda8dc3134f4ebccd1",
           "bytes": 71704,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000024.png",
+          "sha256": "d4b58f861820f3be3f7bef1c7a47f78806b86c007818bfad72218bddc4edff97",
+          "bytes": 61176,
+          "format": "png",
           "committed": true
         }
       },
@@ -7872,6 +8399,13 @@
           "bytes": 6608,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000025.png",
+          "sha256": "eb144f62926a730f13a8a94b248e2bfdda81cb66e2af2d3db11cabff9600cf9e",
+          "bytes": 64668,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -7953,6 +8487,13 @@
           "bytes": 22060,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000026.png",
+          "sha256": "a10f419b9719a3358924d6242c618d6eca4e44bd6cbed2180a8d124c18b76ce7",
+          "bytes": 59013,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -8033,6 +8574,13 @@
           "sha256": "659f4e0aeae6d61f47b19da032e373cf06c5616fa22a6fa9026fd11e8c3964b7",
           "bytes": 24628,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000027.png",
+          "sha256": "160ca0b1f7083a50ab55f684274bdd643aa5665cb48561d249e326b96dc3c0f5",
+          "bytes": 53731,
+          "format": "png",
           "committed": true
         }
       },
@@ -8116,6 +8664,13 @@
           "bytes": 6032,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000028.png",
+          "sha256": "36b4ddde9005f9e70475f81b6cbc90119bbdb30f8f9124049ff9c8f2073af4eb",
+          "bytes": 65429,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -8196,6 +8751,13 @@
           "sha256": "459c0267614f752441acbb31d33f844d85a761aaacc741180f1d4249afb99610",
           "bytes": 17920,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000029.png",
+          "sha256": "1fc297c77ddd0a9a0700cf900e4d6a2667946b07472d15ad40ce4e92907445f8",
+          "bytes": 59088,
+          "format": "png",
           "committed": true
         }
       },
@@ -8279,6 +8841,13 @@
           "bytes": 5900,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000030.png",
+          "sha256": "6aab15534cd1837867dc843ea3c041e8789cc097ed502bc0d98d71eb5f712197",
+          "bytes": 62181,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -8360,6 +8929,13 @@
           "bytes": 48748,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000031.png",
+          "sha256": "6c2e638e4d2b8ab38794df9bf7e8b9488c722df3311b9daefc8856cc4e060ece",
+          "bytes": 72331,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -8440,6 +9016,13 @@
           "sha256": "00b540030c838a11bd80d06bb016d24b0139082386b40e61260c5416b61555fb",
           "bytes": 28128,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000032.png",
+          "sha256": "05bdb951083da3bfacc8452f799e455c8f831efaba343a2639362329ec9a2d1c",
+          "bytes": 59603,
+          "format": "png",
           "committed": true
         }
       },
@@ -8523,6 +9106,13 @@
           "bytes": 4492,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000033.png",
+          "sha256": "6596c7794736530c97afe95f1351e8deca3a67c6d882930f15a0bfd5c51c389b",
+          "bytes": 53970,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -8603,6 +9193,13 @@
           "sha256": "7b0492f65b7193ca55f64151551f6b41bfe1ae177af6af0efdd0224332b84b20",
           "bytes": 68592,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000034.png",
+          "sha256": "2b8e609ef79d569258996ead085e2ecd5faf094d4d6d7940deae702111749578",
+          "bytes": 65021,
+          "format": "png",
           "committed": true
         }
       },
@@ -8686,6 +9283,13 @@
           "bytes": 13620,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000035.png",
+          "sha256": "53b27756227021c17055f48cee92525791d63b1ef97c1a1f2f4365fa2678b79f",
+          "bytes": 64463,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -8768,6 +9372,13 @@
           "bytes": 10008,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000036.png",
+          "sha256": "70a283daeac16813132757fb4a6122e050e872bde076af75ee1e4d53acf79c84",
+          "bytes": 58115,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -8848,6 +9459,13 @@
           "sha256": "f8733adb5e8c8b23e5fe51a793d5a99efe4a0c474eb18d521f3f19255a722f47",
           "bytes": 24464,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000037.png",
+          "sha256": "b6fc220d1095abea44c12d26a41e53351efa2ac46abfe249010ddaeeb4ed5596",
+          "bytes": 59914,
+          "format": "png",
           "committed": true
         }
       },
@@ -8931,6 +9549,13 @@
           "bytes": 5388,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000038.png",
+          "sha256": "c115ebe9ea789c3ea10683879fa156c9aeec0533b8404f42f89fe494411e635c",
+          "bytes": 55287,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -9012,6 +9637,13 @@
           "sha256": "18a4089d75098bc0ba69e2774b77e971a670520de5036c8579707132ace1367b",
           "bytes": 8448,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000039.png",
+          "sha256": "d4a191c301d530444b754c8317a7e603fd6301be8a23278abc99871c91b25dca",
+          "bytes": 58616,
+          "format": "png",
           "committed": true
         }
       },
@@ -9095,6 +9727,13 @@
           "bytes": 4244,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000040.png",
+          "sha256": "f041b5a89d440e7b19bac542948ddfd96ee353d09d77cadeffe818460a49095d",
+          "bytes": 56650,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -9175,6 +9814,13 @@
           "sha256": "2cc587e87a0c0b8679998a2aaff15d04d93cd8f46da688013181e33cd688dd87",
           "bytes": 57572,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000041.png",
+          "sha256": "c7a5b388b36a9cb8fb16c80e57a93460478f9abf0a325f041cbffec72878f213",
+          "bytes": 68254,
+          "format": "png",
           "committed": true
         }
       },
@@ -9257,6 +9903,13 @@
           "bytes": 68888,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000042.png",
+          "sha256": "cf52179c0d7a179702e6416fcf98382c3f6e6b399e2ab836fd7679d0ab907a10",
+          "bytes": 64328,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -9337,6 +9990,13 @@
           "sha256": "a332f4dee447768ffb4f1794f14899ff5bb9ad61311c5ef70cd3515942e320d6",
           "bytes": 24716,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000043.png",
+          "sha256": "869de7809cb162ae4d226c278f8bc221f6c5be38ba15e9642318337a0668d6b7",
+          "bytes": 61868,
+          "format": "png",
           "committed": true
         }
       },
@@ -9419,6 +10079,13 @@
           "bytes": 37788,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000044.png",
+          "sha256": "b110e8c6efc4e32779e92be2dec0d1ac09292268796a32d43569ad58885e3bca",
+          "bytes": 60280,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -9499,6 +10166,13 @@
           "sha256": "4ea5643dfdba7ddf85b49e45978424fd92c475aa96284325af790a2515336514",
           "bytes": 42844,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000045.png",
+          "sha256": "220fcc36aa456013da78a7480dd8197319d4b5f0a20a9ae7cfc82cd555a1a531",
+          "bytes": 62475,
+          "format": "png",
           "committed": true
         }
       },
@@ -9581,6 +10255,13 @@
           "bytes": 32064,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000046.png",
+          "sha256": "edf503925d5b68d1fb0fdfa25a505e1d5a0421b2fb456b9d457ed76fed540f75",
+          "bytes": 62669,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -9661,6 +10342,13 @@
           "sha256": "dfc2449d4a52634463ab205d22c02498d525bbc812105e55df0708b50bb5fbcf",
           "bytes": 48632,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000047.png",
+          "sha256": "1f0d13f01437d4bf8c9c29a5b6b7fbb4135c807e71ebcb71e443ff652a42d879",
+          "bytes": 62992,
+          "format": "png",
           "committed": true
         }
       },
@@ -9743,6 +10431,13 @@
           "bytes": 25068,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000048.png",
+          "sha256": "92b77172aeaad072997d60f8b5971dce9fd4920652da73e5b5c33607cbebf11f",
+          "bytes": 61128,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -9823,6 +10518,13 @@
           "sha256": "b65121a6d56acb7ab6311250864e78dbbc09fdd6ccf7f3ab5c015c9bf2013ea7",
           "bytes": 42960,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000049.png",
+          "sha256": "ae9e91e0c16d30ec82de745a648c7a71f3fb9065717564acf7bc8384196a5789",
+          "bytes": 63259,
+          "format": "png",
           "committed": true
         }
       },
@@ -9905,6 +10607,13 @@
           "bytes": 64152,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000050.png",
+          "sha256": "b543110f2a2ded05b8d0ab79ed22f72cb34e30b27ac59710cee110a6c499a3fb",
+          "bytes": 64603,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -9985,6 +10694,13 @@
           "sha256": "2a613ea9e44133efbfb8979cfe4713f7e5566452e536146f2ecc0c4087d3c84b",
           "bytes": 33164,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000051.png",
+          "sha256": "1574315b06afc6b2a1fb375d33010311943460438ed25a2167bc1374f152d397",
+          "bytes": 62796,
+          "format": "png",
           "committed": true
         }
       },
@@ -10067,6 +10783,13 @@
           "bytes": 7892,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000052.png",
+          "sha256": "d3cabe9494bdaeca248bb9ffa25dcf606af110da1cad75b32c384ec1d728c1f5",
+          "bytes": 57884,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -10147,6 +10870,13 @@
           "sha256": "ae60cbd500e6140b260ae1095759ee05bae5ee4c39e9d0d117a148a40900b7c0",
           "bytes": 48744,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000053.png",
+          "sha256": "5ca71dc318637632240b4ee406491f9f97bc879c9237c46638dbaac9d9810a93",
+          "bytes": 63424,
+          "format": "png",
           "committed": true
         }
       },
@@ -10229,6 +10959,13 @@
           "bytes": 29548,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000054.png",
+          "sha256": "796d026fba064c5ce91091b5eec25a56b8868bbc83746a7a7e9c732ae10ed763",
+          "bytes": 61704,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -10309,6 +11046,13 @@
           "sha256": "d318ca74be5ad7bad58da1c574362f81c654be1b69520129b4f8fafc6be93b73",
           "bytes": 10256,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000055.png",
+          "sha256": "884c852fd560c763ecbec950dfcf21925c0f37d2a14f4d64494837bcf78e46fc",
+          "bytes": 56815,
+          "format": "png",
           "committed": true
         }
       },
@@ -10391,6 +11135,13 @@
           "bytes": 56284,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000056.png",
+          "sha256": "5fe219a06f9782a15c8b2d65cbbd7e215b385215c9e6c7e9986803e7edf04438",
+          "bytes": 61601,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -10471,6 +11222,13 @@
           "sha256": "60a368928143e2eee7aa7de12576bdeb20d291c0930d5189caaa2868b5e35cef",
           "bytes": 25652,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000057.png",
+          "sha256": "53253bf6863229f2fbba650c6502200a456d517f7b89e62afe18684cb3aaf9c8",
+          "bytes": 62023,
+          "format": "png",
           "committed": true
         }
       },
@@ -10553,6 +11311,13 @@
           "bytes": 45280,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000058.png",
+          "sha256": "b327ba2bad76f3652ed6e1d768e30f3087ad053792fc52979626fea99d6b4b2d",
+          "bytes": 65249,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -10633,6 +11398,13 @@
           "sha256": "0084eac44b0d456bae89bcaa858cce5c3426d4b4123a6ed470eb67dd934f429b",
           "bytes": 42064,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000059.png",
+          "sha256": "a56d5e90f9b7b0abfff1befd15a0942cadbd754b84d418b262084eae5dab1ff5",
+          "bytes": 63288,
+          "format": "png",
           "committed": true
         }
       },
@@ -10715,6 +11487,13 @@
           "bytes": 24560,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000060.png",
+          "sha256": "3648c3dc86cb7d05a733e342a56f7be2cfd147a6542640282881adadc698101e",
+          "bytes": 70425,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -10795,6 +11574,13 @@
           "sha256": "d9cb27246676e4ea5e1bcf323e97847bc5c99fda56ed9c10697bd819fad4d467",
           "bytes": 90336,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000061.png",
+          "sha256": "a7e87a2e397b6989bda977992001e8158c3ceb1c10f41a9f99bd870eddb386ad",
+          "bytes": 62752,
+          "format": "png",
           "committed": true
         }
       },
@@ -10877,6 +11663,13 @@
           "bytes": 139996,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000062.png",
+          "sha256": "a5e927f346955f71c88be03c9e1ec6141748a0a92e61a05931e50b0403e466e4",
+          "bytes": 60631,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -10957,6 +11750,13 @@
           "sha256": "adc74c67df462ad9787d42550fec1cde8c5a8e333dfe107995761eaab65c504e",
           "bytes": 33360,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000063.png",
+          "sha256": "e5a3ffda979fa2fc3af70dc1acff7571a04f26af013c0d9acfae5ac324a5c96a",
+          "bytes": 54868,
+          "format": "png",
           "committed": true
         }
       },
@@ -11039,6 +11839,13 @@
           "bytes": 50916,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000064.png",
+          "sha256": "c80bd2fd8dfb8c8134de104e9c07611ab9b7ecb562b93632a5854f1461b32491",
+          "bytes": 67181,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -11119,6 +11926,13 @@
           "sha256": "ac0df3348c205a69fb1372d2cd063298b610d6d22f8e4ad4fa11aa2fa6b1a270",
           "bytes": 31812,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000065.png",
+          "sha256": "4af75a804dd52188bbe0719bd9a40bf1eb0830e11b4b55ee7e5e618a1fb5e94b",
+          "bytes": 74197,
+          "format": "png",
           "committed": true
         }
       },
@@ -11201,6 +12015,13 @@
           "bytes": 32888,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000066.png",
+          "sha256": "9a59b43fd481906b2ae15809988fd9642ac778eb547b2285e05469950431344b",
+          "bytes": 61161,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -11282,6 +12103,13 @@
           "bytes": 30736,
           "format": "glb",
           "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000067.png",
+          "sha256": "8855d19d4605fcd1b634273b40163a9340069da27a8e9ba212cbf8d9ea36287b",
+          "bytes": 68967,
+          "format": "png",
+          "committed": true
         }
       },
       "stats": {
@@ -11338,8 +12166,8 @@
       "id": "BP-PRP-000068",
       "name": "BEAUTY LIFE sofa_2",
       "category": "PRP",
-      "status": "quarantine",
-      "author": "unknown",
+      "status": "processed",
+      "author": "BIT PARK (apps/mediderma-lounge/tools/blender/build_assets.py)",
       "source": {
         "origin": "procedural",
         "site": null,
@@ -11351,9 +12179,10 @@
         "existingLedger": "robot-platform-main:apps/mediderma-lounge/docs/ASSET_LICENSES.md"
       },
       "license": {
-        "id": "UNKNOWN",
-        "verifiedFrom": "",
-        "note": "not in the licence ledger and not built by tools/blender: needs licence proof"
+        "verifiedAt": "2026-12-18",
+        "id": "BITPARK-Original",
+        "verifiedFrom": "robot-platform-main:apps/mediderma-lounge/docs/LICENSE_AUDIT.md",
+        "note": "built by apps/mediderma-lounge/tools/blender/build_assets.py sofa(2) in commit 82581f25 (2026-11-11) with sofa_1/sofa_3; LICENSE_AUDIT.md lists public/models sofas as self-made; meshopt-compressed in cb42575e"
       },
       "files": {
         "glb": {
@@ -11362,6 +12191,13 @@
           "sha256": "c8149d1b9b1a4e2f73ba8cb1c3cb33f3c8e680ca7e7a6b51436311f7ad19a2a2",
           "bytes": 39796,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000068.png",
+          "sha256": "ba6b65cc493a5429e53169405ccd13a65354b767715d37ca0bdad4614128d649",
+          "bytes": 67552,
+          "format": "png",
           "committed": true
         }
       },
@@ -11408,7 +12244,8 @@
           "at": "2026-12-12",
           "note": "registered from the file already in use"
         }
-      ]
+      ],
+      "note": "licence proof found 2026-12-18 (same script and ledger row as sofa_1 BP-PRP-000067 and sofa_3 BP-PRP-000069); waiting for a person to approve"
     },
     {
       "id": "BP-PRP-000069",
@@ -11438,6 +12275,13 @@
           "sha256": "e3f6b5ff8b2ed3209fadd3b61b5cd35ddc7b3aec26494a59fbba08ea1f28cd41",
           "bytes": 48728,
           "format": "glb",
+          "committed": true
+        },
+        "preview": {
+          "path": "asset-library/previews/BP-PRP-000069.png",
+          "sha256": "e01cec1bfdc66c5a4196003688f0d354043224c4bcb0385a263743c0f15880a9",
+          "bytes": 65689,
+          "format": "png",
           "committed": true
         }
       },

@@ -7,7 +7,8 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { decide, shippable } from '../policy.mjs';
-import { inspect } from '../gltf.mjs';
+import { inspect, meshoptDecodeAttributes } from '../gltf.mjs';
+import crypto from 'node:crypto';
 import * as R from '../registry.mjs';
 import * as Tripo from '../tripo.mjs';
 
@@ -125,11 +126,57 @@ test('gltf: quantized positions and skin bind matrices give the real size, not r
   // non-normalized int16 with the dequantization scale baked into the inverse bind matrices (gltfpack, skinned)
   fs.writeFileSync(f, makeGlb({ tris: 1, ibmScale: 1 / 1000, position: { componentType: 5122, min: [0, 0, 0], max: [500, 1800, 0] } }));
   assert.deepEqual(inspect(f).bbox.size, [0.5, 1.8, 0]);
-  // a meshopt-compressed bind matrix cannot be read here: no size rather than a wrong one
+  // a meshopt bind matrix that does not decode (here: 8 bytes of zeros): no size rather than a wrong one
   fs.writeFileSync(f, makeGlb({ tris: 1, meshoptIbm: true, position: { componentType: 5122, min: [0, 0, 0], max: [500, 1800, 0] } }));
   const s = inspect(f);
   assert.equal(s.bbox, null);
   assert.match(s.boundsNote, /not measured/);
+});
+
+test('gltf: meshopt ATTRIBUTES streams decode byte for byte like the reference decoder, without touching the input', () => {
+  const fx = JSON.parse(fs.readFileSync(path.join(HERE, 'fixtures', 'meshopt.json'), 'utf8'));
+  for (const s of fx.streams) {
+    const src = Buffer.from(s.data, 'base64');
+    const before = Buffer.from(src);
+    const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
+    assert.equal(sha(meshoptDecodeAttributes(src, s.count, s.stride)), s.sha256);
+    assert.ok(src.equals(before), 'the compressed bytes must not change (a second skin reads the same view)');
+    assert.equal(sha(meshoptDecodeAttributes(src, s.count, s.stride)), s.sha256);
+  }
+  // bind matrices of the first joint: a uniform scale with the quantization baked in, last column (x, y, z, 1)
+  const m = new Float32Array(meshoptDecodeAttributes(Buffer.from(fx.streams[0].data, 'base64'), 24, 64).buffer, 0, 16);
+  assert.equal(m[15], 1);
+  // unknown version byte or a cut stream: null, never garbage
+  assert.equal(meshoptDecodeAttributes(Buffer.from([0xa1, ...new Array(40).fill(0)]), 1, 4), null);
+  assert.equal(meshoptDecodeAttributes(Buffer.from(fx.streams[1].data, 'base64').subarray(0, 100), fx.streams[1].count, fx.streams[1].stride), null);
+});
+
+test('meshopt-unpack: writes an uncompressed GLB whose views equal the reference decode (skips without three)', async (t) => {
+  const dec = path.resolve(HERE, '../../../apps/special-soldier/node_modules/three/examples/jsm/libs/meshopt_decoder.module.js');
+  if (!fs.existsSync(dec)) return t.skip('run `npm ci` in apps/special-soldier for the reference decoder');
+  const { unpack, readGlb, writeGlb } = await import('../meshopt-unpack.mjs');
+  const fx = JSON.parse(fs.readFileSync(path.join(HERE, 'fixtures', 'meshopt.json'), 'utf8')).streams[1];
+  const comp = Buffer.from(fx.data, 'base64');
+  const raw = Buffer.from('plain bytes!');
+  const json = {
+    asset: { version: '2.0' },
+    extensionsUsed: ['EXT_meshopt_compression'], extensionsRequired: ['EXT_meshopt_compression'],
+    buffers: [{ byteLength: 16 + comp.length }, { byteLength: fx.count * fx.stride, extensions: { EXT_meshopt_compression: { fallback: true } } }],
+    bufferViews: [
+      { buffer: 0, byteOffset: 0, byteLength: raw.length },
+      { buffer: 1, byteOffset: 0, byteLength: fx.count * fx.stride, byteStride: fx.stride,
+        extensions: { EXT_meshopt_compression: { buffer: 0, byteOffset: 16, byteLength: comp.length, byteStride: fx.stride, count: fx.count, mode: 'ATTRIBUTES' } } },
+    ],
+  };
+  const out = await unpack(writeGlb(json, Buffer.concat([raw, Buffer.alloc(4), comp])));
+  const g = readGlb(out);
+  assert.deepEqual(g.json.extensionsUsed, []);
+  assert.equal(g.json.extensionsRequired, undefined);
+  assert.equal(g.json.buffers.length, 1);
+  const view = (i) => { const v = g.json.bufferViews[i]; return g.bin.subarray(v.byteOffset, v.byteOffset + v.byteLength); };
+  assert.equal(view(0).toString(), 'plain bytes!');
+  assert.equal(crypto.createHash('sha256').update(view(1)).digest('hex'), fx.sha256);
+  assert.equal(await unpack(writeGlb({ asset: { version: '2.0' }, buffers: [] }, Buffer.alloc(0))), null);
 });
 
 test('gltf: reads a real file from the repo when it is there (TEAM UP Alien, Quaternius CC0)', (t) => {
@@ -336,4 +383,100 @@ test('profiles.json: one file for Blender, the CLI and Unity', () => {
 test('the committed library registry is valid', () => {
   const { errors } = R.validate(R.load());
   assert.deepEqual(errors, []);
+});
+
+test('registry: a file in a known game folder missing from this checkout is a warning; a typo folder is still an error', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'bp-apps-'));
+  const asset = (id, p) => ({
+    id, name: id, category: 'PRP', status: 'processed', source: { origin: 'procedural' },
+    license: { id: 'CC0-1.0', verifiedFrom: V }, files: { glb: { path: p, sha256: 'x' } }, versions: [],
+  });
+  const reg = R.emptyRegistry();
+  reg.assets.push(asset('BP-PRP-000001', 'apps/special-soldier/src/assets/a.glb'), asset('BP-PRP-000002', 'apps/special-soldir/src/assets/a.glb'));
+  let { errors, warnings } = R.validate(reg, { root });
+  assert.ok(warnings.some((w) => w.startsWith('BP-PRP-000001') && w.includes('not in this checkout')), warnings.join('\n'));
+  assert.ok(!errors.some((e) => e.startsWith('BP-PRP-000001')), errors.join('\n'));
+  assert.ok(errors.some((e) => e.startsWith('BP-PRP-000002') && e.includes('missing')), errors.join('\n'));
+  // once the game folder is checked out, a missing file inside it is an error again
+  fs.mkdirSync(path.join(root, 'apps/special-soldier'), { recursive: true });
+  ({ errors } = R.validate(reg, { root }));
+  assert.ok(errors.some((e) => e.startsWith('BP-PRP-000001') && e.includes('missing')), errors.join('\n'));
+});
+
+test('budget: same limits as process.py (profile per platform, static fallback, prop budgets), unmeasured is not ok', async () => {
+  const B = await import('../budget.mjs');
+  const chr = { id: 'X', category: 'CHR', rig: { type: 'humanoid' }, platforms: ['web', 'pc'], stats: { triangles: 6000, textures: 1, maxTextureSize: 512, bones: 30, drawCalls: 3 } };
+  const [web, pc] = B.checkBudget(chr);
+  assert.equal(web.profile, 'casual');
+  assert.equal(web.maxTris, 5000);          // casual web
+  assert.equal(pc.maxTris, 8000);           // casual pc
+  assert.deepEqual(web.over, ['triangles 6000 > 5000']);
+  assert.equal(pc.status, 'ok');
+  // an unrigged character is held to the static fallback (hero), like process.py
+  const statue = { ...chr, rig: { type: 'none' }, platforms: ['pc'] };
+  assert.equal(B.budgetFor(statue, 'pc').category, 'hero');
+  assert.equal(B.budgetFor(statue, 'pc').maxBones, null);
+  // a profile's budgetsByCategory overrides budgets.json (mmorpg weapons: 6000 instead of 12000)
+  assert.equal(B.budgetFor({ category: 'WPN', profile: 'mmorpg', rig: { type: 'none' } }, 'pc').maxTris, 6000);
+  assert.equal(B.budgetFor({ category: 'WPN', profile: 'prop', rig: { type: 'none' } }, 'pc').maxTris, 12000);
+  // missing values are reported, never counted as within budget
+  const bare = { category: 'PRP', rig: { type: 'none' }, platforms: ['pc'], stats: { textures: 2 } };
+  const [r] = B.checkBudget(bare);
+  assert.equal(r.status, 'unmeasured');
+  assert.ok(r.unmeasured.includes('triangles') && r.unmeasured.includes('texture'));
+  assert.equal(B.budgetStatus([r, pc]), 'unmeasured');
+  assert.equal(B.budgetStatus([web, r]), 'over');
+});
+
+test('budget: profile comes from the asset, else its games (when they agree), else the category', async () => {
+  const B = await import('../budget.mjs');
+  assert.deepEqual(B.profileFor({ category: 'CHR', profile: 'mmorpg', games: ['special-soldier'] }), { name: 'mmorpg', source: 'asset' });
+  assert.deepEqual(B.profileFor({ category: 'CHR', games: ['special-soldier'] }), { name: 'fps', source: 'game' });
+  assert.deepEqual(B.profileFor({ category: 'CHR', games: ['team-up', 'not-listed'] }), { name: 'casual', source: 'game' });
+  assert.equal(B.profileFor({ category: 'CHR', games: ['special-soldier', 'team-up'] }).source, 'category (games disagree)');
+  assert.deepEqual(B.profileFor({ category: 'CHR', games: [] }), { name: 'casual', source: 'category' });
+  // props are not moved onto a game's character profile
+  assert.deepEqual(B.profileFor({ category: 'PRP', games: ['special-soldier'] }), { name: 'prop', source: 'category' });
+  assert.equal(B.budgetFor({ category: 'CHR', games: ['special-soldier'], rig: { type: 'humanoid' } }, 'web').maxTris, 20000);
+});
+
+test('find-blender: default Windows install is found, pinned version first, then newest; nothing when not installed', async () => {
+  const { defaultBlenderPaths } = await import('../find-blender.mjs');
+  const pf = 'C:\\Program Files';
+  const base = pf + '\\Blender Foundation';
+  const tree = { [base]: ['Blender 4.2', 'Blender 5.10', 'Blender 5.3', 'readme.txt'] };
+  const files = new Set(['Blender 4.2', 'Blender 5.10', 'Blender 5.3'].map((d) => `${base}\\${d}\\blender.exe`));
+  const io = { existsSync: (p) => p in tree || files.has(p), readdirSync: (p) => tree[p] };
+  const env = { ProgramFiles: pf };
+  assert.deepEqual(defaultBlenderPaths({ platform: 'win32', env, pinned: '5.3', ...io }).map((p) => p.split('\\').at(-2)), ['Blender 5.3', 'Blender 5.10', 'Blender 4.2']);
+  assert.equal(defaultBlenderPaths({ platform: 'win32', env, pinned: null, ...io })[0].split('\\').at(-2), 'Blender 5.10');
+  assert.deepEqual(defaultBlenderPaths({ platform: 'win32', env, existsSync: () => false, readdirSync: () => [] }), []);
+  assert.deepEqual(defaultBlenderPaths({ platform: 'darwin', existsSync: () => false }), []);
+  assert.deepEqual(defaultBlenderPaths({ platform: 'linux' }), []);
+});
+
+test('cli: approve of an asset whose file is in a sibling repo copies it here and drops the repo marker', () => {
+  const root = scratch();
+  const sib = `${path.basename(root)}-sibling`;
+  const sibDir = path.join(path.dirname(root), sib, 'apps/game/models');
+  fs.mkdirSync(sibDir, { recursive: true });
+  fs.writeFileSync(path.join(sibDir, 'sofa.glb'), makeGlb());
+  const file = path.join(sibDir, 'sofa.glb');
+  const reg = R.emptyRegistry();
+  reg.assets.push({
+    id: 'BP-PRP-000001', name: 'Sofa', category: 'PRP', status: 'processed', source: { origin: 'procedural' },
+    license: { id: 'BITPARK-Original', verifiedFrom: 'ledger' }, check: { problems: [], warnings: [] },
+    files: { glb: { repo: sib, path: 'apps/game/models/sofa.glb', sha256: R.sha256(file), format: 'glb', committed: true } },
+    versions: [{ v: 1, sha256: R.sha256(file), at: '2026-12-18' }],
+  });
+  R.save(reg, path.join(root, 'asset-library/registry.json'));
+  const r = cli(root, 'approve', 'BP-PRP-000001', '--by', 'Tester');
+  assert.equal(r.code, 0, r.out);
+  const after = R.load(path.join(root, 'asset-library/registry.json')).assets[0];
+  assert.equal(after.status, 'approved');
+  assert.equal(after.files.glb.repo, undefined);
+  assert.equal(after.files.glb.path, 'asset-library/AssetSource/Approved/BP-PRP-000001/sofa.glb');
+  assert.ok(fs.existsSync(path.join(root, after.files.glb.path)));
+  assert.ok(fs.existsSync(file), 'the game file stays where it was');
+  assert.equal(cli(root, 'validate').code, 0);
 });

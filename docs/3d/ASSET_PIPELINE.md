@@ -47,6 +47,16 @@ python3 tools/asset3d/blender/test_process.py
 ```
 
 validate는 ID 형식·중복, 상태와 라이선스 판정의 모순, 승인자 누락, 크레딧 누락, 파일 존재와 SHA-256 변경을 검사하고 오류가 있으면 exit 1 입니다.
+단, 이 체크아웃에 없는 곳의 파일은 오류가 아니라 경고입니다: 옆에 받아 두지 않은 다른 저장소(`files.x.repo`), 그리고 게임 폴더 `apps/special-soldier`·`apps/unity-studio`·`apps/game-lab`(`GAME_APPS`, main 에는 아직 없음). 그 밖의 폴더(오타 포함)나 폴더가 있는데 파일만 없으면 오류입니다.
+
+크기(`sizeMeters`)는 `tools/asset3d/gltf.mjs` 가 GLB 를 직접 읽어 잽니다. 양자화된 위치(KHR_mesh_quantization)와
+gltfpack 의 meshopt 압축(EXT_meshopt_compression, ATTRIBUTES·필터 없음)은 풀어서 재고, 풀 수 없는 형식이면
+크기를 비워 두고 `boundsNote` 에 이유를 적습니다(틀린 값을 적지 않음). 다른 저장소 파일은 `<repo>:<경로>` 로 기록하고,
+그 저장소를 이 폴더 옆에 체크아웃해 두면 `inspect <ID>` 로 다시 잴 수 있습니다.
+
+미리보기(`preview`)는 Blender 로 그립니다. pip 의 `bpy` 에는 meshopt 라이브러리가 없어서 gltfpack 파일을 못 여는데,
+그때는 `tools/asset3d/meshopt-unpack.mjs` 가 압축을 푼 임시 GLB 를 만들어 그것을 그립니다(디코더는 three.js 에 들어 있는
+meshoptimizer 기준 디코더 — `apps/special-soldier` 에서 `npm ci` 가 되어 있어야 함).
 
 ## 다른 문서
 
