@@ -142,7 +142,7 @@ export default function GameScreen() {
             <button className="absolute top-12 right-2 btn btn-gold text-xs animate-pulse" onClick={() => setTab("boss")}>🐉 보스 보상 {ch.bossRewardsPending}</button>
           )}
           {!ch.activity && (
-            <button className="absolute top-14 left-1/2 -translate-x-1/2 btn btn-gold animate-pulse" onClick={() => setTab("activity")} data-testid="choose-activity">사냥터를 골라 모험을 시작하세요</button>
+            <button className="absolute top-16 left-1/2 -translate-x-1/2 btn btn-gold animate-pulse whitespace-nowrap" onClick={() => setTab("activity")} data-testid="choose-activity">사냥터를 골라 모험을 시작하세요</button>
           )}
           <FxToggle />
           <SoundToggle />
@@ -163,7 +163,7 @@ export default function GameScreen() {
 
         {/* 메뉴 패널 */}
         {tab && (
-          <div className="absolute inset-0 z-30 bg-black/40 grid place-items-center p-2 sm:p-6" onClick={() => setTab(null)}>
+          <div className="absolute inset-0 z-30 bg-black/40 flex items-center justify-center p-2 sm:p-6" onClick={() => setTab(null)}>
             <div className="w-full max-w-3xl h-full max-h-[85vh] flex" onClick={(e) => e.stopPropagation()}>
               <Panel title={TABS.find((t) => t.id === tab)!.label} onClose={() => setTab(null)} className="w-full">
                 {tab === "activity" && <ActivityPanel />}
