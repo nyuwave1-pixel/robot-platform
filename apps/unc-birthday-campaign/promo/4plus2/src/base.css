@@ -1,0 +1,28 @@
+@font-face { font-family: "Pretendard"; font-weight: 300; src: url(../assets/Pretendard-Light.otf); }
+@font-face { font-family: "Pretendard"; font-weight: 400; src: url(../assets/Pretendard-Regular.otf); }
+@font-face { font-family: "Pretendard"; font-weight: 500; src: url(../assets/Pretendard-Medium.otf); }
+@font-face { font-family: "Pretendard"; font-weight: 600; src: url(../assets/Pretendard-SemiBold.otf); }
+@font-face { font-family: "Pretendard"; font-weight: 700; src: url(../assets/Pretendard-Bold.otf); }
+@font-face { font-family: "Cormorant"; font-weight: 500; src: url(../assets/CormorantGaramond-500.ttf); }
+@font-face { font-family: "Cormorant"; font-weight: 500; font-style: italic; src: url(../assets/CormorantGaramond-500i.ttf); }
+@font-face { font-family: "Cormorant"; font-weight: 600; src: url(../assets/CormorantGaramond-600.ttf); }
+@font-face { font-family: "Inter"; font-weight: 500; src: url(../assets/Inter-500.ttf); }
+@font-face { font-family: "Inter"; font-weight: 600; src: url(../assets/Inter-600.ttf); }
+:root {
+  --ink: #0a0807; --ivory: #f4efe7; --mute: #b9ad9c; --dim: #8d8172;
+  --gold: #c6a16a; --gold-hi: #e9cf98; --gold-deep: #7e5f34; --line: rgba(214, 178, 118, 0.28);
+  --gold-grad: linear-gradient(100deg, #8a6a3c 0%, #d9b77c 18%, #fff1cf 30%, #e0c088 40%, #a5814b 55%, #e9cf98 72%, #fff4da 82%, #b48e55 100%);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--ink); }
+body { font-family: "Pretendard", sans-serif; color: var(--ivory); -webkit-font-smoothing: antialiased; word-break: keep-all; }
+.stage { position: relative; overflow: hidden; background: var(--ink); isolation: isolate; }
+.abs { position: absolute; }
+.center-x { left: 0; right: 0; text-align: center; }
+.gold-text { background: var(--gold-grad); background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.serif { font-family: "Cormorant", serif; }
+.latin { font-family: "Inter", sans-serif; }
+.ch { display: inline-block; will-change: transform, opacity; }
+.pt { position: absolute; left: 0; top: 0; border-radius: 50%; background: radial-gradient(circle, #fff6dc 0%, #e9cf98 40%, rgba(233, 207, 152, 0) 70%); box-shadow: 0 0 6px 1px rgba(233, 200, 140, 0.55); pointer-events: none; }
+.logo svg { display: block; width: 100%; height: auto; fill: currentColor; }
+.logo svg .st0 { fill: currentColor; }

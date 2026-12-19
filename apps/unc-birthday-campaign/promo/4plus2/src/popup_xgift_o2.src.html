@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=560">
+<title>UNI&amp;CORE Christmas Ampoule Gift O2 popup 560×620</title>
+<link rel="stylesheet" href="../src/base.css">
+<link rel="stylesheet" href="../src/xmas.css">
+<link rel="stylesheet" href="../src/gift.css">
+<style>
+  .stage { width: 560px; height: 620px; }
+  .bg { left:-120px;top:-40px;width:800px;height:800px; background: url(../assets/c01_square.jpg) center / cover; filter: saturate(.85) brightness(.85); }
+  .vignette { inset: 0; background:
+      radial-gradient(110% 55% at 50% 0%, rgba(7,19,14,.55) 0%, rgba(7,19,14,.7) 50%, rgba(7,19,14,.2) 75%),
+      linear-gradient(180deg, rgba(7,19,14,.55) 0%, rgba(7,19,14,.2) 40%, rgba(7,19,14,.35) 62%, rgba(7,19,14,.92) 76%, #07130e 100%); }
+  .grade { inset: 0; background:
+      radial-gradient(60% 50% at 0% 100%, rgba(16,64,44,.6), rgba(16,64,44,0) 70%),
+      radial-gradient(60% 50% at 100% 100%, rgba(16,64,44,.6), rgba(16,64,44,0) 70%),
+      radial-gradient(50% 40% at 0% 25%, rgba(120,16,34,.34), rgba(120,16,34,0) 70%),
+      radial-gradient(50% 40% at 100% 25%, rgba(120,16,34,.34), rgba(120,16,34,0) 70%); }
+  .frame { inset: 12px; border: 1px solid var(--line); }
+  .frame::before, .frame::after { content: ""; position: absolute; width: 14px; height: 14px; border: 1px solid var(--gold); }
+  .frame::before { left: -4px; top: -4px; border-right: 0; border-bottom: 0; }
+  .frame::after { right: -4px; bottom: -4px; border-left: 0; border-top: 0; }
+  .logo { left: 50%; color: var(--ivory); }
+  .script.hny { color: var(--gold-hi); }
+  .label { left: 0; right: 0; display: flex; justify-content: center; align-items: center; font-weight: 600; letter-spacing: .12em; color: var(--gold-hi); }
+  .label i { display: block; width: 40px; height: 1px; background: linear-gradient(90deg, rgba(214,178,118,0), var(--gold)); }
+  .label i.r { background: linear-gradient(90deg, var(--gold), rgba(214,178,118,0)); }
+  .k { font-weight: 500; color: var(--ivory); letter-spacing: -.02em; }
+  .k b { font-weight: 700; color: var(--gold-hi); }
+  .v { left: 0; right: 0; display: flex; justify-content: center; align-items: baseline; gap: 8px; font-weight: 700; letter-spacing: -.03em; }
+  .v .n { font: 600 78px/1 "Cormorant", serif; }
+  .v .n small { font: 700 28px/1 "Pretendard", sans-serif; margin-left: 3px; }
+  .glow { left: 50%; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(240,205,140,.42), rgba(233,196,128,.1) 55%, rgba(233,196,128,0)); mix-blend-mode: screen; }
+  .floor { height: 1px; background: linear-gradient(90deg, rgba(214,178,118,0), rgba(214,178,118,.7), rgba(214,178,118,0)); }
+  .lineup { left: 0; right: 0; }
+  .price { left: 0; right: 0; display: flex; justify-content: center; align-items: baseline; color: var(--mute); white-space: nowrap; }
+  .price b { font: 600 24px/1 "Cormorant", serif; color: var(--ivory); margin: 0 2px 0 6px; }
+  .price s { font: 500 17px/1 "Cormorant", serif; color: var(--dim); margin-left: 8px; text-decoration-color: var(--gold-hi); }
+  .price .dot { color: var(--gold); margin: 0 6px; }
+  .price .chip { align-self: center; margin-left: 10px; font: 700 10px/1 "Inter", sans-serif; letter-spacing: .14em; color: #fff3e6; background: linear-gradient(180deg, #b8283f, #7e1024); box-shadow: inset 0 0 0 1px rgba(240,212,160,.5); padding: 5px 7px; border-radius: 2px; }
+  .gift { left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 10px; color: var(--mute); }
+  .gift .g { font: 700 10px/1 "Inter", sans-serif; letter-spacing: .28em; color: #fff3e6; padding: 5px 6px 5px 8px; background: linear-gradient(180deg, #b8283f, #7e1024); box-shadow: inset 0 0 0 1px rgba(240,212,160,.5); border-radius: 2px; }
+  .gift b { color: var(--ivory); font-weight: 600; }
+  .deadline { border: 1px solid rgba(214,178,118,.55); border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 12px; background: linear-gradient(90deg, rgba(214,178,118,.05), rgba(214,178,118,.14), rgba(214,178,118,.05)); }
+  .deadline .kk { font-weight: 500; font-size: 13px; color: var(--mute); }
+  .deadline .bar { width: 1px; height: 14px; background: rgba(214,178,118,.5); }
+  .deadline .vv { font-weight: 700; font-size: 17px; color: var(--ivory); }
+  .deadline .vv em { font-style: normal; color: var(--gold-hi); }
+  .eyebrow { font: 600 9px/1 "Inter", sans-serif; letter-spacing: .3em; color: var(--gold); }
+  .bokeh { position: absolute; border-radius: 50%; filter: blur(3px); mix-blend-mode: screen; background: radial-gradient(circle at 40% 40%, rgba(255,226,170,.5), rgba(214,170,100,.16) 55%, rgba(214,170,100,0) 72%); }
+  .layer { inset: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="abs bg"></div><div class="abs vignette"></div><div class="abs grade"></div>
+  <div class="abs layer" id="bokehs"></div>
+  <div class="abs layer" id="snow"></div>
+  <div class="abs logo" style="top:30px;width:108px;margin-left:-54px">{{LOGO}}</div>
+  <div class="abs center-x script hny" style="top:50px;font-size:22px">Merry Christmas &amp; Happy New Year</div>
+  <div class="abs label" style="top:88px;font-size:12.5px;gap:12px"><i></i><span>연말연시 앰플 증정 이벤트</span><i class="r"></i></div>
+  <div class="abs center-x k" style="top:110px;font-size:21px">벌스데이 크림 <b>4+2</b> 구매 시</div>
+  <div class="abs v" style="top:132px;font-size:32px">앰플<span class="n gold-text">4<small>개</small></span>증정</div>
+  <div class="abs glow" style="top:330px;width:460px;height:260px"></div>
+  <div class="abs floor" style="top:430px;left:40px;right:40px"></div>
+  <div class="abs lineup" style="top:212px;height:104px;--lbsize:12px;--lbgap:9px"><div class="grp "><div class="imgs"><img src="../assets/jar.webp" alt="" style="width:76px"><img src="../assets/jar.webp" alt="" style="width:76px;margin-left:-6px"><img src="../assets/jar.webp" alt="" style="width:76px;margin-left:-6px"><img src="../assets/jar.webp" alt="" style="width:76px;margin-left:-6px"></div><span class="lb">구매 <b>4</b></span></div><span class="op" style="font-size:26px;margin:0 8px 34px">+</span><div class="grp g-gift"><div class="imgs"><img src="../assets/jar.webp" alt="" style="width:76px"><img src="../assets/jar.webp" alt="" style="width:76px;margin-left:-6px"></div><span class="lb">증정 <b>2</b></span></div></div><div class="abs lineup" style="top:322px;height:126px;--lbsize:12px;--lbgap:9px"><span class="op" style="font-size:34px;margin:0 12px 44px">+</span><div class="grp g-amp"><div class="imgs"><img src="../assets/ampoule_bottle.png" alt="" style="height:96px"><img src="../assets/ampoule_bottle.png" alt="" style="height:96px;margin-left:6px"><img src="../assets/ampoule_bottle.png" alt="" style="height:96px;margin-left:6px"><img src="../assets/ampoule_bottle.png" alt="" style="height:96px;margin-left:6px"></div><span class="lb">앰플 증정 <b>4</b></span></div><span class="op" style="font-size:34px;margin:0 12px;visibility:hidden">+</span></div>
+  <div class="abs price" style="top:466px;font-size:14px">총 6개<b>1,100,000</b>원<s>1,494,000</s><span class="chip">26% OFF</span></div>
+  <div class="abs gift" style="top:498px;font-size:12.5px"><span class="g">GIFT</span><span><b>비타 씨 글루타글로우 수퍼 브라이트닝 앰플</b> 30g</span></div>
+  <div class="abs deadline" style="top:526px;left:40px;right:40px;height:46px"><span class="kk">올해 마지막 혜택</span><span class="bar"></span><span class="vv"><em>12월 31일(목)</em>까지</span></div>
+  <div class="abs center-x eyebrow" style="top:588px;font-size:9px">1ST BIRTHDAY CREAM × VITA C GLUTAGLOW AMPOULE</div>
+  <div class="abs layer" id="orns"></div>
+  <div class="abs layer" id="glints"></div>
+  <div class="abs frame"></div>
+</div>
+<script src="../src/motion.js"></script>
+<script src="../src/xmas.js"></script>
+<script>
+(() => {
+  const D = 8; const el = (id) => document.getElementById(id); const W = 560, H = 620;
+  const snow = X.snow(el("snow"), 70, D, 19, { min: 1.4, max: 4.2 });
+  const orns = X.ornaments(el("orns"), [[52, 0, 58, 34, 'gold', 0], [92, 0, 26, 20, 'red', 0], [510, 0, 70, 38, 'red', 0], [470, 0, 34, 22, 'gold', 0], [26, 0, 110, 18, 'green', 0]], D);
+  const gl = X.glints(el("glints"), [[150, 66, 26, 0.1], [412, 60, 22, 0.45], [40, 330, 20, 0.85]], D);
+  [[-0.07, 0.19, 0.27, .45, "red-bokeh"], [0.82, 0.18, 0.23, .4, ""], [0.86, 0.68, 0.27, .3, "green-bokeh"], [-0.09, 0.68, 0.25, .3, ""]].forEach(([x, y, r, a, c]) => {
+    const b = document.createElement("i"); b.className = "bokeh " + c;
+    b.style.cssText = `left:${x * W}px;top:${y * H}px;width:${r * W}px;height:${r * W}px;opacity:${a}`; el("bokehs").appendChild(b); });
+  bootTimeline((t) => { snow(t); orns(t); gl(t, 1); }, D);
+})();
+</script>
+</body>
+</html>

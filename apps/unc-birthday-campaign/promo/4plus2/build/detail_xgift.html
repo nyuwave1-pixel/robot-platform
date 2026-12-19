@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1000">
+<title>UNI&amp;CORE Christmas Ampoule Gift Detail 1000×2000</title>
+<link rel="stylesheet" href="../src/base.css">
+<link rel="stylesheet" href="../src/xmas.css">
+<link rel="stylesheet" href="../src/gift.css">
+<style>
+  .stage { width: 1000px; height: 2000px; }
+  .bg { left: 0; top: -310px; width: 1000px; height: 1778px; background: url(../assets/c01_tall.jpg) center / cover; transform-origin: 50% 70%; }
+  .shade { left: 0; right: 0; top: 0; height: 2000px; background:
+      linear-gradient(180deg, #07130e 0%, rgba(7,19,14,.94) 14%, rgba(7,19,14,.55) 26%, rgba(7,19,14,0) 38%, rgba(7,19,14,0) 48%, rgba(7,19,14,.4) 53%, #07130e 56.5%, #07130e 100%); }
+  .grade { left: 0; right: 0; top: 0; height: 1200px; background:
+      radial-gradient(45% 30% at 0% 55%, rgba(16,64,44,.6), rgba(16,64,44,0) 70%),
+      radial-gradient(45% 30% at 100% 55%, rgba(16,64,44,.6), rgba(16,64,44,0) 70%),
+      radial-gradient(40% 25% at 0% 25%, rgba(120,16,34,.35), rgba(120,16,34,0) 70%),
+      radial-gradient(40% 25% at 100% 25%, rgba(120,16,34,.35), rgba(120,16,34,0) 70%); }
+  .merry { left: 0; right: 0; top: 128px; text-align: center; font-size: 30px; color: var(--gold-hi); letter-spacing: .01em; }
+  .texture { left: 0; right: 0; top: 1080px; bottom: 0; background:
+      radial-gradient(70% 30% at 50% 0%, rgba(214,178,118,.10), rgba(214,178,118,0) 70%), radial-gradient(60% 40% at 50% 100%, rgba(16,64,44,.45), rgba(16,64,44,0) 70%),
+      radial-gradient(50% 40% at 0% 70%, rgba(214,178,118,.06), rgba(214,178,118,0) 70%),
+      radial-gradient(50% 40% at 100% 85%, rgba(214,178,118,.06), rgba(214,178,118,0) 70%); }
+  .frame { inset: 20px; border: 1px solid var(--line); pointer-events: none; }
+  .frame::before, .frame::after { content: ""; position: absolute; width: 20px; height: 20px; border: 1px solid var(--gold); }
+  .frame::before { left: -5px; top: -5px; border-right: 0; border-bottom: 0; }
+  .frame::after { right: -5px; bottom: -5px; border-left: 0; border-top: 0; }
+  .dust { inset: 0; pointer-events: none; }
+
+  .logo { left: 64px; top: 62px; width: 170px; color: var(--ivory); }
+  .hsub { left: 64px; top: 96px; font: 600 11px/1 "Inter", sans-serif; letter-spacing: .3em; color: var(--gold); }
+  .notice { right: 64px; top: 70px; display: flex; align-items: center; gap: 16px; font: 600 12px/1 "Inter", sans-serif; letter-spacing: .38em; color: var(--gold-hi); }
+  .notice i { display: block; width: 56px; height: 1px; background: var(--gold); transform-origin: right center; }
+
+  .eyebrow { left: 0; right: 0; top: 172px; display: flex; justify-content: center; align-items: center; gap: 18px; font-weight: 600; font-size: 18px; letter-spacing: .14em; color: var(--gold-hi); }
+  .eyebrow i { display: block; width: 70px; height: 1px; background: linear-gradient(90deg, rgba(214,178,118,0), var(--gold)); }
+  .eyebrow i.r { background: linear-gradient(90deg, var(--gold), rgba(214,178,118,0)); }
+  .headline { top: 206px; font-weight: 600; font-size: 58px; line-height: 1.22; letter-spacing: -.025em; }
+  .headline b { font-weight: 700; }
+  .lead { top: 366px; font-size: 19px; line-height: 1.6; color: var(--mute); letter-spacing: -.01em; }
+  .lead b { color: var(--ivory); font-weight: 600; }
+
+  .glow { left: 50%; top: 830px; width: 820px; height: 560px; margin: -280px 0 0 -410px; border-radius: 50%; background: radial-gradient(closest-side, rgba(240,205,140,.42), rgba(233,196,128,.10) 55%, rgba(233,196,128,0)); mix-blend-mode: screen; }
+  .ring { left: 50%; top: 830px; border-radius: 50%; }
+  .ring.r1 { width: 600px; height: 600px; margin: -300px 0 0 -300px; border: 1px dashed rgba(214,178,118,.22); }
+  .ring.r2 { width: 520px; height: 520px; margin: -260px 0 0 -260px; border: 1px solid rgba(214,178,118,.32); }
+  .ring.r2::after { content: ""; position: absolute; left: 50%; top: -4px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #fff1cf; box-shadow: 0 0 12px 3px rgba(240,205,140,.8); }
+  .jar { left: 50%; top: 640px; width: 400px; margin-left: -200px; filter: drop-shadow(0 30px 30px rgba(0,0,0,.6)); }
+  .jar img { width: 100%; display: block; }
+  .shadow { left: 50%; top: 1000px; width: 470px; height: 44px; margin-left: -235px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.8), rgba(0,0,0,0)); }
+
+  .seal { left: 718px; top: 668px; width: 172px; height: 172px; }
+  .seal .disc { position: absolute; inset: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #e86577 0%, #b2243b 30%, #7a0f22 66%, #3e0511 100%); box-shadow: 0 16px 34px rgba(0,0,0,.6), inset 0 0 0 2px rgba(240,212,160,.85), inset 0 0 0 7px rgba(62,5,17,.6), inset 0 0 0 8px rgba(240,212,160,.35), inset 0 -10px 18px rgba(30,0,5,.45); }
+  .seal .txt { position: absolute; inset: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--gold-hi); }
+  .seal .pct { font: 600 60px/0.9 "Cormorant", serif; letter-spacing: -.02em; }
+  .seal .pct small { font-size: 30px; }
+  .seal .off { font: 700 15px/1 "Inter", sans-serif; letter-spacing: .32em; margin: 4px 0 0 4px; }
+  .seal .pk { font: 600 12px/1 "Pretendard", sans-serif; margin-top: 6px; opacity: .8; }
+  .seal svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .seal text { font: 600 9.6px "Inter", sans-serif; letter-spacing: 3px; fill: var(--gold-hi); }
+
+  /* period */
+  .period { left: 80px; right: 80px; top: 1096px; height: 96px; border: 1px solid rgba(214,178,118,.6); border-radius: 48px; display: flex; align-items: center; padding: 0 44px; gap: 26px; overflow: hidden;
+    background: linear-gradient(90deg, rgba(214,178,118,.06), rgba(214,178,118,.16) 50%, rgba(214,178,118,.06)); box-shadow: 0 0 40px rgba(214,178,118,.10) inset; }
+  .period .k { font: 600 12px/1.5 "Inter", sans-serif; letter-spacing: .3em; color: var(--gold); }
+  .period .k span { display: block; font: 600 15px/1 "Pretendard", sans-serif; letter-spacing: .02em; color: var(--mute); margin-top: 6px; }
+  .period .bar { width: 1px; height: 46px; background: rgba(214,178,118,.45); }
+  .period .range { flex: 1; font-size: 20px; color: var(--ivory); font-weight: 500; letter-spacing: -.01em; }
+  .period .range small { display: block; font-size: 14px; color: var(--dim); margin-top: 4px; font-weight: 400; }
+  .period .end { text-align: right; }
+  .period .end .lab { font-size: 14px; color: var(--mute); font-weight: 500; }
+  .period .end .d { font-size: 32px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+  .period .end .d em { font-style: normal; }
+  .period .sheen { position: absolute; top: 0; bottom: 0; left: 0; width: 160px; background: linear-gradient(90deg, rgba(255,240,205,0), rgba(255,240,205,.22), rgba(255,240,205,0)); transform: skewX(-20deg); }
+
+  /* 4 + 2 = 6 */
+  .eq { left: 0; right: 0; top: 1212px; height: 92px; display: flex; justify-content: center; align-items: center; gap: 10px; }
+  .eq .mini { position: relative; width: 66px; }
+  .eq .mini img { width: 100%; display: block; filter: drop-shadow(0 6px 6px rgba(0,0,0,.6)); }
+  .eq .mini.gift::before { content: ""; position: absolute; left: -12px; right: -12px; top: -12px; bottom: -14px; border-radius: 50%; background: radial-gradient(closest-side, rgba(214,60,80,.55), rgba(214,60,80,0)); z-index: -1; }
+  .eq .mini.gift::after { content: "GIFT"; position: absolute; left: 50%; bottom: -18px; transform: translateX(-50%); font: 700 9px/1 "Inter", sans-serif; letter-spacing: .25em; color: var(--crimson-hi); }
+  .eq .op { font: 500 46px/1 "Cormorant", serif; color: var(--gold-hi); margin: 0 10px; }
+  .eq .tot { font-size: 24px; font-weight: 700; margin-left: 6px; }
+  .eq .tot small { display: block; font-size: 13px; color: var(--mute); font-weight: 500; margin-bottom: 4px; }
+
+  /* table */
+  .tbl { left: 80px; right: 80px; top: 1322px; border: 1px solid rgba(214,178,118,.32); border-radius: 10px; background: rgba(9,24,18,.74); overflow: hidden; }
+  .tr { display: flex; border-top: 1px solid rgba(214,178,118,.2); min-height: 72px; }
+  .tr:first-child { border-top: 0; }
+  .th { width: 200px; flex: none; display: flex; align-items: center; padding-left: 30px; font-weight: 600; font-size: 16px; color: var(--gold-hi); border-right: 1px solid rgba(214,178,118,.2); background: rgba(214,178,118,.04); }
+  .td { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 12px 30px; }
+  .td .l1 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 21px; font-weight: 500; }
+  .td .l2 { font-size: 14px; color: var(--dim); margin-top: 6px; }
+  .td .big { font: 600 36px/1 "Cormorant", serif; }
+  .td .u { font-weight: 600; font-size: 18px; }
+  .td .chip.red { color: #fff3e6; background: linear-gradient(180deg, #b8283f, #7e1024); box-shadow: inset 0 0 0 1px rgba(240,212,160,.5); }
+  .td .chip { font: 700 12px/1 "Pretendard", sans-serif; letter-spacing: .12em; color: #1d140d; background: var(--gold-hi); padding: 6px 10px; border-radius: 3px; transform: translateY(-3px); }
+  .td .was { font: 500 19px/1 "Cormorant", serif; color: var(--dim); position: relative; }
+  .td .was::after { content: ""; position: absolute; left: -2px; top: 50%; height: 1px; width: calc(var(--s, 0) * (100% + 4px)); background: var(--gold-hi); }
+  .td .dot { color: var(--gold); }
+
+  /* cards */
+  .cards { left: 80px; right: 80px; top: 1650px; display: flex; gap: 20px; }
+  .card { flex: 1; border: 1px solid rgba(214,178,118,.28); border-radius: 10px; padding: 18px 28px 16px; background: rgba(9,24,18,.62); }
+  .card h4 { font-weight: 600; font-size: 15px; color: var(--gold-hi); margin-bottom: 10px; letter-spacing: .01em; }
+  .card ul { list-style: none; }
+  .card li { font-size: 15.5px; line-height: 1.45; color: var(--ivory); margin-top: 5px; padding-left: 14px; position: relative; }
+  .card li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+  .card li.st { display: flex; align-items: baseline; gap: 14px; padding-left: 0; }
+  .card li.st::before { display: none; }
+  .card li.st .v { width: 96px; flex: none; font: 600 26px/1 "Cormorant", serif; }
+  .card li.st .v small { font-size: 15px; }
+  .card li.st .t { font-size: 15.5px; }
+  .card li.st .t small { color: var(--dim); font-size: 12.5px; margin-left: 6px; }
+
+  .foot { left: 80px; right: 80px; top: 1842px; font-size: 12px; line-height: 1.6; color: var(--dim); letter-spacing: -.005em; }
+  .flogo { left: 80px; top: 1922px; width: 120px; color: var(--mute); }
+  .fnote { right: 80px; top: 1922px; font-size: 19px; color: var(--gold-hi); }
+
+  .flash { inset: 0; background: radial-gradient(40% 18% at 50% 32%, rgba(255,236,196,.45), rgba(255,236,196,0) 70%); mix-blend-mode: screen; pointer-events: none; }
+  .sweep { top: -100px; bottom: -100px; width: 220px; left: 0; background: linear-gradient(90deg, rgba(255,240,205,0), rgba(255,240,205,.13), rgba(255,240,205,0)); transform: skewX(-14deg); mix-blend-mode: screen; pointer-events: none; }
+  .fade { inset: 0; background: #07130e; pointer-events: none; }
+
+  /* --- ampoule gift overrides --- */
+  .merry { font-size: 32px; }
+  .headline { font-size: 56px; }
+  .glow { top: 780px; }
+  .ring { top: 780px; }
+  .jar { left: 96px; top: 610px; width: 410px; margin-left: 0; }
+  .amp { left: 586px; top: 516px; height: 470px; filter: drop-shadow(0 30px 30px rgba(0,0,0,.6)); }
+  .amp img { height: 100%; display: block; }
+  .shadow { left: 80px; top: 962px; width: 860px; margin-left: 0; }
+  .hplus { left: 516px; top: 720px; font: 500 84px/1 "Cormorant", serif; color: var(--gold-hi); text-shadow: 0 0 24px rgba(233,200,140,.5); }
+  .seal { left: 440px; top: 456px; width: 138px; height: 138px; }
+  .seal .disc, .seal .txt { inset: 13px; }
+  .seal text { font-size: 11px; }
+  .seal .gift { font: 700 13px/1 "Inter", sans-serif; letter-spacing: .3em; margin: 0 0 6px 4px; }
+  .seal .mx { font: 600 15px/1 "Pretendard", sans-serif; letter-spacing: .02em; }
+  .seal .mx b { font: 600 42px/0.9 "Cormorant", serif; margin: 0 2px; }
+  .pcap { top: 1004px; font: 600 12px/1 "Inter", sans-serif; letter-spacing: .26em; color: var(--gold); text-align: center; }
+  .pcap span { display: block; font: 500 14px/1 "Pretendard", sans-serif; letter-spacing: 0; color: var(--mute); margin-top: 8px; }
+
+  .offers { left: 80px; right: 80px; top: 1060px; }
+  .offer { position: absolute; left: 0; right: 0; border: 1px solid rgba(214,178,118,.34); border-radius: 12px; background: linear-gradient(180deg, rgba(11,36,26,.8), rgba(6,16,12,.92)); overflow: hidden; }
+  .offer.o1 { top: 0; height: 196px; }
+  .offer.o2 { top: 212px; height: 282px; border-color: rgba(233,207,152,.8); box-shadow: 0 0 0 1px rgba(233,207,152,.18), 0 0 40px rgba(233,200,140,.16); }
+  .offer .tag { position: absolute; left: 28px; top: 24px; font: 600 12px/1 "Inter", sans-serif; letter-spacing: .3em; color: var(--gold); }
+  .offer .chip { position: absolute; right: 22px; top: 18px; font: 700 13px/1 "Pretendard", sans-serif; letter-spacing: .04em; padding: 7px 11px; border-radius: 3px; color: #1d140d; background: var(--gold-hi); }
+  .offer .chip.red { color: #fff3e6; background: linear-gradient(180deg, #b8283f, #7e1024); box-shadow: inset 0 0 0 1px rgba(240,212,160,.5); }
+  .offer .light { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(246,214,160,.26), rgba(246,214,160,0)); }
+  .offer .floor { position: absolute; height: 1px; background: linear-gradient(90deg, rgba(214,178,118,0), rgba(214,178,118,.6), rgba(214,178,118,0)); }
+  .offer .lineup { --lbsize: 14px; --lbgap: 10px; }
+  .offer .vr { position: absolute; width: 1px; background: rgba(214,178,118,.25); }
+  .offer .k { position: absolute; font-size: 20px; color: var(--mute); font-weight: 500; white-space: nowrap; }
+  .offer .k b { color: var(--ivory); font-weight: 600; }
+  .offer .v { position: absolute; display: flex; align-items: baseline; gap: 8px; font-weight: 700; font-size: 30px; letter-spacing: -.02em; white-space: nowrap; }
+  .offer .v .n { font: 600 76px/1 "Cormorant", serif; }
+  .offer .v .n small { font: 700 26px/1 "Pretendard", sans-serif; margin-left: 2px; }
+  .offer .pr { position: absolute; font-size: 15px; color: var(--mute); white-space: nowrap; }
+  .offer .pr b { font: 600 24px/1 "Cormorant", serif; color: var(--ivory); margin: 0 2px 0 6px; }
+  .offer .pr s { font: 500 17px/1 "Cormorant", serif; color: var(--dim); margin-left: 8px; text-decoration-color: var(--gold-hi); }
+  .offer .pr .dot { color: var(--gold); margin: 0 6px; }
+  .o2 .rule { position: absolute; left: 30px; right: 30px; top: 206px; height: 1px; background: rgba(214,178,118,.22); }
+  .period { top: 1558px; }
+  .cards { top: 1668px; }
+  .foot { top: 1854px; }
+  .flogo, .fnote { top: 1928px; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="abs bg" id="bg"></div>
+  <div class="abs shade"></div>
+  <div class="abs grade"></div>
+  <div class="abs texture"></div>
+  <div class="abs dust" id="dust"></div>
+  <div class="abs" id="snow" style="inset:0;pointer-events:none"></div>
+  <div class="abs" id="flakes" style="inset:0"></div>
+
+  <div class="abs logo" id="logo"><svg version="1.1" id="레이어_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px"
+	 y="0px" viewBox="0 0 201.26 28.35" style="enable-background:new 0 0 201.26 28.35;" xml:space="preserve">
+
+<g>
+	<path class="st0" d="M22.1,7.85c-0.04-2.77-0.25-4-0.58-4.54c-0.29-0.47-0.83-0.72-2.74-0.86c-0.25-0.04-0.29-0.11-0.29-0.43
+		c0-0.5,0.07-0.58,0.29-0.58c1.44,0.07,2.88,0.14,4.1,0.14s2.77-0.07,4.07-0.14c0.25,0,0.32,0.07,0.32,0.58
+		c0,0.32-0.07,0.4-0.32,0.43c-1.58,0.18-2.16,0.36-2.52,0.9c-0.36,0.54-0.61,1.73-0.65,4.5l-0.07,4.39
+		c-0.04,2.27-0.07,4.5-0.07,6.55c0,2.84-1.01,5.08-2.7,6.51c-1.87,1.58-3.82,2.3-6.59,2.3c-3.42,0-5.97-1.01-7.92-2.84
+		C5,23.4,4.35,21.74,4.35,19.33c0-2.09,0.07-4.61,0.07-6.91V7.13c0-2.84-0.07-3.31-0.36-3.82C3.81,2.88,3.31,2.63,1.18,2.45
+		C0.93,2.42,0.86,2.34,0.86,2.02c0-0.5,0.07-0.58,0.32-0.58c1.4,0.07,3.24,0.14,4.68,0.14c1.48,0,3.31-0.07,4.64-0.14
+		c0.25,0,0.32,0.07,0.32,0.58c0,0.32-0.07,0.4-0.32,0.43C8.56,2.63,8.13,2.81,7.84,3.31C7.59,3.75,7.41,4.47,7.41,7.85v4.64
+		c0,1.51-0.04,3.06-0.04,5c0,3.6,0.54,4.93,1.73,6.05c1.48,1.37,3.46,2.09,5.51,2.09c2.74,0,4.5-0.72,5.76-2.05
+		c1.12-1.15,1.76-2.74,1.76-5.58c0-1.15,0-2.23,0-4.28L22.1,7.85z"/>
+	<path class="st0" d="M34.88,5.22l0.14,15.33c0.04,2.81,0.22,4.1,0.58,4.68c0.32,0.5,0.9,0.76,2.77,0.9
+		c0.22,0.04,0.29,0.11,0.29,0.43c0,0.36-0.07,0.43-0.29,0.43c-1.44-0.04-2.88-0.11-4.1-0.11c-1.26,0-2.92,0.07-4.1,0.11
+		c-0.29,0-0.36-0.07-0.36-0.43c0-0.32,0.07-0.4,0.36-0.43c1.73-0.18,2.2-0.43,2.48-0.94c0.32-0.58,0.58-1.8,0.61-4.64l0.22-13.32
+		c0.04-1.94-0.22-3.28-0.54-3.71c-0.36-0.47-1.15-0.86-2.95-1.04c-0.29-0.04-0.36-0.11-0.36-0.43c0-0.5,0.07-0.61,0.36-0.61
+		c1.22,0.07,2.48,0.11,3.31,0.11c0.9,0,1.73,0,3.28-0.04c0.76,1.44,1.44,2.52,2.74,4.36l8.35,11.88c1.15,1.66,2.23,3.2,3.42,5
+		c0-1.55,0-3.1,0-4.43L51.04,7.85c0-2.66-0.29-4.07-0.61-4.54c-0.32-0.5-0.97-0.72-2.74-0.86c-0.25-0.04-0.32-0.11-0.32-0.43
+		c0-0.5,0.07-0.58,0.32-0.58c1.44,0.07,2.81,0.14,4.03,0.14c1.26,0,2.77-0.07,4.03-0.14c0.29,0,0.36,0.07,0.36,0.58
+		c0,0.32-0.07,0.36-0.36,0.43c-1.66,0.14-2.12,0.4-2.45,0.86c-0.32,0.47-0.58,1.87-0.61,4.54l-0.22,12.71c0,0.65,0,1.22,0,1.8
+		c0,1.58,0.04,2.99,0.07,4.36c-1.44,0.9-1.51,0.94-1.58,0.94s-0.18-0.07-0.25-0.18c-1.12-1.84-2.02-3.24-4.1-6.19L35.27,5.22H34.88z
+		"/>
+	<path class="st0" d="M65.19,21.85c0,2.45,0.11,2.88,0.43,3.35c0.32,0.47,0.76,0.68,2.84,0.86c0.29,0.04,0.36,0.11,0.36,0.47
+		c0,0.4-0.07,0.47-0.36,0.47c-1.44-0.07-3.31-0.14-4.79-0.14c-1.37,0-3.2,0.07-4.5,0.14c-0.22,0-0.29-0.07-0.29-0.47
+		c0-0.36,0.07-0.43,0.29-0.47c1.91-0.14,2.38-0.43,2.63-0.86c0.36-0.61,0.47-1.15,0.47-4.72V7.85c0-3.67-0.07-4-0.43-4.54
+		c-0.25-0.4-0.68-0.68-2.84-0.86c-0.25-0.04-0.29-0.11-0.29-0.43c0-0.5,0.07-0.58,0.29-0.58c1.4,0.07,3.31,0.18,4.68,0.18
+		c1.48,0,3.28-0.11,4.61-0.18c0.29,0,0.36,0.07,0.36,0.58c0,0.32-0.07,0.4-0.36,0.43c-1.76,0.18-2.3,0.36-2.63,0.86
+		c-0.32,0.5-0.47,1.08-0.47,4.54V21.85z"/>
+	<path class="st0" d="M76.46,6.95c0-2.88,2.23-5.47,5.76-5.47c3.24,0,5.33,1.94,5.33,4.46c0,2.77-2.05,4.71-6.16,6.01
+		c2.38,3.02,4.97,6.05,7.6,8.86c0.61-0.94,1.26-2.16,1.66-3.31c0.61-1.87,0.65-2.92,0.4-3.38c-0.43-0.79-1.76-0.86-2.59-0.94
+		c-0.25-0.04-0.32-0.11-0.32-0.5c0-0.43,0.07-0.5,0.32-0.5c1.26,0.07,2.59,0.14,3.85,0.14c1.3,0,2.3-0.07,3.6-0.14
+		c0.25,0,0.32,0.04,0.32,0.43c0,0.47-0.07,0.54-0.32,0.58c-0.86,0.14-1.69,0.18-2.34,0.97c-0.58,0.79-0.9,1.84-1.69,3.64
+		c-0.68,1.44-1.3,2.74-2.12,3.78c2.38,2.48,3.67,3.56,4.57,4.03c0.65,0.32,1.55,0.47,2.27,0.54c0.29,0,0.36,0,0.36,0.43
+		c0,0.36-0.04,0.43-0.32,0.43c-0.97-0.07-2.12-0.14-3.02-0.14c-1.01,0-1.51,0-2.63,0.07c-0.65-0.9-1.44-1.76-2.88-3.31
+		c-2.45,2.66-5,4.03-7.88,4.03c-4.39,0-7.85-2.95-7.85-7.34c0-3.92,2.3-6.05,6.12-8.1C76.85,10.08,76.46,8.5,76.46,6.95z
+		 M75.34,19.3c0,3.74,2.95,6.23,6.01,6.23c2.27,0,4-0.54,5.98-2.63c-2.84-3.17-5.22-5.94-8.21-9.79
+		C76.85,14.47,75.34,16.2,75.34,19.3z M85.06,5.87c0-1.91-1.08-3.35-2.88-3.35c-1.69,0-3.2,1.48-3.2,3.85c0,1.55,0.5,2.88,1.84,4.75
+		C84.02,9.72,85.06,8.25,85.06,5.87z"/>
+	<path class="st0" d="M120.84,7.81c0,0.14-0.22,0.25-0.54,0.25c-0.18,0-0.29-0.11-0.36-0.25c-0.79-1.83-1.69-3.2-2.99-4.21
+		c-1.37-0.94-3.24-1.48-4.93-1.48c-5.33,0-9.32,4.79-9.32,12.02c0,6.48,4.07,11.41,9.65,11.41c4.1,0,6.73-1.62,8.82-4.93
+		c0.07-0.11,0.22-0.18,0.36-0.18c0.29,0,0.68,0.25,0.68,0.47c0,0.11-0.04,0.22-0.11,0.32c-2.16,4-5.4,6.33-10.19,6.33
+		c-7.45,0-12.78-5.47-12.78-13.35c0-7.74,5.33-13.32,12.85-13.32c1.58,0,3.1,0.22,4.21,0.54c0.97,0.29,1.91,0.5,2.84,0.5
+		c0.4,0,0.79-0.04,1.26-0.11c0.14,1.84,0.32,3.89,0.54,5.87V7.81z"/>
+	<path class="st0" d="M151.51,14.15c0,7.77-5.51,13.43-13.07,13.43c-7.52,0-13.03-5.65-13.03-13.35c0-7.7,5.51-13.35,13.03-13.35
+		C146.01,0.87,151.51,6.37,151.51,14.15z M128.95,14.15c0,7.38,3.96,12.17,9.5,12.17c5.51,0,9.54-4.79,9.54-12.06
+		c0-7.38-4.1-12.17-9.54-12.17C132.98,2.09,128.95,6.95,128.95,14.15z"/>
+	<path class="st0" d="M161.67,20.48c0,3.64,0.07,4.21,0.4,4.72c0.29,0.47,0.76,0.72,2.77,0.86c0.32,0.04,0.4,0.11,0.4,0.47
+		c0,0.4-0.07,0.47-0.36,0.47c-1.48-0.07-3.24-0.14-4.68-0.14c-1.4,0-3.24,0.07-4.57,0.14c-0.25,0-0.32-0.07-0.32-0.47
+		c0-0.36,0.07-0.43,0.32-0.47c2.02-0.18,2.45-0.43,2.7-0.86c0.32-0.58,0.43-1.15,0.43-4.72V7.27c0-3.06-0.07-3.49-0.4-3.96
+		s-0.79-0.68-3.06-0.86c-0.25-0.04-0.29-0.11-0.29-0.43c0-0.5,0.11-0.58,0.29-0.58c1.44,0.07,3.35,0.14,4.71,0.14
+		c1.26,0,3.53-0.18,5.9-0.18c6.05,0,8.93,2.59,8.93,6.48c0,2.88-1.87,5.29-5.65,6.37c1.37,2.74,2.92,5.54,4.89,8.67
+		c1.04,1.66,1.55,2.23,2.2,2.63c0.36,0.22,0.97,0.4,2.16,0.5c0.25,0.04,0.32,0.11,0.32,0.47c0,0.36-0.07,0.47-0.29,0.47
+		c-1.3-0.07-2.34-0.14-3.31-0.14c-0.9,0-1.44,0-2.45,0.04c-0.36-0.9-0.86-1.84-1.33-2.7c-1.8-3.13-3.56-6.33-5.26-9.47
+		c-0.47,0.04-1.19,0.07-1.76,0.07c-0.9,0-1.87-0.04-2.7-0.11V20.48z M161.67,13.47c0.79,0.11,1.69,0.18,2.66,0.18
+		c4.75,0,7.2-2.16,7.2-5.54c0-3.46-2.05-5.47-6.41-5.47c-2.02,0-2.63,0.22-2.99,0.68c-0.32,0.43-0.47,1.12-0.47,4.18V13.47z"/>
+	<path class="st0" d="M200.37,21.1c-0.43,1.91-1.15,4.1-1.87,5.9c-3.06-0.11-5.98-0.18-8.93-0.18c-2.95,0-6.26,0.07-9.25,0.18
+		c-0.22,0-0.29-0.11-0.29-0.47c0-0.36,0.07-0.43,0.29-0.47c1.83-0.18,2.27-0.36,2.63-0.86c0.29-0.43,0.43-1.33,0.43-4.72V7.85
+		c0-3.67-0.07-4.07-0.4-4.57c-0.29-0.43-0.83-0.68-2.84-0.83c-0.25-0.04-0.32-0.07-0.32-0.43c0-0.47,0.07-0.58,0.32-0.58
+		c2.92,0.14,6.08,0.18,8.96,0.18s5.69-0.04,8.75-0.18c0.18,1.8,0.36,3.85,0.61,5.69v0.11c0,0.18-0.22,0.32-0.58,0.32
+		c-0.14,0-0.22-0.04-0.29-0.22c-0.5-1.51-1.44-2.88-2.3-3.56c-0.86-0.68-2.05-1.04-5.44-1.04c-2.16,0-2.77,0.32-3.13,0.86
+		c-0.25,0.36-0.4,1.04-0.4,2.99v6.37c0.61,0.04,1.48,0.04,2.3,0.04c3.13,0,4.18-0.25,4.75-0.72c0.68-0.54,0.97-1.15,1.08-2.3
+		c0.04-0.25,0.11-0.32,0.4-0.32c0.47,0,0.54,0.07,0.54,0.32c-0.04,1.22-0.07,2.34-0.07,3.53c0,1.33,0.04,2.77,0.07,4.03
+		c0,0.25-0.11,0.32-0.54,0.32c-0.25,0-0.36-0.07-0.4-0.36c-0.11-1.33-0.58-2.27-1.15-2.66c-0.5-0.36-2.05-0.68-4.68-0.68
+		c-0.83,0-1.69,0.04-2.3,0.07v6.26c0,2.95,0.14,3.74,0.5,4.28c0.47,0.68,1.15,0.97,3.6,0.97c3.35,0,4.97-0.4,6.33-1.37
+		c1.04-0.76,1.8-1.76,2.7-3.6c0.07-0.18,0.14-0.25,0.25-0.25c0.36,0,0.68,0.18,0.68,0.4L200.37,21.1z"/>
+</g>
+</svg></div>
+  <div class="abs hsub">SKIN RE:BIRTH · 1ST BIRTHDAY CREAM</div>
+  <div class="abs notice"><i></i>HOLIDAY 2026</div>
+  <div class="abs merry script">Merry Christmas &amp; Happy New Year</div>
+
+  <div class="abs eyebrow"><i></i><span>연말연시 앰플 증정 이벤트</span><i class="r"></i></div>
+  <div class="abs center-x headline">벌스데이 크림을 고르면,<br>비타 C 앰플은 <b class="gold-text">크리스마스 선물</b>로.</div>
+  <div class="abs center-x lead">1ST 벌스데이 크림 구매 고객께 <b>비타 씨 글루타글로우 수퍼 브라이트닝 앰플 30g</b>을 함께 드립니다.<br>1개 구매 시 <b>앰플 1개</b>, 4+2 구매 시 <b>앰플 4개</b> — <b>12월 31일(목)</b>까지 만나 보세요.</div>
+
+  <div class="abs glow"></div>
+  <div class="abs ring r1"></div>
+  <div class="abs ring r2"></div>
+  <div class="abs shadow"></div>
+  <div class="abs jar"><img src="../assets/jar.webp" alt="1ST BIRTHDAY CREAM"></div>
+  <div class="abs hplus">+</div>
+  <div class="abs amp"><img src="../assets/ampoule_set.png" alt="VITA C GLUTAGLOW SUPER BRIGHTENING AMPOULE 30g"></div>
+  <div class="abs seal">
+    <svg viewBox="0 0 172 172"><defs><path id="cp" d="M86,86 m-77,0 a77,77 0 1,1 154,0 a77,77 0 1,1 -154,0"/></defs>
+      <g id="sealRing" transform="rotate(-20 86 86)"><text><textPath href="#cp">MERRY CHRISTMAS · AMPOULE GIFT · MERRY CHRISTMAS · AMPOULE GIFT ·</textPath></text></g></svg>
+    <div class="disc"></div>
+    <div class="txt"><div class="gift">GIFT</div><div class="mx">최대<b>4</b>개</div></div>
+  </div>
+  <div class="abs pcap" style="left:96px;width:410px">1ST BIRTHDAY CREAM<span>1ST 벌스데이 크림 50g</span></div>
+  <div class="abs pcap" style="left:560px;width:380px">GIFT · VITA C AMPOULE<span>비타 씨 글루타글로우 수퍼 브라이트닝 앰플 30g</span></div>
+
+  <div class="abs offers">
+    <div class="offer o1">
+      <span class="tag">OFFER 01</span><span class="chip">단품 구매</span>
+      <i class="light" style="left:30px;top:60px;width:330px;height:130px"></i><i class="floor" style="left:40px;width:310px;top:172px"></i>
+      <div class="lineup" style="left:40px;width:310px;top:20px;height:152px"><div class="grp "><div class="imgs"><img src="../assets/jar.webp" alt="" style="width:132px"></div></div><span class="op" style="font-size:44px;margin:0 14px 40px">+</span><div class="grp g-amp"><div class="imgs"><img src="../assets/ampoule_bottle.png" alt="" style="height:146px"></div></div></div>
+      <i class="vr" style="left:390px;top:40px;bottom:40px"></i>
+      <div class="k" style="left:430px;top:42px">벌스데이 크림 <b>1개</b> 구매 시</div>
+      <div class="v" style="left:428px;top:68px">앰플<span class="n gold-text">1<small>개</small></span>증정</div>
+      <div class="pr" style="left:430px;top:156px">단품<b>249,000</b>원<span class="dot">·</span>226PV · 158CV</div>
+    </div>
+    <div class="offer o2">
+      <span class="tag">OFFER 02</span><span class="chip red">4+2 패키지 · 26% OFF</span>
+      <i class="light" style="left:80px;top:60px;width:680px;height:150px"></i><i class="floor" style="left:40px;right:40px;top:162px"></i>
+      <div class="lineup" style="left:0;right:0;top:40px;height:150px"><div class="grp "><div class="imgs"><img src="../assets/jar.webp" alt="" style="width:80px"><img src="../assets/jar.webp" alt="" style="width:80px;margin-left:-6px"><img src="../assets/jar.webp" alt="" style="width:80px;margin-left:-6px"><img src="../assets/jar.webp" alt="" style="width:80px;margin-left:-6px"></div><span class="lb">구매 <b>4</b></span></div><span class="op" style="font-size:32px;margin:0 8px 48px">+</span><div class="grp g-gift"><div class="imgs"><img src="../assets/jar.webp" alt="" style="width:80px"><img src="../assets/jar.webp" alt="" style="width:80px;margin-left:-6px"></div><span class="lb">증정 <b>2</b></span></div><span class="op" style="font-size:50px;margin:0 16px 44px">+</span><div class="grp g-amp"><div class="imgs"><img src="../assets/ampoule_bottle.png" alt="" style="height:100px"><img src="../assets/ampoule_bottle.png" alt="" style="height:100px;margin-left:6px"><img src="../assets/ampoule_bottle.png" alt="" style="height:100px;margin-left:6px"><img src="../assets/ampoule_bottle.png" alt="" style="height:100px;margin-left:6px"></div><span class="lb">앰플 증정 <b>4</b></span></div></div>
+      <i class="rule"></i>
+      <div class="k" style="left:30px;top:222px">벌스데이 크림 <b>4+2</b> 구매 시</div>
+      <div class="pr" style="left:30px;top:250px">총 6개<b>1,100,000</b>원<s>1,494,000</s><span class="dot">·</span>1,000PV · 700CV</div>
+      <div class="v" style="right:30px;top:204px">앰플<span class="n gold-text">4<small>개</small></span>증정</div>
+    </div>
+  </div>
+
+  <div class="abs period">
+    <div class="k">PERIOD<span>이벤트 기간</span></div>
+    <div class="bar"></div>
+    <div class="range">2026. 12. 31(목)까지<small>기간 내 1ST 벌스데이 크림 구매 시 앰플 증정</small></div>
+    <div class="end"><div class="lab">올해 마지막 혜택 · 종료</div><div class="d gold-text">12월 31일</div></div>
+  </div>
+
+  <div class="abs cards">
+    <div class="card"><h4>1ST 벌스데이 크림 · 핵심 성분</h4><ul>
+      <li>3세대 인삼유래 PDRN — 차세대 PDRN 리프팅</li>
+      <li>EGF · IGF · FGF · KGF — 노벨상 성분 4GF 성장인자</li>
+      <li>아세틸헥사펩타이드-8 — 깊은 주름 · 표정주름 케어</li>
+      <li>시카컴플렉스 &amp; 세라마이드 — 진정 · 수분 · 보습</li></ul></div>
+    <div class="card"><h4>임상 · 4주 인체적용시험*</h4><ul>
+      <li class="st"><span class="v gold-text"><b>48.33</b><small>%</small></span><span class="t">볼 함몰 부피 개선율<small>3.03→1.56mm³</small></span></li>
+      <li class="st"><span class="v gold-text"><b>19.06</b><small>%</small></span><span class="t">목 주름 지수 개선율<small>55.74→45.12</small></span></li>
+      <li class="st"><span class="v gold-text"><b>0</b><small>건</small></span><span class="t">4주간 피부 이상반응</span></li></ul></div>
+  </div>
+  <div class="abs foot">*한국피부과학연구원 인체적용시험(KIDS-BEL087-USU), 만 27~67세 성인 남녀 21명, 2025.12.24~2026.01.21. 4주간 1일 2회 사용 후 ANTERA 3D 측정: 볼 함몰 부피(Depressions medium) 3.03→1.56mm³, 목 주름 지수(Wrinkles large) 55.74→45.12(p&lt;.001). 피부 이상반응 0건. 완제품 시험 결과이며 개인차가 있을 수 있습니다. 증정 앰플은 1ST 벌스데이 크림 1개 구매 시 1개, 4+2 패키지 구매 시 4개이며, 프로모션 가격은 6개(4+2) 패키지 기준입니다.</div>
+  <div class="abs logo flogo"><svg version="1.1" id="레이어_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px"
+	 y="0px" viewBox="0 0 201.26 28.35" style="enable-background:new 0 0 201.26 28.35;" xml:space="preserve">
+
+<g>
+	<path class="st0" d="M22.1,7.85c-0.04-2.77-0.25-4-0.58-4.54c-0.29-0.47-0.83-0.72-2.74-0.86c-0.25-0.04-0.29-0.11-0.29-0.43
+		c0-0.5,0.07-0.58,0.29-0.58c1.44,0.07,2.88,0.14,4.1,0.14s2.77-0.07,4.07-0.14c0.25,0,0.32,0.07,0.32,0.58
+		c0,0.32-0.07,0.4-0.32,0.43c-1.58,0.18-2.16,0.36-2.52,0.9c-0.36,0.54-0.61,1.73-0.65,4.5l-0.07,4.39
+		c-0.04,2.27-0.07,4.5-0.07,6.55c0,2.84-1.01,5.08-2.7,6.51c-1.87,1.58-3.82,2.3-6.59,2.3c-3.42,0-5.97-1.01-7.92-2.84
+		C5,23.4,4.35,21.74,4.35,19.33c0-2.09,0.07-4.61,0.07-6.91V7.13c0-2.84-0.07-3.31-0.36-3.82C3.81,2.88,3.31,2.63,1.18,2.45
+		C0.93,2.42,0.86,2.34,0.86,2.02c0-0.5,0.07-0.58,0.32-0.58c1.4,0.07,3.24,0.14,4.68,0.14c1.48,0,3.31-0.07,4.64-0.14
+		c0.25,0,0.32,0.07,0.32,0.58c0,0.32-0.07,0.4-0.32,0.43C8.56,2.63,8.13,2.81,7.84,3.31C7.59,3.75,7.41,4.47,7.41,7.85v4.64
+		c0,1.51-0.04,3.06-0.04,5c0,3.6,0.54,4.93,1.73,6.05c1.48,1.37,3.46,2.09,5.51,2.09c2.74,0,4.5-0.72,5.76-2.05
+		c1.12-1.15,1.76-2.74,1.76-5.58c0-1.15,0-2.23,0-4.28L22.1,7.85z"/>
+	<path class="st0" d="M34.88,5.22l0.14,15.33c0.04,2.81,0.22,4.1,0.58,4.68c0.32,0.5,0.9,0.76,2.77,0.9
+		c0.22,0.04,0.29,0.11,0.29,0.43c0,0.36-0.07,0.43-0.29,0.43c-1.44-0.04-2.88-0.11-4.1-0.11c-1.26,0-2.92,0.07-4.1,0.11
+		c-0.29,0-0.36-0.07-0.36-0.43c0-0.32,0.07-0.4,0.36-0.43c1.73-0.18,2.2-0.43,2.48-0.94c0.32-0.58,0.58-1.8,0.61-4.64l0.22-13.32
+		c0.04-1.94-0.22-3.28-0.54-3.71c-0.36-0.47-1.15-0.86-2.95-1.04c-0.29-0.04-0.36-0.11-0.36-0.43c0-0.5,0.07-0.61,0.36-0.61
+		c1.22,0.07,2.48,0.11,3.31,0.11c0.9,0,1.73,0,3.28-0.04c0.76,1.44,1.44,2.52,2.74,4.36l8.35,11.88c1.15,1.66,2.23,3.2,3.42,5
+		c0-1.55,0-3.1,0-4.43L51.04,7.85c0-2.66-0.29-4.07-0.61-4.54c-0.32-0.5-0.97-0.72-2.74-0.86c-0.25-0.04-0.32-0.11-0.32-0.43
+		c0-0.5,0.07-0.58,0.32-0.58c1.44,0.07,2.81,0.14,4.03,0.14c1.26,0,2.77-0.07,4.03-0.14c0.29,0,0.36,0.07,0.36,0.58
+		c0,0.32-0.07,0.36-0.36,0.43c-1.66,0.14-2.12,0.4-2.45,0.86c-0.32,0.47-0.58,1.87-0.61,4.54l-0.22,12.71c0,0.65,0,1.22,0,1.8
+		c0,1.58,0.04,2.99,0.07,4.36c-1.44,0.9-1.51,0.94-1.58,0.94s-0.18-0.07-0.25-0.18c-1.12-1.84-2.02-3.24-4.1-6.19L35.27,5.22H34.88z
+		"/>
+	<path class="st0" d="M65.19,21.85c0,2.45,0.11,2.88,0.43,3.35c0.32,0.47,0.76,0.68,2.84,0.86c0.29,0.04,0.36,0.11,0.36,0.47
+		c0,0.4-0.07,0.47-0.36,0.47c-1.44-0.07-3.31-0.14-4.79-0.14c-1.37,0-3.2,0.07-4.5,0.14c-0.22,0-0.29-0.07-0.29-0.47
+		c0-0.36,0.07-0.43,0.29-0.47c1.91-0.14,2.38-0.43,2.63-0.86c0.36-0.61,0.47-1.15,0.47-4.72V7.85c0-3.67-0.07-4-0.43-4.54
+		c-0.25-0.4-0.68-0.68-2.84-0.86c-0.25-0.04-0.29-0.11-0.29-0.43c0-0.5,0.07-0.58,0.29-0.58c1.4,0.07,3.31,0.18,4.68,0.18
+		c1.48,0,3.28-0.11,4.61-0.18c0.29,0,0.36,0.07,0.36,0.58c0,0.32-0.07,0.4-0.36,0.43c-1.76,0.18-2.3,0.36-2.63,0.86
+		c-0.32,0.5-0.47,1.08-0.47,4.54V21.85z"/>
+	<path class="st0" d="M76.46,6.95c0-2.88,2.23-5.47,5.76-5.47c3.24,0,5.33,1.94,5.33,4.46c0,2.77-2.05,4.71-6.16,6.01
+		c2.38,3.02,4.97,6.05,7.6,8.86c0.61-0.94,1.26-2.16,1.66-3.31c0.61-1.87,0.65-2.92,0.4-3.38c-0.43-0.79-1.76-0.86-2.59-0.94
+		c-0.25-0.04-0.32-0.11-0.32-0.5c0-0.43,0.07-0.5,0.32-0.5c1.26,0.07,2.59,0.14,3.85,0.14c1.3,0,2.3-0.07,3.6-0.14
+		c0.25,0,0.32,0.04,0.32,0.43c0,0.47-0.07,0.54-0.32,0.58c-0.86,0.14-1.69,0.18-2.34,0.97c-0.58,0.79-0.9,1.84-1.69,3.64
+		c-0.68,1.44-1.3,2.74-2.12,3.78c2.38,2.48,3.67,3.56,4.57,4.03c0.65,0.32,1.55,0.47,2.27,0.54c0.29,0,0.36,0,0.36,0.43
+		c0,0.36-0.04,0.43-0.32,0.43c-0.97-0.07-2.12-0.14-3.02-0.14c-1.01,0-1.51,0-2.63,0.07c-0.65-0.9-1.44-1.76-2.88-3.31
+		c-2.45,2.66-5,4.03-7.88,4.03c-4.39,0-7.85-2.95-7.85-7.34c0-3.92,2.3-6.05,6.12-8.1C76.85,10.08,76.46,8.5,76.46,6.95z
+		 M75.34,19.3c0,3.74,2.95,6.23,6.01,6.23c2.27,0,4-0.54,5.98-2.63c-2.84-3.17-5.22-5.94-8.21-9.79
+		C76.85,14.47,75.34,16.2,75.34,19.3z M85.06,5.87c0-1.91-1.08-3.35-2.88-3.35c-1.69,0-3.2,1.48-3.2,3.85c0,1.55,0.5,2.88,1.84,4.75
+		C84.02,9.72,85.06,8.25,85.06,5.87z"/>
+	<path class="st0" d="M120.84,7.81c0,0.14-0.22,0.25-0.54,0.25c-0.18,0-0.29-0.11-0.36-0.25c-0.79-1.83-1.69-3.2-2.99-4.21
+		c-1.37-0.94-3.24-1.48-4.93-1.48c-5.33,0-9.32,4.79-9.32,12.02c0,6.48,4.07,11.41,9.65,11.41c4.1,0,6.73-1.62,8.82-4.93
+		c0.07-0.11,0.22-0.18,0.36-0.18c0.29,0,0.68,0.25,0.68,0.47c0,0.11-0.04,0.22-0.11,0.32c-2.16,4-5.4,6.33-10.19,6.33
+		c-7.45,0-12.78-5.47-12.78-13.35c0-7.74,5.33-13.32,12.85-13.32c1.58,0,3.1,0.22,4.21,0.54c0.97,0.29,1.91,0.5,2.84,0.5
+		c0.4,0,0.79-0.04,1.26-0.11c0.14,1.84,0.32,3.89,0.54,5.87V7.81z"/>
+	<path class="st0" d="M151.51,14.15c0,7.77-5.51,13.43-13.07,13.43c-7.52,0-13.03-5.65-13.03-13.35c0-7.7,5.51-13.35,13.03-13.35
+		C146.01,0.87,151.51,6.37,151.51,14.15z M128.95,14.15c0,7.38,3.96,12.17,9.5,12.17c5.51,0,9.54-4.79,9.54-12.06
+		c0-7.38-4.1-12.17-9.54-12.17C132.98,2.09,128.95,6.95,128.95,14.15z"/>
+	<path class="st0" d="M161.67,20.48c0,3.64,0.07,4.21,0.4,4.72c0.29,0.47,0.76,0.72,2.77,0.86c0.32,0.04,0.4,0.11,0.4,0.47
+		c0,0.4-0.07,0.47-0.36,0.47c-1.48-0.07-3.24-0.14-4.68-0.14c-1.4,0-3.24,0.07-4.57,0.14c-0.25,0-0.32-0.07-0.32-0.47
+		c0-0.36,0.07-0.43,0.32-0.47c2.02-0.18,2.45-0.43,2.7-0.86c0.32-0.58,0.43-1.15,0.43-4.72V7.27c0-3.06-0.07-3.49-0.4-3.96
+		s-0.79-0.68-3.06-0.86c-0.25-0.04-0.29-0.11-0.29-0.43c0-0.5,0.11-0.58,0.29-0.58c1.44,0.07,3.35,0.14,4.71,0.14
+		c1.26,0,3.53-0.18,5.9-0.18c6.05,0,8.93,2.59,8.93,6.48c0,2.88-1.87,5.29-5.65,6.37c1.37,2.74,2.92,5.54,4.89,8.67
+		c1.04,1.66,1.55,2.23,2.2,2.63c0.36,0.22,0.97,0.4,2.16,0.5c0.25,0.04,0.32,0.11,0.32,0.47c0,0.36-0.07,0.47-0.29,0.47
+		c-1.3-0.07-2.34-0.14-3.31-0.14c-0.9,0-1.44,0-2.45,0.04c-0.36-0.9-0.86-1.84-1.33-2.7c-1.8-3.13-3.56-6.33-5.26-9.47
+		c-0.47,0.04-1.19,0.07-1.76,0.07c-0.9,0-1.87-0.04-2.7-0.11V20.48z M161.67,13.47c0.79,0.11,1.69,0.18,2.66,0.18
+		c4.75,0,7.2-2.16,7.2-5.54c0-3.46-2.05-5.47-6.41-5.47c-2.02,0-2.63,0.22-2.99,0.68c-0.32,0.43-0.47,1.12-0.47,4.18V13.47z"/>
+	<path class="st0" d="M200.37,21.1c-0.43,1.91-1.15,4.1-1.87,5.9c-3.06-0.11-5.98-0.18-8.93-0.18c-2.95,0-6.26,0.07-9.25,0.18
+		c-0.22,0-0.29-0.11-0.29-0.47c0-0.36,0.07-0.43,0.29-0.47c1.83-0.18,2.27-0.36,2.63-0.86c0.29-0.43,0.43-1.33,0.43-4.72V7.85
+		c0-3.67-0.07-4.07-0.4-4.57c-0.29-0.43-0.83-0.68-2.84-0.83c-0.25-0.04-0.32-0.07-0.32-0.43c0-0.47,0.07-0.58,0.32-0.58
+		c2.92,0.14,6.08,0.18,8.96,0.18s5.69-0.04,8.75-0.18c0.18,1.8,0.36,3.85,0.61,5.69v0.11c0,0.18-0.22,0.32-0.58,0.32
+		c-0.14,0-0.22-0.04-0.29-0.22c-0.5-1.51-1.44-2.88-2.3-3.56c-0.86-0.68-2.05-1.04-5.44-1.04c-2.16,0-2.77,0.32-3.13,0.86
+		c-0.25,0.36-0.4,1.04-0.4,2.99v6.37c0.61,0.04,1.48,0.04,2.3,0.04c3.13,0,4.18-0.25,4.75-0.72c0.68-0.54,0.97-1.15,1.08-2.3
+		c0.04-0.25,0.11-0.32,0.4-0.32c0.47,0,0.54,0.07,0.54,0.32c-0.04,1.22-0.07,2.34-0.07,3.53c0,1.33,0.04,2.77,0.07,4.03
+		c0,0.25-0.11,0.32-0.54,0.32c-0.25,0-0.36-0.07-0.4-0.36c-0.11-1.33-0.58-2.27-1.15-2.66c-0.5-0.36-2.05-0.68-4.68-0.68
+		c-0.83,0-1.69,0.04-2.3,0.07v6.26c0,2.95,0.14,3.74,0.5,4.28c0.47,0.68,1.15,0.97,3.6,0.97c3.35,0,4.97-0.4,6.33-1.37
+		c1.04-0.76,1.8-1.76,2.7-3.6c0.07-0.18,0.14-0.25,0.25-0.25c0.36,0,0.68,0.18,0.68,0.4L200.37,21.1z"/>
+</g>
+</svg></div>
+  <div class="abs fnote script">Merry Christmas &amp; Happy New Year</div>
+
+  <div class="abs" id="orns" style="inset:0"></div>
+  <div class="abs" id="glints" style="inset:0"></div>
+  <div class="abs frame"></div>
+</div>
+<script src="../src/motion.js"></script>
+<script src="../src/xmas.js"></script>
+<script>
+(() => {
+  const { particles } = M; const D = 9; const el = (id) => document.getElementById(id);
+  const dust = particles(el("dust"), 50, D, 11, { min: 1.2, max: 3.2 });
+  const snow = X.snow(el("snow"), 140, D, 23, { min: 1.6, max: 5.0 });
+  const orns = X.ornaments(el("orns"), [[92, 440, 70, 60, "gold", 0], [176, 440, 64, 40, "red", 0], [44, 440, 250, 30, "green", 0], [860, 440, 40, 26, "red", 0]], D);
+  const gl = X.glints(el("glints"), [[250, 470, 44, 0.1], [770, 455, 36, 0.4], [520, 620, 30, 0.95], [130, 1080, 24, 0.55]], D);
+  const fl = X.flakes(el("flakes"), [[90, 160, 44, .35], [910, 230, 36, .35]], D);
+  bootTimeline((t) => { dust(t); snow(t); orns(t); gl(t, 1); fl(t, 1); }, D);
+})();
+</script>
+</body>
+</html>

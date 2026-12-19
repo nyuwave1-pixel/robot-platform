@@ -1,0 +1,23 @@
+/* Christmas layer: snow, hanging ornaments, star glints, evergreen/crimson grade. Loaded after base.css. */
+:root { --pine: #0b2a1e; --pine-ink: #07130e; --crimson: #9c1c31; --crimson-hi: #d0495d; --crimson-deep: #4d0714; }
+html, body, .stage { background: var(--pine-ink); }
+.sn { position: absolute; left: 0; top: 0; border-radius: 50%; background: radial-gradient(circle, #ffffff 0%, rgba(255,255,255,.9) 35%, rgba(255,255,255,0) 72%); pointer-events: none; }
+.orn { position: absolute; transform-origin: 50% 0; pointer-events: none; }
+.orn .str { width: 1px; margin: 0 auto; background: linear-gradient(180deg, rgba(233,207,152,0), rgba(233,207,152,.75)); }
+.orn .cap { margin: 0 auto; border-radius: 2px 2px 1px 1px; background: linear-gradient(90deg, #6e5128, #f3dca6 45%, #c9a362 60%, #6e5128); box-shadow: 0 1px 2px rgba(0,0,0,.4); position: relative; }
+.orn .cap::before { content: ""; position: absolute; left: 50%; top: -5px; width: 6px; height: 6px; margin-left: -3px; border: 1px solid #d9b77c; border-radius: 50%; }
+.orn .ball { border-radius: 50%; position: relative; margin-top: -1px; box-shadow: 0 12px 26px rgba(0,0,0,.55), inset -6px -9px 18px rgba(0,0,0,.4); }
+.orn .ball::after { content: ""; position: absolute; left: 22%; top: 16%; width: 26%; height: 18%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.85), rgba(255,255,255,0)); transform: rotate(-30deg); }
+.orn.gold .ball { background: radial-gradient(circle at 36% 30%, #fff4d6 0%, #f0d394 9%, #c79c5a 34%, #7a5a2e 66%, #33240f 100%); }
+.orn.red .ball { background: radial-gradient(circle at 36% 30%, #ffd6d6 0%, #e46a7b 9%, #a81d34 36%, #5c0a18 72%, #24030a 100%); }
+.orn.green .ball { background: radial-gradient(circle at 36% 30%, #e9fff2 0%, #6bb08d 9%, #23664a 36%, #0c3423 72%, #04140d 100%); }
+.glint { position: absolute; pointer-events: none; mix-blend-mode: screen; }
+.glint::before, .glint::after { content: ""; position: absolute; left: 50%; top: 50%; background: linear-gradient(90deg, rgba(255,244,214,0), rgba(255,244,214,.95), rgba(255,244,214,0)); }
+.glint::before { width: 100%; height: 1.5px; margin: -.75px 0 0 -50%; }
+.glint::after { width: 1.5px; height: 100%; margin: -50% 0 0 -.75px; background: linear-gradient(180deg, rgba(255,244,214,0), rgba(255,244,214,.95), rgba(255,244,214,0)); }
+.glint i { position: absolute; left: 50%; top: 50%; width: 30%; height: 30%; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, #fff, rgba(255,236,196,0)); }
+.flake { position: absolute; pointer-events: none; }
+.flake svg { display: block; width: 100%; height: 100%; }
+.red-bokeh { background: radial-gradient(circle at 40% 40%, rgba(232,92,110,.55), rgba(170,30,52,.2) 55%, rgba(170,30,52,0) 72%) !important; }
+.green-bokeh { background: radial-gradient(circle at 40% 40%, rgba(120,200,160,.35), rgba(30,100,70,.15) 55%, rgba(30,100,70,0) 72%) !important; }
+.script { font-family: "Cormorant", serif; font-style: italic; font-weight: 500; }
