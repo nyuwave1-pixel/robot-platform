@@ -501,9 +501,9 @@ export class WorldScene extends Phaser.Scene {
     const every = Math.max(1, Math.round(s.cd / Math.max(0.45, self.interval)));
     if (++this.hitNo % every !== 0) return false;
     const y = body.y - 28;
-    this.floatText(this.hero.x, this.hero.y - 84, `${s.icon} ${s.name}`, "#ff9e5e", 15);
+    this.floatText(this.hero.x, this.hero.y - 84, `${s.icon} ${s.name}`, "#ff9e5e", 16, true);
     this.fx.strike(self.classId, heroTex, { x: this.hero.x, y: this.hero.y }, body, feet, () => {
-      this.floatText(body.x, y, `${Math.round(base * s.mult)}!!`, "#ff6b3d", 28);
+      this.floatText(body.x, y, `${Math.round(base * s.mult)}!!`, "#ff6b3d", 28, true);
       onHit();
     });
     return true;
@@ -516,9 +516,9 @@ export class WorldScene extends Phaser.Scene {
     this.tweens.add({ targets: img, x: 6, duration: 60, yoyo: true, ease: "Quad.easeOut" });
   }
 
-  /** top: 이펙트(가산 광선) 위에 그리고 오래 남김 — 레벨 업처럼 꼭 읽혀야 하는 글 */
+  /** top: 이펙트·화면 번쩍임 위에 그리고 오래 남김 — 레벨 업, 스킬 이름·피해처럼 꼭 읽혀야 하는 글 */
   private floatText(x: number, y: number, text: string, color: string, size: number, top = false) {
-    const t = this.add.text(x + (top ? 0 : Phaser.Math.Between(-10, 10)), y, text, { fontFamily: "Noto Sans KR", fontStyle: "800", fontSize: `${size}px`, color, stroke: "#000", strokeThickness: top ? 6 : 4 }).setResolution(DPR).setOrigin(0.5).setDepth(9600);
+    const t = this.add.text(x + (top ? 0 : Phaser.Math.Between(-10, 10)), y, text, { fontFamily: "Noto Sans KR", fontStyle: "800", fontSize: `${size}px`, color, stroke: "#000", strokeThickness: top ? Math.max(4, Math.round(size / 4)) : 4 }).setResolution(DPR).setOrigin(0.5).setDepth(9600);
     if (!top) this.world.add(t); // world 컨테이너는 (0,0) 고정이라 좌표는 같음; 밖에 두면 vfx 깊이(9100)보다 위
     this.tweens.add({ targets: t, y: y - 34, alpha: 0, delay: top ? 900 : 0, duration: 900, ease: "Cubic.easeOut", onComplete: () => t.destroy() });
   }
