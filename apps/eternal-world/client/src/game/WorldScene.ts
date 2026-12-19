@@ -464,7 +464,15 @@ export class WorldScene extends Phaser.Scene {
           });
         }
         // 가끔 보스의 광역 공격 연출
-        if (Math.random() < 0.12) { this.attack(img); this.fx.bossSlam({ x: tg.x, y: tg.y }); }
+        if (Math.random() < 0.12) {
+          this.attack(img); this.fx.bossSlam({ x: tg.x, y: tg.y }); sfx.slam();
+          // 맞는 쪽 반응: 몸(첫 자식)만 밀려났다 돌아옴 — 컨테이너는 lunge가 움직이므로 건드리지 않음
+          const hb = hero.list[0];
+          if (hb instanceof Phaser.GameObjects.Sprite) {
+            hb.setTint(0xff6a6a); this.time.delayedCall(220, () => hb.active && hb.clearTint());
+            this.tweens.add({ targets: hb, x: -14, duration: 110, yoyo: true, ease: "Quad.easeOut" });
+          }
+        }
       },
     });
   }
