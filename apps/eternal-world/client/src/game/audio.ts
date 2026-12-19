@@ -45,5 +45,6 @@ export const sfx = {
   hit: (crit: boolean) => tone(crit ? 320 : 220, 70, crit ? 0.16 : 0.1, "square", crit ? 0.07 : 0.045),
   kill: () => { tone(520, 260, 0.12, "triangle", 0.06); tone(780, 390, 0.14, "triangle", 0.05, 0.06); },
   gather: () => tone(880, 1320, 0.08, "sine", 0.05),
+  slam: () => { tone(110, 40, 0.35, "sawtooth", 0.09); tone(70, 35, 0.45, "sine", 0.12, 0.02); },
   levelUp: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, f, 0.22, "triangle", 0.07, i * 0.09)),
 };
